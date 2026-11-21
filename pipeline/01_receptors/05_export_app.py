@@ -1,0 +1,177 @@
+"""Stage 01, step 5: export the receptors and search regions for the viewer.
+
+Same contract as the library's export step: this stage writes its own view data
+into ``app/public/data/receptors/`` and registers itself in the manifest, so
+adding a stage to the viewer never means touching another stage's code.
+
+Nothing here computes a result. It reshapes what stage 01 already produced,
+plus the coordinates themselves, into what a browser can load.
+
+The boxes are exported as their eight corners rather than as a centre and a
+side, because they are **rotated**: a viewer that drew an axis-aligned box from
+a centre and a side would show the wrong region, and would show it
+convincingly.
+
+Usage::
+
+    uv run python pipeline/01_receptors/05_export_app.py
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+import numpy as np  # noqa: E402
+
+from tfm import paths  # noqa: E402
+from tfm.boxes import corners  # noqa: E402
+from tfm.run import Run, fail  # noqa: E402
+from tfm.structure import group_by_residue, quaternion_to_matrix, read_cif_atoms  # noqa: E402
+
+STAGE = "01_receptors"
+SLUG = "receptors"
+OUT = paths.APP_DATA / SLUG
+INTERIM = paths.INTERIM / "receptors"
+
+
+def read_csv(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open("r", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def update_manifest(entry: dict) -> None:
+    paths.ensure(paths.APP_DATA)
+    p = paths.APP_DATA / "manifest.json"
+    manifest = {"stages": []}
+    if p.exists():
+        try:
+            manifest = json.loads(p.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            pass
+    stages = [s for s in manifest.get("stages", []) if s.get("slug") != SLUG]
+    stages.append(entry)
+    stages.sort(key=lambda s: s.get("order", 99))
+    p.write_text(json.dumps({"stages": stages}, indent=2) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    with Run(STAGE, "05_export_app", config="receptors") as run:
+        cfg = run.config
+        boxes = read_csv(paths.TABLES / "receptor_selftest_boxes.csv")
+        if not boxes:
+            fail("no boxes yet. Run 04_selftest_boxes.py first.")
+
+        ligands = json.loads((INTERIM / "ligands.json").read_text(encoding="utf-8"))
+        superpose = json.loads((INTERIM / "superposition.json").read_text(encoding="utf-8")) \
+            if (INTERIM / "superposition.json").exists() else {"transforms": {}}
+
+        if OUT.exists():
+            shutil.rmtree(OUT)
+        paths.ensure(OUT / "structures")
+
+        # Coordinates for display. The .pdb is the convenience copy; the
+        # numbers in this project all come from the .cif, which is why the
+        # viewer is for looking rather than for measuring.
+        for entry in cfg["entries"]:
+            src = paths.RAW / "pdb" / f"{entry['id']}.pdb"
+            if src.exists():
+                shutil.copy(src, OUT / "structures" / f"{entry['id']}.pdb")
+        run.count("structures copied", len(list((OUT / "structures").glob("*.pdb"))))
+
+        regions = []
+        for b in boxes:
+            centre = np.array([float(b["centre_x"]), float(b["centre_y"]),
+                               float(b["centre_z"])])
+            q = np.array([float(v) for v in b["quaternion_wxyz"].split(";")])
+            R = quaternion_to_matrix(q)
+            half = float(b["side_A"]) / 2
+            regions.append({
+                "entry": b["entry"].lower(),
+                "region": b["region"],
+                "centre": [round(float(v), 4) for v in centre],
+                "side": round(float(b["side_A"]), 4),
+                "spin": float(b["spin_deg"]),
+                "quaternion": [round(float(v), 6) for v in q],
+                "corners": [[round(v, 4) for v in c]
+                            for c in corners(centre, R, half)],
+                "provenance": "native",
+                "limitingAtom": b["limiting_atom"],
+                "limitingDistance": float(b["limiting_distance_A"]),
+                "contents": {
+                    "ownLigand": int(b["own_ligand_inside"]),
+                    "headroom": float(b["headroom_A"]),
+                    "otherCopy": int(b["other_copy_atoms"]),
+                    "nadph": int(b["nadph_atoms"]),
+                    "waters": int(b["waters"]),
+                    "residue132": int(b["residue_132_inside"]),
+                    "proteinAtoms": int(b["protein_atoms"]),
+                    "proteinResidues": int(b["protein_residues"]),
+                },
+            })
+
+        # Marker atoms the viewer highlights: residue 132 of each chain, and
+        # the pocket anchors the pose rule uses.
+        markers = {}
+        for entry in cfg["entries"]:
+            atoms = read_cif_atoms(paths.RAW / "pdb" / f"{entry['id']}.cif")
+            res = cfg["excluded_residue"]
+            markers[entry["id"]] = {
+                "residue132": [
+                    {"chain": a.chain, "name": a.name,
+                     "xyz": [round(a.x, 3), round(a.y, 3), round(a.z, 3)]}
+                    for a in atoms if a.resseq == res and a.group == "ATOM"
+                ],
+                "ligandCopies": [
+                    {"label": f"{k[0]}{k[1]}", "atoms": len(v)}
+                    for k, v in sorted(group_by_residue(
+                        [a for a in atoms
+                         if a.resname == ligands[entry["id"]]["code"]]).items())
+                ],
+            }
+
+        payload = {
+            "entries": [
+                {
+                    "id": e["id"],
+                    "variant": e["variant"],
+                    "resolution": e["resolution_A"],
+                    "role": e["role"],
+                    "ligand": ligands[e["id"]]["code"],
+                    "drug": ligands[e["id"]].get("drug"),
+                    "title": ligands[e["id"]].get("title"),
+                    "revision": ligands[e["id"]].get("revision_date"),
+                    "copies": ligands[e["id"]]["copies"],
+                }
+                for e in cfg["entries"]
+            ],
+            "superposition": superpose.get("transforms", {}),
+            "superpositionRows": read_csv(paths.TABLES / "receptor_superposition.csv"),
+            "regions": regions,
+            "markers": markers,
+            "excludedResidue": cfg["excluded_residue"],
+            "contactCutoff": cfg["contact_cutoff_A"],
+        }
+        (OUT / "receptors.json").write_text(
+            json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+        update_manifest({
+            "slug": SLUG, "order": 1, "title": "Search regions",
+            "subtitle": "Receptor preparation and the search regions",
+            "stage": STAGE, "chapter": "3.1, 3.3.2", "ready": True,
+        })
+
+        run.count("regions exported", len(regions))
+        run.say(f"\nwritten  {OUT / 'receptors.json'}")
+        run.say(f"         {OUT / 'structures'}/")
+
+
+if __name__ == "__main__":
+    main()

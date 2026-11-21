@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
 import { STAGES } from './stages.js'
 import LibraryStage from './stages/LibraryStage.jsx'
+import ReceptorsStage from './stages/ReceptorsStage.jsx'
 
 // One section component per stage. A stage with no entry here is listed in the
 // sidebar but not selectable, which is the honest rendering of "not built yet".
 const SECTIONS = {
+  receptors: ReceptorsStage,
   library: LibraryStage,
 }
 
 export default function App() {
   const [ready, setReady] = useState(null)
-  const [active, setActive] = useState('library')
+  const [active, setActive] = useState('receptors')
 
   useEffect(() => {
     fetch('/data/manifest.json')
