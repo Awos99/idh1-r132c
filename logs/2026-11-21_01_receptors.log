@@ -71,3 +71,60 @@ summary
          4  pairwise fits computed
 
 finished in 0.2s
+
+========================================================================
+01_receptors / 04_selftest_boxes
+started  2026-11-21T18:10:05+00:00
+config   receptors.yaml  sha256 8754b75dc346a7f7
+========================================================================
+6IO0: ligand AOU, copies ['A501', 'B506']; residue 132 has 12 heavy atoms across ['A', 'B']
+
+--- A501 ---
+  centre x                                13.3224  expected    13.3220  [ok]
+  centre y                               -40.8551  expected   -40.8550  [ok]
+  centre z                                -0.7818  expected    -0.7820  [ok]
+  side (A)                                19.1759  expected    19.1760  [ok]
+  limiting atom distance (A)               9.5879  expected     9.5879  [ok]
+  limiting atom                      Cys132 SG chain A  expected Cys132 SG chain A  [ok]
+  SO(3) search: hammersley                19.1757  analytic    19.1759  [ok]
+  SO(3) search: sobol                     19.1757  analytic    19.1759  [ok]
+  own ligand atoms inside                 33.0000  expected    33.0000  [ok]
+  headroom (A)                             3.5157  expected     3.5200  [ok]
+  other copy atoms inside                  1.0000  expected     1.0000  [ok]
+  NADPH atoms inside                       0.0000  expected     0.0000  [ok]
+  waters inside                            5.0000  expected     5.0000  [ok]
+  residue 132 atoms inside                 0.0000  expected     0.0000  [ok]
+  spin chosen (deg)                           0.0  expected        0.0
+  tied family members                          58
+  protein atoms / residues inside             279  / 55
+
+--- B506 ---
+  centre x                                15.6119  expected    15.6120  [ok]
+  centre y                               -29.5822  expected   -29.5820  [ok]
+  centre z                                 4.5824  expected     4.5820  [ok]
+  side (A)                                21.0830  expected    21.0830  [ok]
+  limiting atom distance (A)              10.5415  expected    10.5415  [ok]
+  limiting atom                      Cys132 SG chain B  expected Cys132 SG chain B  [ok]
+  SO(3) search: hammersley                21.0820  analytic    21.0830  [ok]
+  SO(3) search: sobol                     21.0828  analytic    21.0830  [ok]
+  own ligand atoms inside                 33.0000  expected    33.0000  [ok]
+  headroom (A)                             4.3687  expected     4.3700  [ok]
+  other copy atoms inside                  3.0000  expected     3.0000  [ok]
+  NADPH atoms inside                       0.0000  expected     0.0000  [ok]
+  waters inside                           12.0000  expected    12.0000  [ok]
+  residue 132 atoms inside                 0.0000  expected     0.0000  [ok]
+  spin chosen (deg)                          83.4  expected       83.4
+  tied family members                          36
+  protein atoms / residues inside             370  / 72
+
+         2  boxes reproduced
+
+Both known boxes reproduced. The gate is open; the ten remaining regions can be built
+with this code.
+
+written  ./results/tables/receptor_selftest_boxes.csv
+
+summary
+         2  boxes reproduced
+
+finished in 21.8s
