@@ -1,0 +1,5 @@
+mobile,target,chain_mapping,aligned_pairs,global_rmsd_A,pocket_pairs,pocket_rmsd_A,used
+8T7O,6IO0,"A->A,B->B",789,2.088,36,3.25,1
+8T7O,6IO0,"A->B,B->A",789,3.442,36,3.65,0
+6U4J,6IO0,"A->A,B->B",800,2.928,44,3.475,1
+6U4J,6IO0,"A->B,B->A",800,3.178,44,3.435,0

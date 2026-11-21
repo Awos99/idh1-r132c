@@ -37,3 +37,37 @@ summary
      1,289  HETATM groups inventoried
 
 finished in 0.2s
+
+========================================================================
+01_receptors / 03_superpose
+started  2026-11-21T17:57:19+00:00
+config   receptors.yaml  sha256 8754b75dc346a7f7
+========================================================================
+pocket defined on 6IO0 at 4.5 A: 22 residue numbers
+
+8T7O onto 6IO0
+  A->A,B->B: global 2.088 A over 789 pairs, pocket 3.250 A over 36
+  A->B,B->A: global 3.442 A over 789 pairs, pocket 3.650 A over 36
+  using A->A,B->B; the two mappings differ by 1.354 A
+    global: 2.09 vs expected 2.09  [ok]
+    pocket: 3.25 vs expected 3.22  [ok]
+
+6U4J onto 6IO0
+  A->A,B->B: global 2.928 A over 800 pairs, pocket 3.475 A over 44
+  A->B,B->A: global 3.178 A over 800 pairs, pocket 3.435 A over 44
+  using A->A,B->B; the two mappings differ by 0.250 A
+    global: 2.93 vs expected 2.93  [ok]
+    pocket: 3.47 vs expected 3.50  [ok]
+
+The pocket superposes worse than the protein containing it in both cases.
+That is the holo bias of §3.1.5 as a measurement rather than a caveat, and it is
+why one receptor conformation cannot represent this site.
+         4  pairwise fits computed
+
+written  ./data/interim/receptors/superposition.json
+         ./results/tables/receptor_superposition.csv
+
+summary
+         4  pairwise fits computed
+
+finished in 0.2s

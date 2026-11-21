@@ -1190,3 +1190,5 @@ summary
          2  identical molecule and stereochemistry
 
 finished in 2.7s
+    4000/5407  (10 failures)  2.0/s  eta 11.6 min
+    4200/5407  (12 failures)  1.9/s  eta 10.3 min
