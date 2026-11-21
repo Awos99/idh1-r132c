@@ -120,17 +120,28 @@ export default function CrystalCheck() {
                   <div className="v">{row.rmsd_A ? `${row.rmsd_A} Å` : '—'}</div>
                 </div>
                 <div className="prop">
-                  <div className="k">Ring RMSD</div>
-                  <div className="v">{row.ring_rmsd_A ? `${row.ring_rmsd_A} Å` : '—'}</div>
+                  <div className="k">Worst ring pucker</div>
+                  <div className="v">
+                    {row.worst_ring_pucker_rmsd_A ? `${row.worst_ring_pucker_rmsd_A} Å` : '—'}
+                  </div>
                 </div>
               </div>
+              {row.per_ring_pucker_rmsd_A && (
+                <div className="prop" style={{ marginTop: 10 }}>
+                  <div className="k">Per ring</div>
+                  <div className="v">
+                    {row.per_ring_pucker_rmsd_A.split(';').join(' · ')} Å
+                  </div>
+                </div>
+              )}
               <p className="note" style={{ marginBottom: 0, marginTop: 12 }}>
-                Our conformer is an MMFF-minimised gas-phase geometry; the
-                crystal one is the bound conformation. A difference is expected,
-                and docking re-samples every acyclic torsion anyway. The{' '}
-                <strong>ring</strong> RMSD is the one that bears on a real
-                limitation, because ring puckers are <em>not</em> re-sampled: a
-                compound enters the screen with the rings it was built with.
+                <strong>The visible mismatch is torsional, and docking removes
+                it.</strong> Vina re-samples every acyclic torsion, so the arms
+                swinging apart above are discarded before scoring. What survives
+                into the screen is ring geometry, which Vina does <em>not</em>
+                re-sample, and every ring here matches the crystal to within
+                0.25 Å. Whole-molecule RMSD is shown because it is what the eye
+                sees, not because it is a criterion.
               </p>
             </div>
           </div>

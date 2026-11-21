@@ -1143,3 +1143,50 @@ summary
      5,407  library records indexed
 
 finished in 0.1s
+    3800/5407  (9 failures)  2.1/s  eta 13.1 min
+
+========================================================================
+02_library / 06_crystal_check
+started  2026-11-21T17:53:43+00:00
+config   library.yaml  sha256 bc4c27a959cc7957
+========================================================================
+
+ivosidenib / IV3 in 8T7O
+  IV3: component definition already present
+  deposited : 41 heavy atoms, copy A502
+  ours      : 41 heavy atoms, CHEMBL3989958_p0_s0
+  InChIKey deposited WIJZXSAJMHAVGX-DHLKQENFSA-N
+           ours      WIJZXSAJMHAVGX-DHLKQENFSA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  heavy-atom RMSD to the crystal pose : 3.87 A   (reported, NOT a pass/fail)
+  worst single-ring pucker RMSD       : 0.250 A   (the part Vina cannot re-sample)
+  per ring                            : 0.016, 0.242, 0.016, 0.250, 0.024
+
+olutasidenib / PWV in 6U4J
+  PWV: component definition already present
+  deposited : 25 heavy atoms, copy A503
+  ours      : 25 heavy atoms, CHEMBL4297610_p0_s0
+  InChIKey deposited NEQYWYXGTJDAKR-JTQLQIEISA-N
+           ours      NEQYWYXGTJDAKR-JTQLQIEISA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  heavy-atom RMSD to the crystal pose : 0.45 A   (reported, NOT a pass/fail)
+  worst single-ring pucker RMSD       : 0.060 A   (the part Vina cannot re-sample)
+  per ring                            : 0.060, 0.043, 0.024
+
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+Identity confirmed for both. The RMSD values above are reported for information:
+an MMFF-minimised conformer is not expected to reproduce a bound pose, and
+§3.2.2 does not ask it to.
+
+written  ./results/tables/library_crystal_check.csv
+         ./app/public/data/library/crystal_check
+
+summary
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+finished in 2.7s

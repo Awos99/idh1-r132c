@@ -210,6 +210,7 @@ def main() -> None:
             ours3d = Chem.RemoveHs(ours3d)
 
             rmsd = ring_rmsd = None
+            ring_rmsds: list[float] = []
             if same_graph:
                 try:
                     # Symmetry-aware: GetBestRMS enumerates automorphisms, so a
@@ -225,26 +226,36 @@ def main() -> None:
                 except Exception as exc:
                     run.say(f"  RMSD unavailable: {exc}")
 
-                # Ring-only RMSD needs a real atom correspondence. Assuming
-                # our numbering matches the crystal's is wrong and shows up as
-                # a ring RMSD larger than the whole-molecule one, which is
-                # impossible. The map comes from a substructure match instead.
-                ring_atoms = [a.GetIdx() for a in crystal.GetAtoms() if a.IsInRing()]
+                # Pucker is measured PER RING, each aligned on its own atoms.
+                #
+                # Aligning all ring atoms together measures something else
+                # entirely: the relative orientation of the rings, which is
+                # torsional and which docking re-samples. For ivosidenib that
+                # read 3.94 A, larger than the whole-molecule RMSD, while every
+                # individual ring was within 0.25 A. Only the per-ring number
+                # bears on the limitation, because a ring pucker is what Vina
+                # does NOT re-sample.
                 match = ours3d.GetSubstructMatch(crystal)
-                if ring_atoms and match:
-                    try:
-                        amap = [(match[i], i) for i in ring_atoms]
-                        ring_rmsd = rdMolAlign.AlignMol(
-                            Chem.Mol(ours3d), Chem.Mol(crystal), atomMap=amap)
-                    except Exception:
-                        ring_rmsd = None
+                if match:
+                    for ring in crystal.GetRingInfo().AtomRings():
+                        try:
+                            amap = [(match[i], i) for i in ring]
+                            r = rdMolAlign.AlignMol(
+                                Chem.Mol(ours3d), Chem.Mol(crystal), atomMap=amap)
+                            ring_rmsds.append(round(r, 3))
+                        except Exception:
+                            pass
+                    if ring_rmsds:
+                        ring_rmsd = max(ring_rmsds)
 
             if rmsd is not None:
                 run.say(f"  heavy-atom RMSD to the crystal pose : {rmsd:.2f} A"
                         f"   (reported, NOT a pass/fail)")
             if ring_rmsd is not None:
-                run.say(f"  ring-atom RMSD                      : {ring_rmsd:.2f} A"
+                run.say(f"  worst single-ring pucker RMSD       : {ring_rmsd:.3f} A"
                         f"   (the part Vina cannot re-sample)")
+                run.say(f"  per ring                            : "
+                        + ", ".join(f"{r:.3f}" for r in ring_rmsds))
 
             # Both structures go to the viewer so the comparison can be seen.
             (OUT / f"{drug}_crystal.sdf").write_text(
@@ -263,7 +274,8 @@ def main() -> None:
                 "same_graph": int(same_graph),
                 "same_stereochemistry": int(same_stereo),
                 "rmsd_A": round(rmsd, 3) if rmsd is not None else "",
-                "ring_rmsd_A": round(ring_rmsd, 3) if ring_rmsd is not None else "",
+                "worst_ring_pucker_rmsd_A": round(ring_rmsd, 3) if ring_rmsd is not None else "",
+                "per_ring_pucker_rmsd_A": ";".join(str(r) for r in ring_rmsds),
             })
 
         with (paths.TABLES / "library_crystal_check.csv").open(
