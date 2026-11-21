@@ -272,3 +272,20 @@ summary
          0  regions enclosing residue 132
 
 finished in 0.4s
+
+========================================================================
+01_receptors / 05_export_app
+started  2026-11-21T18:17:41+00:00
+config   receptors.yaml  sha256 8754b75dc346a7f7
+========================================================================
+         3  structures copied
+         9  regions exported
+
+written  ./app/public/data/receptors/receptors.json
+         ./app/public/data/receptors/structures/
+
+summary
+         3  structures copied
+         9  regions exported
+
+finished in 0.1s

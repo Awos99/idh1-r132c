@@ -5,7 +5,7 @@ const CHAIN_A = '#7E8CA0'
 const CHAIN_B = '#C9A978'
 const LIGAND = '#E07A2F'
 const RES132 = '#C62828'
-const BOX_COLOUR = { A501: '#2A9D8F', B506: '#1F4E79' }
+const BOX_COLOUR = { A: '#2A9D8F', B: '#1F4E79', X: '#C62828', M: '#8D8B84' }
 
 // The 12 edges of a cube, as index pairs into the 8 corners. The corner order
 // is the sign pattern (-,-,-), (-,-,+), (-,+,-), ... so two corners share an
@@ -132,12 +132,14 @@ export default function ReceptorsStage({ stage }) {
           <div className="k">structures prepared</div>
         </div>
         <div className="card stat">
-          <div className="n">{data.regions.length}</div>
+          <div className="n">{data.regions.length} / 12</div>
           <div className="k">search regions built</div>
         </div>
         <div className="card stat">
-          <div className="n">12</div>
-          <div className="k">regions planned (4 × 3)</div>
+          <div className="n">
+            {data.regions.filter((r) => r.provenance === 'transplanted').length}
+          </div>
+          <div className="k">centres transplanted by superposition</div>
         </div>
         <div className="card stat">
           <div className="n">0</div>
@@ -182,12 +184,16 @@ export default function ReceptorsStage({ stage }) {
             </div>
           )}
           {regions.length === 0 && (
-            <p className="note">
-              No regions built for this structure yet. 6IO0&rsquo;s two were
-              rebuilt first because their values were already known
-              independently, which is what gates the rest.
-            </p>
+            <p className="note">No regions built for this structure yet.</p>
           )}
+          <p className="note">
+            Region <strong>M</strong>, the merged comparison region, is not
+            built yet: its size rule needs the 95th-percentile longest dimension
+            of the finished library, and conformer generation is still running.
+            It is deliberately sized from the library rather than from the
+            pocket, which is why it is expected to enclose residue 132 and most
+            of the cofactor. Measuring that is the point of it.
+          </p>
         </div>
 
         <div style={{ display: 'grid', gap: 14 }}>
@@ -221,7 +227,10 @@ export default function ReceptorsStage({ stage }) {
               <div className="props" style={{ marginTop: 8 }}>
                 <div className="prop"><div className="k">Side</div><div className="v">{r.side} Å</div></div>
                 <div className="prop"><div className="k">Spin</div><div className="v">{r.spin}°</div></div>
-                <div className="prop"><div className="k">Headroom</div><div className="v">{r.contents.headroom} Å</div></div>
+                <div className="prop">
+                  <div className="k">Headroom</div>
+                  <div className="v">{r.contents.headroom != null ? `${r.contents.headroom} Å` : '—'}</div>
+                </div>
                 <div className="prop"><div className="k">Residue 132</div><div className="v">{r.contents.residue132} inside</div></div>
               </div>
               <table style={{ marginTop: 10 }}>
@@ -234,6 +243,12 @@ export default function ReceptorsStage({ stage }) {
                 </tbody>
               </table>
               <p className="note" style={{ marginBottom: 0, marginTop: 10 }}>
+                <strong>
+                  {r.provenance === 'native'
+                    ? 'Native centre'
+                    : `Transplanted from ${r.source}, carrying ${r.rmsdCarried} Å of superposition error`}
+                  .
+                </strong>{' '}
                 Limited by {r.limitingAtom} at {r.limitingDistance} Å. The side is
                 twice that distance, which is the largest cube on this centre
                 that keeps residue {data.excludedResidue} out in any orientation.

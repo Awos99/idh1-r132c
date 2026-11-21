@@ -65,7 +65,11 @@ def update_manifest(entry: dict) -> None:
 def main() -> None:
     with Run(STAGE, "05_export_app", config="receptors") as run:
         cfg = run.config
-        boxes = read_csv(paths.TABLES / "receptor_selftest_boxes.csv")
+        # Prefer the full region set; fall back to the self-test's two boxes
+        # so the viewer still works before 06_regions.py has been run.
+        boxes = read_csv(paths.TABLES / "receptor_regions.csv")
+        if not boxes:
+            boxes = read_csv(paths.TABLES / "receptor_selftest_boxes.csv")
         if not boxes:
             fail("no boxes yet. Run 04_selftest_boxes.py first.")
 
@@ -102,12 +106,14 @@ def main() -> None:
                 "quaternion": [round(float(v), 6) for v in q],
                 "corners": [[round(v, 4) for v in c]
                             for c in corners(centre, R, half)],
-                "provenance": "native",
+                "provenance": b.get("provenance", "native"),
+                "source": b.get("source", ""),
+                "rmsdCarried": float(b.get("rmsd_carried_A") or 0),
                 "limitingAtom": b["limiting_atom"],
                 "limitingDistance": float(b["limiting_distance_A"]),
                 "contents": {
                     "ownLigand": int(b["own_ligand_inside"]),
-                    "headroom": float(b["headroom_A"]),
+                    "headroom": float(b["headroom_A"]) if b["headroom_A"] else None,
                     "otherCopy": int(b["other_copy_atoms"]),
                     "nadph": int(b["nadph_atoms"]),
                     "waters": int(b["waters"]),
