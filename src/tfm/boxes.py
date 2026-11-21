@@ -74,16 +74,30 @@ def degenerate_family(centre: np.ndarray, limiting: np.ndarray,
             for t in np.arange(0.0, 90.0, step_deg)]
 
 
+#: Tolerance on the face, in Angstrom. Chosen from measurement, not taste: at
+#: the optimum the limiting atom's Chebyshev distance equals the half-side to
+#: about 1e-15 A, and whether the comparison lands inside or outside is decided
+#: by rounding. For 6IO0 it rounded outside; for 6U4J B it rounded inside and
+#: reported residue 132 enclosed by a box defined to exclude it. The next
+#: nearest atom in that case is 0.49 A clear, so anything far below atomic
+#: scale separates the boundary from a real containment.
+FACE_TOLERANCE_A = 1e-9
+
+
 def inside_strict(points: np.ndarray, centre: np.ndarray, R: np.ndarray,
-                  half: float) -> np.ndarray:
+                  half: float, tol: float = FACE_TOLERANCE_A) -> np.ndarray:
     """Boolean mask of points strictly inside the oriented cube.
 
-    STRICT, deliberately. The limiting atom lies exactly on a face at the
-    optimum, so a non-strict test reports the optimal box as violating its own
-    constraint.
+    STRICT, deliberately, because the supremum lies on the boundary: the
+    limiting atom sits exactly on a face at the optimum. An earlier pass used
+    ``<=`` and reported the optimal box as violating its own constraint.
+
+    The tolerance exists for the same reason in the opposite direction. "On the
+    face" is exact in the mathematics and approximate in floating point, so a
+    bare ``<`` classifies the limiting atom by rounding noise.
     """
     local = (points - centre) @ R.T
-    return np.max(np.abs(local), axis=1) < half
+    return np.max(np.abs(local), axis=1) < half - tol
 
 
 def corners(centre: np.ndarray, R: np.ndarray, half: float) -> list[list[float]]:
