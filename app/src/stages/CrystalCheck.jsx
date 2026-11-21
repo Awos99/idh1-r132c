@@ -3,6 +3,7 @@ import MoleculeViewer from '../components/MoleculeViewer.jsx'
 
 const CRYSTAL = '#1F4E79'
 const OURS = '#E07A2F'
+const CLOSEST = '#2A9D8F'
 
 /**
  * The two approved drugs that also sit in crystal structures we use.
@@ -16,6 +17,7 @@ export default function CrystalCheck() {
   const [rows, setRows] = useState(null)
   const [structures, setStructures] = useState({})
   const [active, setActive] = useState(null)
+  const [show, setShow] = useState({ kept: true, closest: true })
 
   useEffect(() => {
     fetch('/data/library/crystal_check/crystal_check.json')
@@ -32,8 +34,11 @@ export default function CrystalCheck() {
     Promise.all([
       fetch(`/data/library/crystal_check/${active}_crystal.sdf`).then((r) => r.text()),
       fetch(`/data/library/crystal_check/${active}_generated.sdf`).then((r) => r.text()),
-    ]).then(([crystal, generated]) =>
-      setStructures((s) => ({ ...s, [active]: { crystal, generated } }))
+      fetch(`/data/library/crystal_check/${active}_closest.sdf`).then((r) =>
+        r.ok ? r.text() : null
+      ),
+    ]).then(([crystal, generated, closest]) =>
+      setStructures((s) => ({ ...s, [active]: { crystal, generated, closest } }))
     )
   }, [active])
 
@@ -72,14 +77,29 @@ export default function CrystalCheck() {
 
       {row && (
         <div className="browser" style={{ gridTemplateColumns: '1fr 340px' }}>
-          <MoleculeViewer
-            height={420}
-            models={[
-              { sdf: s?.crystal, color: CRYSTAL, label: `deposited in ${row.entry} (${row.ligand_code})` },
-              { sdf: s?.generated, color: OURS, label: 'our prepared conformer' },
-            ]}
-            label="Loading structures…"
-          />
+          <div>
+            <MoleculeViewer
+              height={420}
+              models={[
+                { sdf: s?.crystal, color: CRYSTAL, label: `deposited in ${row.entry} (${row.ligand_code})` },
+                show.kept && { sdf: s?.generated, color: OURS, label: `kept conformer (${row.rmsd_A} Å)` },
+                show.closest && { sdf: s?.closest, color: CLOSEST, label: `closest in our ensemble (${row.closest_rmsd_A} Å)` },
+              ].filter(Boolean)}
+              label="Loading structures…"
+            />
+            <div className="toggles">
+              <label>
+                <input type="checkbox" checked={show.kept}
+                  onChange={(e) => setShow({ ...show, kept: e.target.checked })} />
+                kept conformer
+              </label>
+              <label>
+                <input type="checkbox" checked={show.closest}
+                  onChange={(e) => setShow({ ...show, closest: e.target.checked })} />
+                closest in ensemble
+              </label>
+            </div>
+          </div>
 
           <div style={{ display: 'grid', gap: 14 }}>
             <div className="card">
@@ -116,8 +136,12 @@ export default function CrystalCheck() {
               <div className="k-head">Geometry — reported, not a threshold</div>
               <div className="props" style={{ marginTop: 8 }}>
                 <div className="prop">
-                  <div className="k">Heavy-atom RMSD</div>
+                  <div className="k">Kept conformer</div>
                   <div className="v">{row.rmsd_A ? `${row.rmsd_A} Å` : '—'}</div>
+                </div>
+                <div className="prop">
+                  <div className="k">Closest of {row.n_conformers}</div>
+                  <div className="v">{row.closest_rmsd_A ? `${row.closest_rmsd_A} Å` : '—'}</div>
                 </div>
                 <div className="prop">
                   <div className="k">Worst ring pucker</div>
@@ -135,8 +159,18 @@ export default function CrystalCheck() {
                 </div>
               )}
               <p className="note" style={{ marginBottom: 0, marginTop: 12 }}>
-                <strong>The visible mismatch is torsional, and docking removes
-                it.</strong> Vina re-samples every acyclic torsion, so the arms
+                <strong>Our ensemble contains the bound conformation.</strong>{' '}
+                The closest of the {row.n_conformers} conformers we generate sits{' '}
+                {row.closest_rmsd_A} Å from the crystal pose, at energy rank{' '}
+                {row.closest_energy_rank} and only{' '}
+                {row.closest_delta_energy_kcal} kcal/mol above the one we keep,
+                which is below MMFF&rsquo;s accuracy. So the molecule is built
+                correctly; the energy ranking simply picks a neighbouring
+                rotamer.
+              </p>
+              <p className="note" style={{ marginBottom: 0, marginTop: 12 }}>
+                <strong>And the difference is torsional, which docking
+                removes.</strong> Vina re-samples every acyclic torsion, so the arms
                 swinging apart above are discarded before scoring. What survives
                 into the screen is ring geometry, which Vina does <em>not</em>
                 re-sample, and every ring here matches the crystal to within

@@ -1,3 +1,3 @@
-drug,entry,ligand_code,copy,deposited_heavy_atoms,our_heavy_atoms,library_id,deposited_inchikey,our_inchikey,same_graph,same_stereochemistry,rmsd_A,worst_ring_pucker_rmsd_A,per_ring_pucker_rmsd_A
-ivosidenib,8T7O,IV3,A502,41,41,CHEMBL3989958_p0_s0,WIJZXSAJMHAVGX-DHLKQENFSA-N,WIJZXSAJMHAVGX-DHLKQENFSA-N,1,1,3.871,0.25,0.016;0.242;0.016;0.25;0.024
-olutasidenib,6U4J,PWV,A503,25,25,CHEMBL4297610_p0_s0,NEQYWYXGTJDAKR-JTQLQIEISA-N,NEQYWYXGTJDAKR-JTQLQIEISA-N,1,1,0.448,0.06,0.06;0.043;0.024
+drug,entry,ligand_code,copy,deposited_heavy_atoms,our_heavy_atoms,library_id,deposited_inchikey,our_inchikey,same_graph,same_stereochemistry,rmsd_A,worst_ring_pucker_rmsd_A,per_ring_pucker_rmsd_A,n_conformers,closest_rmsd_A,closest_energy_rank,closest_delta_energy_kcal
+ivosidenib,8T7O,IV3,A502,41,41,CHEMBL3989958_p0_s0,WIJZXSAJMHAVGX-DHLKQENFSA-N,WIJZXSAJMHAVGX-DHLKQENFSA-N,1,1,3.871,0.25,0.016;0.242;0.016;0.25;0.024,10,1.32,2,0.224
+olutasidenib,6U4J,PWV,A503,25,25,CHEMBL4297610_p0_s0,NEQYWYXGTJDAKR-JTQLQIEISA-N,NEQYWYXGTJDAKR-JTQLQIEISA-N,1,1,0.448,0.06,0.06;0.043;0.024,7,0.448,1,0.0

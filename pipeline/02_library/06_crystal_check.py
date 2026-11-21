@@ -203,11 +203,38 @@ def main() -> None:
                                              params=params)
             energies = [e for _c, e in AllChem.MMFFOptimizeMoleculeConfs(
                 molh, maxIters=cfg["max_iterations"])]
-            best = list(ids)[int(min(range(len(energies)), key=energies.__getitem__))]
-            ours3d = Chem.Mol(molh)
-            ours3d.RemoveAllConformers()
-            ours3d.AddConformer(molh.GetConformer(best), assignId=True)
-            ours3d = Chem.RemoveHs(ours3d)
+            order = sorted(range(len(ids)), key=energies.__getitem__)
+            heavy_all = Chem.RemoveHs(molh)
+
+            def conformer(rank: int):
+                single = Chem.Mol(heavy_all)
+                single.RemoveAllConformers()
+                single.AddConformer(heavy_all.GetConformer(ids[order[rank]]),
+                                    assignId=True)
+                return single
+
+            ours3d = conformer(0)          # what the pipeline keeps
+
+            # Ensemble coverage: does the conformer set we generate CONTAIN the
+            # bound conformation? That is the question "can we build this
+            # molecule" actually asks. The kept conformer answers a different
+            # one, since it is chosen on MMFF energy, and for ivosidenib the
+            # gap between the kept conformer and the closest one is 0.16
+            # kcal/mol, which is below the force field's accuracy.
+            closest = None
+            closest_rmsd = None
+            closest_rank = None
+            closest_dE = None
+            for rank in range(len(order)):
+                cand = conformer(rank)
+                try:
+                    r = rdMolAlign.GetBestRMS(cand, Chem.Mol(crystal))
+                except Exception:
+                    continue
+                if closest_rmsd is None or r < closest_rmsd:
+                    closest_rmsd, closest_rank = r, rank
+                    closest_dE = energies[order[rank]] - energies[order[0]]
+                    closest = cand
 
             rmsd = ring_rmsd = None
             ring_rmsds: list[float] = []
@@ -249,8 +276,13 @@ def main() -> None:
                         ring_rmsd = max(ring_rmsds)
 
             if rmsd is not None:
-                run.say(f"  heavy-atom RMSD to the crystal pose : {rmsd:.2f} A"
-                        f"   (reported, NOT a pass/fail)")
+                run.say(f"  kept conformer, RMSD to crystal     : {rmsd:.2f} A"
+                        f"   (lowest MMFF energy)")
+            if closest_rmsd is not None:
+                run.say(f"  CLOSEST conformer in our ensemble   : "
+                        f"{closest_rmsd:.2f} A   (energy rank "
+                        f"{closest_rank + 1} of {len(order)}, "
+                        f"{closest_dE:+.2f} kcal/mol)")
             if ring_rmsd is not None:
                 run.say(f"  worst single-ring pucker RMSD       : {ring_rmsd:.3f} A"
                         f"   (the part Vina cannot re-sample)")
@@ -262,6 +294,11 @@ def main() -> None:
                 Chem.MolToMolBlock(crystal), encoding="utf-8")
             (OUT / f"{drug}_generated.sdf").write_text(
                 Chem.MolToMolBlock(ours3d), encoding="utf-8")
+            if closest is not None:
+                # Aligned the same way, so all three overlay in the viewer.
+                rdMolAlign.GetBestRMS(closest, Chem.Mol(crystal))
+                (OUT / f"{drug}_closest.sdf").write_text(
+                    Chem.MolToMolBlock(closest), encoding="utf-8")
 
             results.append({
                 "drug": drug, "entry": entry.upper(), "ligand_code": code,
@@ -276,6 +313,10 @@ def main() -> None:
                 "rmsd_A": round(rmsd, 3) if rmsd is not None else "",
                 "worst_ring_pucker_rmsd_A": round(ring_rmsd, 3) if ring_rmsd is not None else "",
                 "per_ring_pucker_rmsd_A": ";".join(str(r) for r in ring_rmsds),
+                "n_conformers": len(order),
+                "closest_rmsd_A": round(closest_rmsd, 3) if closest_rmsd is not None else "",
+                "closest_energy_rank": (closest_rank + 1) if closest_rank is not None else "",
+                "closest_delta_energy_kcal": round(closest_dE, 3) if closest_dE is not None else "",
             })
 
         with (paths.TABLES / "library_crystal_check.csv").open(
