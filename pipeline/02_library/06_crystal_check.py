@@ -1,0 +1,293 @@
+"""Stage 02, step 6: check our prepared drugs against the deposited ones.
+
+Two approved drugs in this library also sit in crystal structures we use:
+ivosidenib in 8T7O and olutasidenib in 6U4J. They are the only compounds in
+3,000-odd where there is a measured answer to compare against, so they are
+worth checking explicitly.
+
+**Two comparisons, and only one of them is a test.**
+
+*Identity is a test.* Is the molecule we built from a ChEMBL SMILES the same
+molecule the crystallographers put in the protein: same heavy-atom graph, same
+stereochemistry? If our ivosidenib has a stereocentre the deposited one does
+not, the library is wrong and every pose built from it is wrong. Given that
+tautomer canonicalisation was silently erasing stereocentres earlier in this
+stage, this check earns its place.
+
+*Conformer similarity is NOT a test.* Our conformer is an MMFF-minimised
+gas-phase geometry; the crystal one is the bound, bioactive conformation. They
+differ, routinely by 1-3 A on a flexible drug, and that is not a failure of
+anything. §3.2.2 is explicit that Vina re-samples every acyclic torsion, so the
+input conformer is not a starting geometry in any meaningful sense. Reporting
+this RMSD with a pass/fail threshold would invent a criterion the chapter
+deliberately does not have.
+
+*Ring geometry is the part that matters.* Vina does NOT re-sample ring
+conformations, so whatever pucker a compound enters the screen with is the one
+it keeps. A ring RMSD is therefore the one piece of this comparison that bears
+on a real limitation, and it is reported separately for that reason.
+
+Bond orders are not in the coordinate file, so they are taken from the PDB
+chemical component definition and mapped onto the deposited coordinates. The
+component file is downloaded once, hashed and recorded, like every other
+external input.
+
+Usage::
+
+    uv run python pipeline/02_library/06_crystal_check.py
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+from rdkit import Chem, RDLogger  # noqa: E402
+from rdkit.Chem import AllChem, rdMolAlign  # noqa: E402
+from rdkit.Chem.MolStandardize import rdMolStandardize  # noqa: E402
+
+from tfm import paths  # noqa: E402
+from tfm.run import Run, fail  # noqa: E402
+from tfm.structure import group_by_residue, read_cif_atoms  # noqa: E402
+
+RDLogger.DisableLog("rdApp.*")
+
+STAGE = "02_library"
+LIB_DIR = paths.PROCESSED / "library"
+CCD_DIR = paths.RAW / "ccd"
+OUT = paths.APP_DATA / "library" / "crystal_check"
+
+#: entry -> (ligand code, the drug it is, the ChEMBL preferred name to match)
+PAIRS = [
+    ("8t7o", "IV3", "ivosidenib", "IVOSIDENIB"),
+    ("6u4j", "PWV", "olutasidenib", "OLUTASIDENIB"),
+]
+
+USER_AGENT = "tfm-idh1-pipeline/0.1 (academic research; python-urllib)"
+
+
+def fetch_component(code: str, run: Run) -> Path:
+    """Download the chemical component definition, once, with provenance."""
+    paths.ensure(CCD_DIR)
+    path = CCD_DIR / f"{code}_ideal.sdf"
+    if path.exists():
+        run.say(f"  {code}: component definition already present")
+        return path
+    url = f"https://files.rcsb.org/ligands/download/{code}_ideal.sdf"
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        path.write_bytes(response.read())
+    run.say(f"  {code}: downloaded  sha256 {paths.sha256(path)[:16]}")
+    return path
+
+
+def crystal_molecule(entry: str, code: str, run: Run):
+    """Deposited coordinates with bond orders from the component definition."""
+    atoms = [
+        a for a in read_cif_atoms(paths.RAW / "pdb" / f"{entry}.cif")
+        if a.resname == code
+    ]
+    if not atoms:
+        fail(f"no atoms for ligand {code} in {entry}")
+
+    # Take the first copy. Copies are compared to each other separately; this
+    # comparison is against our single generated conformer.
+    groups = group_by_residue(atoms)
+    key = sorted(groups)[0]
+    members = groups[key]
+
+    # PDB is a fixed-column format and RDKit reads it strictly. Getting this
+    # wrong is silent: an off-by-one puts the residue name in the altLoc column
+    # and the parser returns a molecule with zero atoms rather than an error.
+    # Columns: 1-6 record, 7-11 serial, 13-16 name, 17 altLoc, 18-20 resName,
+    # 22 chain, 23-26 resSeq, 31-38/39-46/47-54 xyz, 77-78 element.
+    pdb_lines = []
+    for i, a in enumerate(members, 1):
+        name = a.name if len(a.name) >= 4 else f" {a.name:<3s}"
+        pdb_lines.append(
+            f"HETATM{i:5d} {name:<4s}{' ':1s}{code:>3s} {a.chain:1s}"
+            f"{a.resseq:4d}{' ':1s}   "
+            f"{a.x:8.3f}{a.y:8.3f}{a.z:8.3f}"
+            f"{1.00:6.2f}{a.bfactor:6.2f}          {a.element:>2s}"
+        )
+    pdb_lines.append("END")
+    raw = Chem.MolFromPDBBlock("\n".join(pdb_lines), removeHs=False, sanitize=False)
+    if raw is None:
+        fail(f"could not read deposited coordinates for {code}")
+
+    template = Chem.MolFromMolFile(str(fetch_component(code, run)), removeHs=True)
+    if template is None:
+        fail(f"could not read the component definition for {code}")
+
+    try:
+        mol = AllChem.AssignBondOrdersFromTemplate(template, raw)
+    except Exception as exc:
+        fail(f"could not map bond orders onto {code}: {exc}")
+    Chem.AssignStereochemistryFrom3D(mol)
+    return mol, f"{key[0]}{key[1]}", len(members)
+
+
+def neutral_key(mol) -> tuple[str, str]:
+    """InChIKey and canonical SMILES of the neutral parent, for comparison.
+
+    Both sides are neutralised first. The crystal has no hydrogens and records
+    no charge, so a charge comparison between the two would be comparing our
+    assignment against nothing at all.
+    """
+    uncharger = rdMolStandardize.Uncharger()
+    flat = Chem.MolFromSmiles(Chem.MolToSmiles(mol))
+    if flat is None:
+        return "", ""
+    try:
+        flat = uncharger.uncharge(flat)
+    except Exception:
+        pass
+    return Chem.MolToInchiKey(flat), Chem.MolToSmiles(flat)
+
+
+def main() -> None:
+    with Run(STAGE, "06_crystal_check", config="library") as run:
+        cfg = run.config["conformers"]
+        standardised = LIB_DIR / "library_standardised.csv"
+        if not standardised.exists():
+            fail("no standardised library; run 02_standardise.py first.")
+        with standardised.open("r", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+
+        paths.ensure(OUT, paths.TABLES)
+        results = []
+
+        for entry, code, drug, pref in PAIRS:
+            run.say("")
+            run.say(f"{drug} / {code} in {entry.upper()}")
+
+            crystal, copy_label, n_atoms = crystal_molecule(entry, code, run)
+            c_key, c_smiles = neutral_key(crystal)
+
+            ours = [r for r in rows if (r["pref_name"] or "").upper() == pref]
+            if not ours:
+                run.say(f"  NOT IN LIBRARY: no record named {pref}")
+                continue
+            row = ours[0]
+            our_mol = Chem.MolFromSmiles(row["smiles"])
+            o_key, o_smiles = neutral_key(our_mol)
+
+            same_graph = c_key[:14] == o_key[:14]      # skeleton block
+            same_stereo = c_key[:25] == o_key[:25]     # skeleton + stereo block
+
+            run.say(f"  deposited : {n_atoms} heavy atoms, copy {copy_label}")
+            run.say(f"  ours      : {row['n_heavy_atoms']} heavy atoms, "
+                    f"{row['library_id']}")
+            run.say(f"  InChIKey deposited {c_key}")
+            run.say(f"           ours      {o_key}")
+            run.say(f"  same heavy-atom graph : {'YES' if same_graph else 'NO'}")
+            run.say(f"  same stereochemistry  : {'YES' if same_stereo else 'NO'}")
+
+            # Build from the NEUTRAL parent, not from the stored record.
+            # protonation_index 0 can be an ionised state (olutasidenib's is
+            # the anion), and the crystal carries no charge at all, so
+            # comparing them directly fails the substructure match. Comparing
+            # like with like is also the only honest comparison: the
+            # experiment says nothing about protonation.
+            our_mol = Chem.MolFromSmiles(o_smiles)
+            params = AllChem.ETKDGv3()
+            params.randomSeed = cfg["seed"]
+            params.pruneRmsThresh = cfg["prune_rms"]
+            molh = Chem.AddHs(our_mol)
+            ids = AllChem.EmbedMultipleConfs(molh, numConfs=cfg["n_conformers"],
+                                             params=params)
+            energies = [e for _c, e in AllChem.MMFFOptimizeMoleculeConfs(
+                molh, maxIters=cfg["max_iterations"])]
+            best = list(ids)[int(min(range(len(energies)), key=energies.__getitem__))]
+            ours3d = Chem.Mol(molh)
+            ours3d.RemoveAllConformers()
+            ours3d.AddConformer(molh.GetConformer(best), assignId=True)
+            ours3d = Chem.RemoveHs(ours3d)
+
+            rmsd = ring_rmsd = None
+            if same_graph:
+                try:
+                    # Symmetry-aware: GetBestRMS enumerates automorphisms, so a
+                    # symmetric ring cannot inflate the number by atom labelling.
+                    #
+                    # Called on ours3d itself, not on a copy: GetBestRMS leaves
+                    # the probe in the aligned state, and that aligned geometry
+                    # is what gets exported. Passing a copy computes the right
+                    # number but exports an unaligned structure, which renders
+                    # as two molecules sitting side by side instead of an
+                    # overlay.
+                    rmsd = rdMolAlign.GetBestRMS(ours3d, Chem.Mol(crystal))
+                except Exception as exc:
+                    run.say(f"  RMSD unavailable: {exc}")
+
+                # Ring-only RMSD needs a real atom correspondence. Assuming
+                # our numbering matches the crystal's is wrong and shows up as
+                # a ring RMSD larger than the whole-molecule one, which is
+                # impossible. The map comes from a substructure match instead.
+                ring_atoms = [a.GetIdx() for a in crystal.GetAtoms() if a.IsInRing()]
+                match = ours3d.GetSubstructMatch(crystal)
+                if ring_atoms and match:
+                    try:
+                        amap = [(match[i], i) for i in ring_atoms]
+                        ring_rmsd = rdMolAlign.AlignMol(
+                            Chem.Mol(ours3d), Chem.Mol(crystal), atomMap=amap)
+                    except Exception:
+                        ring_rmsd = None
+
+            if rmsd is not None:
+                run.say(f"  heavy-atom RMSD to the crystal pose : {rmsd:.2f} A"
+                        f"   (reported, NOT a pass/fail)")
+            if ring_rmsd is not None:
+                run.say(f"  ring-atom RMSD                      : {ring_rmsd:.2f} A"
+                        f"   (the part Vina cannot re-sample)")
+
+            # Both structures go to the viewer so the comparison can be seen.
+            (OUT / f"{drug}_crystal.sdf").write_text(
+                Chem.MolToMolBlock(crystal), encoding="utf-8")
+            (OUT / f"{drug}_generated.sdf").write_text(
+                Chem.MolToMolBlock(ours3d), encoding="utf-8")
+
+            results.append({
+                "drug": drug, "entry": entry.upper(), "ligand_code": code,
+                "copy": copy_label,
+                "deposited_heavy_atoms": n_atoms,
+                "our_heavy_atoms": int(row["n_heavy_atoms"]),
+                "library_id": row["library_id"],
+                "deposited_inchikey": c_key,
+                "our_inchikey": o_key,
+                "same_graph": int(same_graph),
+                "same_stereochemistry": int(same_stereo),
+                "rmsd_A": round(rmsd, 3) if rmsd is not None else "",
+                "ring_rmsd_A": round(ring_rmsd, 3) if ring_rmsd is not None else "",
+            })
+
+        with (paths.TABLES / "library_crystal_check.csv").open(
+                "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(results[0].keys()))
+            w.writeheader()
+            w.writerows(results)
+        (OUT / "crystal_check.json").write_text(
+            json.dumps(results, indent=2) + "\n", encoding="utf-8")
+
+        run.say("")
+        passed = sum(r["same_graph"] and r["same_stereochemistry"] for r in results)
+        run.count("comparisons", len(results))
+        run.count("identical molecule and stereochemistry", passed)
+        if passed != len(results):
+            fail("a prepared drug does not match the deposited one. The library "
+                 "is wrong, not the crystal.")
+        run.say("\nIdentity confirmed for both. The RMSD values above are "
+                "reported for information:\nan MMFF-minimised conformer is not "
+                "expected to reproduce a bound pose, and\n§3.2.2 does not ask "
+                "it to.")
+        run.say(f"\nwritten  {paths.TABLES / 'library_crystal_check.csv'}")
+        run.say(f"         {OUT}")
+
+
+if __name__ == "__main__":
+    main()

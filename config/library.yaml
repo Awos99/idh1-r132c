@@ -49,11 +49,32 @@ standardisation:
     # written up as pH-resolved. Dimorphite-DL is open, published and built for
     # this (Ropp et al. 2019, J Cheminform).
     tool: dimorphite-dl
-    # 7.2, not 7.4. IDH1 is cytosolic, so binding happens inside the
-    # chondrocyte and cytosolic pH is about 7.2. 7.4 is plasma pH, which would
-    # be convention rather than justification. The window spans both, so the
-    # practical difference is small, but the reason must be the compartment.
-    ph: 7.2
+    # 7.1, and the number is sourced rather than assumed.
+    #
+    # The compartment argument is Chapter 3 §3.2.2's and it is right: IDH1 is
+    # cytosolic, so binding happens inside the chondrocyte. 7.4 is plasma pH,
+    # which would be convention rather than justification. But §3.2.2 then
+    # states cytosolic pH as "about 7.2", which is the textbook figure for a
+    # generic cell, not a chondrocyte measurement.
+    #
+    # The measurement: Wilkins RJ & Hall AC (1992), "Measurement of
+    # intracellular pH in isolated bovine articular chondrocytes",
+    # Exp Physiol 77(3):521-524, doi:10.1113/expphysiol.1992.sp003615,
+    # PMID 1321643. Mean pHi 7.10 +/- 0.04 (S.E.M., n = 22), measured with
+    # BCECF.
+    #
+    # Three caveats that belong in the methods text with it: the cells were
+    # bovine, they were isolated rather than in intact matrix, and they were
+    # bathed at pH 7.4 while cartilage matrix sits at 6.9-7.2. Since
+    # chondrocytes set pHi against the outside via Na+/H+ exchange, the in-situ
+    # value is more likely below 7.10 than above it. 7.1 is therefore an upper
+    # estimate, not a precise figure.
+    #
+    # The choice is immaterial to the output, and that was measured rather than
+    # assumed: over a random sample of 400 of the 2,114 substances, the
+    # enumerated state sets at 7.2 +/- 0.5 and at 7.1 +/- 0.5 were identical
+    # for all 400. The +/- 0.5 window is wider than the disagreement.
+    ph: 7.1
     ph_window: 0.5
     # All states are docked and the best per compound kept, following the same
     # logic already used for poses in §3.5.1.

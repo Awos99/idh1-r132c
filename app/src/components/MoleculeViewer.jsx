@@ -2,16 +2,24 @@ import { useEffect, useRef, useState } from 'react'
 import * as $3Dmol from '3dmol'
 
 /**
- * A 3D view of one prepared ligand, from the SDF the pipeline wrote.
+ * A 3D view of one or more structures from the SDF the pipeline wrote.
  *
- * The structure shown is the conformer that stage 02 actually exported, not a
- * fresh embedding generated in the browser: the point of the viewer is to see
- * what will be docked, so re-deriving geometry here would show something else.
+ * `models` is a list of { sdf, color, label }. Passing more than one overlays
+ * them, which is how the crystal pose and our generated conformer are
+ * compared. A single model is coloured by element; overlaid models are each
+ * given one colour, because element colouring makes two structures
+ * indistinguishable from each other.
+ *
+ * The structures shown are what the pipeline exported, never re-derived in the
+ * browser: the point is to see what will be docked.
  */
-export default function MoleculeViewer({ sdf, label }) {
+export default function MoleculeViewer({ models = [], label, height = 380 }) {
   const host = useRef(null)
   const viewer = useRef(null)
   const [error, setError] = useState(null)
+
+  const present = models.filter((m) => m && m.sdf)
+  const key = present.map((m) => `${m.color}:${(m.sdf || '').length}`).join('|')
 
   useEffect(() => {
     if (!host.current) return
@@ -25,25 +33,28 @@ export default function MoleculeViewer({ sdf, label }) {
     v.clear()
     setError(null)
 
-    if (!sdf) {
+    if (present.length === 0) {
       v.render()
       return
     }
 
     try {
-      v.addModel(sdf, 'sdf')
-      // Element colouring on sticks: small enough molecules that sticks read
-      // better than cartoon or spheres, and heteroatoms stay identifiable.
-      v.setStyle({}, { stick: { radius: 0.13, colorscheme: 'Jmol' } })
-      v.addStyle({ elem: 'H' }, { stick: { radius: 0.07, colorscheme: 'Jmol' } })
+      present.forEach((m, i) => {
+        v.addModel(m.sdf, 'sdf')
+        const style =
+          present.length === 1
+            ? { stick: { radius: 0.13, colorscheme: 'Jmol' } }
+            : { stick: { radius: 0.13, color: m.color } }
+        v.setStyle({ model: i }, style)
+      })
       v.zoomTo()
       v.render()
     } catch (e) {
       setError(String(e))
     }
-  }, [sdf])
+  }, [key])
 
-  // 3Dmol sizes against the container, so it has to be told when that changes.
+  // 3Dmol sizes against its container, so it has to be told when that changes.
   useEffect(() => {
     if (!host.current) return
     const ro = new ResizeObserver(() => {
@@ -57,14 +68,26 @@ export default function MoleculeViewer({ sdf, label }) {
   }, [])
 
   return (
-    <div className="viewer">
-      <div ref={host} style={{ position: 'absolute', inset: 0 }} />
-      {!sdf && !error && (
-        <div className="viewer-empty">
-          {label || 'Select a compound to see its prepared 3D structure'}
+    <div>
+      <div className="viewer" style={{ height }}>
+        <div ref={host} style={{ position: 'absolute', inset: 0 }} />
+        {present.length === 0 && !error && (
+          <div className="viewer-empty">
+            {label || 'Select a compound to see its prepared 3D structure'}
+          </div>
+        )}
+        {error && <div className="viewer-empty">Could not render: {error}</div>}
+      </div>
+      {present.length > 1 && (
+        <div className="legend">
+          {present.map((m) => (
+            <span key={m.label}>
+              <i style={{ background: m.color }} />
+              {m.label}
+            </span>
+          ))}
         </div>
       )}
-      {error && <div className="viewer-empty">Could not render: {error}</div>}
     </div>
   )
 }

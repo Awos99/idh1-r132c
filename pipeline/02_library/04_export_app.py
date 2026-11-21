@@ -71,33 +71,46 @@ def main() -> None:
         attrition = read_csv(paths.TABLES / "library_attrition.csv")
         detail = read_csv(paths.TABLES / "library_attrition_detail.csv")
         failures = read_csv(paths.TABLES / "library_embedding_failures.csv")
+        # The charge a SUBSTANCE is reported as carrying (§3.7.1), which is not
+        # the charge of an individual enumerated docking state (§3.2.2). The
+        # viewer must show both and label them differently, or it reproduces
+        # exactly the conflation 05_reference_charge.py exists to undo.
+        reference = {r["parent_chembl_id"]: r
+                     for r in read_csv(paths.TABLES / "library_reference_charge.csv")}
 
         if not standardised:
             fail("no standardised library. Run 02_standardise.py first.")
 
         sdf_source = LIB_DIR / "library_3d.sdf"
-        if not sdf_source.exists():
-            fail(f"no 3D structures at {sdf_source}. Run 03_conformers.py first.")
 
-        # Rewrite cleanly each time: a stale structure file would be worse than
-        # a missing one, because it would silently display the wrong molecule.
-        if OUT.exists():
-            shutil.rmtree(OUT)
+        # Preserve anything another step wrote here (the crystal check), and
+        # rewrite only what this step owns. A stale structure file would be
+        # worse than a missing one, because it would silently display the wrong
+        # molecule, so the sdf directory itself is rebuilt from scratch.
+        paths.ensure(OUT)
+        if (OUT / "sdf").exists():
+            shutil.rmtree(OUT / "sdf")
         paths.ensure(OUT / "sdf")
 
-        run.say("splitting the 3D library into per-record files")
         written: set[str] = set()
-        supplier = Chem.SDMolSupplier(str(sdf_source), removeHs=False, sanitize=False)
-        for mol in supplier:
-            if mol is None:
-                continue
-            name = mol.GetProp("_Name") if mol.HasProp("_Name") else None
-            if not name:
-                continue
-            (OUT / "sdf" / f"{name}.sdf").write_text(
-                Chem.MolToMolBlock(mol, kekulize=False), encoding="utf-8"
-            )
-            written.add(name)
+        if not sdf_source.exists():
+            run.say(f"NOTE: no 3D structures at {sdf_source.name} yet. The index "
+                    "is exported without them;\n      re-run this step after "
+                    "03_conformers.py to populate the viewer's structures.")
+        else:
+            run.say("splitting the 3D library into per-record files")
+            supplier = Chem.SDMolSupplier(str(sdf_source), removeHs=False,
+                                          sanitize=False)
+            for mol in supplier:
+                if mol is None:
+                    continue
+                name = mol.GetProp("_Name") if mol.HasProp("_Name") else None
+                if not name:
+                    continue
+                (OUT / "sdf" / f"{name}.sdf").write_text(
+                    Chem.MolToMolBlock(mol, kekulize=False), encoding="utf-8"
+                )
+                written.add(name)
         run.count("3D structures exported", len(written))
 
         index = []
@@ -111,6 +124,11 @@ def main() -> None:
                 "smiles": row["smiles"],
                 "inchikey": row["inchikey"],
                 "charge": int(row["formal_charge"] or 0),
+                "refCharge": (int(reference[row["parent_chembl_id"]]["reference_charge"])
+                              if row["parent_chembl_id"] in reference else None),
+                "compartmentSensitive": (
+                    reference.get(row["parent_chembl_id"], {}).get(
+                        "compartment_sensitive") == "1"),
                 "heavy": int(row["n_heavy_atoms"] or 0),
                 "mw": float(row["molecular_weight"] or 0),
                 "pIndex": int(row["protonation_index"] or 0),

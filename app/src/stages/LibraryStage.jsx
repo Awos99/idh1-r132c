@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import MoleculeViewer from '../components/MoleculeViewer.jsx'
+import CrystalCheck from './CrystalCheck.jsx'
 
 const MAX_ROWS = 400
 
@@ -66,8 +67,10 @@ function Browser({ index }) {
             >
               <div className="rname">{d.name}</div>
               <div className="rmeta">
-                {d.parent} · {d.heavy} heavy · charge {d.charge >= 0 ? `+${d.charge}` : d.charge}
-                {(d.pIndex > 0 || d.sIndex > 0) && ` · p${d.pIndex}/s${d.sIndex}`}
+                {d.parent} · {d.heavy} heavy
+                {d.refCharge !== null && d.refCharge !== undefined &&
+                  ` · charge ${d.refCharge > 0 ? '+' : ''}${d.refCharge}`}
+                {(d.pIndex > 0 || d.sIndex > 0) && ` · state p${d.pIndex}/s${d.sIndex}`}
               </div>
             </button>
           ))}
@@ -81,7 +84,7 @@ function Browser({ index }) {
 
       <div className="detail">
         <MoleculeViewer
-          sdf={sdf}
+          models={[{ sdf, color: '#1F4E79', label: 'prepared conformer' }]}
           label={
             loading
               ? 'Loading structure…'
@@ -98,10 +101,11 @@ function Browser({ index }) {
             </div>
 
             <div style={{ marginBottom: 12 }}>
-              {selected.charge !== 0 && (
-                <span className="tag">
-                  charged {selected.charge > 0 ? `+${selected.charge}` : selected.charge} at pH 7.2
-                </span>
+              {selected.compartmentSensitive && (
+                <span className="tag warn">pKa near 7, charge uncertain</span>
+              )}
+              {selected.refCharge !== selected.charge && (
+                <span className="tag">docking state differs from reported charge</span>
               )}
               {selected.pIndex > 0 && <span className="tag">protonation state {selected.pIndex + 1}</span>}
               {selected.unassigned > 0 && (
@@ -114,7 +118,14 @@ function Browser({ index }) {
             <div className="props">
               <div className="prop"><div className="k">Heavy atoms</div><div className="v">{selected.heavy}</div></div>
               <div className="prop"><div className="k">Mol. weight</div><div className="v">{selected.mw.toFixed(1)}</div></div>
-              <div className="prop"><div className="k">Formal charge</div><div className="v">{selected.charge > 0 ? `+${selected.charge}` : selected.charge}</div></div>
+              <div className="prop">
+                <div className="k">Reported charge</div>
+                <div className="v">{selected.refCharge > 0 ? `+${selected.refCharge}` : selected.refCharge}</div>
+              </div>
+              <div className="prop">
+                <div className="k">This docking state</div>
+                <div className="v">{selected.charge > 0 ? `+${selected.charge}` : selected.charge}</div>
+              </div>
               <div className="prop">
                 <div className="k">Longest dim.</div>
                 <div className="v">{selected.longest ? `${selected.longest.toFixed(2)} Å` : '—'}</div>
@@ -255,13 +266,14 @@ export default function LibraryStage({ stage }) {
         <button className={`tab ${tab === 'attrition' ? 'active' : ''}`} onClick={() => setTab('attrition')}>
           Attrition
         </button>
+        <button className={`tab ${tab === 'crystal' ? 'active' : ''}`} onClick={() => setTab('crystal')}>
+          Crystal check
+        </button>
       </div>
 
-      {tab === 'browse' ? (
-        <Browser index={index} />
-      ) : summary ? (
-        <Attrition summary={summary} />
-      ) : null}
+      {tab === 'browse' && <Browser index={index} />}
+      {tab === 'attrition' && summary && <Attrition summary={summary} />}
+      {tab === 'crystal' && <CrystalCheck />}
     </>
   )
 }

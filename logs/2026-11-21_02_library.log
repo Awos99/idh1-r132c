@@ -889,3 +889,257 @@ summary
        127  where enumeration never produced the reference charge
 
 finished in 1.5s
+    3200/5407  (1 failures)  4.4/s  eta 8.4 min
+
+========================================================================
+02_library / 02_standardise
+started  2026-11-21T17:42:14+00:00
+config   library.yaml  sha256 bc4c27a959cc7957
+========================================================================
+pH 7.1 +/- 0.5, stereo cap 4, tautomer canonical
+
+    tautomer 500/2973
+    tautomer 1000/2973
+    tautomer 1500/2973
+    tautomer 2000/2973
+    3400/5407  (4 failures)  2.6/s  eta 12.7 min
+    tautomer 2500/2973
+    protonation 250/2114
+    protonation 500/2114
+    protonation 750/2114
+    protonation 1000/2114
+    protonation 1250/2114
+    protonation 1500/2114
+    protonation 1750/2114
+    protonation 2000/2114
+
+attrition
+     4,225  raw ChEMBL max_phase = 4
+     3,223  single discrete organic molecule
+     2,973  salts, counter-ions, mixtures removed
+     2,972  neutralised, canonical tautomer
+     2,114  distinct substances after InChIKey deduplication
+     3,852  protonation states at pH 7.1 +/- 0.5
+     5,407  stereoisomers enumerated
+     5,407  final library records
+
+where compounds went, and what changed
+       976  compounds yielding more than one protonation state
+       875  stripped to largest organic fragment
+       858  duplicate substance (InChIKey)
+       808  no structure deposited
+       671  compounds with unspecified stereocentres
+       303  tautomer form changed
+       233  multi-component mixture
+        61  flagged: more stereocentres than the cap allows
+        58  inorganic_flag
+        51  structure_type BOTH
+        45  molecule_type Protein
+        29  isotope-labelled
+        17  inorganic: no carbon
+         6  molecule_type Unknown
+         5  molecule_type Oligosaccharide
+         1  tautomer canonicalisation failed
+
+     2,114  distinct approved substances
+     5,407  library records (states x isomers)
+
+written  ./data/processed/library/library_standardised.csv
+         ./results/tables/library_attrition.csv
+         ./results/tables/library_attrition_detail.csv
+         ./results/tables/library_excluded.csv
+
+summary
+     4,225  raw ChEMBL max_phase = 4
+     3,223  single discrete organic molecule
+     2,973  salts, counter-ions, mixtures removed
+     2,972  neutralised, canonical tautomer
+     2,114  distinct substances after InChIKey deduplication
+     3,852  protonation states at pH 7.1 +/- 0.5
+     5,407  stereoisomers enumerated
+     5,407  final library records
+     2,114  distinct approved substances
+     5,407  library records (states x isomers)
+
+finished in 89.1s
+
+========================================================================
+02_library / 06_crystal_check
+started  2026-11-21T17:45:21+00:00
+config   library.yaml  sha256 bc4c27a959cc7957
+========================================================================
+
+ivosidenib / IV3 in 8T7O
+  IV3: downloaded  sha256 2344948260f51401
+
+FAILED after 0.5s: SystemExit: 1
+
+========================================================================
+02_library / 06_crystal_check
+started  2026-11-21T17:46:07+00:00
+config   library.yaml  sha256 bc4c27a959cc7957
+========================================================================
+
+ivosidenib / IV3 in 8T7O
+  IV3: component definition already present
+  deposited : 41 heavy atoms, copy A502
+  ours      : 41 heavy atoms, CHEMBL3989958_p0_s0
+  InChIKey deposited WIJZXSAJMHAVGX-DHLKQENFSA-N
+           ours      WIJZXSAJMHAVGX-DHLKQENFSA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  heavy-atom RMSD to the crystal pose : 3.87 A   (reported, NOT a pass/fail)
+  ring-atom RMSD                      : 4.16 A   (the part Vina cannot re-sample)
+
+olutasidenib / PWV in 6U4J
+  PWV: downloaded  sha256 788f350a69c854a9
+  deposited : 25 heavy atoms, copy A503
+  ours      : 25 heavy atoms, CHEMBL4297610_p0_s0
+  InChIKey deposited NEQYWYXGTJDAKR-JTQLQIEISA-N
+           ours      NEQYWYXGTJDAKR-JTQLQIEISA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  RMSD unavailable: No sub-structure match found between the reference and probe mol
+
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+Identity confirmed for both. The RMSD values above are reported for information:
+an MMFF-minimised conformer is not expected to reproduce a bound pose, and
+§3.2.2 does not ask it to.
+
+written  ./results/tables/library_crystal_check.csv
+         ./app/public/data/library/crystal_check
+
+summary
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+finished in 2.5s
+    3600/5407  (4 failures)  2.4/s  eta 12.6 min
+
+========================================================================
+02_library / 06_crystal_check
+started  2026-11-21T17:46:36+00:00
+config   library.yaml  sha256 bc4c27a959cc7957
+========================================================================
+
+ivosidenib / IV3 in 8T7O
+  IV3: component definition already present
+  deposited : 41 heavy atoms, copy A502
+  ours      : 41 heavy atoms, CHEMBL3989958_p0_s0
+  InChIKey deposited WIJZXSAJMHAVGX-DHLKQENFSA-N
+           ours      WIJZXSAJMHAVGX-DHLKQENFSA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  heavy-atom RMSD to the crystal pose : 3.87 A   (reported, NOT a pass/fail)
+  ring-atom RMSD                      : 3.94 A   (the part Vina cannot re-sample)
+
+olutasidenib / PWV in 6U4J
+  PWV: component definition already present
+  deposited : 25 heavy atoms, copy A503
+  ours      : 25 heavy atoms, CHEMBL4297610_p0_s0
+  InChIKey deposited NEQYWYXGTJDAKR-JTQLQIEISA-N
+           ours      NEQYWYXGTJDAKR-JTQLQIEISA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  heavy-atom RMSD to the crystal pose : 0.45 A   (reported, NOT a pass/fail)
+  ring-atom RMSD                      : 0.34 A   (the part Vina cannot re-sample)
+
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+Identity confirmed for both. The RMSD values above are reported for information:
+an MMFF-minimised conformer is not expected to reproduce a bound pose, and
+§3.2.2 does not ask it to.
+
+written  ./results/tables/library_crystal_check.csv
+         ./app/public/data/library/crystal_check
+
+summary
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+finished in 2.2s
+
+========================================================================
+02_library / 04_export_app
+started  2026-11-21T17:48:13+00:00
+========================================================================
+splitting the 3D library into per-record files
+        80  3D structures exported
+     5,407  library records indexed
+
+written  ./app/public/data/library/index.json
+         ./app/public/data/library/summary.json
+         ./app/public/data/library/sdf/  (80 files)
+         ./app/public/data/manifest.json
+
+summary
+        80  3D structures exported
+     5,407  library records indexed
+
+finished in 0.1s
+
+========================================================================
+02_library / 06_crystal_check
+started  2026-11-21T17:49:37+00:00
+config   library.yaml  sha256 bc4c27a959cc7957
+========================================================================
+
+ivosidenib / IV3 in 8T7O
+  IV3: component definition already present
+  deposited : 41 heavy atoms, copy A502
+  ours      : 41 heavy atoms, CHEMBL3989958_p0_s0
+  InChIKey deposited WIJZXSAJMHAVGX-DHLKQENFSA-N
+           ours      WIJZXSAJMHAVGX-DHLKQENFSA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  heavy-atom RMSD to the crystal pose : 3.87 A   (reported, NOT a pass/fail)
+  ring-atom RMSD                      : 3.94 A   (the part Vina cannot re-sample)
+
+olutasidenib / PWV in 6U4J
+  PWV: component definition already present
+  deposited : 25 heavy atoms, copy A503
+  ours      : 25 heavy atoms, CHEMBL4297610_p0_s0
+  InChIKey deposited NEQYWYXGTJDAKR-JTQLQIEISA-N
+           ours      NEQYWYXGTJDAKR-JTQLQIEISA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  heavy-atom RMSD to the crystal pose : 0.45 A   (reported, NOT a pass/fail)
+  ring-atom RMSD                      : 0.34 A   (the part Vina cannot re-sample)
+
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+Identity confirmed for both. The RMSD values above are reported for information:
+an MMFF-minimised conformer is not expected to reproduce a bound pose, and
+§3.2.2 does not ask it to.
+
+written  ./results/tables/library_crystal_check.csv
+         ./app/public/data/library/crystal_check
+
+summary
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+finished in 2.5s
+
+========================================================================
+02_library / 04_export_app
+started  2026-11-21T17:49:40+00:00
+========================================================================
+splitting the 3D library into per-record files
+        80  3D structures exported
+     5,407  library records indexed
+
+written  ./app/public/data/library/index.json
+         ./app/public/data/library/summary.json
+         ./app/public/data/library/sdf/  (80 files)
+         ./app/public/data/manifest.json
+
+summary
+        80  3D structures exported
+     5,407  library records indexed
+
+finished in 0.1s
