@@ -1,0 +1,30 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Data payloads are not tracked; their provenance records are.
+#
+# The directory negation below is load-bearing and must stay. A negation
+# never applies if an ancestor directory is itself excluded, so without
+# `!data/raw/**/` git never descends into the subfolders and the
+# PROVENANCE.md negation that follows is silently ineffective.
+data/raw/**
+!data/raw/**/
+!data/raw/**/PROVENANCE.md
+data/interim/**
+!data/interim/**/
+!data/interim/**/.gitkeep
+data/processed/**
+!data/processed/**/
+!data/processed/**/.gitkeep
+
+# Run logs ARE tracked, deliberately. Every count the memoria reports must
+# be traceable to a dated run, and ignoring these quietly breaks that claim.
+!logs/*.log
+
+# Credentials never enter the repository.
+.env
+*.pem
+rclone.conf
