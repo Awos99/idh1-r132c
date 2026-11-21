@@ -23,7 +23,12 @@ version = "0.1.0"
 description = "In silico screening of approved drugs against the IDH1 R132C mutant"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "dimorphite-dl>=2.1.0",
+    "numpy>=2.5.5",
+    "pyyaml>=6.0.4",
+    "rdkit>=2026.9.2",
+]
 
 [build-system]
 requires = ["hatchling"]

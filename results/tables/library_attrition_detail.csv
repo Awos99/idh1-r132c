@@ -1,0 +1,17 @@
+reason,count
+compounds yielding more than one protonation state,976
+stripped to largest organic fragment,875
+duplicate substance (InChIKey),858
+no structure deposited,808
+compounds with unspecified stereocentres,671
+tautomer form changed,303
+multi-component mixture,233
+flagged: more stereocentres than the cap allows,61
+inorganic_flag,58
+structure_type BOTH,51
+molecule_type Protein,45
+isotope-labelled,29
+inorganic: no carbon,17
+molecule_type Unknown,6
+molecule_type Oligosaccharide,5
+tautomer canonicalisation failed,1

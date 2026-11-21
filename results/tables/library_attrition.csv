@@ -1,0 +1,9 @@
+step,remaining
+raw ChEMBL max_phase = 4,4225
+single discrete organic molecule,3223
+"salts, counter-ions, mixtures removed",2973
+"neutralised, canonical tautomer",2972
+distinct substances after InChIKey deduplication,2114
+protonation states at pH 7.2 +/- 0.5,3852
+stereoisomers enumerated,5407
+final library records,5407

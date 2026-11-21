@@ -1,0 +1,516 @@
+
+========================================================================
+02_library / 01_fetch
+started  2026-11-21T15:51:37+00:00
+config   library.yaml  sha256 cae0434b9fb4477b
+========================================================================
+verifying 6 files against PROVENANCE.md
+  ok          molecule_max_phase_4_combined.json
+  ok          molecule_max_phase_4_offset_00000.json
+  ok          molecule_max_phase_4_offset_01000.json
+  ok          molecule_max_phase_4_offset_02000.json
+  ok          molecule_max_phase_4_offset_03000.json
+  ok          molecule_max_phase_4_offset_04000.json
+         6  files verified
+
+Extract already present and verified. Nothing fetched.
+data/raw/ is immutable: ChEMBL issues new releases and the
+memoria states what was true when the work ran. Use --force
+only if you intend to work against a different release.
+
+summary
+         6  files verified
+
+finished in 0.0s
+
+========================================================================
+02_library / 02_standardise
+started  2026-11-21T15:53:05+00:00
+config   library.yaml  sha256 cae0434b9fb4477b
+========================================================================
+
+FAILED after 0.1s: TypeError: list indices must be integers or slices, not str
+
+========================================================================
+02_library / 02_standardise
+started  2026-11-21T15:53:15+00:00
+config   library.yaml  sha256 cae0434b9fb4477b
+========================================================================
+pH 7.2 +/- 0.5, stereo cap 4, tautomer canonical
+LIMIT 150: this is a test run, not a library
+
+
+attrition
+       150  raw ChEMBL max_phase = 4
+       150  single discrete organic molecule
+       149  salts, counter-ions, mixtures removed
+       149  neutralised, canonical tautomer
+       292  protonation states at pH 7.2 +/- 0.5
+       461  stereoisomers enumerated
+       381  after InChIKey deduplication
+
+where compounds went, and what changed
+       114  compounds with unspecified stereocentres
+        90  compounds yielding more than one protonation state
+        80  duplicate InChIKey
+        21  tautomer form changed
+         6  flagged: more stereocentres than the cap allows
+         3  stripped to largest organic fragment
+         1  no organic component
+
+       147  distinct approved substances
+       381  library records (states x isomers)
+
+written  ./data/processed/library/library_standardised.csv
+         ./results/tables/library_attrition.csv
+         ./results/tables/library_attrition_detail.csv
+         ./results/tables/library_excluded.csv
+
+summary
+       150  raw ChEMBL max_phase = 4
+       150  single discrete organic molecule
+       149  salts, counter-ions, mixtures removed
+       149  neutralised, canonical tautomer
+       292  protonation states at pH 7.2 +/- 0.5
+       461  stereoisomers enumerated
+       381  after InChIKey deduplication
+       147  distinct approved substances
+       381  library records (states x isomers)
+
+finished in 1.0s
+
+========================================================================
+02_library / 02_standardise
+started  2026-11-21T15:54:20+00:00
+config   library.yaml  sha256 6df8a0f6e80cec86
+========================================================================
+pH 7.2 +/- 0.5, stereo cap 4, tautomer canonical
+LIMIT 150: this is a test run, not a library
+
+
+attrition
+       150  raw ChEMBL max_phase = 4
+       150  single discrete organic molecule
+       149  salts, counter-ions, mixtures removed
+       149  neutralised, canonical tautomer
+       293  protonation states at pH 7.2 +/- 0.5
+       421  stereoisomers enumerated
+       344  after InChIKey deduplication
+
+where compounds went, and what changed
+        98  compounds with unspecified stereocentres
+        90  compounds yielding more than one protonation state
+        77  duplicate InChIKey
+         5  tautomer form changed
+         3  stripped to largest organic fragment
+         1  no organic component
+         1  flagged: more stereocentres than the cap allows
+
+       147  distinct approved substances
+       344  library records (states x isomers)
+
+written  ./data/processed/library/library_standardised.csv
+         ./results/tables/library_attrition.csv
+         ./results/tables/library_attrition_detail.csv
+         ./results/tables/library_excluded.csv
+
+summary
+       150  raw ChEMBL max_phase = 4
+       150  single discrete organic molecule
+       149  salts, counter-ions, mixtures removed
+       149  neutralised, canonical tautomer
+       293  protonation states at pH 7.2 +/- 0.5
+       421  stereoisomers enumerated
+       344  after InChIKey deduplication
+       147  distinct approved substances
+       344  library records (states x isomers)
+
+finished in 1.0s
+
+========================================================================
+02_library / 02_standardise
+started  2026-11-21T15:55:54+00:00
+config   library.yaml  sha256 6df8a0f6e80cec86
+========================================================================
+pH 7.2 +/- 0.5, stereo cap 4, tautomer canonical
+LIMIT 150: this is a test run, not a library
+
+
+attrition
+       150  raw ChEMBL max_phase = 4
+       150  single discrete organic molecule
+       149  salts, counter-ions, mixtures removed
+       149  neutralised, canonical tautomer
+       148  distinct substances after InChIKey deduplication
+       292  protonation states at pH 7.2 +/- 0.5
+       420  stereoisomers enumerated
+       420  final library records
+
+where compounds went, and what changed
+        90  compounds yielding more than one protonation state
+        56  compounds with unspecified stereocentres
+         5  tautomer form changed
+         3  stripped to largest organic fragment
+         1  no organic component
+         1  duplicate substance (InChIKey)
+         1  flagged: more stereocentres than the cap allows
+
+       148  distinct approved substances
+       420  library records (states x isomers)
+
+written  ./data/processed/library/library_standardised.csv
+         ./results/tables/library_attrition.csv
+         ./results/tables/library_attrition_detail.csv
+         ./results/tables/library_excluded.csv
+
+summary
+       150  raw ChEMBL max_phase = 4
+       150  single discrete organic molecule
+       149  salts, counter-ions, mixtures removed
+       149  neutralised, canonical tautomer
+       148  distinct substances after InChIKey deduplication
+       292  protonation states at pH 7.2 +/- 0.5
+       420  stereoisomers enumerated
+       420  final library records
+       148  distinct approved substances
+       420  library records (states x isomers)
+
+finished in 1.0s
+
+========================================================================
+02_library / 02_standardise
+started  2026-11-21T15:56:03+00:00
+config   library.yaml  sha256 6df8a0f6e80cec86
+========================================================================
+pH 7.2 +/- 0.5, stereo cap 4, tautomer canonical
+
+    tautomer 500/2929
+    tautomer 1000/2929
+    tautomer 1500/2929
+    tautomer 2000/2929
+    tautomer 2500/2929
+    protonation 250/2091
+    protonation 500/2091
+    protonation 750/2091
+    protonation 1000/2091
+    protonation 1250/2091
+    protonation 1500/2091
+    protonation 1750/2091
+    protonation 2000/2091
+
+attrition
+     4,225  raw ChEMBL max_phase = 4
+     3,223  single discrete organic molecule
+     2,929  salts, counter-ions, mixtures removed
+     2,928  neutralised, canonical tautomer
+     2,091  distinct substances after InChIKey deduplication
+     3,822  protonation states at pH 7.2 +/- 0.5
+     5,373  stereoisomers enumerated
+     5,373  final library records
+
+where compounds went, and what changed
+       971  compounds yielding more than one protonation state
+       853  stripped to largest organic fragment
+       837  duplicate substance (InChIKey)
+       808  no structure deposited
+       669  compounds with unspecified stereocentres
+       301  tautomer form changed
+       233  multi-component mixture
+        61  no organic component
+        61  flagged: more stereocentres than the cap allows
+        58  inorganic_flag
+        51  structure_type BOTH
+        45  molecule_type Protein
+        29  isotope-labelled
+         6  molecule_type Unknown
+         5  molecule_type Oligosaccharide
+         1  tautomer canonicalisation failed
+
+     2,091  distinct approved substances
+     5,373  library records (states x isomers)
+
+written  ./data/processed/library/library_standardised.csv
+         ./results/tables/library_attrition.csv
+         ./results/tables/library_attrition_detail.csv
+         ./results/tables/library_excluded.csv
+
+summary
+     4,225  raw ChEMBL max_phase = 4
+     3,223  single discrete organic molecule
+     2,929  salts, counter-ions, mixtures removed
+     2,928  neutralised, canonical tautomer
+     2,091  distinct substances after InChIKey deduplication
+     3,822  protonation states at pH 7.2 +/- 0.5
+     5,373  stereoisomers enumerated
+     5,373  final library records
+     2,091  distinct approved substances
+     5,373  library records (states x isomers)
+
+finished in 40.2s
+
+========================================================================
+02_library / 02_standardise
+started  2026-11-21T15:57:50+00:00
+config   library.yaml  sha256 6df8a0f6e80cec86
+========================================================================
+pH 7.2 +/- 0.5, stereo cap 4, tautomer canonical
+
+    tautomer 500/2973
+    tautomer 1000/2973
+    tautomer 1500/2973
+    tautomer 2000/2973
+    tautomer 2500/2973
+    protonation 250/2114
+    protonation 500/2114
+    protonation 750/2114
+    protonation 1000/2114
+    protonation 1250/2114
+    protonation 1500/2114
+    protonation 1750/2114
+    protonation 2000/2114
+
+attrition
+     4,225  raw ChEMBL max_phase = 4
+     3,223  single discrete organic molecule
+     2,973  salts, counter-ions, mixtures removed
+     2,972  neutralised, canonical tautomer
+     2,114  distinct substances after InChIKey deduplication
+     3,852  protonation states at pH 7.2 +/- 0.5
+     5,407  stereoisomers enumerated
+     5,407  final library records
+
+where compounds went, and what changed
+       976  compounds yielding more than one protonation state
+       875  stripped to largest organic fragment
+       858  duplicate substance (InChIKey)
+       808  no structure deposited
+       671  compounds with unspecified stereocentres
+       303  tautomer form changed
+       233  multi-component mixture
+        61  flagged: more stereocentres than the cap allows
+        58  inorganic_flag
+        51  structure_type BOTH
+        45  molecule_type Protein
+        29  isotope-labelled
+        17  inorganic: no carbon
+         6  molecule_type Unknown
+         5  molecule_type Oligosaccharide
+         1  tautomer canonicalisation failed
+
+     2,114  distinct approved substances
+     5,407  library records (states x isomers)
+
+written  ./data/processed/library/library_standardised.csv
+         ./results/tables/library_attrition.csv
+         ./results/tables/library_attrition_detail.csv
+         ./results/tables/library_excluded.csv
+
+summary
+     4,225  raw ChEMBL max_phase = 4
+     3,223  single discrete organic molecule
+     2,973  salts, counter-ions, mixtures removed
+     2,972  neutralised, canonical tautomer
+     2,114  distinct substances after InChIKey deduplication
+     3,852  protonation states at pH 7.2 +/- 0.5
+     5,407  stereoisomers enumerated
+     5,407  final library records
+     2,114  distinct approved substances
+     5,407  library records (states x isomers)
+
+finished in 40.6s
+
+========================================================================
+02_library / 02_standardise
+started  2026-11-21T15:59:13+00:00
+config   library.yaml  sha256 6df8a0f6e80cec86
+========================================================================
+pH 7.2 +/- 0.5, stereo cap 4, tautomer canonical
+
+    tautomer 500/2973
+    tautomer 1000/2973
+    tautomer 1500/2973
+    tautomer 2000/2973
+    tautomer 2500/2973
+    protonation 250/2114
+    protonation 500/2114
+    protonation 750/2114
+    protonation 1000/2114
+    protonation 1250/2114
+    protonation 1500/2114
+    protonation 1750/2114
+    protonation 2000/2114
+
+attrition
+     4,225  raw ChEMBL max_phase = 4
+     3,223  single discrete organic molecule
+     2,973  salts, counter-ions, mixtures removed
+     2,972  neutralised, canonical tautomer
+     2,114  distinct substances after InChIKey deduplication
+     3,852  protonation states at pH 7.2 +/- 0.5
+     5,407  stereoisomers enumerated
+     5,407  final library records
+
+where compounds went, and what changed
+       976  compounds yielding more than one protonation state
+       875  stripped to largest organic fragment
+       858  duplicate substance (InChIKey)
+       808  no structure deposited
+       671  compounds with unspecified stereocentres
+       303  tautomer form changed
+       233  multi-component mixture
+        61  flagged: more stereocentres than the cap allows
+        58  inorganic_flag
+        51  structure_type BOTH
+        45  molecule_type Protein
+        29  isotope-labelled
+        17  inorganic: no carbon
+         6  molecule_type Unknown
+         5  molecule_type Oligosaccharide
+         1  tautomer canonicalisation failed
+
+     2,114  distinct approved substances
+     5,407  library records (states x isomers)
+
+written  ./data/processed/library/library_standardised.csv
+         ./results/tables/library_attrition.csv
+         ./results/tables/library_attrition_detail.csv
+         ./results/tables/library_excluded.csv
+
+summary
+     4,225  raw ChEMBL max_phase = 4
+     3,223  single discrete organic molecule
+     2,973  salts, counter-ions, mixtures removed
+     2,972  neutralised, canonical tautomer
+     2,114  distinct substances after InChIKey deduplication
+     3,852  protonation states at pH 7.2 +/- 0.5
+     5,407  stereoisomers enumerated
+     5,407  final library records
+     2,114  distinct approved substances
+     5,407  library records (states x isomers)
+
+finished in 40.5s
+
+========================================================================
+02_library / 03_conformers
+started  2026-11-21T16:00:00+00:00
+config   library.yaml  sha256 6df8a0f6e80cec86
+========================================================================
+LIMIT 60: this is a test run, not a library
+10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
+
+
+        60  records in
+        60  conformers written
+         0  recovered by retry with random coordinates
+         0  embedding failures remaining
+        13  conformers carrying a force-field note
+
+longest heavy-atom dimension, Angstrom
+    median     11.28
+       p90     16.01
+       p95     17.36
+       max     17.62
+
+p95 is a floor, not an estimate: the embedding failures are not a random sample,
+and recovering them can only move it.
+
+written  ./data/processed/library/library_3d.sdf
+
+summary
+        60  records in
+        60  conformers written
+         0  recovered by retry with random coordinates
+         0  embedding failures remaining
+        13  conformers carrying a force-field note
+
+finished in 15.5s
+
+========================================================================
+02_library / 03_conformers
+started  2026-11-21T16:00:24+00:00
+config   library.yaml  sha256 6df8a0f6e80cec86
+========================================================================
+10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
+
+    250/5407  (0 failures so far)
+
+========================================================================
+02_library / 03_conformers
+started  2026-11-21T16:04:51+00:00
+config   library.yaml  sha256 6df8a0f6e80cec86
+========================================================================
+LIMIT 80: this is a test run, not a library
+10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
+1 worker process(es); results reassembled in input order
+
+
+        80  records in
+        80  conformers written
+         0  recovered by retry with random coordinates
+         0  embedding failures remaining
+        16  conformers carrying a force-field note
+
+longest heavy-atom dimension, Angstrom
+    median     10.94
+       p90     16.01
+       p95     17.36
+       max     19.25
+
+p95 is a floor, not an estimate: the embedding failures are not a random sample,
+and recovering them can only move it.
+
+written  ./data/processed/library/library_3d.sdf
+
+summary
+        80  records in
+        80  conformers written
+         0  recovered by retry with random coordinates
+         0  embedding failures remaining
+        16  conformers carrying a force-field note
+
+finished in 30.7s
+
+========================================================================
+02_library / 03_conformers
+started  2026-11-21T16:05:22+00:00
+config   library.yaml  sha256 6df8a0f6e80cec86
+========================================================================
+LIMIT 80: this is a test run, not a library
+10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
+7 worker process(es); results reassembled in input order
+
+
+        80  records in
+        80  conformers written
+         0  recovered by retry with random coordinates
+         0  embedding failures remaining
+        16  conformers carrying a force-field note
+
+longest heavy-atom dimension, Angstrom
+    median     10.94
+       p90     16.01
+       p95     17.36
+       max     19.25
+
+p95 is a floor, not an estimate: the embedding failures are not a random sample,
+and recovering them can only move it.
+
+written  ./data/processed/library/library_3d.sdf
+
+summary
+        80  records in
+        80  conformers written
+         0  recovered by retry with random coordinates
+         0  embedding failures remaining
+        16  conformers carrying a force-field note
+
+finished in 13.9s
+
+========================================================================
+02_library / 03_conformers
+started  2026-11-21T16:05:41+00:00
+config   library.yaml  sha256 6df8a0f6e80cec86
+========================================================================
+10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
+7 worker process(es); results reassembled in input order
+

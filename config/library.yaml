@@ -1,0 +1,117 @@
+# Stage 02, the approved-drug library. Chapter 3 §3.2.
+#
+# Every parameter that affects the library lives here rather than in a script,
+# so that Materials and Methods can quote one file and a rerun with changed
+# parameters is distinguishable from a rerun without. Values are the ones
+# §3.2.2 fixes; where the chapter gives a reason, it is recorded beside the
+# value, because the reason is what the chapter has to defend.
+
+source:
+  database: ChEMBL
+  release: "37"
+  # ChEMBL's flag for approval in at least one jurisdiction it tracks. NOT the
+  # FDA's list and NOT the EMA's: a claim about this field supports a claim
+  # about ChEMBL only. §3.2.1 carries the consequence into §3.8, where a
+  # compound approved only outside the US has no openFDA label and is reported
+  # as "approved elsewhere, no US label" rather than dropped.
+  max_phase: 4
+  base_url: "https://www.ebi.ac.uk/chembl/api/data/molecule.json"
+  page_size: 1000
+  # Exactly the field list recorded in data/raw/chembl/PROVENANCE.md for the
+  # 2026-11-01 retrieval. Changing it changes what a re-fetch returns, so it is
+  # pinned here rather than written into the script.
+  fields:
+    - molecule_chembl_id
+    - pref_name
+    - molecule_type
+    - structure_type
+    - inorganic_flag
+    - polymer_flag
+    - natural_product
+    - prodrug
+    - oral
+    - parenteral
+    - topical
+    - black_box_warning
+    - withdrawn_flag
+    - first_approval
+    - max_phase
+    - molecule_structures
+    - molecule_properties
+
+standardisation:
+  # Counter-ions are not part of the binding entity. The count affected is
+  # reported, because it is part of the attrition table.
+  keep_largest_organic_fragment: true
+
+  protonation:
+    # RDKit has no pKa model, so a rule-based assignment cannot honestly be
+    # written up as pH-resolved. Dimorphite-DL is open, published and built for
+    # this (Ropp et al. 2019, J Cheminform).
+    tool: dimorphite-dl
+    # 7.2, not 7.4. IDH1 is cytosolic, so binding happens inside the
+    # chondrocyte and cytosolic pH is about 7.2. 7.4 is plasma pH, which would
+    # be convention rather than justification. The window spans both, so the
+    # practical difference is small, but the reason must be the compartment.
+    ph: 7.2
+    ph_window: 0.5
+    # All states are docked and the best per compound kept, following the same
+    # logic already used for poses in §3.5.1.
+    enumerate_states: true
+    max_variants: 8
+
+  tautomers:
+    # Canonical only, not enumerated. A declared simplification: tautomer choice
+    # changes the donor/acceptor pattern and so can change a docking score, but
+    # enumerating tautomers x protonation states x stereoisomers multiplies the
+    # library several-fold for a distinction this screen cannot resolve.
+    mode: canonical
+    # Load-bearing, and not the RDKit default. With the default parameters the
+    # canonicaliser strips defined sp3 and double-bond stereochemistry: on a
+    # 150-compound test it took the unassigned-centre count from 43 to 65,
+    # wiping all four centres of tetracycline among others. Those centres would
+    # then be re-enumerated by the stereo step, inflating the library with
+    # structures that are not the approved drug. With preservation on, the
+    # count is 42 and the canonicaliser still normalises tautomer form.
+    preserve_stereo: true
+
+  stereochemistry:
+    # Approved drugs mostly carry defined stereochemistry, so the affected set
+    # should be small. The count is reported, because a large one would change
+    # this decision.
+    enumerate_unassigned: true
+    max_isomers: 4
+    # Beyond the cap, keep one assigned form and flag the compound.
+    flag_beyond_cap: true
+
+  deduplicate_on: inchikey
+
+  # The ONLY exclusion applied at this stage. No drug-likeness, size, Lipinski,
+  # Veber or PAINS filter, per §3.2.3: the thesis premise is that compounds
+  # discarded by potency-driven development may suit a benign lesion, and
+  # filtering on those descriptors would reintroduce the bias the work exists
+  # to escape.
+  exclude:
+    - mixtures
+    - polymers
+    - biologics
+    - inorganic_salts
+    - radiopharmaceuticals
+
+conformers:
+  # One conformer suffices because Vina re-samples every acyclic torsion. It
+  # does NOT sample ring conformations, so a ring-flexible compound enters the
+  # screen as a single pucker. Limitation, stated.
+  n_conformers: 10
+  method: ETKDGv3
+  forcefield: MMFF94
+  max_iterations: 400
+  prune_rms: 0.5
+  keep: lowest_energy
+  seed: 0xC0FFEE
+  # 64 compounds produced no conformer on the earlier run and they are not a
+  # random sample: large macrocycles and compact bridged polycyclics in roughly
+  # equal numbers. They must be named, not quietly absent from the denominator.
+  retry_failures:
+    use_random_coords: true
+    max_attempts: 2000

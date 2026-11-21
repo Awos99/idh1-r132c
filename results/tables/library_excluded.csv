@@ -1,0 +1,2112 @@
+step,molecule_chembl_id,reason
+single molecule,CHEMBL11359,no structure deposited
+single molecule,CHEMBL604,no structure deposited
+single molecule,CHEMBL441738,structure_type BOTH
+single molecule,CHEMBL160,structure_type BOTH
+single molecule,CHEMBL55643,no structure deposited
+single molecule,CHEMBL938,structure_type BOTH
+single molecule,CHEMBL1007,structure_type BOTH
+single molecule,CHEMBL1060,inorganic_flag
+single molecule,CHEMBL1120,no structure deposited
+single molecule,CHEMBL1121,structure_type BOTH
+single molecule,CHEMBL1141,inorganic_flag
+single molecule,CHEMBL1174,structure_type BOTH
+single molecule,CHEMBL136478,no structure deposited
+single molecule,CHEMBL1251,structure_type BOTH
+single molecule,CHEMBL415606,molecule_type Protein
+single molecule,CHEMBL1252,structure_type BOTH
+single molecule,CHEMBL414804,no structure deposited
+single molecule,CHEMBL343448,molecule_type Protein
+single molecule,CHEMBL177367,inorganic_flag
+single molecule,CHEMBL1351,no structure deposited
+single molecule,CHEMBL1366,no structure deposited
+single molecule,CHEMBL1368,inorganic_flag
+single molecule,CHEMBL262135,no structure deposited
+single molecule,CHEMBL197084,structure_type BOTH
+single molecule,CHEMBL382301,molecule_type Protein
+single molecule,CHEMBL373742,structure_type BOTH
+single molecule,CHEMBL1429,molecule_type Protein
+single molecule,CHEMBL190,molecule_type Protein
+single molecule,CHEMBL414357,structure_type BOTH
+single molecule,CHEMBL395429,structure_type BOTH
+single molecule,CHEMBL233406,inorganic_flag
+single molecule,CHEMBL1472,structure_type BOTH
+single molecule,CHEMBL254468,isotope-labelled
+single molecule,CHEMBL1528,inorganic_flag
+single molecule,CHEMBL408403,structure_type BOTH
+single molecule,CHEMBL404271,molecule_type Oligosaccharide
+single molecule,CHEMBL1554,molecule_type Protein
+single molecule,CHEMBL444436,no structure deposited
+single molecule,CHEMBL502097,structure_type BOTH
+single molecule,CHEMBL506247,molecule_type Unknown
+single molecule,CHEMBL507870,molecule_type Protein
+single molecule,CHEMBL525610,structure_type BOTH
+single molecule,CHEMBL525076,structure_type BOTH
+single molecule,CHEMBL1680,molecule_type Protein
+single molecule,CHEMBL451887,structure_type BOTH
+single molecule,CHEMBL566752,isotope-labelled
+single molecule,CHEMBL577736,molecule_type Protein
+single molecule,CHEMBL1200333,no structure deposited
+single molecule,CHEMBL1200346,no structure deposited
+single molecule,CHEMBL1200360,isotope-labelled
+single molecule,CHEMBL1200415,no structure deposited
+single molecule,CHEMBL1200421,no structure deposited
+single molecule,CHEMBL1200431,no structure deposited
+single molecule,CHEMBL1200439,isotope-labelled
+single molecule,CHEMBL1200443,no structure deposited
+single molecule,CHEMBL1200452,no structure deposited
+single molecule,CHEMBL1200457,no structure deposited
+single molecule,CHEMBL1200459,inorganic_flag
+single molecule,CHEMBL1200480,molecule_type Protein
+single molecule,CHEMBL1200490,structure_type BOTH
+single molecule,CHEMBL1200496,inorganic_flag
+single molecule,CHEMBL1200501,molecule_type Protein
+single molecule,CHEMBL1200507,molecule_type Unknown
+single molecule,CHEMBL1200509,molecule_type Protein
+single molecule,CHEMBL1200511,structure_type BOTH
+single molecule,CHEMBL1200516,structure_type BOTH
+single molecule,CHEMBL1200528,no structure deposited
+single molecule,CHEMBL1200529,no structure deposited
+single molecule,CHEMBL1200535,no structure deposited
+single molecule,CHEMBL1200553,no structure deposited
+single molecule,CHEMBL1200554,structure_type BOTH
+single molecule,CHEMBL1200555,molecule_type Unknown
+single molecule,CHEMBL1200556,molecule_type Protein
+single molecule,CHEMBL1200557,no structure deposited
+single molecule,CHEMBL1200558,structure_type BOTH
+single molecule,CHEMBL1200571,no structure deposited
+single molecule,CHEMBL1200572,inorganic_flag
+single molecule,CHEMBL1200574,inorganic_flag
+single molecule,CHEMBL1200593,no structure deposited
+single molecule,CHEMBL1200625,inorganic_flag
+single molecule,CHEMBL1200639,no structure deposited
+single molecule,CHEMBL1200640,no structure deposited
+single molecule,CHEMBL1200642,no structure deposited
+single molecule,CHEMBL1200644,molecule_type Oligosaccharide
+single molecule,CHEMBL1200663,no structure deposited
+single molecule,CHEMBL1200668,inorganic_flag
+single molecule,CHEMBL1200670,structure_type BOTH
+single molecule,CHEMBL1200671,structure_type BOTH
+single molecule,CHEMBL1200673,inorganic_flag
+single molecule,CHEMBL1200676,no structure deposited
+single molecule,CHEMBL1200679,inorganic_flag
+single molecule,CHEMBL1200680,inorganic_flag
+single molecule,CHEMBL1200685,inorganic_flag
+single molecule,CHEMBL1200690,structure_type BOTH
+single molecule,CHEMBL1200693,no structure deposited
+single molecule,CHEMBL1200696,inorganic_flag
+single molecule,CHEMBL1200698,no structure deposited
+single molecule,CHEMBL1200706,inorganic_flag
+single molecule,CHEMBL1200718,inorganic_flag
+single molecule,CHEMBL1200727,inorganic_flag
+single molecule,CHEMBL1200731,inorganic_flag
+single molecule,CHEMBL1200744,inorganic_flag
+single molecule,CHEMBL1200755,structure_type BOTH
+single molecule,CHEMBL1200763,isotope-labelled
+single molecule,CHEMBL1200775,molecule_type Protein
+single molecule,CHEMBL1200797,no structure deposited
+single molecule,CHEMBL1200823,no structure deposited
+single molecule,CHEMBL1200830,no structure deposited
+single molecule,CHEMBL1200835,no structure deposited
+single molecule,CHEMBL1200857,no structure deposited
+single molecule,CHEMBL1200923,no structure deposited
+single molecule,CHEMBL1200925,inorganic_flag
+single molecule,CHEMBL1200929,inorganic_flag
+single molecule,CHEMBL1200931,no structure deposited
+single molecule,CHEMBL1200943,no structure deposited
+single molecule,CHEMBL1200983,no structure deposited
+single molecule,CHEMBL1200994,no structure deposited
+single molecule,CHEMBL1201054,isotope-labelled
+single molecule,CHEMBL1201078,no structure deposited
+single molecule,CHEMBL1201083,inorganic_flag
+single molecule,CHEMBL1201084,inorganic_flag
+single molecule,CHEMBL1201094,no structure deposited
+single molecule,CHEMBL1201095,no structure deposited
+single molecule,CHEMBL1201096,inorganic_flag
+single molecule,CHEMBL1201136,no structure deposited
+single molecule,CHEMBL1201184,structure_type BOTH
+single molecule,CHEMBL1201185,structure_type BOTH
+single molecule,CHEMBL1201186,no structure deposited
+single molecule,CHEMBL1201189,isotope-labelled
+single molecule,CHEMBL1201199,molecule_type Protein
+single molecule,CHEMBL1201202,molecule_type Oligosaccharide
+single molecule,CHEMBL1201247,molecule_type Protein
+single molecule,CHEMBL1201255,molecule_type Protein
+single molecule,CHEMBL1201301,no structure deposited
+single molecule,CHEMBL1201309,structure_type BOTH
+single molecule,CHEMBL1201334,structure_type BOTH
+single molecule,CHEMBL1201355,structure_type BOTH
+single molecule,CHEMBL1201574,no structure deposited
+single molecule,CHEMBL1201565,no structure deposited
+single molecule,CHEMBL1201568,no structure deposited
+single molecule,CHEMBL1201538,no structure deposited
+single molecule,CHEMBL1201550,no structure deposited
+single molecule,CHEMBL1201558,no structure deposited
+single molecule,CHEMBL1201488,no structure deposited
+single molecule,CHEMBL1201549,no structure deposited
+single molecule,CHEMBL1201572,no structure deposited
+single molecule,CHEMBL1201637,no structure deposited
+single molecule,CHEMBL1201609,no structure deposited
+single molecule,CHEMBL1201556,no structure deposited
+single molecule,CHEMBL1201648,no structure deposited
+single molecule,CHEMBL1201620,no structure deposited
+single molecule,CHEMBL1201497,no structure deposited
+single molecule,CHEMBL1201627,no structure deposited
+single molecule,CHEMBL1201569,no structure deposited
+single molecule,CHEMBL1201594,no structure deposited
+single molecule,CHEMBL1201633,no structure deposited
+single molecule,CHEMBL1201591,no structure deposited
+single molecule,CHEMBL1201610,no structure deposited
+single molecule,CHEMBL1201564,no structure deposited
+single molecule,CHEMBL1201632,no structure deposited
+single molecule,CHEMBL1201514,no structure deposited
+single molecule,CHEMBL1201595,no structure deposited
+single molecule,CHEMBL1201554,no structure deposited
+single molecule,CHEMBL1201504,no structure deposited
+single molecule,CHEMBL1201451,no structure deposited
+single molecule,CHEMBL1201452,no structure deposited
+single molecule,CHEMBL1201453,no structure deposited
+single molecule,CHEMBL1201528,no structure deposited
+single molecule,CHEMBL1201450,no structure deposited
+single molecule,CHEMBL1201668,no structure deposited
+single molecule,CHEMBL1201522,no structure deposited
+single molecule,CHEMBL1201458,no structure deposited
+single molecule,CHEMBL1201421,no structure deposited
+single molecule,CHEMBL1201439,no structure deposited
+single molecule,CHEMBL1201525,no structure deposited
+single molecule,CHEMBL1201489,no structure deposited
+single molecule,CHEMBL1201516,no structure deposited
+single molecule,CHEMBL1201457,no structure deposited
+single molecule,CHEMBL1201593,no structure deposited
+single molecule,CHEMBL1201446,no structure deposited
+single molecule,CHEMBL1201567,no structure deposited
+single molecule,CHEMBL1201666,no structure deposited
+single molecule,CHEMBL1201545,no structure deposited
+single molecule,CHEMBL1201531,no structure deposited
+single molecule,CHEMBL1201496,no structure deposited
+single molecule,CHEMBL1201447,no structure deposited
+single molecule,CHEMBL1201536,no structure deposited
+single molecule,CHEMBL1201664,no structure deposited
+single molecule,CHEMBL1201611,no structure deposited
+single molecule,CHEMBL1201527,no structure deposited
+single molecule,CHEMBL1201480,no structure deposited
+single molecule,CHEMBL1201629,no structure deposited
+single molecule,CHEMBL1201529,no structure deposited
+single molecule,CHEMBL1201476,no structure deposited
+single molecule,CHEMBL1201645,no structure deposited
+single molecule,CHEMBL1201438,no structure deposited
+single molecule,CHEMBL1201444,no structure deposited
+single molecule,CHEMBL1201448,no structure deposited
+single molecule,CHEMBL1201454,no structure deposited
+single molecule,CHEMBL1201461,no structure deposited
+single molecule,CHEMBL1201463,no structure deposited
+single molecule,CHEMBL1201470,no structure deposited
+single molecule,CHEMBL1201477,no structure deposited
+single molecule,CHEMBL1201486,no structure deposited
+single molecule,CHEMBL1201501,no structure deposited
+single molecule,CHEMBL1201513,no structure deposited
+single molecule,CHEMBL1201515,no structure deposited
+single molecule,CHEMBL1201535,no structure deposited
+single molecule,CHEMBL1201537,no structure deposited
+single molecule,CHEMBL1201539,no structure deposited
+single molecule,CHEMBL1201571,no structure deposited
+single molecule,CHEMBL1201575,no structure deposited
+single molecule,CHEMBL1201580,no structure deposited
+single molecule,CHEMBL1201583,no structure deposited
+single molecule,CHEMBL1201586,no structure deposited
+single molecule,CHEMBL1201589,no structure deposited
+single molecule,CHEMBL1201599,no structure deposited
+single molecule,CHEMBL1201604,no structure deposited
+single molecule,CHEMBL1201607,no structure deposited
+single molecule,CHEMBL1201625,no structure deposited
+single molecule,CHEMBL1201519,no structure deposited
+single molecule,CHEMBL1201472,no structure deposited
+single molecule,CHEMBL1201566,no structure deposited
+single molecule,CHEMBL1201616,no structure deposited
+single molecule,CHEMBL1201492,no structure deposited
+single molecule,CHEMBL1201495,no structure deposited
+single molecule,CHEMBL1201469,no structure deposited
+single molecule,CHEMBL1201579,no structure deposited
+single molecule,CHEMBL1201517,no structure deposited
+single molecule,CHEMBL1201490,no structure deposited
+single molecule,CHEMBL1201520,no structure deposited
+single molecule,CHEMBL1201464,no structure deposited
+single molecule,CHEMBL1201485,no structure deposited
+single molecule,CHEMBL1201413,no structure deposited
+single molecule,CHEMBL1201526,no structure deposited
+single molecule,CHEMBL1201657,no structure deposited
+single molecule,CHEMBL1201441,no structure deposited
+single molecule,CHEMBL1201411,no structure deposited
+single molecule,CHEMBL1201420,no structure deposited
+single molecule,CHEMBL1201512,no structure deposited
+single molecule,CHEMBL1201479,no structure deposited
+single molecule,CHEMBL1201562,no structure deposited
+single molecule,CHEMBL1201505,no structure deposited
+single molecule,CHEMBL1201506,no structure deposited
+single molecule,CHEMBL1201662,no structure deposited
+single molecule,CHEMBL1201494,no structure deposited
+single molecule,CHEMBL1201414,no structure deposited
+single molecule,CHEMBL1201419,no structure deposited
+single molecule,CHEMBL1201631,no structure deposited
+single molecule,CHEMBL1201650,no structure deposited
+single molecule,CHEMBL1201471,no structure deposited
+single molecule,CHEMBL1201459,no structure deposited
+single molecule,CHEMBL1201532,no structure deposited
+single molecule,CHEMBL1201659,no structure deposited
+single molecule,CHEMBL1201718,no structure deposited
+single molecule,CHEMBL1201624,no structure deposited
+single molecule,CHEMBL1201573,no structure deposited
+single molecule,CHEMBL1201560,no structure deposited
+single molecule,CHEMBL1201502,no structure deposited
+single molecule,CHEMBL1201466,no structure deposited
+single molecule,CHEMBL1201622,no structure deposited
+single molecule,CHEMBL1201619,no structure deposited
+single molecule,CHEMBL1201484,no structure deposited
+single molecule,CHEMBL1201563,no structure deposited
+single molecule,CHEMBL1201465,no structure deposited
+single molecule,CHEMBL1201636,no structure deposited
+single molecule,CHEMBL1201474,no structure deposited
+single molecule,CHEMBL1201651,no structure deposited
+single molecule,CHEMBL1201652,no structure deposited
+single molecule,CHEMBL1201658,no structure deposited
+single molecule,CHEMBL1201660,no structure deposited
+single molecule,CHEMBL1201670,no structure deposited
+single molecule,CHEMBL1201431,no structure deposited
+single molecule,CHEMBL1201468,no structure deposited
+single molecule,CHEMBL1201473,no structure deposited
+single molecule,CHEMBL1201460,no structure deposited
+single molecule,CHEMBL1201584,no structure deposited
+single molecule,CHEMBL1201570,no structure deposited
+single molecule,CHEMBL1201576,no structure deposited
+single molecule,CHEMBL1201577,no structure deposited
+single molecule,CHEMBL1201585,no structure deposited
+single molecule,CHEMBL1201587,no structure deposited
+single molecule,CHEMBL1201603,no structure deposited
+single molecule,CHEMBL1201605,no structure deposited
+single molecule,CHEMBL1201608,no structure deposited
+single molecule,CHEMBL1201613,no structure deposited
+single molecule,CHEMBL1201621,no structure deposited
+single molecule,CHEMBL1201626,no structure deposited
+single molecule,CHEMBL1201630,no structure deposited
+single molecule,CHEMBL1201467,no structure deposited
+single molecule,CHEMBL1201481,no structure deposited
+single molecule,CHEMBL1201482,no structure deposited
+single molecule,CHEMBL1201483,no structure deposited
+single molecule,CHEMBL1201487,no structure deposited
+single molecule,CHEMBL1201493,no structure deposited
+single molecule,CHEMBL1201498,no structure deposited
+single molecule,CHEMBL1201503,no structure deposited
+single molecule,CHEMBL1201507,no structure deposited
+single molecule,CHEMBL1201524,no structure deposited
+single molecule,CHEMBL1201533,no structure deposited
+single molecule,CHEMBL1201534,no structure deposited
+single molecule,CHEMBL1201540,no structure deposited
+single molecule,CHEMBL1201548,no structure deposited
+single molecule,CHEMBL1201557,no structure deposited
+single molecule,CHEMBL1201561,no structure deposited
+single molecule,CHEMBL1201581,no structure deposited
+single molecule,CHEMBL1201644,no structure deposited
+single molecule,CHEMBL1201646,no structure deposited
+single molecule,CHEMBL1201647,no structure deposited
+single molecule,CHEMBL1201649,no structure deposited
+single molecule,CHEMBL1201719,no structure deposited
+single molecule,CHEMBL1201509,no structure deposited
+single molecule,CHEMBL1201721,no structure deposited
+single molecule,CHEMBL1201717,no structure deposited
+single molecule,CHEMBL1201723,no structure deposited
+single molecule,CHEMBL1201688,no structure deposited
+single molecule,CHEMBL1201716,no structure deposited
+single molecule,CHEMBL1201697,no structure deposited
+single molecule,CHEMBL1201692,no structure deposited
+single molecule,CHEMBL1201724,no structure deposited
+single molecule,CHEMBL1201726,no structure deposited
+single molecule,CHEMBL1201821,no structure deposited
+single molecule,CHEMBL1201822,no structure deposited
+single molecule,CHEMBL1201823,no structure deposited
+single molecule,CHEMBL1201824,no structure deposited
+single molecule,CHEMBL1201825,no structure deposited
+single molecule,CHEMBL1201826,no structure deposited
+single molecule,CHEMBL1201827,no structure deposited
+single molecule,CHEMBL1201828,no structure deposited
+single molecule,CHEMBL1201830,no structure deposited
+single molecule,CHEMBL1201831,no structure deposited
+single molecule,CHEMBL1201832,no structure deposited
+single molecule,CHEMBL1201833,no structure deposited
+single molecule,CHEMBL1201834,no structure deposited
+single molecule,CHEMBL1201835,no structure deposited
+single molecule,CHEMBL1201836,no structure deposited
+single molecule,CHEMBL1201837,no structure deposited
+single molecule,CHEMBL1201865,no structure deposited
+single molecule,CHEMBL1201867,no structure deposited
+single molecule,CHEMBL1233877,inorganic_flag
+single molecule,CHEMBL1236802,inorganic_flag
+single molecule,CHEMBL1237022,no structure deposited
+single molecule,CHEMBL1237023,no structure deposited
+single molecule,CHEMBL1237024,no structure deposited
+single molecule,CHEMBL1237025,no structure deposited
+single molecule,CHEMBL1237026,no structure deposited
+single molecule,CHEMBL1237111,no structure deposited
+single molecule,CHEMBL1355736,molecule_type Protein
+single molecule,CHEMBL1370561,molecule_type Protein
+single molecule,CHEMBL1447815,no structure deposited
+single molecule,CHEMBL1592101,no structure deposited
+single molecule,CHEMBL1615779,isotope-labelled
+single molecule,CHEMBL1644029,inorganic_flag
+single molecule,CHEMBL1644695,inorganic_flag
+single molecule,CHEMBL1697725,no structure deposited
+single molecule,CHEMBL1742982,no structure deposited
+single molecule,CHEMBL1742990,no structure deposited
+single molecule,CHEMBL1742991,no structure deposited
+single molecule,CHEMBL1742992,no structure deposited
+single molecule,CHEMBL1742994,no structure deposited
+single molecule,CHEMBL1742996,no structure deposited
+single molecule,CHEMBL1743007,no structure deposited
+single molecule,CHEMBL1743010,no structure deposited
+single molecule,CHEMBL1743029,no structure deposited
+single molecule,CHEMBL1743034,no structure deposited
+single molecule,CHEMBL1743035,no structure deposited
+single molecule,CHEMBL1743041,no structure deposited
+single molecule,CHEMBL1743043,no structure deposited
+single molecule,CHEMBL1743047,no structure deposited
+single molecule,CHEMBL1743048,no structure deposited
+single molecule,CHEMBL1743049,no structure deposited
+single molecule,CHEMBL1743062,no structure deposited
+single molecule,CHEMBL1743068,no structure deposited
+single molecule,CHEMBL1743070,no structure deposited
+single molecule,CHEMBL1743073,no structure deposited
+single molecule,CHEMBL1743078,no structure deposited
+single molecule,CHEMBL1743079,no structure deposited
+single molecule,CHEMBL1743081,no structure deposited
+single molecule,CHEMBL1743082,no structure deposited
+single molecule,CHEMBL1743087,no structure deposited
+single molecule,CHEMBL1743090,no structure deposited
+single molecule,CHEMBL1743091,no structure deposited
+single molecule,CHEMBL1774461,isotope-labelled
+single molecule,CHEMBL1789843,no structure deposited
+single molecule,CHEMBL1789844,no structure deposited
+single molecule,CHEMBL1795072,no structure deposited
+single molecule,CHEMBL1796997,inorganic_flag
+single molecule,CHEMBL1863514,no structure deposited
+single molecule,CHEMBL1863515,no structure deposited
+single molecule,CHEMBL1908359,inorganic_flag
+single molecule,CHEMBL1908362,no structure deposited
+single molecule,CHEMBL1908843,no structure deposited
+single molecule,CHEMBL1909055,no structure deposited
+single molecule,CHEMBL1963684,no structure deposited
+single molecule,CHEMBL1963685,no structure deposited
+single molecule,CHEMBL1964120,no structure deposited
+single molecule,CHEMBL2007641,no structure deposited
+single molecule,CHEMBL2009089,inorganic_flag
+single molecule,CHEMBL2021423,inorganic_flag
+single molecule,CHEMBL2021424,inorganic_flag
+single molecule,CHEMBL2028850,structure_type BOTH
+single molecule,CHEMBL2028852,structure_type BOTH
+single molecule,CHEMBL2028987,molecule_type Protein
+single molecule,CHEMBL2030434,isotope-labelled
+single molecule,CHEMBL2042122,isotope-labelled
+single molecule,CHEMBL2070241,structure_type BOTH
+single molecule,CHEMBL2095207,isotope-labelled
+single molecule,CHEMBL2095222,no structure deposited
+single molecule,CHEMBL2096629,no structure deposited
+single molecule,CHEMBL2096633,inorganic_flag
+single molecule,CHEMBL2096634,no structure deposited
+single molecule,CHEMBL2096635,isotope-labelled
+single molecule,CHEMBL2096639,structure_type BOTH
+single molecule,CHEMBL2096641,no structure deposited
+single molecule,CHEMBL2096647,no structure deposited
+single molecule,CHEMBL2096648,isotope-labelled
+single molecule,CHEMBL2096651,no structure deposited
+single molecule,CHEMBL2096655,no structure deposited
+single molecule,CHEMBL2096656,no structure deposited
+single molecule,CHEMBL2096660,no structure deposited
+single molecule,CHEMBL2097081,no structure deposited
+single molecule,CHEMBL2103735,structure_type BOTH
+single molecule,CHEMBL2103737,no structure deposited
+single molecule,CHEMBL2103740,no structure deposited
+single molecule,CHEMBL2103742,no structure deposited
+single molecule,CHEMBL2103758,structure_type BOTH
+single molecule,CHEMBL2103784,structure_type BOTH
+single molecule,CHEMBL2103800,no structure deposited
+single molecule,CHEMBL2103867,structure_type BOTH
+single molecule,CHEMBL2104118,no structure deposited
+single molecule,CHEMBL2104381,no structure deposited
+single molecule,CHEMBL2104391,structure_type BOTH
+single molecule,CHEMBL2104987,structure_type BOTH
+single molecule,CHEMBL2105897,inorganic_flag
+single molecule,CHEMBL2106198,molecule_type Protein
+single molecule,CHEMBL2106318,isotope-labelled
+single molecule,CHEMBL2106640,no structure deposited
+single molecule,CHEMBL2107074,no structure deposited
+single molecule,CHEMBL2107374,molecule_type Oligosaccharide
+single molecule,CHEMBL2107480,no structure deposited
+single molecule,CHEMBL2107488,no structure deposited
+single molecule,CHEMBL2107525,inorganic_flag
+single molecule,CHEMBL2107560,inorganic_flag
+single molecule,CHEMBL2107799,isotope-labelled
+single molecule,CHEMBL2107816,inorganic_flag
+single molecule,CHEMBL2107840,no structure deposited
+single molecule,CHEMBL2107841,no structure deposited
+single molecule,CHEMBL2107857,no structure deposited
+single molecule,CHEMBL2107866,no structure deposited
+single molecule,CHEMBL2107869,no structure deposited
+single molecule,CHEMBL2107873,no structure deposited
+single molecule,CHEMBL2107874,no structure deposited
+single molecule,CHEMBL2107884,no structure deposited
+single molecule,CHEMBL2107885,no structure deposited
+single molecule,CHEMBL2107891,no structure deposited
+single molecule,CHEMBL2107902,no structure deposited
+single molecule,CHEMBL2107910,no structure deposited
+single molecule,CHEMBL2107943,no structure deposited
+single molecule,CHEMBL2108021,no structure deposited
+single molecule,CHEMBL2108027,no structure deposited
+single molecule,CHEMBL2108035,no structure deposited
+single molecule,CHEMBL2108041,no structure deposited
+single molecule,CHEMBL2108074,no structure deposited
+single molecule,CHEMBL2108078,no structure deposited
+single molecule,CHEMBL2108081,no structure deposited
+single molecule,CHEMBL2108106,no structure deposited
+single molecule,CHEMBL2108110,no structure deposited
+single molecule,CHEMBL2108139,no structure deposited
+single molecule,CHEMBL2108147,no structure deposited
+single molecule,CHEMBL2108157,no structure deposited
+single molecule,CHEMBL2108175,no structure deposited
+single molecule,CHEMBL2108184,no structure deposited
+single molecule,CHEMBL2108185,no structure deposited
+single molecule,CHEMBL2108200,no structure deposited
+single molecule,CHEMBL2108201,no structure deposited
+single molecule,CHEMBL2108214,no structure deposited
+single molecule,CHEMBL2108250,no structure deposited
+single molecule,CHEMBL2108253,no structure deposited
+single molecule,CHEMBL2108265,no structure deposited
+single molecule,CHEMBL2108278,no structure deposited
+single molecule,CHEMBL2108282,no structure deposited
+single molecule,CHEMBL2108286,no structure deposited
+single molecule,CHEMBL2108290,no structure deposited
+single molecule,CHEMBL2108304,no structure deposited
+single molecule,CHEMBL2108311,no structure deposited
+single molecule,CHEMBL2108319,no structure deposited
+single molecule,CHEMBL2108332,no structure deposited
+single molecule,CHEMBL2108334,no structure deposited
+single molecule,CHEMBL2108336,no structure deposited
+single molecule,CHEMBL2108348,no structure deposited
+single molecule,CHEMBL2108350,no structure deposited
+single molecule,CHEMBL2108354,no structure deposited
+single molecule,CHEMBL2108427,no structure deposited
+single molecule,CHEMBL2108429,no structure deposited
+single molecule,CHEMBL2108466,no structure deposited
+single molecule,CHEMBL2108508,no structure deposited
+single molecule,CHEMBL2108512,no structure deposited
+single molecule,CHEMBL2108545,no structure deposited
+single molecule,CHEMBL2108546,no structure deposited
+single molecule,CHEMBL2108570,no structure deposited
+single molecule,CHEMBL2108581,no structure deposited
+single molecule,CHEMBL2108593,no structure deposited
+single molecule,CHEMBL2108594,no structure deposited
+single molecule,CHEMBL2108597,no structure deposited
+single molecule,CHEMBL2108611,no structure deposited
+single molecule,CHEMBL2108638,no structure deposited
+single molecule,CHEMBL2108658,no structure deposited
+single molecule,CHEMBL2108659,no structure deposited
+single molecule,CHEMBL2108667,no structure deposited
+single molecule,CHEMBL2108670,no structure deposited
+single molecule,CHEMBL2108675,no structure deposited
+single molecule,CHEMBL2108676,no structure deposited
+single molecule,CHEMBL2108677,no structure deposited
+single molecule,CHEMBL2108681,no structure deposited
+single molecule,CHEMBL2108701,no structure deposited
+single molecule,CHEMBL2108702,no structure deposited
+single molecule,CHEMBL2108709,no structure deposited
+single molecule,CHEMBL2108724,no structure deposited
+single molecule,CHEMBL2108726,no structure deposited
+single molecule,CHEMBL2108727,no structure deposited
+single molecule,CHEMBL2108728,no structure deposited
+single molecule,CHEMBL2108730,no structure deposited
+single molecule,CHEMBL2108738,no structure deposited
+single molecule,CHEMBL2108765,no structure deposited
+single molecule,CHEMBL2108766,no structure deposited
+single molecule,CHEMBL2108775,no structure deposited
+single molecule,CHEMBL2108791,no structure deposited
+single molecule,CHEMBL2108800,no structure deposited
+single molecule,CHEMBL2108809,no structure deposited
+single molecule,CHEMBL2108862,no structure deposited
+single molecule,CHEMBL2108875,no structure deposited
+single molecule,CHEMBL2108888,no structure deposited
+single molecule,CHEMBL2108890,no structure deposited
+single molecule,CHEMBL2108931,no structure deposited
+single molecule,CHEMBL2108939,no structure deposited
+single molecule,CHEMBL2108956,no structure deposited
+single molecule,CHEMBL2108966,no structure deposited
+single molecule,CHEMBL2108973,no structure deposited
+single molecule,CHEMBL2108974,no structure deposited
+single molecule,CHEMBL2108989,no structure deposited
+single molecule,CHEMBL2109005,no structure deposited
+single molecule,CHEMBL2109027,no structure deposited
+single molecule,CHEMBL2109036,no structure deposited
+single molecule,CHEMBL2109038,no structure deposited
+single molecule,CHEMBL2109046,no structure deposited
+single molecule,CHEMBL2109047,no structure deposited
+single molecule,CHEMBL2109065,no structure deposited
+single molecule,CHEMBL2109092,no structure deposited
+single molecule,CHEMBL2109093,no structure deposited
+single molecule,CHEMBL2109121,no structure deposited
+single molecule,CHEMBL2109128,no structure deposited
+single molecule,CHEMBL2109137,no structure deposited
+single molecule,CHEMBL2109171,no structure deposited
+single molecule,CHEMBL2109181,no structure deposited
+single molecule,CHEMBL2109188,no structure deposited
+single molecule,CHEMBL2109198,no structure deposited
+single molecule,CHEMBL2109204,no structure deposited
+single molecule,CHEMBL2109205,no structure deposited
+single molecule,CHEMBL2109287,no structure deposited
+single molecule,CHEMBL2109334,no structure deposited
+single molecule,CHEMBL2109427,no structure deposited
+single molecule,CHEMBL2109540,no structure deposited
+single molecule,CHEMBL2109624,no structure deposited
+single molecule,CHEMBL2109882,inorganic_flag
+single molecule,CHEMBL2110551,no structure deposited
+single molecule,CHEMBL2110553,no structure deposited
+single molecule,CHEMBL2110554,no structure deposited
+single molecule,CHEMBL2110555,no structure deposited
+single molecule,CHEMBL2110556,no structure deposited
+single molecule,CHEMBL2110557,inorganic_flag
+single molecule,CHEMBL2110559,no structure deposited
+single molecule,CHEMBL2110561,no structure deposited
+single molecule,CHEMBL2110562,no structure deposited
+single molecule,CHEMBL2110563,no structure deposited
+single molecule,CHEMBL2110564,no structure deposited
+single molecule,CHEMBL2110565,no structure deposited
+single molecule,CHEMBL2110566,no structure deposited
+single molecule,CHEMBL2110568,no structure deposited
+single molecule,CHEMBL2110570,no structure deposited
+single molecule,CHEMBL2110571,no structure deposited
+single molecule,CHEMBL2110572,no structure deposited
+single molecule,CHEMBL2110573,no structure deposited
+single molecule,CHEMBL2110574,no structure deposited
+single molecule,CHEMBL2110575,no structure deposited
+single molecule,CHEMBL2110576,no structure deposited
+single molecule,CHEMBL2110824,molecule_type Protein
+single molecule,CHEMBL2110914,no structure deposited
+single molecule,CHEMBL2111018,no structure deposited
+single molecule,CHEMBL2111107,molecule_type Oligosaccharide
+single molecule,CHEMBL2111129,no structure deposited
+single molecule,CHEMBL2111131,no structure deposited
+single molecule,CHEMBL2111187,inorganic_flag
+single molecule,CHEMBL2111290,no structure deposited
+single molecule,CHEMBL2135460,structure_type BOTH
+single molecule,CHEMBL2218860,no structure deposited
+single molecule,CHEMBL2218913,molecule_type Protein
+single molecule,CHEMBL2219415,no structure deposited
+single molecule,CHEMBL2219536,structure_type BOTH
+single molecule,CHEMBL2219546,no structure deposited
+single molecule,CHEMBL2219640,inorganic_flag
+single molecule,CHEMBL2219642,inorganic_flag
+single molecule,CHEMBL2221250,molecule_type Protein
+single molecule,CHEMBL2221312,no structure deposited
+single molecule,CHEMBL2311030,molecule_type Unknown
+single molecule,CHEMBL2359370,no structure deposited
+single molecule,CHEMBL2364648,no structure deposited
+single molecule,CHEMBL2364649,no structure deposited
+single molecule,CHEMBL2364653,no structure deposited
+single molecule,CHEMBL2364655,no structure deposited
+single molecule,CHEMBL2364968,molecule_type Unknown
+single molecule,CHEMBL2365492,no structure deposited
+single molecule,CHEMBL3039537,no structure deposited
+single molecule,CHEMBL3039540,no structure deposited
+single molecule,CHEMBL3039545,no structure deposited
+single molecule,CHEMBL3085436,molecule_type Protein
+single molecule,CHEMBL3137326,isotope-labelled
+single molecule,CHEMBL3137327,molecule_type Unknown
+single molecule,CHEMBL3137342,no structure deposited
+single molecule,CHEMBL3137343,no structure deposited
+single molecule,CHEMBL3185229,inorganic_flag
+single molecule,CHEMBL3301572,no structure deposited
+single molecule,CHEMBL3301574,no structure deposited
+single molecule,CHEMBL3301581,no structure deposited
+single molecule,CHEMBL3301582,no structure deposited
+single molecule,CHEMBL3301583,no structure deposited
+single molecule,CHEMBL3301587,no structure deposited
+single molecule,CHEMBL3301589,no structure deposited
+single molecule,CHEMBL3301592,no structure deposited
+single molecule,CHEMBL3301597,no structure deposited
+single molecule,CHEMBL3301624,structure_type BOTH
+single molecule,CHEMBL3301650,molecule_type Protein
+single molecule,CHEMBL3301668,molecule_type Protein
+single molecule,CHEMBL3301669,molecule_type Protein
+single molecule,CHEMBL3301675,structure_type BOTH
+single molecule,CHEMBL3301680,molecule_type Protein
+single molecule,CHEMBL3349607,structure_type BOTH
+single molecule,CHEMBL3400972,isotope-labelled
+single molecule,CHEMBL3544921,no structure deposited
+single molecule,CHEMBL3544926,no structure deposited
+single molecule,CHEMBL3544989,no structure deposited
+single molecule,CHEMBL3544994,no structure deposited
+single molecule,CHEMBL3544996,no structure deposited
+single molecule,CHEMBL3545131,no structure deposited
+single molecule,CHEMBL3545132,no structure deposited
+single molecule,CHEMBL3545183,molecule_type Protein
+single molecule,CHEMBL3545184,structure_type BOTH
+single molecule,CHEMBL3545189,no structure deposited
+single molecule,CHEMBL3545191,no structure deposited
+single molecule,CHEMBL3545253,isotope-labelled
+single molecule,CHEMBL3545262,no structure deposited
+single molecule,CHEMBL3559672,no structure deposited
+single molecule,CHEMBL3707226,no structure deposited
+single molecule,CHEMBL3707227,no structure deposited
+single molecule,CHEMBL3707229,no structure deposited
+single molecule,CHEMBL3707275,no structure deposited
+single molecule,CHEMBL3707276,no structure deposited
+single molecule,CHEMBL3707314,no structure deposited
+single molecule,CHEMBL3707322,no structure deposited
+single molecule,CHEMBL3707326,no structure deposited
+single molecule,CHEMBL3707328,no structure deposited
+single molecule,CHEMBL3707357,no structure deposited
+single molecule,CHEMBL3707358,no structure deposited
+single molecule,CHEMBL3707359,no structure deposited
+single molecule,CHEMBL3707382,no structure deposited
+single molecule,CHEMBL3833303,no structure deposited
+single molecule,CHEMBL3833307,no structure deposited
+single molecule,CHEMBL3833314,inorganic_flag
+single molecule,CHEMBL3833317,no structure deposited
+single molecule,CHEMBL3833320,no structure deposited
+single molecule,CHEMBL3833321,no structure deposited
+single molecule,CHEMBL3833329,no structure deposited
+single molecule,CHEMBL3833342,no structure deposited
+single molecule,CHEMBL3833346,no structure deposited
+single molecule,CHEMBL3833350,inorganic_flag
+single molecule,CHEMBL3833353,molecule_type Protein
+single molecule,CHEMBL3833369,no structure deposited
+single molecule,CHEMBL3833373,no structure deposited
+single molecule,CHEMBL3833381,no structure deposited
+single molecule,CHEMBL3833384,no structure deposited
+single molecule,CHEMBL3833393,no structure deposited
+single molecule,CHEMBL3833401,inorganic_flag
+single molecule,CHEMBL3833408,inorganic_flag
+single molecule,CHEMBL3988900,inorganic_flag
+single molecule,CHEMBL3989461,isotope-labelled
+single molecule,CHEMBL3989511,isotope-labelled
+single molecule,CHEMBL3989517,isotope-labelled
+single molecule,CHEMBL3989523,isotope-labelled
+single molecule,CHEMBL3989727,no structure deposited
+single molecule,CHEMBL3989751,no structure deposited
+single molecule,CHEMBL3989756,inorganic_flag
+single molecule,CHEMBL3989767,structure_type BOTH
+single molecule,CHEMBL3989769,no structure deposited
+single molecule,CHEMBL3989823,molecule_type Protein
+single molecule,CHEMBL3989856,inorganic_flag
+single molecule,CHEMBL3989857,inorganic_flag
+single molecule,CHEMBL3989915,molecule_type Protein
+single molecule,CHEMBL3989932,structure_type BOTH
+single molecule,CHEMBL3989977,no structure deposited
+single molecule,CHEMBL3989986,no structure deposited
+single molecule,CHEMBL3989989,no structure deposited
+single molecule,CHEMBL3990008,no structure deposited
+single molecule,CHEMBL3990014,no structure deposited
+single molecule,CHEMBL3990026,no structure deposited
+single molecule,CHEMBL3990029,no structure deposited
+single molecule,CHEMBL3990034,no structure deposited
+single molecule,CHEMBL3990039,no structure deposited
+single molecule,CHEMBL3990044,no structure deposited
+single molecule,CHEMBL3990276,inorganic_flag
+single molecule,CHEMBL3991241,no structure deposited
+single molecule,CHEMBL3991443,no structure deposited
+single molecule,CHEMBL4084119,molecule_type Protein
+single molecule,CHEMBL4297192,no structure deposited
+single molecule,CHEMBL4297213,molecule_type Protein
+single molecule,CHEMBL4297229,no structure deposited
+single molecule,CHEMBL4297240,no structure deposited
+single molecule,CHEMBL4297245,no structure deposited
+single molecule,CHEMBL4297334,isotope-labelled
+single molecule,CHEMBL4297339,no structure deposited
+single molecule,CHEMBL4297340,no structure deposited
+single molecule,CHEMBL4297533,molecule_type Protein
+single molecule,CHEMBL4297535,no structure deposited
+single molecule,CHEMBL4297536,no structure deposited
+single molecule,CHEMBL4297537,no structure deposited
+single molecule,CHEMBL4297545,no structure deposited
+single molecule,CHEMBL4297549,no structure deposited
+single molecule,CHEMBL4297551,no structure deposited
+single molecule,CHEMBL4297566,no structure deposited
+single molecule,CHEMBL4297573,no structure deposited
+single molecule,CHEMBL4297575,no structure deposited
+single molecule,CHEMBL4297579,no structure deposited
+single molecule,CHEMBL4297603,isotope-labelled
+single molecule,CHEMBL4297634,no structure deposited
+single molecule,CHEMBL4297700,no structure deposited
+single molecule,CHEMBL4297711,no structure deposited
+single molecule,CHEMBL4297723,no structure deposited
+single molecule,CHEMBL4297729,no structure deposited
+single molecule,CHEMBL4297730,no structure deposited
+single molecule,CHEMBL4297734,no structure deposited
+single molecule,CHEMBL4297750,no structure deposited
+single molecule,CHEMBL4297756,no structure deposited
+single molecule,CHEMBL4297762,no structure deposited
+single molecule,CHEMBL4297770,no structure deposited
+single molecule,CHEMBL4297774,no structure deposited
+single molecule,CHEMBL4297778,no structure deposited
+single molecule,CHEMBL4297779,no structure deposited
+single molecule,CHEMBL4297788,no structure deposited
+single molecule,CHEMBL4297794,no structure deposited
+single molecule,CHEMBL4297801,no structure deposited
+single molecule,CHEMBL4297802,no structure deposited
+single molecule,CHEMBL4297803,no structure deposited
+single molecule,CHEMBL4297809,no structure deposited
+single molecule,CHEMBL4297819,no structure deposited
+single molecule,CHEMBL4297820,no structure deposited
+single molecule,CHEMBL4297830,no structure deposited
+single molecule,CHEMBL4297832,no structure deposited
+single molecule,CHEMBL4297839,no structure deposited
+single molecule,CHEMBL4297840,no structure deposited
+single molecule,CHEMBL4297841,no structure deposited
+single molecule,CHEMBL4297843,no structure deposited
+single molecule,CHEMBL4297844,no structure deposited
+single molecule,CHEMBL4297852,no structure deposited
+single molecule,CHEMBL4297862,no structure deposited
+single molecule,CHEMBL4297873,no structure deposited
+single molecule,CHEMBL4297879,no structure deposited
+single molecule,CHEMBL4297889,no structure deposited
+single molecule,CHEMBL4297911,no structure deposited
+single molecule,CHEMBL4297945,no structure deposited
+single molecule,CHEMBL4297950,no structure deposited
+single molecule,CHEMBL4297951,no structure deposited
+single molecule,CHEMBL4297955,no structure deposited
+single molecule,CHEMBL4297973,no structure deposited
+single molecule,CHEMBL4297975,no structure deposited
+single molecule,CHEMBL4297981,no structure deposited
+single molecule,CHEMBL4297984,no structure deposited
+single molecule,CHEMBL4297986,no structure deposited
+single molecule,CHEMBL4297990,no structure deposited
+single molecule,CHEMBL4298010,no structure deposited
+single molecule,CHEMBL4298025,no structure deposited
+single molecule,CHEMBL4298037,no structure deposited
+single molecule,CHEMBL4298047,no structure deposited
+single molecule,CHEMBL4298054,no structure deposited
+single molecule,CHEMBL4298062,no structure deposited
+single molecule,CHEMBL4298064,no structure deposited
+single molecule,CHEMBL4298086,no structure deposited
+single molecule,CHEMBL4298092,no structure deposited
+single molecule,CHEMBL4298110,no structure deposited
+single molecule,CHEMBL4298124,no structure deposited
+single molecule,CHEMBL4298126,no structure deposited
+single molecule,CHEMBL4298180,no structure deposited
+single molecule,CHEMBL4298183,no structure deposited
+single molecule,CHEMBL4298184,no structure deposited
+single molecule,CHEMBL4298185,no structure deposited
+single molecule,CHEMBL4298187,no structure deposited
+single molecule,CHEMBL4298188,no structure deposited
+single molecule,CHEMBL4298189,no structure deposited
+single molecule,CHEMBL4298190,no structure deposited
+single molecule,CHEMBL4298199,no structure deposited
+single molecule,CHEMBL4298200,no structure deposited
+single molecule,CHEMBL4298209,no structure deposited
+single molecule,CHEMBL4298211,no structure deposited
+single molecule,CHEMBL4301175,no structure deposited
+single molecule,CHEMBL4302409,no structure deposited
+single molecule,CHEMBL4302413,no structure deposited
+single molecule,CHEMBL4302512,no structure deposited
+single molecule,CHEMBL4435170,isotope-labelled
+single molecule,CHEMBL4594214,structure_type BOTH
+single molecule,CHEMBL4594222,no structure deposited
+single molecule,CHEMBL4594230,no structure deposited
+single molecule,CHEMBL4594242,no structure deposited
+single molecule,CHEMBL4594244,no structure deposited
+single molecule,CHEMBL4594248,molecule_type Protein
+single molecule,CHEMBL4594261,isotope-labelled
+single molecule,CHEMBL4594264,no structure deposited
+single molecule,CHEMBL4594265,no structure deposited
+single molecule,CHEMBL4594284,no structure deposited
+single molecule,CHEMBL4594285,no structure deposited
+single molecule,CHEMBL4594311,no structure deposited
+single molecule,CHEMBL4594316,no structure deposited
+single molecule,CHEMBL4594320,no structure deposited
+single molecule,CHEMBL4594328,no structure deposited
+single molecule,CHEMBL4594329,no structure deposited
+single molecule,CHEMBL4594332,no structure deposited
+single molecule,CHEMBL4594333,no structure deposited
+single molecule,CHEMBL4594335,no structure deposited
+single molecule,CHEMBL4594338,no structure deposited
+single molecule,CHEMBL4594345,no structure deposited
+single molecule,CHEMBL4594382,isotope-labelled
+single molecule,CHEMBL4594388,no structure deposited
+single molecule,CHEMBL4594406,no structure deposited
+single molecule,CHEMBL4594411,inorganic_flag
+single molecule,CHEMBL4594503,no structure deposited
+single molecule,CHEMBL4594505,no structure deposited
+single molecule,CHEMBL4594511,no structure deposited
+single molecule,CHEMBL4594535,no structure deposited
+single molecule,CHEMBL4594581,no structure deposited
+single molecule,CHEMBL4594584,no structure deposited
+single molecule,CHEMBL4594598,no structure deposited
+single molecule,CHEMBL4594603,no structure deposited
+single molecule,CHEMBL4594607,no structure deposited
+single molecule,CHEMBL4594608,no structure deposited
+single molecule,CHEMBL4594618,no structure deposited
+single molecule,CHEMBL4594730,no structure deposited
+single molecule,CHEMBL4597194,no structure deposited
+single molecule,CHEMBL4597794,no structure deposited
+single molecule,CHEMBL4650241,no structure deposited
+single molecule,CHEMBL4650246,no structure deposited
+single molecule,CHEMBL4650256,no structure deposited
+single molecule,CHEMBL4650263,no structure deposited
+single molecule,CHEMBL4650269,no structure deposited
+single molecule,CHEMBL4650273,molecule_type Protein
+single molecule,CHEMBL4650274,no structure deposited
+single molecule,CHEMBL4650275,no structure deposited
+single molecule,CHEMBL4650299,no structure deposited
+single molecule,CHEMBL4650393,no structure deposited
+single molecule,CHEMBL4650429,no structure deposited
+single molecule,CHEMBL4650462,no structure deposited
+single molecule,CHEMBL4650491,no structure deposited
+single molecule,CHEMBL4650524,no structure deposited
+single molecule,CHEMBL4802223,molecule_type Protein
+single molecule,CHEMBL4802224,no structure deposited
+single molecule,CHEMBL4802254,no structure deposited
+single molecule,CHEMBL4802262,no structure deposited
+single molecule,CHEMBL4802263,no structure deposited
+single molecule,CHEMBL5095039,isotope-labelled
+single molecule,CHEMBL5095052,no structure deposited
+single molecule,CHEMBL5095275,no structure deposited
+single molecule,CHEMBL5095292,no structure deposited
+single molecule,CHEMBL5095303,no structure deposited
+single molecule,CHEMBL5095440,no structure deposited
+single molecule,CHEMBL5095449,no structure deposited
+single molecule,CHEMBL5095451,no structure deposited
+single molecule,CHEMBL5095474,no structure deposited
+single molecule,CHEMBL5095475,no structure deposited
+single molecule,CHEMBL5219790,no structure deposited
+single molecule,CHEMBL5314341,no structure deposited
+single molecule,CHEMBL5314342,no structure deposited
+single molecule,CHEMBL5314344,no structure deposited
+single molecule,CHEMBL5314346,no structure deposited
+single molecule,CHEMBL5314347,no structure deposited
+single molecule,CHEMBL5314348,no structure deposited
+single molecule,CHEMBL5314349,no structure deposited
+single molecule,CHEMBL5314354,no structure deposited
+single molecule,CHEMBL5314355,no structure deposited
+single molecule,CHEMBL5314371,no structure deposited
+single molecule,CHEMBL5314376,no structure deposited
+single molecule,CHEMBL5314377,molecule_type Protein
+single molecule,CHEMBL5314379,molecule_type Protein
+single molecule,CHEMBL5314380,molecule_type Protein
+single molecule,CHEMBL5314382,molecule_type Protein
+single molecule,CHEMBL5314559,no structure deposited
+single molecule,CHEMBL5314650,no structure deposited
+single molecule,CHEMBL5314727,no structure deposited
+single molecule,CHEMBL5314796,no structure deposited
+single molecule,CHEMBL5315048,no structure deposited
+single molecule,CHEMBL5315050,molecule_type Protein
+single molecule,CHEMBL5315051,no structure deposited
+single molecule,CHEMBL5315062,no structure deposited
+single molecule,CHEMBL5315064,no structure deposited
+single molecule,CHEMBL5315067,no structure deposited
+single molecule,CHEMBL5315068,no structure deposited
+single molecule,CHEMBL5315069,no structure deposited
+single molecule,CHEMBL5315071,no structure deposited
+single molecule,CHEMBL5315075,no structure deposited
+single molecule,CHEMBL5315076,no structure deposited
+single molecule,CHEMBL5315077,no structure deposited
+single molecule,CHEMBL5315078,no structure deposited
+single molecule,CHEMBL5315079,no structure deposited
+single molecule,CHEMBL5315080,no structure deposited
+single molecule,CHEMBL5315081,no structure deposited
+single molecule,CHEMBL5315084,no structure deposited
+single molecule,CHEMBL5315087,no structure deposited
+single molecule,CHEMBL5315089,no structure deposited
+single molecule,CHEMBL5315092,no structure deposited
+single molecule,CHEMBL5315093,no structure deposited
+single molecule,CHEMBL5315097,no structure deposited
+single molecule,CHEMBL5315099,no structure deposited
+single molecule,CHEMBL5315106,no structure deposited
+single molecule,CHEMBL5315113,no structure deposited
+single molecule,CHEMBL5315123,molecule_type Protein
+single molecule,CHEMBL5315126,no structure deposited
+single molecule,CHEMBL5316156,no structure deposited
+single molecule,CHEMBL5316164,no structure deposited
+single molecule,CHEMBL5316165,no structure deposited
+single molecule,CHEMBL5465559,no structure deposited
+single molecule,CHEMBL5483015,inorganic_flag
+single molecule,CHEMBL6066833,no structure deposited
+single molecule,CHEMBL6067481,no structure deposited
+single molecule,CHEMBL6067482,no structure deposited
+single molecule,CHEMBL6067483,no structure deposited
+single molecule,CHEMBL6067484,no structure deposited
+single molecule,CHEMBL6067485,no structure deposited
+single molecule,CHEMBL6067487,no structure deposited
+single molecule,CHEMBL6067492,no structure deposited
+single molecule,CHEMBL6067493,no structure deposited
+single molecule,CHEMBL6067494,no structure deposited
+single molecule,CHEMBL6067961,no structure deposited
+single molecule,CHEMBL6067962,no structure deposited
+single molecule,CHEMBL6067975,no structure deposited
+single molecule,CHEMBL6067977,no structure deposited
+single molecule,CHEMBL6067979,no structure deposited
+single molecule,CHEMBL6067980,no structure deposited
+single molecule,CHEMBL6067989,no structure deposited
+single molecule,CHEMBL6067990,no structure deposited
+single molecule,CHEMBL6068330,no structure deposited
+single molecule,CHEMBL6068331,no structure deposited
+single molecule,CHEMBL6068345,no structure deposited
+single molecule,CHEMBL6068346,no structure deposited
+single molecule,CHEMBL6068348,no structure deposited
+single molecule,CHEMBL6068349,no structure deposited
+single molecule,CHEMBL6068350,no structure deposited
+single molecule,CHEMBL6068351,no structure deposited
+single molecule,CHEMBL6068352,no structure deposited
+single molecule,CHEMBL6068353,no structure deposited
+single molecule,CHEMBL6068354,no structure deposited
+single molecule,CHEMBL6068355,no structure deposited
+single molecule,CHEMBL6068356,no structure deposited
+single molecule,CHEMBL6068357,no structure deposited
+single molecule,CHEMBL6068358,no structure deposited
+single molecule,CHEMBL6068359,no structure deposited
+single molecule,CHEMBL6068360,no structure deposited
+single molecule,CHEMBL6068361,no structure deposited
+single molecule,CHEMBL6068362,no structure deposited
+single molecule,CHEMBL6068363,no structure deposited
+single molecule,CHEMBL6068364,no structure deposited
+single molecule,CHEMBL6068365,no structure deposited
+single molecule,CHEMBL6068366,no structure deposited
+single molecule,CHEMBL6068367,no structure deposited
+single molecule,CHEMBL6068368,no structure deposited
+single molecule,CHEMBL6068369,no structure deposited
+single molecule,CHEMBL6068370,no structure deposited
+single molecule,CHEMBL6068371,no structure deposited
+single molecule,CHEMBL6068372,no structure deposited
+single molecule,CHEMBL6068373,no structure deposited
+single molecule,CHEMBL6068374,no structure deposited
+single molecule,CHEMBL6068375,no structure deposited
+single molecule,CHEMBL6068376,no structure deposited
+single molecule,CHEMBL6068377,no structure deposited
+single molecule,CHEMBL6068378,no structure deposited
+single molecule,CHEMBL6068379,no structure deposited
+single molecule,CHEMBL6068380,no structure deposited
+single molecule,CHEMBL6068381,no structure deposited
+single molecule,CHEMBL6068382,no structure deposited
+single molecule,CHEMBL6068383,no structure deposited
+single molecule,CHEMBL6068384,no structure deposited
+single molecule,CHEMBL6068385,no structure deposited
+single molecule,CHEMBL6068386,no structure deposited
+single molecule,CHEMBL6068387,no structure deposited
+single molecule,CHEMBL6068388,no structure deposited
+single molecule,CHEMBL6068489,no structure deposited
+single molecule,CHEMBL6068490,no structure deposited
+single molecule,CHEMBL6068491,no structure deposited
+single molecule,CHEMBL6068492,no structure deposited
+single molecule,CHEMBL6068493,no structure deposited
+single molecule,CHEMBL6068494,no structure deposited
+single molecule,CHEMBL6068495,no structure deposited
+single molecule,CHEMBL6068496,no structure deposited
+single molecule,CHEMBL6068497,no structure deposited
+single molecule,CHEMBL6068498,no structure deposited
+single molecule,CHEMBL6068499,no structure deposited
+single molecule,CHEMBL6068500,no structure deposited
+single molecule,CHEMBL6069485,no structure deposited
+single molecule,CHEMBL6195749,no structure deposited
+salts,CHEMBL688,multi-component mixture
+salts,CHEMBL786,multi-component mixture
+salts,CHEMBL843,multi-component mixture
+salts,CHEMBL299400,multi-component mixture
+salts,CHEMBL937,multi-component mixture
+salts,CHEMBL93268,inorganic: no carbon
+salts,CHEMBL71595,inorganic: no carbon
+salts,CHEMBL1187,inorganic: no carbon
+salts,CHEMBL338975,multi-component mixture
+salts,CHEMBL1245,multi-component mixture
+salts,CHEMBL142438,inorganic: no carbon
+salts,CHEMBL361506,multi-component mixture
+salts,CHEMBL1409,multi-component mixture
+salts,CHEMBL227529,multi-component mixture
+salts,CHEMBL1486,multi-component mixture
+salts,CHEMBL261772,multi-component mixture
+salts,CHEMBL1567,multi-component mixture
+salts,CHEMBL1633,multi-component mixture
+salts,CHEMBL1653,multi-component mixture
+salts,CHEMBL1659,multi-component mixture
+salts,CHEMBL538943,multi-component mixture
+salts,CHEMBL1737,multi-component mixture
+salts,CHEMBL1095292,multi-component mixture
+salts,CHEMBL1098659,inorganic: no carbon
+salts,CHEMBL1082607,multi-component mixture
+salts,CHEMBL1084172,multi-component mixture
+salts,CHEMBL1160819,inorganic: no carbon
+salts,CHEMBL1161681,inorganic: no carbon
+salts,CHEMBL1200321,multi-component mixture
+salts,CHEMBL1200331,multi-component mixture
+salts,CHEMBL1200353,multi-component mixture
+salts,CHEMBL1200377,multi-component mixture
+salts,CHEMBL1200387,multi-component mixture
+salts,CHEMBL1200389,multi-component mixture
+salts,CHEMBL1200392,multi-component mixture
+salts,CHEMBL1200395,multi-component mixture
+salts,CHEMBL1200402,multi-component mixture
+salts,CHEMBL1200406,multi-component mixture
+salts,CHEMBL1200434,multi-component mixture
+salts,CHEMBL1200437,multi-component mixture
+salts,CHEMBL1200467,multi-component mixture
+salts,CHEMBL1200475,multi-component mixture
+salts,CHEMBL1200485,multi-component mixture
+salts,CHEMBL1200506,multi-component mixture
+salts,CHEMBL1200508,multi-component mixture
+salts,CHEMBL1200510,multi-component mixture
+salts,CHEMBL1200521,multi-component mixture
+salts,CHEMBL1200527,multi-component mixture
+salts,CHEMBL1200569,multi-component mixture
+salts,CHEMBL1200638,multi-component mixture
+salts,CHEMBL1200641,multi-component mixture
+salts,CHEMBL1200659,multi-component mixture
+salts,CHEMBL1200675,multi-component mixture
+salts,CHEMBL1200689,inorganic: no carbon
+salts,CHEMBL1200711,multi-component mixture
+salts,CHEMBL1200769,multi-component mixture
+salts,CHEMBL1200782,multi-component mixture
+salts,CHEMBL1200795,multi-component mixture
+salts,CHEMBL1200803,multi-component mixture
+salts,CHEMBL1200805,multi-component mixture
+salts,CHEMBL1200839,multi-component mixture
+salts,CHEMBL1200843,multi-component mixture
+salts,CHEMBL1200870,multi-component mixture
+salts,CHEMBL1200896,multi-component mixture
+salts,CHEMBL1200927,multi-component mixture
+salts,CHEMBL1200936,multi-component mixture
+salts,CHEMBL1200938,multi-component mixture
+salts,CHEMBL1200939,inorganic: no carbon
+salts,CHEMBL1200948,multi-component mixture
+salts,CHEMBL1200961,multi-component mixture
+salts,CHEMBL1200974,multi-component mixture
+salts,CHEMBL1200984,multi-component mixture
+salts,CHEMBL1201006,multi-component mixture
+salts,CHEMBL1201032,multi-component mixture
+salts,CHEMBL1201038,multi-component mixture
+salts,CHEMBL1201052,multi-component mixture
+salts,CHEMBL1201089,multi-component mixture
+salts,CHEMBL1201092,multi-component mixture
+salts,CHEMBL1201104,multi-component mixture
+salts,CHEMBL1201124,multi-component mixture
+salts,CHEMBL1201125,multi-component mixture
+salts,CHEMBL1201141,multi-component mixture
+salts,CHEMBL1201150,multi-component mixture
+salts,CHEMBL1201154,multi-component mixture
+salts,CHEMBL1201155,multi-component mixture
+salts,CHEMBL1201163,multi-component mixture
+salts,CHEMBL1201172,multi-component mixture
+salts,CHEMBL1201179,multi-component mixture
+salts,CHEMBL1201180,multi-component mixture
+salts,CHEMBL1201728,multi-component mixture
+salts,CHEMBL1201745,multi-component mixture
+salts,CHEMBL1201759,multi-component mixture
+salts,CHEMBL1201765,multi-component mixture
+salts,CHEMBL1201782,multi-component mixture
+salts,CHEMBL1208642,inorganic: no carbon
+salts,CHEMBL1234579,inorganic: no carbon
+salts,CHEMBL1234886,inorganic: no carbon
+salts,CHEMBL1235452,inorganic: no carbon
+salts,CHEMBL1237105,multi-component mixture
+salts,CHEMBL1256696,multi-component mixture
+salts,CHEMBL1256842,multi-component mixture
+salts,CHEMBL1256958,multi-component mixture
+salts,CHEMBL1314751,multi-component mixture
+salts,CHEMBL1318287,multi-component mixture
+salts,CHEMBL1334033,multi-component mixture
+salts,CHEMBL1334078,inorganic: no carbon
+salts,CHEMBL1434513,multi-component mixture
+salts,CHEMBL1472989,multi-component mixture
+salts,CHEMBL1516474,multi-component mixture
+salts,CHEMBL1560089,multi-component mixture
+salts,CHEMBL1593906,multi-component mixture
+salts,CHEMBL1599768,multi-component mixture
+salts,CHEMBL1616046,inorganic: no carbon
+salts,CHEMBL1628385,multi-component mixture
+salts,CHEMBL1722209,multi-component mixture
+salts,CHEMBL1789842,multi-component mixture
+salts,CHEMBL1796998,inorganic: no carbon
+salts,CHEMBL1908377,multi-component mixture
+salts,CHEMBL1951071,multi-component mixture
+salts,CHEMBL2023895,multi-component mixture
+salts,CHEMBL2062163,multi-component mixture
+salts,CHEMBL2062262,multi-component mixture
+salts,CHEMBL2062264,multi-component mixture
+salts,CHEMBL2062266,multi-component mixture
+salts,CHEMBL2062276,multi-component mixture
+salts,CHEMBL2062335,multi-component mixture
+salts,CHEMBL2064032,multi-component mixture
+salts,CHEMBL2096650,inorganic: no carbon
+salts,CHEMBL2103739,multi-component mixture
+salts,CHEMBL2103743,multi-component mixture
+salts,CHEMBL2103844,multi-component mixture
+salts,CHEMBL2103854,multi-component mixture
+salts,CHEMBL2103868,multi-component mixture
+salts,CHEMBL2104095,multi-component mixture
+salts,CHEMBL2104594,multi-component mixture
+salts,CHEMBL2105613,multi-component mixture
+salts,CHEMBL2105629,multi-component mixture
+salts,CHEMBL2105638,multi-component mixture
+salts,CHEMBL2105675,multi-component mixture
+salts,CHEMBL2105682,multi-component mixture
+salts,CHEMBL2105700,multi-component mixture
+salts,CHEMBL2105712,multi-component mixture
+salts,CHEMBL2105748,multi-component mixture
+salts,CHEMBL2105749,multi-component mixture
+salts,CHEMBL2105754,multi-component mixture
+salts,CHEMBL2105758,multi-component mixture
+salts,CHEMBL2107815,multi-component mixture
+salts,CHEMBL2111286,multi-component mixture
+salts,CHEMBL2138684,multi-component mixture
+salts,CHEMBL2218877,multi-component mixture
+salts,CHEMBL2218878,multi-component mixture
+salts,CHEMBL2219740,multi-component mixture
+salts,CHEMBL2336050,multi-component mixture
+salts,CHEMBL2355456,multi-component mixture
+salts,CHEMBL2355839,multi-component mixture
+salts,CHEMBL2356097,multi-component mixture
+salts,CHEMBL2358147,multi-component mixture
+salts,CHEMBL2359670,multi-component mixture
+salts,CHEMBL2360079,multi-component mixture
+salts,CHEMBL2364607,multi-component mixture
+salts,CHEMBL2364635,multi-component mixture
+salts,CHEMBL2364637,multi-component mixture
+salts,CHEMBL2448612,multi-component mixture
+salts,CHEMBL2448613,multi-component mixture
+salts,CHEMBL3039508,multi-component mixture
+salts,CHEMBL3039526,multi-component mixture
+salts,CHEMBL3137318,multi-component mixture
+salts,CHEMBL3142541,multi-component mixture
+salts,CHEMBL3185958,multi-component mixture
+salts,CHEMBL3187246,multi-component mixture
+salts,CHEMBL3188993,multi-component mixture
+salts,CHEMBL3233142,multi-component mixture
+salts,CHEMBL3301598,multi-component mixture
+salts,CHEMBL3301603,multi-component mixture
+salts,CHEMBL3348963,multi-component mixture
+salts,CHEMBL3544908,multi-component mixture
+salts,CHEMBL3544974,multi-component mixture
+salts,CHEMBL3544986,multi-component mixture
+salts,CHEMBL3545059,multi-component mixture
+salts,CHEMBL3545060,multi-component mixture
+salts,CHEMBL3707243,multi-component mixture
+salts,CHEMBL3707248,multi-component mixture
+salts,CHEMBL3707266,multi-component mixture
+salts,CHEMBL3833301,multi-component mixture
+salts,CHEMBL3833311,multi-component mixture
+salts,CHEMBL3833335,multi-component mixture
+salts,CHEMBL3833340,multi-component mixture
+salts,CHEMBL3833368,multi-component mixture
+salts,CHEMBL3833388,multi-component mixture
+salts,CHEMBL3989478,multi-component mixture
+salts,CHEMBL3989515,multi-component mixture
+salts,CHEMBL3989566,multi-component mixture
+salts,CHEMBL3989677,multi-component mixture
+salts,CHEMBL3989693,multi-component mixture
+salts,CHEMBL3989694,multi-component mixture
+salts,CHEMBL3989698,multi-component mixture
+salts,CHEMBL3989716,multi-component mixture
+salts,CHEMBL3989725,multi-component mixture
+salts,CHEMBL3989768,multi-component mixture
+salts,CHEMBL3989798,multi-component mixture
+salts,CHEMBL3989806,multi-component mixture
+salts,CHEMBL3989820,multi-component mixture
+salts,CHEMBL3989826,multi-component mixture
+salts,CHEMBL3989843,multi-component mixture
+salts,CHEMBL3989844,multi-component mixture
+salts,CHEMBL3989845,multi-component mixture
+salts,CHEMBL3989861,multi-component mixture
+salts,CHEMBL3989869,multi-component mixture
+salts,CHEMBL3989885,multi-component mixture
+salts,CHEMBL3989921,multi-component mixture
+salts,CHEMBL3989922,multi-component mixture
+salts,CHEMBL3989933,multi-component mixture
+salts,CHEMBL3989960,multi-component mixture
+salts,CHEMBL3989962,multi-component mixture
+salts,CHEMBL4297065,multi-component mixture
+salts,CHEMBL4297088,multi-component mixture
+salts,CHEMBL4297211,multi-component mixture
+salts,CHEMBL4297534,multi-component mixture
+salts,CHEMBL4298149,multi-component mixture
+salts,CHEMBL4298150,multi-component mixture
+salts,CHEMBL4298167,multi-component mixture
+salts,CHEMBL4298168,multi-component mixture
+salts,CHEMBL4298171,multi-component mixture
+salts,CHEMBL4594231,multi-component mixture
+salts,CHEMBL4594262,multi-component mixture
+salts,CHEMBL4594278,multi-component mixture
+salts,CHEMBL4594288,multi-component mixture
+salts,CHEMBL4594293,multi-component mixture
+salts,CHEMBL4594301,multi-component mixture
+salts,CHEMBL4802239,multi-component mixture
+salts,CHEMBL5095048,multi-component mixture
+salts,CHEMBL5095049,multi-component mixture
+salts,CHEMBL5095050,multi-component mixture
+salts,CHEMBL5095051,multi-component mixture
+salts,CHEMBL5095505,multi-component mixture
+salts,CHEMBL5314649,multi-component mixture
+salts,CHEMBL5315049,multi-component mixture
+salts,CHEMBL5315054,multi-component mixture
+salts,CHEMBL5315118,multi-component mixture
+salts,CHEMBL5723563,multi-component mixture
+salts,CHEMBL6067972,multi-component mixture
+salts,CHEMBL6067988,multi-component mixture
+salts,CHEMBL6067998,multi-component mixture
+salts,CHEMBL6068327,multi-component mixture
+salts,CHEMBL6068328,multi-component mixture
+salts,CHEMBL6068332,multi-component mixture
+salts,CHEMBL6068333,multi-component mixture
+salts,CHEMBL6068340,multi-component mixture
+salts,CHEMBL6068395,multi-component mixture
+salts,CHEMBL6068431,multi-component mixture
+tautomer,CHEMBL1329455,tautomer canonicalisation failed
+deduplicate,CHEMBL428880,same structure as CHEMBL74
+deduplicate,CHEMBL501,same structure as CHEMBL405
+deduplicate,CHEMBL109,same structure as CHEMBL433
+deduplicate,CHEMBL282042,same structure as CHEMBL114
+deduplicate,CHEMBL640,same structure as CHEMBL605
+deduplicate,CHEMBL738,same structure as CHEMBL441
+deduplicate,CHEMBL30219,same structure as CHEMBL7413
+deduplicate,CHEMBL754,same structure as CHEMBL666
+deduplicate,CHEMBL43128,same structure as CHEMBL506
+deduplicate,CHEMBL870,same structure as CHEMBL675
+deduplicate,CHEMBL904,same structure as CHEMBL827
+deduplicate,CHEMBL915,same structure as CHEMBL746
+deduplicate,CHEMBL929,same structure as CHEMBL593
+deduplicate,CHEMBL58510,same structure as CHEMBL76
+deduplicate,CHEMBL965,same structure as CHEMBL14
+deduplicate,CHEMBL971,same structure as CHEMBL448
+deduplicate,CHEMBL983,same structure as CHEMBL703
+deduplicate,CHEMBL1003,same structure as CHEMBL777
+deduplicate,CHEMBL1026,same structure as CHEMBL588
+deduplicate,CHEMBL1034,same structure as CHEMBL139
+deduplicate,CHEMBL1115,same structure as CHEMBL812
+deduplicate,CHEMBL1116,same structure as CHEMBL81
+deduplicate,CHEMBL1126,same structure as CHEMBL29
+deduplicate,CHEMBL1128,same structure as CHEMBL1104
+deduplicate,CHEMBL1139,same structure as CHEMBL962
+deduplicate,CHEMBL1144,same structure as CHEMBL690
+deduplicate,CHEMBL1184,same structure as CHEMBL667
+deduplicate,CHEMBL121663,same structure as CHEMBL333826
+deduplicate,CHEMBL1190,same structure as CHEMBL1134
+deduplicate,CHEMBL1202,same structure as CHEMBL8
+deduplicate,CHEMBL1205,same structure as CHEMBL584
+deduplicate,CHEMBL1223,same structure as CHEMBL29
+deduplicate,CHEMBL1231,same structure as CHEMBL1133
+deduplicate,CHEMBL1234,same structure as CHEMBL556
+deduplicate,CHEMBL1237,same structure as CHEMBL419213
+deduplicate,CHEMBL1275,same structure as CHEMBL531
+deduplicate,CHEMBL1280,same structure as CHEMBL6966
+deduplicate,CHEMBL149972,same structure as CHEMBL40
+deduplicate,CHEMBL1345,same structure as CHEMBL765
+deduplicate,CHEMBL1354,same structure as CHEMBL539
+deduplicate,CHEMBL1355,same structure as CHEMBL1261
+deduplicate,CHEMBL1359,same structure as CHEMBL1232
+deduplicate,CHEMBL186314,same structure as CHEMBL1353
+deduplicate,CHEMBL363392,same structure as CHEMBL17879
+deduplicate,CHEMBL211471,same structure as CHEMBL278020
+deduplicate,CHEMBL378544,same structure as CHEMBL159
+deduplicate,CHEMBL1420,same structure as CHEMBL748
+deduplicate,CHEMBL1439,same structure as CHEMBL404
+deduplicate,CHEMBL1446,same structure as CHEMBL1384
+deduplicate,CHEMBL396778,same structure as CHEMBL48582
+deduplicate,CHEMBL235668,same structure as CHEMBL65375
+deduplicate,CHEMBL191,same structure as CHEMBL995
+deduplicate,CHEMBL1487,same structure as CHEMBL393220
+deduplicate,CHEMBL1490,same structure as CHEMBL1092
+deduplicate,CHEMBL1520,same structure as CHEMBL1339
+deduplicate,CHEMBL1529,same structure as CHEMBL936
+deduplicate,CHEMBL405110,same structure as CHEMBL191083
+deduplicate,CHEMBL1555,same structure as CHEMBL659
+deduplicate,CHEMBL1557,same structure as CHEMBL59
+deduplicate,CHEMBL1558,same structure as CHEMBL2
+deduplicate,CHEMBL1559,same structure as CHEMBL91
+deduplicate,CHEMBL1563,same structure as CHEMBL178
+deduplicate,CHEMBL1564,same structure as CHEMBL1492
+deduplicate,CHEMBL529437,same structure as CHEMBL370805
+deduplicate,CHEMBL1569,same structure as CHEMBL660
+deduplicate,CHEMBL1588,same structure as CHEMBL1547
+deduplicate,CHEMBL454950,same structure as CHEMBL1440
+deduplicate,CHEMBL1607,same structure as CHEMBL84
+deduplicate,CHEMBL1611,same structure as CHEMBL16
+deduplicate,CHEMBL359744,same structure as CHEMBL53463
+deduplicate,CHEMBL1620,same structure as CHEMBL657
+deduplicate,CHEMBL518520,same structure as CHEMBL254316
+deduplicate,CHEMBL1632,same structure as CHEMBL617
+deduplicate,CHEMBL1637,same structure as CHEMBL888
+deduplicate,CHEMBL1642,same structure as CHEMBL941
+deduplicate,CHEMBL501867,same structure as CHEMBL90555
+deduplicate,CHEMBL1654,same structure as CHEMBL923
+deduplicate,CHEMBL459265,same structure as CHEMBL64894
+deduplicate,CHEMBL1671,same structure as CHEMBL27
+deduplicate,CHEMBL1677,same structure as CHEMBL95
+deduplicate,CHEMBL1678,same structure as CHEMBL502
+deduplicate,CHEMBL490665,same structure as CHEMBL267495
+deduplicate,CHEMBL1689,same structure as CHEMBL770
+deduplicate,CHEMBL1690,same structure as CHEMBL1535
+deduplicate,CHEMBL535650,same structure as CHEMBL416956
+deduplicate,CHEMBL1691,same structure as CHEMBL423
+deduplicate,CHEMBL542541,same structure as CHEMBL276832
+deduplicate,CHEMBL544665,same structure as CHEMBL314854
+deduplicate,CHEMBL1692,same structure as CHEMBL11
+deduplicate,CHEMBL1694,same structure as CHEMBL838
+deduplicate,CHEMBL1695,same structure as CHEMBL1027
+deduplicate,CHEMBL1696,same structure as CHEMBL72
+deduplicate,CHEMBL1697,same structure as CHEMBL23
+deduplicate,CHEMBL1698,same structure as CHEMBL894
+deduplicate,CHEMBL1699,same structure as CHEMBL807
+deduplicate,CHEMBL1700,same structure as CHEMBL471
+deduplicate,CHEMBL1701,same structure as CHEMBL607
+deduplicate,CHEMBL1702,same structure as CHEMBL641
+deduplicate,CHEMBL1703,same structure as CHEMBL1431
+deduplicate,CHEMBL1705,same structure as CHEMBL134
+deduplicate,CHEMBL1706,same structure as CHEMBL761
+deduplicate,CHEMBL1707,same structure as CHEMBL841
+deduplicate,CHEMBL1709,same structure as CHEMBL809
+deduplicate,CHEMBL535396,same structure as CHEMBL959
+deduplicate,CHEMBL1711,same structure as CHEMBL434
+deduplicate,CHEMBL1713,same structure as CHEMBL71
+deduplicate,CHEMBL1714,same structure as CHEMBL742
+deduplicate,CHEMBL1715,same structure as CHEMBL595
+deduplicate,CHEMBL1716,same structure as CHEMBL516
+deduplicate,CHEMBL1717,same structure as CHEMBL833
+deduplicate,CHEMBL1718,same structure as CHEMBL80
+deduplicate,CHEMBL539770,same structure as CHEMBL363295
+deduplicate,CHEMBL1722,same structure as CHEMBL796
+deduplicate,CHEMBL1723,same structure as CHEMBL709
+deduplicate,CHEMBL1724,same structure as CHEMBL524004
+deduplicate,CHEMBL1728,same structure as CHEMBL561
+deduplicate,CHEMBL1730,same structure as CHEMBL1010
+deduplicate,CHEMBL1735,same structure as CHEMBL115
+deduplicate,CHEMBL550495,same structure as CHEMBL191083
+deduplicate,CHEMBL550755,same structure as CHEMBL218291
+deduplicate,CHEMBL1739,same structure as CHEMBL1259
+deduplicate,CHEMBL1746,same structure as CHEMBL1469
+deduplicate,CHEMBL1761,same structure as CHEMBL86715
+deduplicate,CHEMBL1768,same structure as CHEMBL1482
+deduplicate,CHEMBL1769,same structure as CHEMBL1195
+deduplicate,CHEMBL1770,same structure as CHEMBL1454
+deduplicate,CHEMBL591665,same structure as CHEMBL196
+deduplicate,CHEMBL606260,same structure as CHEMBL1214
+deduplicate,CHEMBL43708,same structure as CHEMBL148
+deduplicate,CHEMBL1079742,same structure as CHEMBL553
+deduplicate,CHEMBL1089641,same structure as CHEMBL1640
+deduplicate,CHEMBL1098319,same structure as CHEMBL975
+deduplicate,CHEMBL1097279,same structure as CHEMBL334966
+deduplicate,CHEMBL1083385,same structure as CHEMBL1771
+deduplicate,CHEMBL1083993,same structure as CHEMBL633
+deduplicate,CHEMBL1179047,same structure as CHEMBL944
+deduplicate,CHEMBL1180725,same structure as CHEMBL1240
+deduplicate,CHEMBL1182833,same structure as CHEMBL984
+deduplicate,CHEMBL1184360,same structure as CHEMBL346235
+deduplicate,CHEMBL1185568,same structure as CHEMBL421701
+deduplicate,CHEMBL1186610,same structure as CHEMBL1578
+deduplicate,CHEMBL1187833,same structure as CHEMBL523299
+deduplicate,CHEMBL1189432,same structure as CHEMBL1719
+deduplicate,CHEMBL1189679,same structure as CHEMBL1720
+deduplicate,CHEMBL1194325,same structure as CHEMBL551466
+deduplicate,CHEMBL1194666,same structure as CHEMBL1693
+deduplicate,CHEMBL1199307,same structure as CHEMBL1098285
+deduplicate,CHEMBL1200322,same structure as CHEMBL1508
+deduplicate,CHEMBL1200323,same structure as CHEMBL429
+deduplicate,CHEMBL1200326,same structure as CHEMBL1484
+deduplicate,CHEMBL1200328,same structure as CHEMBL1175
+deduplicate,CHEMBL1200329,same structure as CHEMBL1079
+deduplicate,CHEMBL1200330,same structure as CHEMBL550
+deduplicate,CHEMBL1200332,same structure as CHEMBL668
+deduplicate,CHEMBL1200334,same structure as CHEMBL1075
+deduplicate,CHEMBL1200338,same structure as CHEMBL1159
+deduplicate,CHEMBL1200339,same structure as CHEMBL1215
+deduplicate,CHEMBL1200340,same structure as CHEMBL1229
+deduplicate,CHEMBL1200343,same structure as CHEMBL1581
+deduplicate,CHEMBL1200348,same structure as CHEMBL1221
+deduplicate,CHEMBL1200350,same structure as CHEMBL1165268
+deduplicate,CHEMBL1200351,same structure as CHEMBL439
+deduplicate,CHEMBL1200357,same structure as CHEMBL74632
+deduplicate,CHEMBL1200365,same structure as CHEMBL463
+deduplicate,CHEMBL1200366,same structure as CHEMBL1727
+deduplicate,CHEMBL1200375,same structure as CHEMBL1749
+deduplicate,CHEMBL1200379,same structure as CHEMBL647
+deduplicate,CHEMBL1200380,same structure as CHEMBL184
+deduplicate,CHEMBL1200382,same structure as CHEMBL1008
+deduplicate,CHEMBL1200388,same structure as CHEMBL891
+deduplicate,CHEMBL1200393,same structure as CHEMBL583
+deduplicate,CHEMBL1200396,same structure as CHEMBL1098
+deduplicate,CHEMBL1200397,same structure as CHEMBL990
+deduplicate,CHEMBL1200398,same structure as CHEMBL1295
+deduplicate,CHEMBL1200399,same structure as CHEMBL49
+deduplicate,CHEMBL1200400,same structure as CHEMBL1542
+deduplicate,CHEMBL1200409,same structure as CHEMBL79
+deduplicate,CHEMBL1200410,same structure as CHEMBL1321
+deduplicate,CHEMBL1200411,same structure as CHEMBL589
+deduplicate,CHEMBL1200413,same structure as CHEMBL1266
+deduplicate,CHEMBL1200418,same structure as CHEMBL926
+deduplicate,CHEMBL1200419,same structure as CHEMBL460
+deduplicate,CHEMBL1200420,same structure as CHEMBL655
+deduplicate,CHEMBL1200423,same structure as CHEMBL1736
+deduplicate,CHEMBL1200424,same structure as CHEMBL780
+deduplicate,CHEMBL1200425,same structure as CHEMBL673
+deduplicate,CHEMBL1200440,same structure as CHEMBL1087
+deduplicate,CHEMBL1200444,same structure as CHEMBL1094966
+deduplicate,CHEMBL1200446,same structure as CHEMBL1241
+deduplicate,CHEMBL1200448,same structure as CHEMBL1350
+deduplicate,CHEMBL1200458,same structure as CHEMBL1261
+deduplicate,CHEMBL1200463,same structure as CHEMBL1071
+deduplicate,CHEMBL1200464,same structure as CHEMBL1196
+deduplicate,CHEMBL1200469,same structure as CHEMBL564
+deduplicate,CHEMBL1200474,same structure as CHEMBL1591
+deduplicate,CHEMBL1200477,same structure as CHEMBL1467
+deduplicate,CHEMBL1200479,same structure as CHEMBL1123
+deduplicate,CHEMBL1200482,same structure as CHEMBL507674
+deduplicate,CHEMBL1200487,same structure as CHEMBL456
+deduplicate,CHEMBL1200491,same structure as CHEMBL1106
+deduplicate,CHEMBL1200492,same structure as CHEMBL623
+deduplicate,CHEMBL1200493,same structure as CHEMBL626
+deduplicate,CHEMBL1200494,same structure as CHEMBL862
+deduplicate,CHEMBL1200495,same structure as CHEMBL977
+deduplicate,CHEMBL1200497,same structure as CHEMBL648
+deduplicate,CHEMBL1200503,same structure as CHEMBL493
+deduplicate,CHEMBL1200517,same structure as CHEMBL1732
+deduplicate,CHEMBL1200523,same structure as CHEMBL1435
+deduplicate,CHEMBL1200530,same structure as CHEMBL996
+deduplicate,CHEMBL1200531,same structure as CHEMBL634
+deduplicate,CHEMBL1200534,same structure as CHEMBL1165
+deduplicate,CHEMBL1200539,same structure as CHEMBL1353
+deduplicate,CHEMBL1200541,same structure as CHEMBL1652
+deduplicate,CHEMBL1200544,same structure as CHEMBL1727
+deduplicate,CHEMBL1200550,same structure as CHEMBL1305
+deduplicate,CHEMBL1200559,same structure as CHEMBL1357
+deduplicate,CHEMBL1200560,same structure as CHEMBL420
+deduplicate,CHEMBL1200561,same structure as CHEMBL707
+deduplicate,CHEMBL1200563,same structure as CHEMBL1477
+deduplicate,CHEMBL1200580,same structure as CHEMBL1570
+deduplicate,CHEMBL1200582,same structure as CHEMBL601
+deduplicate,CHEMBL1200584,same structure as CHEMBL1169
+deduplicate,CHEMBL1200586,same structure as CHEMBL1194
+deduplicate,CHEMBL1200588,same structure as CHEMBL1753
+deduplicate,CHEMBL1200597,same structure as CHEMBL492
+deduplicate,CHEMBL1200601,same structure as CHEMBL1278
+deduplicate,CHEMBL1200606,same structure as CHEMBL558
+deduplicate,CHEMBL1200609,same structure as CHEMBL490
+deduplicate,CHEMBL1200610,same structure as CHEMBL1013
+deduplicate,CHEMBL1200612,same structure as CHEMBL1086
+deduplicate,CHEMBL1200613,same structure as CHEMBL1020
+deduplicate,CHEMBL1200616,same structure as CHEMBL842
+deduplicate,CHEMBL1200618,same structure as CHEMBL914
+deduplicate,CHEMBL1200621,same structure as CHEMBL430
+deduplicate,CHEMBL1200628,same structure as CHEMBL262777
+deduplicate,CHEMBL1200630,same structure as CHEMBL863
+deduplicate,CHEMBL1200636,same structure as CHEMBL669
+deduplicate,CHEMBL1200654,same structure as CHEMBL1200
+deduplicate,CHEMBL1200664,same structure as CHEMBL1357
+deduplicate,CHEMBL1200678,same structure as CHEMBL1163
+deduplicate,CHEMBL1200681,same structure as CHEMBL787
+deduplicate,CHEMBL1200682,same structure as CHEMBL1342
+deduplicate,CHEMBL1200691,same structure as CHEMBL539
+deduplicate,CHEMBL1200695,same structure as CHEMBL61006
+deduplicate,CHEMBL1200699,same structure as CHEMBL1433
+deduplicate,CHEMBL1200701,same structure as CHEMBL893
+deduplicate,CHEMBL1200703,same structure as CHEMBL451
+deduplicate,CHEMBL1200705,same structure as CHEMBL1546
+deduplicate,CHEMBL1200710,same structure as CHEMBL415
+deduplicate,CHEMBL1200712,same structure as CHEMBL1015
+deduplicate,CHEMBL1200715,same structure as CHEMBL1197
+deduplicate,CHEMBL1200721,same structure as CHEMBL1756
+deduplicate,CHEMBL1200724,same structure as CHEMBL1590
+deduplicate,CHEMBL1200728,same structure as CHEMBL821
+deduplicate,CHEMBL1200734,same structure as CHEMBL1664
+deduplicate,CHEMBL1200735,same structure as CHEMBL32
+deduplicate,CHEMBL1200736,same structure as CHEMBL1353
+deduplicate,CHEMBL1200745,same structure as CHEMBL546
+deduplicate,CHEMBL1200747,same structure as CHEMBL1357
+deduplicate,CHEMBL1200750,same structure as CHEMBL643
+deduplicate,CHEMBL1200751,same structure as CHEMBL1425
+deduplicate,CHEMBL1200756,same structure as CHEMBL1364
+deduplicate,CHEMBL1200757,same structure as CHEMBL185073
+deduplicate,CHEMBL1200758,same structure as CHEMBL174
+deduplicate,CHEMBL1200759,same structure as CHEMBL760
+deduplicate,CHEMBL1200764,same structure as CHEMBL978
+deduplicate,CHEMBL1200768,same structure as CHEMBL44354
+deduplicate,CHEMBL1200772,same structure as CHEMBL1464
+deduplicate,CHEMBL1200773,same structure as CHEMBL1762
+deduplicate,CHEMBL1200778,same structure as CHEMBL1738
+deduplicate,CHEMBL1200779,same structure as CHEMBL428
+deduplicate,CHEMBL1200781,same structure as CHEMBL549
+deduplicate,CHEMBL1200787,same structure as CHEMBL753
+deduplicate,CHEMBL1200788,same structure as CHEMBL1729
+deduplicate,CHEMBL1200791,same structure as CHEMBL762
+deduplicate,CHEMBL1200794,same structure as CHEMBL963
+deduplicate,CHEMBL1200796,same structure as CHEMBL88
+deduplicate,CHEMBL1200798,same structure as CHEMBL621
+deduplicate,CHEMBL1200800,same structure as CHEMBL539
+deduplicate,CHEMBL1200804,same structure as CHEMBL139
+deduplicate,CHEMBL1200806,same structure as CHEMBL154
+deduplicate,CHEMBL1200809,same structure as CHEMBL639
+deduplicate,CHEMBL1200813,same structure as CHEMBL642
+deduplicate,CHEMBL1200814,same structure as CHEMBL20
+deduplicate,CHEMBL1200817,same structure as CHEMBL1514
+deduplicate,CHEMBL1200819,same structure as CHEMBL1093
+deduplicate,CHEMBL1200820,same structure as CHEMBL702
+deduplicate,CHEMBL1200822,same structure as CHEMBL652
+deduplicate,CHEMBL1200825,same structure as CHEMBL651
+deduplicate,CHEMBL1200826,same structure as CHEMBL1353
+deduplicate,CHEMBL1200831,same structure as CHEMBL431
+deduplicate,CHEMBL1200832,same structure as CHEMBL822
+deduplicate,CHEMBL1200836,same structure as CHEMBL1262
+deduplicate,CHEMBL1200841,same structure as CHEMBL569
+deduplicate,CHEMBL1200850,same structure as CHEMBL182
+deduplicate,CHEMBL1200852,same structure as CHEMBL615
+deduplicate,CHEMBL1200855,same structure as CHEMBL1449
+deduplicate,CHEMBL1200863,same structure as CHEMBL852
+deduplicate,CHEMBL1200869,same structure as CHEMBL137
+deduplicate,CHEMBL1200873,same structure as CHEMBL597
+deduplicate,CHEMBL1200874,same structure as CHEMBL782
+deduplicate,CHEMBL1200875,same structure as CHEMBL1493
+deduplicate,CHEMBL1200879,same structure as CHEMBL1464
+deduplicate,CHEMBL1200881,same structure as CHEMBL1434
+deduplicate,CHEMBL1200885,same structure as CHEMBL1110
+deduplicate,CHEMBL1200890,same structure as CHEMBL656
+deduplicate,CHEMBL1200891,same structure as CHEMBL1495
+deduplicate,CHEMBL1200895,same structure as CHEMBL1089
+deduplicate,CHEMBL1200901,same structure as CHEMBL1107
+deduplicate,CHEMBL1200903,same structure as CHEMBL447
+deduplicate,CHEMBL1200904,same structure as CHEMBL972
+deduplicate,CHEMBL1200912,same structure as CHEMBL1574
+deduplicate,CHEMBL1200914,same structure as CHEMBL836
+deduplicate,CHEMBL1200916,same structure as CHEMBL479
+deduplicate,CHEMBL1200928,same structure as CHEMBL539
+deduplicate,CHEMBL1200930,same structure as CHEMBL1219
+deduplicate,CHEMBL1200935,same structure as CHEMBL1346
+deduplicate,CHEMBL1200940,same structure as CHEMBL86
+deduplicate,CHEMBL1200941,same structure as CHEMBL1547
+deduplicate,CHEMBL1200944,same structure as CHEMBL403
+deduplicate,CHEMBL1200945,same structure as CHEMBL780
+deduplicate,CHEMBL1200947,same structure as CHEMBL1291
+deduplicate,CHEMBL1200950,same structure as CHEMBL620
+deduplicate,CHEMBL1200955,same structure as CHEMBL1456
+deduplicate,CHEMBL1200959,same structure as CHEMBL1200532
+deduplicate,CHEMBL1200964,same structure as CHEMBL629
+deduplicate,CHEMBL1200965,same structure as CHEMBL1583
+deduplicate,CHEMBL1200968,same structure as CHEMBL1641
+deduplicate,CHEMBL1200970,same structure as CHEMBL1206
+deduplicate,CHEMBL1200976,same structure as CHEMBL1117
+deduplicate,CHEMBL1200977,same structure as CHEMBL189
+deduplicate,CHEMBL1200980,same structure as CHEMBL494753
+deduplicate,CHEMBL1200981,same structure as CHEMBL417
+deduplicate,CHEMBL1200982,same structure as CHEMBL449
+deduplicate,CHEMBL1200985,same structure as CHEMBL1605
+deduplicate,CHEMBL1200987,same structure as CHEMBL813
+deduplicate,CHEMBL1200991,same structure as CHEMBL1596
+deduplicate,CHEMBL1200993,same structure as CHEMBL360055
+deduplicate,CHEMBL1201000,same structure as CHEMBL572
+deduplicate,CHEMBL1201001,same structure as CHEMBL427
+deduplicate,CHEMBL1201002,same structure as CHEMBL839
+deduplicate,CHEMBL1201003,same structure as CHEMBL1510
+deduplicate,CHEMBL1201005,same structure as CHEMBL1601
+deduplicate,CHEMBL1201011,same structure as CHEMBL1592
+deduplicate,CHEMBL1201013,same structure as CHEMBL425
+deduplicate,CHEMBL1201015,same structure as CHEMBL539
+deduplicate,CHEMBL1201018,same structure as CHEMBL680
+deduplicate,CHEMBL1201019,same structure as CHEMBL528
+deduplicate,CHEMBL1201020,same structure as CHEMBL517
+deduplicate,CHEMBL1201022,same structure as CHEMBL1242
+deduplicate,CHEMBL1201023,same structure as CHEMBL900
+deduplicate,CHEMBL1201035,same structure as CHEMBL1101
+deduplicate,CHEMBL1201037,same structure as CHEMBL830
+deduplicate,CHEMBL1201041,same structure as CHEMBL1537
+deduplicate,CHEMBL1201042,same structure as CHEMBL871
+deduplicate,CHEMBL1201043,same structure as CHEMBL1599
+deduplicate,CHEMBL1201047,same structure as CHEMBL1200543
+deduplicate,CHEMBL1201049,same structure as CHEMBL808
+deduplicate,CHEMBL1201051,same structure as CHEMBL30
+deduplicate,CHEMBL1201057,same structure as CHEMBL766
+deduplicate,CHEMBL1201058,same structure as CHEMBL539
+deduplicate,CHEMBL1201059,same structure as CHEMBL1377
+deduplicate,CHEMBL1201060,same structure as CHEMBL831
+deduplicate,CHEMBL1201061,same structure as CHEMBL1002
+deduplicate,CHEMBL1201063,same structure as CHEMBL631
+deduplicate,CHEMBL1201065,same structure as CHEMBL440
+deduplicate,CHEMBL1201066,same structure as CHEMBL637
+deduplicate,CHEMBL1201067,same structure as CHEMBL1101
+deduplicate,CHEMBL1201071,same structure as CHEMBL1440
+deduplicate,CHEMBL1201080,same structure as CHEMBL22
+deduplicate,CHEMBL1201082,same structure as CHEMBL41
+deduplicate,CHEMBL1201093,same structure as CHEMBL1096562
+deduplicate,CHEMBL1201098,same structure as CHEMBL474579
+deduplicate,CHEMBL1201102,same structure as CHEMBL570
+deduplicate,CHEMBL1201103,same structure as CHEMBL524
+deduplicate,CHEMBL1201108,same structure as CHEMBL1755
+deduplicate,CHEMBL1201110,same structure as CHEMBL1349
+deduplicate,CHEMBL1201115,same structure as CHEMBL768
+deduplicate,CHEMBL1201119,same structure as CHEMBL1544
+deduplicate,CHEMBL1201120,same structure as CHEMBL1005
+deduplicate,CHEMBL1201121,same structure as CHEMBL1201116
+deduplicate,CHEMBL1201127,same structure as CHEMBL1323
+deduplicate,CHEMBL1201132,same structure as CHEMBL895
+deduplicate,CHEMBL1201138,same structure as CHEMBL1679
+deduplicate,CHEMBL1201142,same structure as CHEMBL887
+deduplicate,CHEMBL1201149,same structure as CHEMBL19019
+deduplicate,CHEMBL1201152,same structure as CHEMBL982
+deduplicate,CHEMBL1201153,same structure as CHEMBL1200920
+deduplicate,CHEMBL1201156,same structure as CHEMBL445
+deduplicate,CHEMBL1201159,same structure as CHEMBL596
+deduplicate,CHEMBL1201161,same structure as CHEMBL419
+deduplicate,CHEMBL1201162,same structure as CHEMBL218490
+deduplicate,CHEMBL1201167,same structure as CHEMBL723
+deduplicate,CHEMBL1201170,same structure as CHEMBL1261
+deduplicate,CHEMBL1201171,same structure as CHEMBL1198
+deduplicate,CHEMBL1201174,same structure as CHEMBL1422
+deduplicate,CHEMBL1201191,same structure as CHEMBL1201190
+deduplicate,CHEMBL1201193,same structure as CHEMBL1200749
+deduplicate,CHEMBL1201195,same structure as CHEMBL1201118
+deduplicate,CHEMBL1201196,same structure as CHEMBL1200725
+deduplicate,CHEMBL1201197,same structure as CHEMBL1200498
+deduplicate,CHEMBL1201198,same structure as CHEMBL1201050
+deduplicate,CHEMBL1201201,same structure as CHEMBL1200952
+deduplicate,CHEMBL1201203,same structure as CHEMBL1200383
+deduplicate,CHEMBL1201204,same structure as CHEMBL1200672
+deduplicate,CHEMBL1201206,same structure as CHEMBL1200722
+deduplicate,CHEMBL1201207,same structure as CHEMBL1200762
+deduplicate,CHEMBL1201208,same structure as CHEMBL1200483
+deduplicate,CHEMBL1201210,same structure as CHEMBL1201068
+deduplicate,CHEMBL1201212,same structure as CHEMBL1200461
+deduplicate,CHEMBL1201213,same structure as CHEMBL1200920
+deduplicate,CHEMBL1201216,same structure as CHEMBL1201044
+deduplicate,CHEMBL1201217,same structure as CHEMBL1200478
+deduplicate,CHEMBL1201218,same structure as CHEMBL1618
+deduplicate,CHEMBL1201219,same structure as CHEMBL1200629
+deduplicate,CHEMBL1201220,same structure as CHEMBL1200581
+deduplicate,CHEMBL1201222,same structure as CHEMBL1201178
+deduplicate,CHEMBL1201227,same structure as CHEMBL1200828
+deduplicate,CHEMBL1201229,same structure as CHEMBL1200514
+deduplicate,CHEMBL1201231,same structure as CHEMBL1201014
+deduplicate,CHEMBL1201232,same structure as CHEMBL1200347
+deduplicate,CHEMBL1201233,same structure as CHEMBL1200432
+deduplicate,CHEMBL1201235,same structure as CHEMBL1200851
+deduplicate,CHEMBL1201236,same structure as CHEMBL1200748
+deduplicate,CHEMBL1201237,same structure as CHEMBL1201177
+deduplicate,CHEMBL1201242,same structure as CHEMBL1200341
+deduplicate,CHEMBL1201243,same structure as CHEMBL1201033
+deduplicate,CHEMBL1201244,same structure as CHEMBL1200648
+deduplicate,CHEMBL1201245,same structure as CHEMBL1200967
+deduplicate,CHEMBL1201250,same structure as CHEMBL1200707
+deduplicate,CHEMBL1201251,same structure as CHEMBL1200385
+deduplicate,CHEMBL1201256,same structure as CHEMBL1200887
+deduplicate,CHEMBL1201261,same structure as CHEMBL1200899
+deduplicate,CHEMBL1201262,same structure as CHEMBL1200833
+deduplicate,CHEMBL1201263,same structure as CHEMBL1200635
+deduplicate,CHEMBL1201264,same structure as CHEMBL1200988
+deduplicate,CHEMBL1201265,same structure as CHEMBL1201081
+deduplicate,CHEMBL1201269,same structure as CHEMBL1200595
+deduplicate,CHEMBL1201273,same structure as CHEMBL1200893
+deduplicate,CHEMBL1201274,same structure as CHEMBL1200837
+deduplicate,CHEMBL1201275,same structure as CHEMBL1200859
+deduplicate,CHEMBL1201281,same structure as CHEMBL1200729
+deduplicate,CHEMBL1201284,same structure as CHEMBL1200776
+deduplicate,CHEMBL1201286,same structure as CHEMBL1200906
+deduplicate,CHEMBL1201288,same structure as CHEMBL928
+deduplicate,CHEMBL1201289,same structure as CHEMBL1200632
+deduplicate,CHEMBL1201291,same structure as CHEMBL1200743
+deduplicate,CHEMBL1201294,same structure as CHEMBL1200665
+deduplicate,CHEMBL1201295,same structure as CHEMBL1200405
+deduplicate,CHEMBL1201300,same structure as CHEMBL1097620
+deduplicate,CHEMBL1201304,same structure as CHEMBL1646
+deduplicate,CHEMBL1201313,same structure as CHEMBL1200972
+deduplicate,CHEMBL1201314,same structure as CHEMBL1200454
+deduplicate,CHEMBL1201317,same structure as CHEMBL1200789
+deduplicate,CHEMBL1201320,same structure as CHEMBL1200470
+deduplicate,CHEMBL1201321,same structure as CHEMBL1200599
+deduplicate,CHEMBL1201322,same structure as CHEMBL1200883
+deduplicate,CHEMBL1201323,same structure as CHEMBL1200949
+deduplicate,CHEMBL1201327,same structure as CHEMBL1201045
+deduplicate,CHEMBL1201335,same structure as CHEMBL1201027
+deduplicate,CHEMBL1201336,same structure as CHEMBL919
+deduplicate,CHEMBL1201338,same structure as CHEMBL1200473
+deduplicate,CHEMBL1201340,same structure as CHEMBL1200880
+deduplicate,CHEMBL1201341,same structure as CHEMBL1200367
+deduplicate,CHEMBL1201342,same structure as CHEMBL1200426
+deduplicate,CHEMBL1201345,same structure as CHEMBL1200354
+deduplicate,CHEMBL1201346,same structure as CHEMBL1200760
+deduplicate,CHEMBL1201347,same structure as CHEMBL1200543
+deduplicate,CHEMBL1201349,same structure as CHEMBL1200933
+deduplicate,CHEMBL1201352,same structure as CHEMBL1200549
+deduplicate,CHEMBL1201354,same structure as CHEMBL1200771
+deduplicate,CHEMBL1201729,same structure as CHEMBL184412
+deduplicate,CHEMBL1201731,same structure as CHEMBL434394
+deduplicate,CHEMBL1201733,same structure as CHEMBL477772
+deduplicate,CHEMBL1201734,same structure as CHEMBL487253
+deduplicate,CHEMBL1201735,same structure as CHEMBL894
+deduplicate,CHEMBL1201740,same structure as CHEMBL255863
+deduplicate,CHEMBL1201743,same structure as CHEMBL385517
+deduplicate,CHEMBL1201761,same structure as CHEMBL1201760
+deduplicate,CHEMBL1201770,same structure as CHEMBL1186579
+deduplicate,CHEMBL1201773,same structure as CHEMBL1201772
+deduplicate,CHEMBL1201775,same structure as CHEMBL1201774
+deduplicate,CHEMBL1201777,same structure as CHEMBL1201776
+deduplicate,CHEMBL1201785,same structure as CHEMBL1201784
+deduplicate,CHEMBL1201787,same structure as CHEMBL1201786
+deduplicate,CHEMBL1204165,same structure as CHEMBL27193
+deduplicate,CHEMBL1204187,same structure as CHEMBL284092
+deduplicate,CHEMBL1206690,same structure as CHEMBL296913
+deduplicate,CHEMBL1208155,same structure as CHEMBL502182
+deduplicate,CHEMBL1208646,same structure as CHEMBL1200578
+deduplicate,CHEMBL1229211,same structure as CHEMBL1213165
+deduplicate,CHEMBL1236315,same structure as CHEMBL1200577
+deduplicate,CHEMBL1237055,same structure as CHEMBL398707
+deduplicate,CHEMBL1237061,same structure as CHEMBL1201753
+deduplicate,CHEMBL1237065,same structure as CHEMBL1237044
+deduplicate,CHEMBL1237070,same structure as CHEMBL457547
+deduplicate,CHEMBL1237080,same structure as CHEMBL289469
+deduplicate,CHEMBL1237082,same structure as CHEMBL267936
+deduplicate,CHEMBL1237104,same structure as CHEMBL1213351
+deduplicate,CHEMBL1237119,same structure as CHEMBL561157
+deduplicate,CHEMBL1237123,same structure as CHEMBL1237099
+deduplicate,CHEMBL1237135,same structure as CHEMBL21731
+deduplicate,CHEMBL1255654,same structure as CHEMBL698
+deduplicate,CHEMBL1256137,same structure as CHEMBL602
+deduplicate,CHEMBL1256400,same structure as CHEMBL312448
+deduplicate,CHEMBL1256818,same structure as CHEMBL52440
+deduplicate,CHEMBL1256987,same structure as CHEMBL374975
+deduplicate,CHEMBL1257040,same structure as CHEMBL422
+deduplicate,CHEMBL1315867,same structure as CHEMBL1760
+deduplicate,CHEMBL1319139,same structure as CHEMBL253376
+deduplicate,CHEMBL1354199,same structure as CHEMBL376897
+deduplicate,CHEMBL1357648,same structure as CHEMBL682
+deduplicate,CHEMBL1364551,same structure as CHEMBL278819
+deduplicate,CHEMBL1367605,same structure as CHEMBL83063
+deduplicate,CHEMBL1375743,same structure as CHEMBL708
+deduplicate,CHEMBL1382627,same structure as CHEMBL439
+deduplicate,CHEMBL1398126,same structure as CHEMBL945
+deduplicate,CHEMBL1407915,same structure as CHEMBL465026
+deduplicate,CHEMBL1411979,same structure as CHEMBL1255739
+deduplicate,CHEMBL1417019,same structure as CHEMBL58
+deduplicate,CHEMBL1441059,same structure as CHEMBL714
+deduplicate,CHEMBL1446650,same structure as CHEMBL282121
+deduplicate,CHEMBL1446813,same structure as CHEMBL24441
+deduplicate,CHEMBL1447476,same structure as CHEMBL290106
+deduplicate,CHEMBL1448187,same structure as CHEMBL726
+deduplicate,CHEMBL1477274,same structure as CHEMBL314437
+deduplicate,CHEMBL1514715,same structure as CHEMBL1232131
+deduplicate,CHEMBL1523964,same structure as CHEMBL211456
+deduplicate,CHEMBL1528134,same structure as CHEMBL12610
+deduplicate,CHEMBL1528839,same structure as CHEMBL170988
+deduplicate,CHEMBL1531864,same structure as CHEMBL9967
+deduplicate,CHEMBL1533310,same structure as CHEMBL90
+deduplicate,CHEMBL1534525,same structure as CHEMBL45816
+deduplicate,CHEMBL1562610,same structure as CHEMBL509
+deduplicate,CHEMBL1567328,same structure as CHEMBL1503
+deduplicate,CHEMBL1568057,same structure as CHEMBL776
+deduplicate,CHEMBL1568276,same structure as CHEMBL1443
+deduplicate,CHEMBL1593558,same structure as CHEMBL169901
+deduplicate,CHEMBL1607273,same structure as CHEMBL1000
+deduplicate,CHEMBL1607480,same structure as CHEMBL1517
+deduplicate,CHEMBL1615369,same structure as CHEMBL539697
+deduplicate,CHEMBL1615371,same structure as CHEMBL1231574
+deduplicate,CHEMBL1615372,same structure as CHEMBL1237021
+deduplicate,CHEMBL1615374,same structure as CHEMBL439849
+deduplicate,CHEMBL1615438,same structure as CHEMBL1237102
+deduplicate,CHEMBL1618018,same structure as CHEMBL1319362
+deduplicate,CHEMBL1623992,same structure as CHEMBL1511957
+deduplicate,CHEMBL1626570,same structure as CHEMBL1201325
+deduplicate,CHEMBL1628234,same structure as CHEMBL1628227
+deduplicate,CHEMBL1628504,same structure as CHEMBL175691
+deduplicate,CHEMBL1683590,same structure as CHEMBL1683544
+deduplicate,CHEMBL1697708,same structure as CHEMBL1731
+deduplicate,CHEMBL1697717,same structure as CHEMBL499915
+deduplicate,CHEMBL1707007,same structure as CHEMBL493287
+deduplicate,CHEMBL1711280,same structure as CHEMBL1492500
+deduplicate,CHEMBL1712842,same structure as CHEMBL395110
+deduplicate,CHEMBL1723241,same structure as CHEMBL455
+deduplicate,CHEMBL1740513,same structure as CHEMBL1697751
+deduplicate,CHEMBL1741134,same structure as CHEMBL1697768
+deduplicate,CHEMBL1742424,same structure as CHEMBL27810
+deduplicate,CHEMBL1744447,same structure as CHEMBL1496
+deduplicate,CHEMBL1767408,same structure as CHEMBL221326
+deduplicate,CHEMBL1788132,same structure as CHEMBL17860
+deduplicate,CHEMBL1795071,same structure as CHEMBL1789941
+deduplicate,CHEMBL1852688,same structure as CHEMBL1834657
+deduplicate,CHEMBL1887891,same structure as CHEMBL248702
+deduplicate,CHEMBL1889140,same structure as CHEMBL1077896
+deduplicate,CHEMBL1905872,same structure as CHEMBL1477036
+deduplicate,CHEMBL1908841,same structure as CHEMBL1908361
+deduplicate,CHEMBL1908847,same structure as CHEMBL1908348
+deduplicate,CHEMBL1909324,same structure as CHEMBL1909298
+deduplicate,CHEMBL2021422,same structure as CHEMBL1201766
+deduplicate,CHEMBL2021430,same structure as CHEMBL1201302
+deduplicate,CHEMBL2028019,same structure as CHEMBL2024517
+deduplicate,CHEMBL2068723,same structure as CHEMBL1736
+deduplicate,CHEMBL2068724,same structure as CHEMBL1201293
+deduplicate,CHEMBL2068725,same structure as CHEMBL1201033
+deduplicate,CHEMBL2079793,same structure as CHEMBL1540
+deduplicate,CHEMBL2095206,same structure as CHEMBL288441
+deduplicate,CHEMBL2095211,same structure as CHEMBL360328
+deduplicate,CHEMBL2096631,same structure as CHEMBL1213252
+deduplicate,CHEMBL2096642,same structure as CHEMBL12856
+deduplicate,CHEMBL2096646,same structure as CHEMBL1169
+deduplicate,CHEMBL2103736,same structure as CHEMBL1297
+deduplicate,CHEMBL2103738,same structure as CHEMBL1261
+deduplicate,CHEMBL2103741,same structure as CHEMBL1624
+deduplicate,CHEMBL2103744,same structure as CHEMBL70
+deduplicate,CHEMBL2103795,same structure as CHEMBL2028661
+deduplicate,CHEMBL2103802,same structure as CHEMBL429910
+deduplicate,CHEMBL2103872,same structure as CHEMBL1213250
+deduplicate,CHEMBL2104136,same structure as CHEMBL1615350
+deduplicate,CHEMBL2104287,same structure as CHEMBL1442422
+deduplicate,CHEMBL2104793,same structure as CHEMBL201960
+deduplicate,CHEMBL2104941,same structure as CHEMBL279516
+deduplicate,CHEMBL2105023,same structure as CHEMBL1091250
+deduplicate,CHEMBL2105248,same structure as CHEMBL1200577
+deduplicate,CHEMBL2105662,same structure as CHEMBL354541
+deduplicate,CHEMBL2105680,same structure as CHEMBL437765
+deduplicate,CHEMBL2105684,same structure as CHEMBL1614701
+deduplicate,CHEMBL2105704,same structure as CHEMBL1289601
+deduplicate,CHEMBL2105708,same structure as CHEMBL1171837
+deduplicate,CHEMBL2105709,same structure as CHEMBL576982
+deduplicate,CHEMBL2105729,same structure as CHEMBL2028663
+deduplicate,CHEMBL2105732,same structure as CHEMBL99946
+deduplicate,CHEMBL2105740,same structure as CHEMBL282724
+deduplicate,CHEMBL2105741,same structure as CHEMBL2103875
+deduplicate,CHEMBL2105743,same structure as CHEMBL605846
+deduplicate,CHEMBL2105756,same structure as CHEMBL1289494
+deduplicate,CHEMBL2105904,same structure as CHEMBL444
+deduplicate,CHEMBL2105941,same structure as CHEMBL267894
+deduplicate,CHEMBL2106076,same structure as CHEMBL65794
+deduplicate,CHEMBL2106155,same structure as CHEMBL315838
+deduplicate,CHEMBL2106195,same structure as CHEMBL778
+deduplicate,CHEMBL2106217,same structure as CHEMBL87493
+deduplicate,CHEMBL2106483,same structure as CHEMBL306700
+deduplicate,CHEMBL2106556,same structure as CHEMBL268164
+deduplicate,CHEMBL2106615,same structure as CHEMBL46740
+deduplicate,CHEMBL2106638,same structure as CHEMBL87708
+deduplicate,CHEMBL2106643,same structure as CHEMBL866
+deduplicate,CHEMBL2106660,same structure as CHEMBL70246
+deduplicate,CHEMBL2106732,same structure as CHEMBL364713
+deduplicate,CHEMBL2106829,same structure as CHEMBL282052
+deduplicate,CHEMBL2106975,same structure as CHEMBL1353
+deduplicate,CHEMBL2107253,same structure as CHEMBL62193
+deduplicate,CHEMBL2107260,same structure as CHEMBL438
+deduplicate,CHEMBL2107355,same structure as CHEMBL110458
+deduplicate,CHEMBL2107386,same structure as CHEMBL493982
+deduplicate,CHEMBL2107387,same structure as CHEMBL2104993
+deduplicate,CHEMBL2107495,same structure as CHEMBL277100
+deduplicate,CHEMBL2107554,same structure as CHEMBL1865134
+deduplicate,CHEMBL2107703,same structure as CHEMBL1651990
+deduplicate,CHEMBL2107817,same structure as CHEMBL1689063
+deduplicate,CHEMBL2110367,same structure as CHEMBL22
+deduplicate,CHEMBL2110368,same structure as CHEMBL1201260
+deduplicate,CHEMBL2110372,same structure as CHEMBL1790041
+deduplicate,CHEMBL2110731,same structure as CHEMBL2105711
+deduplicate,CHEMBL2110732,same structure as CHEMBL2105719
+deduplicate,CHEMBL2110774,same structure as CHEMBL2105980
+deduplicate,CHEMBL2110805,same structure as CHEMBL2106122
+deduplicate,CHEMBL2110978,same structure as CHEMBL2106907
+deduplicate,CHEMBL2111030,same structure as CHEMBL2107124
+deduplicate,CHEMBL2111100,same structure as CHEMBL2107354
+deduplicate,CHEMBL2111112,same structure as CHEMBL2107383
+deduplicate,CHEMBL2111186,same structure as CHEMBL2107806
+deduplicate,CHEMBL2134724,same structure as CHEMBL1621597
+deduplicate,CHEMBL2145077,same structure as CHEMBL471737
+deduplicate,CHEMBL2146063,same structure as CHEMBL404520
+deduplicate,CHEMBL2146102,same structure as CHEMBL211456
+deduplicate,CHEMBL2146123,same structure as CHEMBL249837
+deduplicate,CHEMBL2146124,same structure as CHEMBL1436
+deduplicate,CHEMBL2146140,same structure as CHEMBL1200470
+deduplicate,CHEMBL2146146,same structure as CHEMBL517712
+deduplicate,CHEMBL2206196,same structure as CHEMBL370143
+deduplicate,CHEMBL2218917,same structure as CHEMBL168815
+deduplicate,CHEMBL2219411,same structure as CHEMBL1078178
+deduplicate,CHEMBL2219414,same structure as CHEMBL1951095
+deduplicate,CHEMBL2219418,same structure as CHEMBL2219416
+deduplicate,CHEMBL2220442,same structure as CHEMBL2218894
+deduplicate,CHEMBL2303621,same structure as CHEMBL2023898
+deduplicate,CHEMBL2355333,same structure as CHEMBL37744
+deduplicate,CHEMBL2359966,same structure as CHEMBL170
+deduplicate,CHEMBL2360464,same structure as CHEMBL225072
+deduplicate,CHEMBL2360580,same structure as CHEMBL1201271
+deduplicate,CHEMBL2361370,same structure as CHEMBL1290
+deduplicate,CHEMBL2362410,same structure as CHEMBL1742466
+deduplicate,CHEMBL2364574,same structure as CHEMBL1433
+deduplicate,CHEMBL2364609,same structure as CHEMBL395091
+deduplicate,CHEMBL2364617,same structure as CHEMBL278623
+deduplicate,CHEMBL2364623,same structure as CHEMBL1650559
+deduplicate,CHEMBL2364629,same structure as CHEMBL2178422
+deduplicate,CHEMBL2364633,same structure as CHEMBL2364632
+deduplicate,CHEMBL2364738,same structure as CHEMBL1736
+deduplicate,CHEMBL2368861,same structure as CHEMBL511142
+deduplicate,CHEMBL2368925,same structure as CHEMBL2368924
+deduplicate,CHEMBL3039504,same structure as CHEMBL502835
+deduplicate,CHEMBL3039598,same structure as CHEMBL3039596
+deduplicate,CHEMBL3084748,same structure as CHEMBL1888176
+deduplicate,CHEMBL3137317,same structure as CHEMBL2105737
+deduplicate,CHEMBL3137321,same structure as CHEMBL3137310
+deduplicate,CHEMBL3137329,same structure as CHEMBL3137308
+deduplicate,CHEMBL3137330,same structure as CHEMBL2403238
+deduplicate,CHEMBL3137333,same structure as CHEMBL1183349
+deduplicate,CHEMBL3137358,same structure as CHEMBL501849
+deduplicate,CHEMBL3140361,same structure as CHEMBL44884
+deduplicate,CHEMBL3181832,same structure as CHEMBL575
+deduplicate,CHEMBL3181841,same structure as CHEMBL1643895
+deduplicate,CHEMBL3181947,same structure as CHEMBL1077
+deduplicate,CHEMBL3182733,same structure as CHEMBL301265
+deduplicate,CHEMBL3183193,same structure as CHEMBL1201224
+deduplicate,CHEMBL3183451,same structure as CHEMBL215303
+deduplicate,CHEMBL3183453,same structure as CHEMBL36506
+deduplicate,CHEMBL3184143,same structure as CHEMBL1037
+deduplicate,CHEMBL3184791,same structure as CHEMBL372795
+deduplicate,CHEMBL3184799,same structure as CHEMBL1201234
+deduplicate,CHEMBL3184986,same structure as CHEMBL539
+deduplicate,CHEMBL3186492,same structure as CHEMBL46
+deduplicate,CHEMBL3186993,same structure as CHEMBL896
+deduplicate,CHEMBL3187985,same structure as CHEMBL53
+deduplicate,CHEMBL3188034,same structure as CHEMBL855
+deduplicate,CHEMBL3188576,same structure as CHEMBL1950576
+deduplicate,CHEMBL3189072,same structure as CHEMBL916
+deduplicate,CHEMBL3244648,same structure as CHEMBL34259
+deduplicate,CHEMBL3301605,same structure as CHEMBL3112741
+deduplicate,CHEMBL3301611,same structure as CHEMBL354077
+deduplicate,CHEMBL3304485,same structure as CHEMBL3301627
+deduplicate,CHEMBL3304486,same structure as CHEMBL3301670
+deduplicate,CHEMBL3544909,same structure as CHEMBL1040
+deduplicate,CHEMBL3544971,same structure as CHEMBL612
+deduplicate,CHEMBL3544973,same structure as CHEMBL501122
+deduplicate,CHEMBL3544985,same structure as CHEMBL3137312
+deduplicate,CHEMBL3545058,same structure as CHEMBL559
+deduplicate,CHEMBL3545063,same structure as CHEMBL3353410
+deduplicate,CHEMBL3545068,same structure as CHEMBL3218576
+deduplicate,CHEMBL3545181,same structure as CHEMBL1900528
+deduplicate,CHEMBL3545252,same structure as CHEMBL92
+deduplicate,CHEMBL3545309,same structure as CHEMBL3291398
+deduplicate,CHEMBL3545368,same structure as CHEMBL483254
+deduplicate,CHEMBL3545985,same structure as CHEMBL3544906
+deduplicate,CHEMBL3561076,same structure as CHEMBL203266
+deduplicate,CHEMBL3707183,same structure as CHEMBL1294
+deduplicate,CHEMBL3707224,same structure as CHEMBL3707223
+deduplicate,CHEMBL3707247,same structure as CHEMBL3707246
+deduplicate,CHEMBL3707306,same structure as CHEMBL2107175
+deduplicate,CHEMBL3707320,same structure as CHEMBL1738797
+deduplicate,CHEMBL3707331,same structure as CHEMBL3707330
+deduplicate,CHEMBL3707393,same structure as CHEMBL3099695
+deduplicate,CHEMBL3833351,same structure as CHEMBL1353
+deduplicate,CHEMBL3833409,same structure as CHEMBL1353
+deduplicate,CHEMBL3989401,same structure as CHEMBL834
+deduplicate,CHEMBL3989402,same structure as CHEMBL139367
+deduplicate,CHEMBL3989403,same structure as CHEMBL19490
+deduplicate,CHEMBL3989406,same structure as CHEMBL577
+deduplicate,CHEMBL3989408,same structure as CHEMBL521
+deduplicate,CHEMBL3989410,same structure as CHEMBL6
+deduplicate,CHEMBL3989480,same structure as CHEMBL1261
+deduplicate,CHEMBL3989507,same structure as CHEMBL1749
+deduplicate,CHEMBL3989509,same structure as CHEMBL100116
+deduplicate,CHEMBL3989510,same structure as CHEMBL100116
+deduplicate,CHEMBL3989514,same structure as CHEMBL481
+deduplicate,CHEMBL3989516,same structure as CHEMBL2103830
+deduplicate,CHEMBL3989519,same structure as CHEMBL1754
+deduplicate,CHEMBL3989520,same structure as CHEMBL90
+deduplicate,CHEMBL3989521,same structure as CHEMBL434
+deduplicate,CHEMBL3989522,same structure as CHEMBL1749
+deduplicate,CHEMBL3989543,same structure as CHEMBL238071
+deduplicate,CHEMBL3989551,same structure as CHEMBL1447
+deduplicate,CHEMBL3989555,same structure as CHEMBL1623
+deduplicate,CHEMBL3989556,same structure as CHEMBL22242
+deduplicate,CHEMBL3989559,same structure as CHEMBL1502
+deduplicate,CHEMBL3989562,same structure as CHEMBL611
+deduplicate,CHEMBL3989564,same structure as CHEMBL1747
+deduplicate,CHEMBL3989567,same structure as CHEMBL819
+deduplicate,CHEMBL3989568,same structure as CHEMBL1517
+deduplicate,CHEMBL3989569,same structure as CHEMBL997
+deduplicate,CHEMBL3989571,same structure as CHEMBL1167
+deduplicate,CHEMBL3989676,same structure as CHEMBL1228
+deduplicate,CHEMBL3989678,same structure as CHEMBL1261
+deduplicate,CHEMBL3989691,same structure as CHEMBL461101
+deduplicate,CHEMBL3989695,same structure as CHEMBL317052
+deduplicate,CHEMBL3989697,same structure as CHEMBL1201794
+deduplicate,CHEMBL3989715,same structure as CHEMBL719
+deduplicate,CHEMBL3989724,same structure as CHEMBL968
+deduplicate,CHEMBL3989728,same structure as CHEMBL1201348
+deduplicate,CHEMBL3989740,same structure as CHEMBL1433
+deduplicate,CHEMBL3989750,same structure as CHEMBL493287
+deduplicate,CHEMBL3989754,same structure as CHEMBL563
+deduplicate,CHEMBL3989766,same structure as CHEMBL1688530
+deduplicate,CHEMBL3989777,same structure as CHEMBL609
+deduplicate,CHEMBL3989803,same structure as CHEMBL461522
+deduplicate,CHEMBL3989821,same structure as CHEMBL339427
+deduplicate,CHEMBL3989822,same structure as CHEMBL1261
+deduplicate,CHEMBL3989824,same structure as CHEMBL1201
+deduplicate,CHEMBL3989829,same structure as CHEMBL1572
+deduplicate,CHEMBL3989830,same structure as CHEMBL1419
+deduplicate,CHEMBL3989833,same structure as CHEMBL708
+deduplicate,CHEMBL3989855,same structure as CHEMBL1590
+deduplicate,CHEMBL3989858,same structure as CHEMBL539
+deduplicate,CHEMBL3989867,same structure as CHEMBL3989866
+deduplicate,CHEMBL3989887,same structure as CHEMBL269732
+deduplicate,CHEMBL3989909,same structure as CHEMBL3643413
+deduplicate,CHEMBL3989920,same structure as CHEMBL1201753
+deduplicate,CHEMBL3989923,same structure as CHEMBL1201753
+deduplicate,CHEMBL3989931,same structure as CHEMBL3989908
+deduplicate,CHEMBL3989937,same structure as CHEMBL3188267
+deduplicate,CHEMBL3989939,same structure as CHEMBL3889654
+deduplicate,CHEMBL3989945,same structure as CHEMBL3989928
+deduplicate,CHEMBL3989973,same structure as CHEMBL3813873
+deduplicate,CHEMBL3990694,same structure as CHEMBL1261
+deduplicate,CHEMBL4164059,same structure as CHEMBL462605
+deduplicate,CHEMBL4208954,same structure as CHEMBL177
+deduplicate,CHEMBL4297064,same structure as CHEMBL259209
+deduplicate,CHEMBL4297091,same structure as CHEMBL485
+deduplicate,CHEMBL4297101,same structure as CHEMBL1652606
+deduplicate,CHEMBL4297147,same structure as CHEMBL54
+deduplicate,CHEMBL4297165,same structure as CHEMBL76
+deduplicate,CHEMBL4297216,same structure as CHEMBL1287853
+deduplicate,CHEMBL4297220,same structure as CHEMBL4208229
+deduplicate,CHEMBL4297620,same structure as CHEMBL4297212
+deduplicate,CHEMBL4298137,same structure as CHEMBL4297378
+deduplicate,CHEMBL4298153,same structure as CHEMBL1770916
+deduplicate,CHEMBL4299940,same structure as CHEMBL4297223
+deduplicate,CHEMBL4301162,same structure as CHEMBL4298139
+deduplicate,CHEMBL4301898,same structure as CHEMBL4173394
+deduplicate,CHEMBL4303060,same structure as CHEMBL4297403
+deduplicate,CHEMBL4303232,same structure as CHEMBL1296
+deduplicate,CHEMBL4303288,same structure as CHEMBL1380
+deduplicate,CHEMBL4303454,same structure as CHEMBL491571
+deduplicate,CHEMBL4303669,same structure as CHEMBL924
+deduplicate,CHEMBL4594217,same structure as CHEMBL2048484
+deduplicate,CHEMBL4594251,same structure as CHEMBL4594250
+deduplicate,CHEMBL4594260,same structure as CHEMBL3414621
+deduplicate,CHEMBL4594273,same structure as CHEMBL4297509
+deduplicate,CHEMBL4594292,same structure as CHEMBL3402762
+deduplicate,CHEMBL4594300,same structure as CHEMBL2338675
+deduplicate,CHEMBL4594383,same structure as CHEMBL4297412
+deduplicate,CHEMBL4594393,same structure as CHEMBL1342
+deduplicate,CHEMBL4594394,same structure as CHEMBL1342
+deduplicate,CHEMBL4594395,same structure as CHEMBL1342
+deduplicate,CHEMBL4650216,same structure as CHEMBL4297590
+deduplicate,CHEMBL4650220,same structure as CHEMBL2397415
+deduplicate,CHEMBL4650226,same structure as CHEMBL3940890
+deduplicate,CHEMBL4650272,same structure as CHEMBL3894860
+deduplicate,CHEMBL4802130,same structure as CHEMBL2005186
+deduplicate,CHEMBL4802249,same structure as CHEMBL4594438
+deduplicate,CHEMBL5095401,same structure as CHEMBL4594448
+deduplicate,CHEMBL5095420,same structure as CHEMBL609
+deduplicate,CHEMBL5314362,same structure as CHEMBL713
+deduplicate,CHEMBL5314366,same structure as CHEMBL1200470
+deduplicate,CHEMBL5314373,same structure as CHEMBL276568
+deduplicate,CHEMBL5314375,same structure as CHEMBL152
+deduplicate,CHEMBL5314378,same structure as CHEMBL1630575
+deduplicate,CHEMBL5314600,same structure as CHEMBL4071161
+deduplicate,CHEMBL5315053,same structure as CHEMBL225072
+deduplicate,CHEMBL5315055,same structure as CHEMBL982
+deduplicate,CHEMBL5315056,same structure as CHEMBL80
+deduplicate,CHEMBL5315117,same structure as CHEMBL222813
+deduplicate,CHEMBL5315119,same structure as CHEMBL3622821
+deduplicate,CHEMBL5315120,same structure as CHEMBL4297588
+deduplicate,CHEMBL5315121,same structure as CHEMBL1257073
+deduplicate,CHEMBL5315124,same structure as CHEMBL33
+deduplicate,CHEMBL5315125,same structure as CHEMBL3039502
+deduplicate,CHEMBL5416410,same structure as CHEMBL1421
+deduplicate,CHEMBL6067642,same structure as CHEMBL485
+deduplicate,CHEMBL6067650,same structure as CHEMBL490
+deduplicate,CHEMBL6067656,same structure as CHEMBL161
+deduplicate,CHEMBL6067995,same structure as CHEMBL5189739
+deduplicate,CHEMBL6068329,same structure as CHEMBL225072
+deduplicate,CHEMBL6068334,same structure as CHEMBL1422
+deduplicate,CHEMBL6068335,same structure as CHEMBL225072
+deduplicate,CHEMBL6068336,same structure as CHEMBL1078178
+deduplicate,CHEMBL6068337,same structure as CHEMBL848
+deduplicate,CHEMBL6068338,same structure as CHEMBL1771
+deduplicate,CHEMBL6068339,same structure as CHEMBL1513
+deduplicate,CHEMBL6068341,same structure as CHEMBL1538
+deduplicate,CHEMBL6068343,same structure as CHEMBL1771
+deduplicate,CHEMBL6068400,same structure as CHEMBL1213492
+deduplicate,CHEMBL6068423,same structure as CHEMBL1230314
+deduplicate,CHEMBL6068478,same structure as CHEMBL4558324
