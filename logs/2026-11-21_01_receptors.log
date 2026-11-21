@@ -1,0 +1,39 @@
+
+========================================================================
+01_receptors / 02_ligands
+started  2026-11-21T16:40:22+00:00
+config   receptors.yaml  sha256 8b9839392c781d7b
+========================================================================
+
+6IO0  Human IDH1 R132C mutant complexed with compound A.
+  revision 2024-03-27  6667 heavy atoms  chains A,B
+  HETATM groups: 2xAOU, 3xCIT, 7xGOL, 249xHOH, 2xNDP
+  reference ligand: AOU  2 copies  [33] heavy atoms  code confirmed in file
+    A501    33 atoms  centroid (  13.322,  -40.855,  -0.782)  longest  12.79 A
+    B506    33 atoms  centroid (  15.612,  -29.582,   4.582)  longest  13.51 A
+
+8T7O  Crystal structure of the R132H mutant of IDH1 bound to AG-120
+  revision 2025-03-12  6636 heavy atoms  chains A,B
+  HETATM groups: 156xHOH, 1xIV3, 2xNAP
+  reference ligand: IV3  1 copy  [41] heavy atoms  code confirmed in file
+    A502    41 atoms  centroid (  26.694,  -10.306,   4.392)  longest  13.24 A
+
+6U4J  Crystal structure of IDH1 R132H mutant in complex with FT-2102
+  revision 2023-10-11  7718 heavy atoms  chains A,B
+  HETATM groups: 2xCL, 1xFLC, 860xHOH, 2xNAP, 2xPWV
+  reference ligand: PWV  2 copies  [25] heavy atoms  code confirmed in file
+    A503    25 atoms  centroid (  11.888,   -3.707,  23.561)  longest   9.85 A
+    B504    25 atoms  centroid (   9.304,  -17.951,  17.092)  longest   9.82 A
+
+all ligand identifications match the expected values
+         3  entries processed
+     1,289  HETATM groups inventoried
+
+written  ./data/interim/receptors/ligands.json
+         ./results/tables/receptor_het_inventory.csv
+
+summary
+         3  entries processed
+     1,289  HETATM groups inventoried
+
+finished in 0.2s

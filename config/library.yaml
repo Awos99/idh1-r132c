@@ -115,3 +115,34 @@ conformers:
   retry_failures:
     use_random_coords: true
     max_attempts: 2000
+  # A single molecule may not run unbounded. The random-coordinate retry has no
+  # internal time limit, so one pathological structure can occupy a worker
+  # indefinitely and make a working run look hung. Exceeding this budget is
+  # recorded as a named failure, exactly like any other embedding failure.
+  per_molecule_timeout_s: 120
+
+# Pre-registered check on the reported-charge rules (§3.7.1). These are charges
+# known from the chemistry, not produced by the pipeline. 05_reference_charge.py
+# verifies every one on each run and fails on any mismatch, so a later edit to
+# the rule set cannot quietly change what the library is reported to contain.
+#
+# Chosen to exercise the cases that actually broke: ciprofloxacin is a
+# zwitterion netting to zero, zoledronic acid a bisphosphonate whose second
+# proton must NOT be counted, metformin a biguanide that protonates once
+# despite two carbons, chlorhexidine two of them, and the two approved IDH1
+# inhibitors, whose neutrality §3.7.2's argument depends on.
+reference_charge_selftest:
+  IVOSIDENIB: 0
+  OLUTASIDENIB: 0
+  ACETAMINOPHEN: 0
+  IBUPROFEN: -1
+  ASPIRIN: -1
+  ATORVASTATIN: -1
+  FUROSEMIDE: -1
+  METFORMIN: 1
+  CHLORHEXIDINE: 2
+  MORPHINE: 1
+  CIPROFLOXACIN: 0
+  GABAPENTIN: 0
+  PHENYTOIN: 0
+  ZOLEDRONIC ACID: -2

@@ -43,7 +43,9 @@ from __future__ import annotations
 import argparse
 import csv
 import os
+import signal
 import sys
+import time
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -118,22 +120,53 @@ def _embed(mol: Chem.Mol, cfg: dict, random_coords: bool):
     return keeper, note
 
 
-def build(row: dict) -> dict:
-    """Embed one record. Runs in a worker process; returns plain data only."""
+class _Timeout(Exception):
+    pass
+
+
+def _alarm(_signum, _frame):
+    raise _Timeout()
+
+
+def build(indexed: tuple[int, dict]) -> dict:
+    """Embed one record. Runs in a worker process; returns plain data only.
+
+    The index travels with the record so that results can be reassembled in
+    input order even when they are consumed out of order. That matters: the
+    progress counter has to reflect work actually finished, and an ordered
+    consumer hides a slow molecule behind the chunk it sits in.
+
+    Each record is also given a wall-clock budget. Without one, a single
+    pathological molecule in the random-coordinate retry runs unbounded, and
+    the whole run appears hung while it is in fact still working. A molecule
+    that exceeds the budget is recorded as a named failure, which is the same
+    treatment every other embedding failure gets.
+    """
+    index, row = indexed
     cfg = _CFG
-    out = {"library_id": row["library_id"], "pref_name": row["pref_name"]}
+    out = {"index": index, "library_id": row["library_id"],
+           "pref_name": row["pref_name"]}
 
     mol = Chem.MolFromSmiles(row["smiles"])
     if mol is None:
         return {**out, "ok": False, "reason": "RDKit cannot parse the SMILES"}
 
-    built, note = _embed(mol, cfg, random_coords=False)
-    recovered = False
-    if built is None and cfg["retry_failures"]["use_random_coords"]:
-        built, note = _embed(mol, cfg, random_coords=True)
-        if built is not None:
-            recovered = True
-            note = (note + "; " if note else "") + "recovered with random coordinates"
+    budget = int(cfg.get("per_molecule_timeout_s", 120))
+    signal.signal(signal.SIGALRM, _alarm)
+    signal.alarm(budget)
+    try:
+        built, note = _embed(mol, cfg, random_coords=False)
+        recovered = False
+        if built is None and cfg["retry_failures"]["use_random_coords"]:
+            built, note = _embed(mol, cfg, random_coords=True)
+            if built is not None:
+                recovered = True
+                note = (note + "; " if note else "") + "recovered with random coordinates"
+    except _Timeout:
+        return {**out, "ok": False,
+                "reason": f"embedding exceeded {budget}s and was abandoned"}
+    finally:
+        signal.alarm(0)
 
     if built is None:
         return {**out, "ok": False, "reason": note or "embedding failed"}
@@ -183,21 +216,30 @@ def main() -> None:
 
         paths.ensure(LIB_DIR, paths.TABLES)
 
+        tasks = list(enumerate(rows))
+        started = time.time()
+
         if args.workers == 1:
             _init_worker(cfg)
-            results = []
-            for i, row in enumerate(rows, 1):
-                results.append(build(row))
-                if i % 250 == 0:
-                    run.say(f"    {i}/{len(rows)}")
+            results = [build(t) for t in tasks]
         else:
             results = []
+            # imap_unordered, deliberately: the counter then reports work that
+            # has actually finished. With an ordered consumer one slow molecule
+            # stalls the counter while the other workers carry on, which reads
+            # exactly like a hang and is not one. Order is restored below from
+            # the index each result carries, so the output is unchanged.
             with Pool(args.workers, initializer=_init_worker, initargs=(cfg,)) as pool:
-                for i, res in enumerate(pool.imap(build, rows, chunksize=16), 1):
+                for i, res in enumerate(pool.imap_unordered(build, tasks, chunksize=4), 1):
                     results.append(res)
-                    if i % 500 == 0:
+                    if i % 200 == 0:
                         bad = sum(1 for r in results if not r["ok"])
-                        run.say(f"    {i}/{len(rows)}  ({bad} failures so far)")
+                        rate = i / max(time.time() - started, 1e-9)
+                        eta = (len(tasks) - i) / rate if rate else 0
+                        run.say(f"    {i}/{len(tasks)}  ({bad} failures)  "
+                                f"{rate:.1f}/s  eta {eta/60:.1f} min")
+
+        results.sort(key=lambda r: r["index"])
 
         sdf_path = LIB_DIR / "library_3d.sdf"
         geometry: list[dict] = []

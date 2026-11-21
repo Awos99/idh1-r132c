@@ -514,3 +514,378 @@ config   library.yaml  sha256 6df8a0f6e80cec86
 10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
 7 worker process(es); results reassembled in input order
 
+    500/5407  (0 failures so far)
+    1000/5407  (1 failures so far)
+    1500/5407  (1 failures so far)
+    2000/5407  (1 failures so far)
+    2500/5407  (3 failures so far)
+    3000/5407  (3 failures so far)
+
+========================================================================
+02_library / 03_conformers
+started  2026-11-21T17:20:59+00:00
+config   library.yaml  sha256 22eaba46c9dfc2f9
+========================================================================
+LIMIT 80: this is a test run, not a library
+10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
+7 worker process(es); results reassembled in input order
+
+
+        80  records in
+        80  conformers written
+         0  recovered by retry with random coordinates
+         0  embedding failures remaining
+        16  conformers carrying a force-field note
+
+longest heavy-atom dimension, Angstrom
+    median     10.94
+       p90     16.01
+       p95     17.36
+       max     19.25
+
+p95 is a floor, not an estimate: the embedding failures are not a random sample,
+and recovering them can only move it.
+
+written  ./data/processed/library/library_3d.sdf
+
+summary
+        80  records in
+        80  conformers written
+         0  recovered by retry with random coordinates
+         0  embedding failures remaining
+        16  conformers carrying a force-field note
+
+finished in 15.8s
+
+========================================================================
+02_library / 03_conformers
+started  2026-11-21T17:21:20+00:00
+config   library.yaml  sha256 22eaba46c9dfc2f9
+========================================================================
+10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
+7 worker process(es); results reassembled in input order
+
+    200/5407  (0 failures)  12.3/s  eta 7.0 min
+    400/5407  (0 failures)  12.0/s  eta 6.9 min
+    600/5407  (0 failures)  8.8/s  eta 9.1 min
+    800/5407  (0 failures)  6.9/s  eta 11.1 min
+    1000/5407  (0 failures)  7.6/s  eta 9.7 min
+    1200/5407  (0 failures)  7.7/s  eta 9.1 min
+    1400/5407  (0 failures)  6.9/s  eta 9.7 min
+    1600/5407  (0 failures)  6.6/s  eta 9.6 min
+    1800/5407  (0 failures)  6.6/s  eta 9.1 min
+    2000/5407  (0 failures)  6.5/s  eta 8.7 min
+    2200/5407  (0 failures)  6.5/s  eta 8.2 min
+    2400/5407  (0 failures)  5.9/s  eta 8.5 min
+
+========================================================================
+02_library / 05_reference_charge
+started  2026-11-21T17:28:59+00:00
+config   library.yaml  sha256 22eaba46c9dfc2f9
+========================================================================
+reference state at pH 7.2, the chondrocyte cytosol, where IDH1 sits and binding happens
+docking input is unchanged: all enumerated states are still built and still docked
+
+reported charge distribution
+  -2       1 substances
+  +0   1,483 substances
+  +1     539 substances
+  +2      80 substances
+  +3       8 substances
+  +4       2 substances
+  +5       1 substances
+
+     2,114  substances
+     1,483  neutral as reported
+        27  flagged compartment-sensitive (pKa 6-8)
+       714  where enumeration never produced the reference charge
+
+groups driving the assignment
+     377  aliphatic tertiary amine
+     122  aliphatic primary amine
+      92  aliphatic secondary amine
+      63  cyclic aliphatic amine
+      15  FLAG imide
+       9  amidine
+       9  FLAG thiol
+       4  guanidine
+       2  FLAG N-hydroxy / hydroxamic acid
+       2  phosphonic/phosphoric acid (first proton)
+       1  FLAG phosphate second proton
+
+written  ./results/tables/library_reference_charge.csv
+
+summary
+     2,114  substances
+     1,483  neutral as reported
+        27  flagged compartment-sensitive (pKa 6-8)
+       714  where enumeration never produced the reference charge
+
+finished in 1.1s
+
+========================================================================
+02_library / 05_reference_charge
+started  2026-11-21T17:29:24+00:00
+config   library.yaml  sha256 22eaba46c9dfc2f9
+========================================================================
+reference state at pH 7.2, the chondrocyte cytosol, where IDH1 sits and binding happens
+docking input is unchanged: all enumerated states are still built and still docked
+
+reported charge distribution
+  -4      15 substances
+  -3       7 substances
+  -2      58 substances
+  -1     234 substances
+  +0   1,004 substances
+  +1     638 substances
+  +2     109 substances
+  +3      29 substances
+  +4      12 substances
+  +5       4 substances
+  +7       2 substances
+  +8       2 substances
+
+     2,114  substances
+     1,004  neutral as reported
+        76  flagged compartment-sensitive (pKa 6-8)
+       214  where enumeration never produced the reference charge
+
+groups driving the assignment
+     495  aliphatic tertiary amine
+     364  carboxylic acid
+     182  aliphatic primary amine
+     166  aliphatic secondary amine
+      78  amidine
+      64  cyclic aliphatic amine
+      42  phosphonic/phosphoric acid (first proton)
+      36  FLAG phosphate second proton
+      33  guanidine
+      27  FLAG imide
+      25  sulfonic acid
+      10  FLAG thiol
+       2  FLAG N-hydroxy / hydroxamic acid
+       1  sulfinic acid
+
+written  ./results/tables/library_reference_charge.csv
+
+summary
+     2,114  substances
+     1,004  neutral as reported
+        76  flagged compartment-sensitive (pKa 6-8)
+       214  where enumeration never produced the reference charge
+
+finished in 1.5s
+    2600/5407  (0 failures)  5.3/s  eta 8.9 min
+
+========================================================================
+02_library / 05_reference_charge
+started  2026-11-21T17:30:30+00:00
+config   library.yaml  sha256 22eaba46c9dfc2f9
+========================================================================
+reference state at pH 7.2, the chondrocyte cytosol, where IDH1 sits and binding happens
+docking input is unchanged: all enumerated states are still built and still docked
+
+reported charge distribution
+  -4       7 substances
+  -3       4 substances
+  -2      47 substances
+  -1     259 substances
+  +0   1,041 substances
+  +1     649 substances
+  +2      90 substances
+  +3       7 substances
+  +4       5 substances
+  +5       4 substances
+  +8       1 substances
+
+     2,114  substances
+     1,041  neutral as reported
+        75  flagged compartment-sensitive (pKa 6-8)
+       126  where enumeration never produced the reference charge
+
+groups driving the assignment
+     482  aliphatic tertiary amine
+     364  carboxylic acid
+     210  aliphatic secondary amine
+     145  aliphatic primary amine
+      51  amidine
+      42  phosphonic/phosphoric acid (first proton)
+      36  FLAG phosphate second proton
+      33  guanidine
+      27  FLAG imide
+      25  sulfonic acid
+      10  FLAG thiol
+       2  FLAG N-hydroxy / hydroxamic acid
+       1  sulfinic acid
+
+written  ./results/tables/library_reference_charge.csv
+
+summary
+     2,114  substances
+     1,041  neutral as reported
+        75  flagged compartment-sensitive (pKa 6-8)
+       126  where enumeration never produced the reference charge
+
+finished in 1.6s
+    2800/5407  (1 failures)  4.8/s  eta 9.1 min
+
+========================================================================
+02_library / 05_reference_charge
+started  2026-11-21T17:31:20+00:00
+config   library.yaml  sha256 22eaba46c9dfc2f9
+========================================================================
+reference state at pH 7.2, the chondrocyte cytosol, where IDH1 sits and binding happens
+docking input is unchanged: all enumerated states are still built and still docked
+
+reported charge distribution
+  -4       7 substances
+  -3       4 substances
+  -2      47 substances
+  -1     259 substances
+  +0   1,041 substances
+  +1     654 substances
+  +2      86 substances
+  +3       7 substances
+  +4       4 substances
+  +5       4 substances
+  +8       1 substances
+
+     2,114  substances
+     1,041  neutral as reported
+        75  flagged compartment-sensitive (pKa 6-8)
+       127  where enumeration never produced the reference charge
+
+groups driving the assignment
+     482  aliphatic tertiary amine
+     364  carboxylic acid
+     210  aliphatic secondary amine
+     145  aliphatic primary amine
+      45  amidine
+      42  phosphonic/phosphoric acid (first proton)
+      36  FLAG phosphate second proton
+      27  FLAG imide
+      27  guanidine
+      25  sulfonic acid
+      10  FLAG thiol
+       6  biguanide
+       2  FLAG N-hydroxy / hydroxamic acid
+       1  sulfinic acid
+
+written  ./results/tables/library_reference_charge.csv
+
+summary
+     2,114  substances
+     1,041  neutral as reported
+        75  flagged compartment-sensitive (pKa 6-8)
+       127  where enumeration never produced the reference charge
+
+finished in 1.6s
+
+========================================================================
+02_library / 05_reference_charge
+started  2026-11-21T17:31:54+00:00
+config   library.yaml  sha256 085a53af78661ebb
+========================================================================
+reference state at pH 7.2, the chondrocyte cytosol, where IDH1 sits and binding happens
+docking input is unchanged: all enumerated states are still built and still docked
+
+reported charge distribution
+  -4       7 substances
+  -3       4 substances
+  -2      47 substances
+  -1     259 substances
+  +0   1,041 substances
+  +1     654 substances
+  +2      86 substances
+  +3       7 substances
+  +4       4 substances
+  +5       4 substances
+  +8       1 substances
+
+     2,114  substances
+     1,041  neutral as reported
+        75  flagged compartment-sensitive (pKa 6-8)
+       127  where enumeration never produced the reference charge
+
+groups driving the assignment
+     482  aliphatic tertiary amine
+     364  carboxylic acid
+     210  aliphatic secondary amine
+     145  aliphatic primary amine
+      45  amidine
+      42  phosphonic/phosphoric acid (first proton)
+      36  FLAG phosphate second proton
+      27  FLAG imide
+      27  guanidine
+      25  sulfonic acid
+      10  FLAG thiol
+       6  biguanide
+       2  FLAG N-hydroxy / hydroxamic acid
+       1  sulfinic acid
+
+self-test: 14/14 known charges reproduced
+
+written  ./results/tables/library_reference_charge.csv
+
+summary
+     2,114  substances
+     1,041  neutral as reported
+        75  flagged compartment-sensitive (pKa 6-8)
+       127  where enumeration never produced the reference charge
+
+finished in 1.5s
+    3000/5407  (1 failures)  4.7/s  eta 8.5 min
+
+========================================================================
+02_library / 05_reference_charge
+started  2026-11-21T17:31:59+00:00
+config   library.yaml  sha256 085a53af78661ebb
+========================================================================
+reference state at pH 7.2, the chondrocyte cytosol, where IDH1 sits and binding happens
+docking input is unchanged: all enumerated states are still built and still docked
+
+reported charge distribution
+  -4       7 substances
+  -3       4 substances
+  -2      47 substances
+  -1     259 substances
+  +0   1,041 substances
+  +1     654 substances
+  +2      86 substances
+  +3       7 substances
+  +4       4 substances
+  +5       4 substances
+  +8       1 substances
+
+     2,114  substances
+     1,041  neutral as reported
+        75  flagged compartment-sensitive (pKa 6-8)
+       127  where enumeration never produced the reference charge
+
+groups driving the assignment
+     482  aliphatic tertiary amine
+     364  carboxylic acid
+     210  aliphatic secondary amine
+     145  aliphatic primary amine
+      45  amidine
+      42  phosphonic/phosphoric acid (first proton)
+      36  FLAG phosphate second proton
+      27  FLAG imide
+      27  guanidine
+      25  sulfonic acid
+      10  FLAG thiol
+       6  biguanide
+       2  FLAG N-hydroxy / hydroxamic acid
+       1  sulfinic acid
+
+self-test: 14/14 known charges reproduced
+
+written  ./results/tables/library_reference_charge.csv
+
+summary
+     2,114  substances
+     1,041  neutral as reported
+        75  flagged compartment-sensitive (pKa 6-8)
+       127  where enumeration never produced the reference charge
+
+finished in 1.5s

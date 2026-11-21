@@ -1,0 +1,138 @@
+# Stage 01, receptors and search regions. Chapter 3 §3.1 and §3.3.2.
+#
+# The expected values below are not assumptions the pipeline relies on. They
+# are pre-registered checks: the scripts derive each quantity from the
+# coordinates and stop if what they derive disagrees with what is written here.
+# A disagreement is a finding to investigate, never something to adjust away.
+
+entries:
+  - id: 6io0
+    variant: R132C
+    resolution_A: 2.20
+    role: primary
+    # The only human IDH1 entry carrying R132C without the S280F resistance
+    # substitution. 7PJM, 7PJN and 8BAY are the R132C+S280F double mutant and
+    # represent a resistant pocket.
+  - id: 8t7o
+    variant: R132H
+    resolution_A: 2.05
+    role: secondary
+  - id: 6u4j
+    variant: R132H
+    resolution_A: 2.11
+    role: secondary
+
+# Verified against the file, never assumed. 02_ligands.py stops on a mismatch.
+expected_ligands:
+  6io0: {code: AOU, drug: "compound A (DS-1001B precursor chemotype)", copies: 2, heavy_atoms: 33}
+  8t7o: {code: IV3, drug: ivosidenib, copies: 1, heavy_atoms: 41}
+  6u4j: {code: PWV, drug: olutasidenib, copies: 2, heavy_atoms: 25}
+
+# Residue 132 is selected by NUMBER, never by name: it is Cys in 6IO0 and His
+# in the two R132H entries.
+excluded_residue: 132
+excluded_chains: [A, B]
+
+# 4.5 A throughout the project, so every contact measurement is commensurable.
+contact_cutoff_A: 4.5
+
+# Pocket-lining residues, from the 6IO0 contact analysis. Used for the
+# pocket-local superposition RMSD and for the pose rule's anchors.
+pocket_anchors:
+  arginine: 119
+  tryptophans: [124, 267]
+  cross_subunit: [277, 280, 281, 284, 285]
+  cysteine_covalent_site: 269
+
+regions:
+  # Four positions per structure, so rankings from different structures are
+  # comparable. A and B are the two symmetry-equivalent allosteric sub-pockets;
+  # X is the axis position where ivosidenib sits, in neither sub-pocket; M is
+  # the merged comparison object.
+  labels: [A, B, X, M]
+  provenance:
+    6io0: {A: native, B: native, X: transplanted_from_8t7o}
+    6u4j: {A: native, B: native, X: transplanted_from_8t7o}
+    8t7o: {A: transplanted_from_6io0, B: transplanted_from_6io0, X: native}
+
+  # side = 2 * min over residue-132 heavy atoms (both chains) of ||a - c||.
+  # A cube can be rotated, so size and orientation are one problem; the largest
+  # cube excluding an atom at distance d has half-side exactly d, achieved by
+  # rotating so that atom points straight out of a face. The supremum is
+  # attained ON the boundary, so containment is tested STRICTLY.
+  rule: analytic_ceiling_excluding_residue_132
+
+  # The side is fixed by one active constraint, so many rotations tie on size
+  # and differ only in contents. Applied in this order, and never reordered
+  # after seeing a result. NADPH is deliberately absent: it is a real cofactor
+  # occupying real volume either way, so its count is reported, not selected on.
+  tie_break: [fewest_other_ligand_atoms, fewest_waters, lowest_spin_angle]
+
+  verification:
+    # Two independent quasi-random searches over SO(3), which must agree with
+    # the analytic value. Disagreement means the implementation is wrong.
+    sequences: [hammersley, sobol]
+    samples: 400000
+    tolerance_A: 0.0001
+    seed: 0xC0FFEE
+
+  merged:
+    # Frozen before any result is looked at. The p95 term is the 95th
+    # percentile longest heavy-atom dimension of the PREPARED LIBRARY, so that
+    # a p95 compound can rotate anywhere inside.
+    #
+    # SETTLED 21 November 2026: the p95 comes from the REBUILT library, not
+    # from the superseded one. The box must be sized to the compounds actually
+    # being screened; keeping the old number would size M to a library that no
+    # longer exists. The superseded value is recorded beside it so the two
+    # generations stay comparable and the change is visible rather than silent.
+    p95_source: rebuilt_library_2026_11_21
+    p95_longest_dimension_A: null   # read from results/tables/library_geometry.csv
+    p95_superseded_value_A: 19.40   # SMARTS protonation at pH 7.4, for reference
+    translational_padding_A: 4.0
+
+# Pre-registered, from an independent earlier computation. 06_selftest.py must
+# reproduce these before the ten new boxes are built.
+selftest:
+  6io0:
+    A501:
+      centre: [13.322, -40.855, -0.782]
+      side_A: 19.176
+      quaternion: [0.213927, 0.0, -0.970502, -0.111181]
+      spin_deg: 0.0
+      own_ligand_inside: 33
+      headroom_A: 3.52
+      other_copy_atoms: 1
+      nadph_atoms: 0
+      waters: 5
+      limiting_atom: "Cys132 SG chain A"
+      limiting_distance_A: 9.5879
+    B506:
+      centre: [15.612, -29.582, 4.582]
+      side_A: 21.083
+      quaternion: [0.197058, 0.175573, 0.591501, 0.761885]
+      spin_deg: 83.4
+      tied_family_members: 232
+      own_ligand_inside: 33
+      headroom_A: 4.37
+      other_copy_atoms: 3
+      nadph_atoms: 0
+      waters: 12
+      limiting_atom: "Cys132 SG chain B"
+      limiting_distance_A: 10.5415
+  distances:
+    aou_centroid_separation_A: 12.69
+  transplanted_x_in_6io0:
+    centre: [12.52, -33.21, 5.06]
+    side_A: 16.232
+    ivosidenib_atoms_inside: 41
+
+superposition:
+  on: CA
+  scope: dimer
+  # A homodimer admits two chain mappings. Both are computed and reported; the
+  # better is used. For 6U4J they differ by only ~0.25 A, so the choice is
+  # near-arbitrary and would otherwise propagate silently into every distance.
+  chain_mappings: [[A, A], [A, B]]
+  expected_global_rmsd_A: {8t7o_to_6io0: 2.09, 6u4j_to_6io0: 2.93}
+  expected_pocket_rmsd_A: {8t7o_to_6io0: 3.22, 6u4j_to_6io0: 3.50}
