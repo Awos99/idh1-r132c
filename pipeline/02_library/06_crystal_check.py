@@ -48,7 +48,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from rdkit import Chem, RDLogger  # noqa: E402
-from rdkit.Chem import AllChem, rdMolAlign  # noqa: E402
+from rdkit.Chem import AllChem, rdMolAlign, rdMolTransforms  # noqa: E402
 from rdkit.Chem.MolStandardize import rdMolStandardize  # noqa: E402
 
 from tfm import paths  # noqa: E402
@@ -61,6 +61,51 @@ STAGE = "02_library"
 LIB_DIR = paths.PROCESSED / "library"
 CCD_DIR = paths.RAW / "ccd"
 OUT = paths.APP_DATA / "library" / "crystal_check"
+
+#: RDKit's strict rotatable-bond definition. Bonds matching this are the ones
+#: the docking search re-samples, so whatever value our conformer gives them is
+#: discarded before scoring. Everything else acyclic and single is held rigid,
+#: which means our value for it DOES reach the pose, and therefore has to be
+#: checked.
+ROTATABLE = Chem.MolFromSmarts("[!$(*#*)&!D1]-&!@[!$(*#*)&!D1]")
+
+
+def held_bond_deviation(crystal, ours, match) -> tuple[float, int, int]:
+    """Worst dihedral deviation over acyclic single bonds Vina holds rigid.
+
+    Returns (worst degrees, number of held bonds, number of rotatable bonds).
+    This is the decisive check on whether our conformer matters: a held bond in
+    the wrong configuration propagates into every docked pose, while a
+    rotatable one is thrown away.
+    """
+    rotatable = {tuple(sorted(m)) for m in crystal.GetSubstructMatches(ROTATABLE)}
+    held = []
+    for bond in crystal.GetBonds():
+        if bond.IsInRing() or bond.GetBondType() != Chem.BondType.SINGLE:
+            continue
+        key = tuple(sorted((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx())))
+        if key not in rotatable:
+            held.append(key)
+
+    def dihedral(mol, conf, a, b):
+        na = [x.GetIdx() for x in mol.GetAtomWithIdx(a).GetNeighbors()
+              if x.GetIdx() != b]
+        nb = [x.GetIdx() for x in mol.GetAtomWithIdx(b).GetNeighbors()
+              if x.GetIdx() != a]
+        if not na or not nb:
+            return None
+        return rdMolTransforms.GetDihedralDeg(conf, na[0], a, b, nb[0])
+
+    worst = 0.0
+    cconf, oconf = crystal.GetConformer(), ours.GetConformer()
+    for a, b in held:
+        dc = dihedral(crystal, cconf, a, b)
+        do = dihedral(ours, oconf, match[a], match[b])
+        if dc is None or do is None:
+            continue
+        worst = max(worst, abs(((dc - do + 180) % 360) - 180))
+    return worst, len(held), len(rotatable)
+
 
 #: entry -> (ligand code, the drug it is, the ChEMBL preferred name to match)
 PAIRS = [
@@ -238,6 +283,7 @@ def main() -> None:
 
             rmsd = ring_rmsd = None
             ring_rmsds: list[float] = []
+            held_dev = n_held = n_rot = None
             if same_graph:
                 try:
                     # Symmetry-aware: GetBestRMS enumerates automorphisms, so a
@@ -264,6 +310,8 @@ def main() -> None:
                 # does NOT re-sample.
                 match = ours3d.GetSubstructMatch(crystal)
                 if match:
+                    held_dev, n_held, n_rot = held_bond_deviation(
+                        crystal, ours3d, match)
                     for ring in crystal.GetRingInfo().AtomRings():
                         try:
                             amap = [(match[i], i) for i in ring]
@@ -288,6 +336,11 @@ def main() -> None:
                         f"   (the part Vina cannot re-sample)")
                 run.say(f"  per ring                            : "
                         + ", ".join(f"{r:.3f}" for r in ring_rmsds))
+            if held_dev is not None:
+                run.say(f"  {n_rot} rotatable bonds are re-sampled by docking; "
+                        f"{n_held} acyclic single bonds are held")
+                run.say(f"  worst HELD-bond deviation           : {held_dev:.1f} deg"
+                        f"   (this one does reach the pose)")
 
             # Both structures go to the viewer so the comparison can be seen.
             (OUT / f"{drug}_crystal.sdf").write_text(
@@ -313,6 +366,10 @@ def main() -> None:
                 "rmsd_A": round(rmsd, 3) if rmsd is not None else "",
                 "worst_ring_pucker_rmsd_A": round(ring_rmsd, 3) if ring_rmsd is not None else "",
                 "per_ring_pucker_rmsd_A": ";".join(str(r) for r in ring_rmsds),
+                "n_rotatable_bonds": n_rot if n_rot is not None else "",
+                "n_held_bonds": n_held if n_held is not None else "",
+                "worst_held_bond_deviation_deg": (round(held_dev, 1)
+                                                  if held_dev is not None else ""),
                 "n_conformers": len(order),
                 "closest_rmsd_A": round(closest_rmsd, 3) if closest_rmsd is not None else "",
                 "closest_energy_rank": (closest_rank + 1) if closest_rank is not None else "",

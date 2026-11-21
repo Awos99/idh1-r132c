@@ -1240,3 +1240,58 @@ summary
          2  identical molecule and stereochemistry
 
 finished in 2.5s
+    4400/5407  (12 failures)  1.8/s  eta 9.4 min
+    4600/5407  (13 failures)  1.7/s  eta 7.7 min
+
+========================================================================
+02_library / 06_crystal_check
+started  2026-11-21T18:05:47+00:00
+config   library.yaml  sha256 bc4c27a959cc7957
+========================================================================
+
+ivosidenib / IV3 in 8T7O
+  IV3: component definition already present
+  deposited : 41 heavy atoms, copy A502
+  ours      : 41 heavy atoms, CHEMBL3989958_p0_s0
+  InChIKey deposited WIJZXSAJMHAVGX-DHLKQENFSA-N
+           ours      WIJZXSAJMHAVGX-DHLKQENFSA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  kept conformer, RMSD to crystal     : 3.87 A   (lowest MMFF energy)
+  CLOSEST conformer in our ensemble   : 1.32 A   (energy rank 2 of 10, +0.22 kcal/mol)
+  worst single-ring pucker RMSD       : 0.250 A   (the part Vina cannot re-sample)
+  per ring                            : 0.016, 0.242, 0.016, 0.250, 0.024
+  9 rotatable bonds are re-sampled by docking; 5 acyclic single bonds are held
+  worst HELD-bond deviation           : 1.7 deg   (this one does reach the pose)
+
+olutasidenib / PWV in 6U4J
+  PWV: component definition already present
+  deposited : 25 heavy atoms, copy A503
+  ours      : 25 heavy atoms, CHEMBL4297610_p0_s0
+  InChIKey deposited NEQYWYXGTJDAKR-JTQLQIEISA-N
+           ours      NEQYWYXGTJDAKR-JTQLQIEISA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  kept conformer, RMSD to crystal     : 0.45 A   (lowest MMFF energy)
+  CLOSEST conformer in our ensemble   : 0.45 A   (energy rank 1 of 7, +0.00 kcal/mol)
+  worst single-ring pucker RMSD       : 0.060 A   (the part Vina cannot re-sample)
+  per ring                            : 0.060, 0.043, 0.024
+  3 rotatable bonds are re-sampled by docking; 4 acyclic single bonds are held
+  worst HELD-bond deviation           : 14.3 deg   (this one does reach the pose)
+
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+Identity confirmed for both. The RMSD values above are reported for information:
+an MMFF-minimised conformer is not expected to reproduce a bound pose, and
+§3.2.2 does not ask it to.
+
+written  ./results/tables/library_crystal_check.csv
+         ./app/public/data/library/crystal_check
+
+summary
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+finished in 2.3s
+    4800/5407  (13 failures)  1.8/s  eta 5.7 min

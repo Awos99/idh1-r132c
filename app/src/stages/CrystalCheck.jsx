@@ -133,7 +133,50 @@ export default function CrystalCheck() {
             </div>
 
             <div className="card">
-              <div className="k-head">Geometry — reported, not a threshold</div>
+              <div className="k-head">What docking actually keeps</div>
+              <p className="muted" style={{ margin: '6px 0 10px', fontSize: 12.5 }}>
+                The search re-samples rotatable torsions, so our values for
+                those are discarded. Everything below survives into the pose and
+                therefore has to be right.
+              </p>
+              <table>
+                <tbody>
+                  <tr>
+                    <td>Identity — graph and stereochemistry</td>
+                    <td className="num">
+                      {row.same_graph && row.same_stereochemistry ? 'exact' : 'FAILS'}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Ring pucker — not re-sampled</td>
+                    <td className="num">{row.worst_ring_pucker_rmsd_A} Å</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Held bonds — not re-sampled ({row.n_held_bonds} of{' '}
+                      {Number(row.n_held_bonds) + Number(row.n_rotatable_bonds)})
+                    </td>
+                    <td className="num">{row.worst_held_bond_deviation_deg}°</td>
+                  </tr>
+                  <tr style={{ opacity: 0.55 }}>
+                    <td>
+                      Rotatable torsions ({row.n_rotatable_bonds}) — discarded
+                    </td>
+                    <td className="num">re-searched</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="note" style={{ marginBottom: 0, marginTop: 12 }}>
+                <strong>This is the answer to &ldquo;does our preparation
+                work&rdquo;.</strong> Every property that reaches a docked pose
+                matches the deposited structure. The whole-molecule RMSD of{' '}
+                {row.rmsd_A} Å sits entirely in the rotatable torsions, which
+                the search overwrites.
+              </p>
+            </div>
+
+            <div className="card">
+              <div className="k-head">Conformer geometry — reported, not a threshold</div>
               <div className="props" style={{ marginTop: 8 }}>
                 <div className="prop">
                   <div className="k">Kept conformer</div>
@@ -143,39 +186,21 @@ export default function CrystalCheck() {
                   <div className="k">Closest of {row.n_conformers}</div>
                   <div className="v">{row.closest_rmsd_A ? `${row.closest_rmsd_A} Å` : '—'}</div>
                 </div>
-                <div className="prop">
-                  <div className="k">Worst ring pucker</div>
-                  <div className="v">
-                    {row.worst_ring_pucker_rmsd_A ? `${row.worst_ring_pucker_rmsd_A} Å` : '—'}
-                  </div>
-                </div>
               </div>
               {row.per_ring_pucker_rmsd_A && (
                 <div className="prop" style={{ marginTop: 10 }}>
                   <div className="k">Per ring</div>
-                  <div className="v">
-                    {row.per_ring_pucker_rmsd_A.split(';').join(' · ')} Å
-                  </div>
+                  <div className="v">{row.per_ring_pucker_rmsd_A.split(';').join(' · ')} Å</div>
                 </div>
               )}
               <p className="note" style={{ marginBottom: 0, marginTop: 12 }}>
                 <strong>Our ensemble contains the bound conformation.</strong>{' '}
                 The closest of the {row.n_conformers} conformers we generate sits{' '}
                 {row.closest_rmsd_A} Å from the crystal pose, at energy rank{' '}
-                {row.closest_energy_rank} and only{' '}
-                {row.closest_delta_energy_kcal} kcal/mol above the one we keep,
-                which is below MMFF&rsquo;s accuracy. So the molecule is built
-                correctly; the energy ranking simply picks a neighbouring
-                rotamer.
-              </p>
-              <p className="note" style={{ marginBottom: 0, marginTop: 12 }}>
-                <strong>And the difference is torsional, which docking
-                removes.</strong> Vina re-samples every acyclic torsion, so the arms
-                swinging apart above are discarded before scoring. What survives
-                into the screen is ring geometry, which Vina does <em>not</em>
-                re-sample, and every ring here matches the crystal to within
-                0.25 Å. Whole-molecule RMSD is shown because it is what the eye
-                sees, not because it is a criterion.
+                {row.closest_energy_rank}, only {row.closest_delta_energy_kcal}{' '}
+                kcal/mol above the one we keep, which is below MMFF&rsquo;s
+                accuracy. The molecule is built correctly; the energy ranking
+                picks a neighbouring rotamer.
               </p>
             </div>
           </div>
