@@ -1071,3 +1071,191 @@ summary
          4  reproduced within 2.0 A
 
 finished in 0.1s
+
+========================================================================
+03_validation / 06_split_check
+started  2026-11-22T16:07:11+00:00
+config   docking.yaml  sha256 61fe00d130804342
+========================================================================
+  6io0_A501: rescore 9 pose(s) against 6io0_A.pdb
+  6io0_B506: rescore 9 pose(s) against 6io0_B.pdb
+  6u4j_A503: rescore 9 pose(s) against 6u4j_A.pdb
+  6u4j_B504: rescore 9 pose(s) against 6u4j_B.pdb
+  8t7o_A502: rescore 9 pose(s) against 8t7o_X.pdb
+         5  score-only jobs appended
+        10  jobs in total
+
+written  ./data/interim/docking/validation/jobs.json
+
+Stage now: 04_stage_for_colab.py, run the notebook, bring the results back,
+then --compare.
+
+summary
+         5  score-only jobs appended
+        10  jobs in total
+
+finished in 0.1s
+
+========================================================================
+03_validation / 04_stage_for_colab
+started  2026-11-22T16:07:25+00:00
+config   docking.yaml  sha256 61fe00d130804342
+========================================================================
+  data/interim/docking/receptors/6io0_A.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6io0_B.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6io0_M.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6u4j_A.pdb                1,064,911 bytes
+  data/interim/docking/receptors/6u4j_B.pdb                1,064,911 bytes
+  data/interim/docking/receptors/6u4j_M.pdb                1,064,911 bytes
+  data/interim/docking/receptors/8t7o_M.pdb                1,034,293 bytes
+  data/interim/docking/receptors/8t7o_X.pdb                1,034,293 bytes
+  data/interim/docking/receptors/manifest.json                 6,884 bytes
+  data/interim/docking/validation/6io0_A501_cnnnone_poses.sdf    26,533 bytes
+  data/interim/docking/validation/6io0_A501_input.sdf          4,515 bytes
+  data/interim/docking/validation/6io0_B506_cnnnone_poses.sdf    26,541 bytes
+  data/interim/docking/validation/6io0_B506_input.sdf          4,515 bytes
+  data/interim/docking/validation/6u4j_A503_cnnnone_poses.sdf    21,190 bytes
+  data/interim/docking/validation/6u4j_A503_input.sdf          3,423 bytes
+  data/interim/docking/validation/6u4j_B504_cnnnone_poses.sdf    21,189 bytes
+  data/interim/docking/validation/6u4j_B504_input.sdf          3,423 bytes
+  data/interim/docking/validation/8t7o_A502_cnnnone_poses.sdf    32,625 bytes
+  data/interim/docking/validation/8t7o_A502_input.sdf          5,358 bytes
+  data/interim/docking/validation/jobs.json                    4,408 bytes
+
+  11 pose file(s) from an earlier run are NOT being staged:
+    6io0_A501_cnnnone_poses.sdf
+    6u4j_B504_poses.sdf
+    6io0_A501_poses.sdf
+    6u4j_A503_cnnnone_poses.sdf
+    6u4j_A503_poses.sdf
+    6io0_B506_cnnnone_poses.sdf
+    8t7o_A502_exh64_poses.sdf
+    8t7o_A502_cnnnone_poses.sdf
+    6u4j_B504_cnnnone_poses.sdf
+    6io0_B506_poses.sdf
+    8t7o_A502_poses.sdf
+  The notebook skips jobs whose output exists, so uploading these would keep
+  the old results.
+        20  files staged
+
+staged   ./data/interim/colab_upload
+         8,518,540 bytes in 20 files
+
+WHAT TO DO, in order
+--------------------
+1. Upload the staged folder to Google Drive, so that it lands at
+
+       MyDrive/tfm-idh1/
+
+   The folder's INTERNAL layout must be preserved: the notebook expects
+   MyDrive/tfm-idh1/data/interim/docking/... exactly as staged. Dragging
+   the folder colab_upload/ into MyDrive and renaming it tfm-idh1 does this.
+
+2. Open notebooks/colab_dock.ipynb in Colab.
+   Runtime > Change runtime type > T4 GPU. Then run every cell in order.
+   It will verify the checksums before it docks anything.
+
+3. When it finishes, it writes the poses back to
+
+       MyDrive/tfm-idh1/results/
+
+   Download that folder and put its contents into
+
+       data/interim/docking/validation/
+
+4. Then, back here:
+
+       uv run python pipeline/03_validation/04_stage_for_colab.py --collect
+       uv run python pipeline/03_validation/03_redock.py
+
+   The first checks everything came back and reports the measured timing.
+   The second computes the RMSDs locally, with code that is under version
+   control, rather than in a notebook cell.
+
+
+summary
+        20  files staged
+
+finished in 0.0s
+
+========================================================================
+03_validation / 04_stage_for_colab
+started  2026-11-22T16:08:00+00:00
+config   docking.yaml  sha256 61fe00d130804342
+========================================================================
+  data/interim/docking/receptors/6io0_A.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6io0_B.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6io0_M.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6u4j_A.pdb                1,064,911 bytes
+  data/interim/docking/receptors/6u4j_B.pdb                1,064,911 bytes
+  data/interim/docking/receptors/6u4j_M.pdb                1,064,911 bytes
+  data/interim/docking/receptors/8t7o_M.pdb                1,034,293 bytes
+  data/interim/docking/receptors/8t7o_X.pdb                1,034,293 bytes
+  data/interim/docking/receptors/manifest.json                 6,884 bytes
+  data/interim/docking/validation/6io0_A501_cnnnone_poses.sdf    26,533 bytes
+  data/interim/docking/validation/6io0_A501_input.sdf          4,515 bytes
+  data/interim/docking/validation/6io0_B506_cnnnone_poses.sdf    26,541 bytes
+  data/interim/docking/validation/6io0_B506_input.sdf          4,515 bytes
+  data/interim/docking/validation/6u4j_A503_cnnnone_poses.sdf    21,190 bytes
+  data/interim/docking/validation/6u4j_A503_input.sdf          3,423 bytes
+  data/interim/docking/validation/6u4j_B504_cnnnone_poses.sdf    21,189 bytes
+  data/interim/docking/validation/6u4j_B504_input.sdf          3,423 bytes
+  data/interim/docking/validation/8t7o_A502_cnnnone_poses.sdf    32,625 bytes
+  data/interim/docking/validation/8t7o_A502_input.sdf          5,358 bytes
+  data/interim/docking/validation/jobs.json                    4,408 bytes
+
+  11 pose file(s) from an earlier run are NOT being staged:
+    6io0_A501_cnnnone_poses.sdf
+    6u4j_B504_poses.sdf
+    6io0_A501_poses.sdf
+    6u4j_A503_cnnnone_poses.sdf
+    6u4j_A503_poses.sdf
+    6io0_B506_cnnnone_poses.sdf
+    8t7o_A502_exh64_poses.sdf
+    8t7o_A502_cnnnone_poses.sdf
+    6u4j_B504_cnnnone_poses.sdf
+    6io0_B506_poses.sdf
+    8t7o_A502_poses.sdf
+  The notebook skips jobs whose output exists, so uploading these would keep
+  the old results.
+        20  files staged
+
+staged   ./data/interim/colab_upload
+         8,518,540 bytes in 20 files
+
+WHAT TO DO, in order
+--------------------
+1. Upload the staged folder to Google Drive, so that it lands at
+
+       MyDrive/tfm-idh1/
+
+   The folder's INTERNAL layout must be preserved: the notebook expects
+   MyDrive/tfm-idh1/data/interim/docking/... exactly as staged. Dragging
+   the folder colab_upload/ into MyDrive and renaming it tfm-idh1 does this.
+
+2. Open notebooks/colab_dock.ipynb in Colab.
+   Runtime > Change runtime type > T4 GPU. Then run every cell in order.
+   It will verify the checksums before it docks anything.
+
+3. When it finishes, it writes the poses back to
+
+       MyDrive/tfm-idh1/results/
+
+   Download that folder and put its contents into
+
+       data/interim/docking/validation/
+
+4. Then, back here:
+
+       uv run python pipeline/03_validation/04_stage_for_colab.py --collect
+       uv run python pipeline/03_validation/03_redock.py
+
+   The first checks everything came back and reports the measured timing.
+   The second computes the RMSDs locally, with code that is under version
+   control, rather than in a notebook cell.
+
+
+summary
+        20  files staged
+
+finished in 0.0s
