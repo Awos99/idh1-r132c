@@ -71,6 +71,7 @@ function PoseView({ result, shownRanks, threshold, posesFile, showProtein }) {
 
   useEffect(() => {
     if (!host.current || !result) return
+    if (!result.files?.crystal) { setState('missing'); return }
     if (!viewer.current) {
       viewer.current = $3Dmol.createViewer(host.current, {
         backgroundColor: 'white', antialias: true,
@@ -174,6 +175,11 @@ function PoseView({ result, shownRanks, threshold, posesFile, showProtein }) {
       <div ref={host} style={{ position: 'absolute', inset: 0 }} />
       {state === 'loading' && <div className="viewer-empty">Loading poses…</div>}
       {state === 'error' && <div className="viewer-empty">Could not load poses.</div>}
+      {state === 'missing' && (
+        <div className="viewer-empty">
+          Pose files not present for this copy.
+        </div>
+      )}
     </div>
   )
 }
@@ -465,8 +471,23 @@ export default function ValidationStage({ stage }) {
 
           <div className="card">
             <div className="k-head">
-              All {poses.length} poses · {r.drug}
+              {poses.length > 0
+                ? `All ${poses.length} poses · ${r.drug}`
+                : `${r.drug} · poses not available`}
             </div>
+            {poses.length === 0 && (
+              <p className="note" style={{ marginTop: 8 }}>
+                The measurements for this copy are in{' '}
+                <code>results/tables/validation_redock.csv</code> and in the
+                table above; the pose files themselves are not in{' '}
+                <code>data/interim/docking/validation/</code>. They are not
+                tracked by git, so a folder replaced rather than merged loses
+                them. Re-running{' '}
+                <code>03_redock.py</code> after restoring the{' '}
+                <code>*_poses.sdf</code> files rebuilds everything derived
+                from them.
+              </p>
+            )}
             <table style={{ marginTop: 6 }}>
               <thead>
                 <tr><th></th><th>Rank</th><th className="num">RMSD</th>
