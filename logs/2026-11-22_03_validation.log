@@ -630,3 +630,47 @@ summary
          4  reproduced within 2.0 A
 
 finished in 0.1s
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-22T14:36:32+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 64, 9 modes, seed 0xc0ffee, cnn rescore
+
+=== 8T7O · ivosidenib (IV3) ===
+  A502 -> region X  box 21.32 A  input conformer differs in shape by 3.64 A
+      poses already present, reusing 8t7o_A502_exh64_poses.sdf
+      top pose 4.15 A  best of 9 1.87 A  first under 2.0 A at rank 5  [FAIL]
+
+         1  ligand copies redocked
+         0  top pose within 2.0 A
+
+written  ./results/tables/validation_redock_exh64.csv
+
+NOT every copy was reproduced. This is a result, not an error, and it belongs in
+the methods: it bounds what the screen can be expected to find.
+
+summary
+         1  ligand copies redocked
+         0  top pose within 2.0 A
+
+finished in 0.1s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-22T14:37:01+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.1s

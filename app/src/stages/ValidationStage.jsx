@@ -133,6 +133,30 @@ function WhatThisMeans({ data, onClose }) {
             the screen may claim: a compound binding the way ivosidenib binds
             could be missed, and would be missed silently.
           </p>
+          <h3>More sampling moved the problem, it did not solve it</h3>
+          <p>
+            At exhaustiveness 64 the search <em>does</em> find a near-native
+            pose, 1.87 Å, where at 8 the best of nine was 3.49 Å. So the
+            original diagnosis was right as far as it went: 8 was
+            undersampling.
+          </p>
+          <p>
+            But that pose is ranked <strong>fifth</strong>. The scoring puts a
+            4.15 Å pose first, by 0.21 kcal/mol of Vina score and 0.025 of CNN
+            score. The failure is therefore not sampling but{' '}
+            <strong>discrimination</strong>: the correct answer is in the list
+            and the scoring function cannot tell it from four wrong ones.
+            Spending more search does not fix that, and the top pose is
+            identical at both settings, so this is a stable preference rather
+            than noise.
+          </p>
+          <p>
+            What it means for the screen: ranking on the top pose alone will
+            miss compounds that bind the way ivosidenib binds. Carrying
+            several poses per compound into the pose rule costs nothing extra
+            in docking, since they are already computed, and is the obvious
+            response.
+          </p>
         </>
       )}
       <h3>Settings</h3>

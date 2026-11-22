@@ -148,3 +148,48 @@ that way.
 atoms* wherever it says the regions exclude residue 132, and quote the
 measured hydrogen protrusion. The per-region counts are in
 `data/interim/docking/receptors/manifest.json`.
+
+---
+
+## G5 — The scoring cannot rank ivosidenib's binding mode
+
+**Opened 22 November 2026**, by the redocking validation (§3.4).
+
+**What was measured.** Each deposited ligand copy was rebuilt from its
+chemical component definition, given a fresh conformer and docked back into
+its own structure.
+
+| Copy | Drug | Top pose | First under 2 A |
+|---|---|---|---|
+| 6IO0 A501 | compound A | 1.05 A | rank 1 |
+| 6IO0 B506 | compound A | 0.67 A | rank 1 |
+| 6U4J A503 | olutasidenib | 0.23 A | rank 1 |
+| 6U4J B504 | olutasidenib | 0.29 A | rank 1 |
+| 8T7O A502 | ivosidenib | **4.15 A** | **none** |
+
+**At exhaustiveness 8 this looked like undersampling.** All nine poses lay
+between 3.49 and 6.99 A, so the crystal pose was never sampled. Ivosidenib
+has 7 rotatable bonds and 41 heavy atoms in a 21.3 A box, against
+olutasidenib's 3 and 25 in 18.4 A, and it cost 220.7 s against 68.0 s.
+
+**At exhaustiveness 64 the search finds it, and the scoring rejects it.**
+Best of nine improves from 3.49 A to **1.87 A**, which is inside the
+criterion. That pose ranks **fifth**. The pose ranked first is the same 4.15 A
+pose found at exhaustiveness 8, with identical coordinates and scores, ahead
+of the near-native pose by 0.21 kcal/mol of Vina score and 0.025 of CNN score.
+
+**So the failure is discrimination, not sampling**, and more search will not
+fix it. The top pose being identical at both settings means this is a stable
+preference of the scoring function rather than noise.
+
+**Consequence if left.** Ranking on the top pose alone will miss compounds
+that bind the way ivosidenib binds, and will miss them silently: every pose
+in that set scores between -9.0 and -10.0 kcal/mol with CNN scores of 0.88 to
+0.99, indistinguishable from the four copies that are reproduced correctly.
+One of the three approved IDH1 inhibitors binds this way.
+
+**To change.** Carry several poses per compound into the pose classification
+rule rather than the top pose only. The poses are already computed, so this
+costs nothing in docking time. The number carried is a parameter that belongs
+in config and in the methods, and the honest statement of the bound belongs
+in the results chapter whatever is chosen.
