@@ -101,3 +101,24 @@ RETRY: 26 record(s) with no conformer, merging into 5381 already built
 10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
 7 worker process(es); results reassembled in input order
 
+
+        26  records in
+     5,381  conformers written
+         0  recovered by retry with random coordinates
+        26  embedding failures remaining
+         0  conformers carrying a force-field note
+
+longest heavy-atom dimension, Angstrom
+
+FAILED after 5607.2s: TypeError: the resolved dtypes are not compatible with add.reduce. Resolved (dtype('<U6'), dtype('<U6'), dtype('<U12'))
+
+========================================================================
+02_library / 03_conformers
+started  2026-11-22T12:18:29+00:00
+config   library.yaml  sha256 bc4c27a959cc7957
+========================================================================
+TIMEOUT overridden to 1s (config says 120s)
+RETRY: 26 record(s) with no conformer, merging into 5381 already built
+10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
+2 worker process(es); results reassembled in input order
+

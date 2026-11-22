@@ -321,7 +321,27 @@ def main() -> None:
             gpath = paths.TABLES / "library_geometry.csv"
             if gpath.exists():
                 with gpath.open("r", encoding="utf-8") as fh:
-                    prior_geom = {r["library_id"]: r for r in csv.DictReader(fh)}
+                    # Coerced back to numbers. csv.DictReader yields strings,
+                    # and mixing them with this run's floats gives a geometry
+                    # table that writes correctly and then fails the moment a
+                    # percentile is taken from it.
+                    prior_geom = {}
+                    for r in csv.DictReader(fh):
+                        for k in ("n_heavy_atoms", "molecular_weight",
+                                  "formal_charge", "longest_dimension_A"):
+                            if r.get(k) not in (None, ""):
+                                r[k] = (int(r[k]) if k in ("n_heavy_atoms",
+                                                           "formal_charge")
+                                        else float(r[k]))
+                        prior_geom[r["library_id"]] = r
+                    # Carried-forward rows count toward the summary too, or a
+                    # retry reports a library with no force-field notes and no
+                    # recoveries, which is a description of this run and not of
+                    # the library.
+                    retried += sum(1 for r in prior_geom.values()
+                                   if str(r.get("note", "")).startswith("recovered"))
+                    notes += sum(1 for r in prior_geom.values()
+                                 if r.get("note"))
             merged_blocks = dict(carried_by_id)
             merged_blocks.update(new_blocks)
             merged_geom = dict(prior_geom)
@@ -356,7 +376,9 @@ def main() -> None:
         run.count("conformers carrying a force-field note", notes)
 
         if geometry:
-            dims = np.array([g["longest_dimension_A"] for g in geometry])
+            dims = np.array([float(g["longest_dimension_A"]) for g in geometry
+                             if g.get("longest_dimension_A") not in (None, "")],
+                            dtype=float)
             run.say("\nlongest heavy-atom dimension, Angstrom")
             for label, value in [("median", np.median(dims)), ("p90", np.percentile(dims, 90)),
                                  ("p95", np.percentile(dims, 95)), ("max", dims.max())]:

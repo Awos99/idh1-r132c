@@ -1,27 +1,27 @@
 library_id,pref_name,reason
-CHEMBL21731_p0_s1,MAPROTILINE,embedding exceeded 120s and was abandoned
-CHEMBL1294_p0_s1,QUINIDINE,embedding exceeded 120s and was abandoned
-CHEMBL170_p0_s1,QUININE,embedding exceeded 120s and was abandoned
-CHEMBL511142_p0_s0,BUPRENORPHINE,embedding exceeded 120s and was abandoned
-CHEMBL511142_p0_s1,BUPRENORPHINE,embedding exceeded 120s and was abandoned
-CHEMBL511142_p1_s0,BUPRENORPHINE,embedding exceeded 120s and was abandoned
-CHEMBL511142_p1_s1,BUPRENORPHINE,embedding exceeded 120s and was abandoned
-CHEMBL523299_p0_s1,UMECLIDINIUM,embedding exceeded 120s and was abandoned
-CHEMBL1720_p0_s0,PALONOSETRON,embedding exceeded 120s and was abandoned
-CHEMBL1720_p1_s0,PALONOSETRON,embedding exceeded 120s and was abandoned
-CHEMBL1734_p0_s0,SOLIFENACIN,embedding exceeded 120s and was abandoned
-CHEMBL1734_p1_s0,SOLIFENACIN,embedding exceeded 120s and was abandoned
-CHEMBL551466_p0_s0,ACLIDINIUM,embedding exceeded 120s and was abandoned
-CHEMBL1200649_p0_s0,QUINUPRISTIN,embedding exceeded 120s and was abandoned
-CHEMBL1200649_p1_s0,QUINUPRISTIN,embedding exceeded 120s and was abandoned
-CHEMBL1200649_p2_s0,QUINUPRISTIN,embedding exceeded 120s and was abandoned
-CHEMBL1200649_p3_s0,QUINUPRISTIN,embedding exceeded 120s and was abandoned
-CHEMBL2368924_p0_s0,DOLASETRON,embedding exceeded 120s and was abandoned
-CHEMBL2368924_p0_s1,DOLASETRON,embedding exceeded 120s and was abandoned
-CHEMBL2368924_p1_s0,DOLASETRON,embedding exceeded 120s and was abandoned
-CHEMBL2368924_p1_s1,DOLASETRON,embedding exceeded 120s and was abandoned
-CHEMBL3137308_p0_s1,PEFICITINIB,embedding exceeded 120s and was abandoned
-CHEMBL3833382_p0_s0,PRAJMALIUM,embedding exceeded 120s and was abandoned
-CHEMBL3833382_p0_s1,PRAJMALIUM,embedding exceeded 120s and was abandoned
-CHEMBL4559134_p0_s0,SELPERCATINIB,embedding exceeded 120s and was abandoned
-CHEMBL4559134_p0_s2,SELPERCATINIB,embedding exceeded 120s and was abandoned
+CHEMBL21731_p0_s1,MAPROTILINE,embedding produced no conformer
+CHEMBL1294_p0_s1,QUINIDINE,embedding produced no conformer
+CHEMBL170_p0_s1,QUININE,embedding produced no conformer
+CHEMBL511142_p0_s0,BUPRENORPHINE,embedding exceeded 900s and was abandoned
+CHEMBL511142_p0_s1,BUPRENORPHINE,embedding exceeded 900s and was abandoned
+CHEMBL511142_p1_s0,BUPRENORPHINE,embedding exceeded 900s and was abandoned
+CHEMBL511142_p1_s1,BUPRENORPHINE,embedding exceeded 900s and was abandoned
+CHEMBL523299_p0_s1,UMECLIDINIUM,embedding produced no conformer
+CHEMBL1720_p0_s0,PALONOSETRON,embedding produced no conformer
+CHEMBL1720_p1_s0,PALONOSETRON,embedding produced no conformer
+CHEMBL1734_p0_s0,SOLIFENACIN,embedding produced no conformer
+CHEMBL1734_p1_s0,SOLIFENACIN,embedding exceeded 900s and was abandoned
+CHEMBL551466_p0_s0,ACLIDINIUM,embedding exceeded 900s and was abandoned
+CHEMBL1200649_p0_s0,QUINUPRISTIN,embedding exceeded 900s and was abandoned
+CHEMBL1200649_p1_s0,QUINUPRISTIN,embedding exceeded 900s and was abandoned
+CHEMBL1200649_p2_s0,QUINUPRISTIN,embedding exceeded 900s and was abandoned
+CHEMBL1200649_p3_s0,QUINUPRISTIN,embedding exceeded 900s and was abandoned
+CHEMBL2368924_p0_s0,DOLASETRON,embedding produced no conformer
+CHEMBL2368924_p0_s1,DOLASETRON,embedding produced no conformer
+CHEMBL2368924_p1_s0,DOLASETRON,embedding produced no conformer
+CHEMBL2368924_p1_s1,DOLASETRON,embedding produced no conformer
+CHEMBL3137308_p0_s1,PEFICITINIB,embedding produced no conformer
+CHEMBL3833382_p0_s0,PRAJMALIUM,embedding exceeded 900s and was abandoned
+CHEMBL3833382_p0_s1,PRAJMALIUM,embedding produced no conformer
+CHEMBL4559134_p0_s0,SELPERCATINIB,embedding exceeded 900s and was abandoned
+CHEMBL4559134_p0_s2,SELPERCATINIB,embedding exceeded 900s and was abandoned
