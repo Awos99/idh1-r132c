@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 import numpy as np  # noqa: E402
 
 from tfm import paths  # noqa: E402
-from tfm.boxes import corners  # noqa: E402
+from tfm.boxes import corners, inside_strict  # noqa: E402
 from tfm.run import Run, fail  # noqa: E402
 from tfm.structure import group_by_residue, quaternion_to_matrix, read_cif_atoms  # noqa: E402
 
@@ -130,6 +130,46 @@ def main() -> None:
                 },
             })
 
+        def het_groups(entry_id: str, atoms: list, drug_code: str) -> list[dict]:
+            """Every non-water heteroatom group, named and placed.
+
+            For each one, how many of its atoms fall inside each region of
+            this entry, computed with the same strict test the pipeline used.
+            A viewer that only draws boxes can show a molecule apparently
+            outside one and give no way to find out which molecule it is.
+            """
+            mine = [r for r in regions if r["entry"] == entry_id]
+            frames = [(r["region"],
+                       np.array(r["centre"], float),
+                       quaternion_to_matrix(np.array(r["quaternion"], float)),
+                       np.array(r["sides"], float) / 2)
+                      for r in mine]
+            out = []
+            groups = group_by_residue([a for a in atoms
+                                       if a.group == "HETATM"
+                                       and a.resname != "HOH"])
+            for (chain, resseq, icode), group in sorted(groups.items()):
+                xyz = np.array([[a.x, a.y, a.z] for a in group])
+                if group[0].resname == drug_code:
+                    role = "drug"
+                elif group[0].resname in ("NDP", "NAP"):
+                    role = "cofactor"
+                else:
+                    role = "buffer"
+                out.append({
+                    "label": f"{group[0].resname} {chain}{resseq}{icode.strip()}",
+                    "resname": group[0].resname,
+                    "chain": chain, "resseq": resseq,
+                    "role": role,
+                    "atoms": len(group),
+                    "centroid": [round(float(v), 3) for v in xyz.mean(axis=0)],
+                    "inside": {
+                        label: int(inside_strict(xyz, c, R, h).sum())
+                        for label, c, R, h in frames
+                    },
+                })
+            return out
+
         # Marker atoms the viewer highlights: residue 132 of each chain, and
         # the pocket anchors the pose rule uses.
         markers = {}
@@ -148,6 +188,13 @@ def main() -> None:
                         [a for a in atoms
                          if a.resname == ligands[entry["id"]]["code"]]).items())
                 ],
+                # Every non-water heteroatom group, named, so the viewer can
+                # say what a molecule IS when it is clicked. Drawing the drug,
+                # the cofactor and the buffer in one colour invites the
+                # reasonable conclusion that a box has missed its ligand when
+                # what is actually outside it is NADP.
+                "hetGroups": het_groups(entry["id"], atoms,
+                                        ligands[entry["id"]]["code"]),
             }
 
         payload = {

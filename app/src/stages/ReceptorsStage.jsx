@@ -3,7 +3,13 @@ import * as $3Dmol from '3dmol'
 
 const CHAIN_A = '#7E8CA0'
 const CHAIN_B = '#C9A978'
+// Drawing the drug, the cofactor and the buffer in one colour is what makes a
+// correct box look wrong: NADP is far larger than any of these drugs and lies
+// outside every site region by design, so an undifferentiated orange invites
+// the reading that the box has missed its ligand.
 const LIGAND = '#E07A2F'
+const ROLE_COLOUR = { drug: '#E07A2F', cofactor: '#2A9D8F', buffer: '#9A9A93' }
+const ROLE_LABEL = { drug: 'drug', cofactor: 'cofactor', buffer: 'buffer / ion' }
 const RES132 = '#C62828'
 const BOX_COLOUR = { A: '#2A9D8F', B: '#1F4E79', X: '#C62828', M: '#8D8B84' }
 
@@ -25,7 +31,7 @@ for (let i = 0; i < 8; i++) {
  * side. These cubes are rotated, so an axis-aligned box built from centre and
  * side would show the wrong region and would show it convincingly.
  */
-function StructureView({ entry, regions, markers, visible }) {
+function StructureView({ entry, regions, markers, visible, selected, onSelect }) {
   const host = useRef(null)
   const viewer = useRef(null)
   const [loading, setLoading] = useState(true)
@@ -50,8 +56,30 @@ function StructureView({ entry, regions, markers, visible }) {
         v.addModel(pdb, 'pdb')
         v.setStyle({ chain: 'A' }, { cartoon: { color: CHAIN_A, opacity: 0.75 } })
         v.setStyle({ chain: 'B' }, { cartoon: { color: CHAIN_B, opacity: 0.75 } })
-        v.addStyle({ hetflag: true, not: { resn: ['HOH'] } },
-          { stick: { radius: 0.16, color: LIGAND } })
+        // One selection per heteroatom group, so each can carry its own
+        // colour and its own click handler. Selecting by residue name alone
+        // would merge the two copies of the drug into one object.
+        const groups = markers?.hetGroups || []
+        groups.forEach((g) => {
+          const sel = { chain: g.chain, resi: g.resseq, resn: g.resname }
+          const isSel = selected && selected.label === g.label
+          v.addStyle(sel, {
+            stick: {
+              radius: isSel ? 0.26 : 0.16,
+              color: ROLE_COLOUR[g.role] || LIGAND,
+            },
+          })
+          v.setClickable(sel, true, () => onSelect(g))
+          v.setHoverable(sel, true,
+            (atom, vw) => {
+              vw.addLabel(`${g.label} · ${ROLE_LABEL[g.role]}`, {
+                position: atom, backgroundColour: 'black', fontSize: 12,
+                backgroundOpacity: 0.75,
+              })
+              vw.render()
+            },
+            (atom, vw) => { vw.removeAllLabels(); vw.render() })
+        })
 
         // Residue 132, the one every box must exclude.
         ;(markers?.residue132 || []).forEach((a) => {
@@ -80,7 +108,8 @@ function StructureView({ entry, regions, markers, visible }) {
       })
 
     return () => { cancelled = true }
-  }, [entry, JSON.stringify(visible), regions.length])
+  }, [entry, JSON.stringify(visible), regions.length,
+      selected?.label, markers])
 
   useEffect(() => {
     if (!host.current) return
@@ -103,6 +132,7 @@ export default function ReceptorsStage({ stage }) {
   const [data, setData] = useState(null)
   const [entry, setEntry] = useState('6io0')
   const [visible, setVisible] = useState({})
+  const [selected, setSelected] = useState(null)
 
   useEffect(() => {
     fetch('/data/receptors/receptors.json')
@@ -156,7 +186,7 @@ export default function ReceptorsStage({ stage }) {
         {data.entries.map((e) => (
           <button key={e.id}
             className={`tab ${e.id === entry ? 'active' : ''}`}
-            onClick={() => setEntry(e.id)}>
+            onClick={() => { setEntry(e.id); setSelected(null) }}>
             {e.id.toUpperCase()} · {e.variant}
           </button>
         ))}
@@ -165,13 +195,19 @@ export default function ReceptorsStage({ stage }) {
       <div className="browser" style={{ gridTemplateColumns: '1fr 340px' }}>
         <div>
           <StructureView entry={entry} regions={regions}
-            markers={data.markers?.[entry]} visible={visible} />
+            markers={data.markers?.[entry]} visible={visible}
+            selected={selected} onSelect={setSelected} />
           <div className="legend">
             <span><i style={{ background: CHAIN_A }} />chain A</span>
             <span><i style={{ background: CHAIN_B }} />chain B</span>
-            <span><i style={{ background: LIGAND }} />ligands and cofactor</span>
+            <span><i style={{ background: ROLE_COLOUR.drug }} />drug</span>
+            <span><i style={{ background: ROLE_COLOUR.cofactor }} />cofactor</span>
+            <span><i style={{ background: ROLE_COLOUR.buffer }} />buffer / ion</span>
             <span><i style={{ background: RES132 }} />residue {data.excludedResidue}</span>
           </div>
+          <p className="note" style={{ marginTop: 6 }}>
+            Click any molecule to see what it is and which regions hold it.
+          </p>
           {regions.length > 0 && (
             <div className="toggles">
               {regions.map((r) => (
@@ -211,6 +247,72 @@ export default function ReceptorsStage({ stage }) {
         </div>
 
         <div style={{ display: 'grid', gap: 14 }}>
+          <div className="card">
+            <div className="k-head">Molecules in this structure</div>
+            <table style={{ marginTop: 6 }}>
+              <tbody>
+                {(data.markers?.[entry]?.hetGroups || []).map((g) => (
+                  <tr key={g.label}
+                    onClick={() => setSelected(
+                      selected?.label === g.label ? null : g)}
+                    style={{
+                      cursor: 'pointer',
+                      fontWeight: selected?.label === g.label ? 600 : 400,
+                    }}>
+                    <td>
+                      <i style={{
+                        display: 'inline-block', width: 9, height: 9,
+                        borderRadius: 2, marginRight: 7,
+                        background: ROLE_COLOUR[g.role],
+                      }} />
+                      {g.label}
+                    </td>
+                    <td className="num">{ROLE_LABEL[g.role]}</td>
+                    <td className="num">{g.atoms}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {selected && (
+              <>
+                <div className="props" style={{ marginTop: 12 }}>
+                  {regions.map((r) => (
+                    <div className="prop" key={r.region}>
+                      <div className="k">In {r.region}</div>
+                      <div className="v">
+                        {selected.inside[r.region]} / {selected.atoms}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="note" style={{ marginBottom: 0, marginTop: 10 }}>
+                  {selected.role === 'drug' && (
+                    <>This is the deposited drug. Its own sub-pocket region
+                    holds all {selected.atoms} of its atoms; the other regions
+                    are centred elsewhere and are not expected to.</>
+                  )}
+                  {selected.role === 'cofactor' && (
+                    <>NADP is the enzyme&rsquo;s cofactor, not a ligand of the
+                    allosteric site. It is much larger than any of these drugs
+                    and sits outside every site region by design, which is what
+                    makes it look, at a glance, as though a box has missed its
+                    ligand.</>
+                  )}
+                  {selected.role === 'buffer' && (
+                    <>Crystallisation additive, not part of the biology. It is
+                    stripped before docking.</>
+                  )}
+                </p>
+              </>
+            )}
+            {!selected && (
+              <p className="note" style={{ marginBottom: 0, marginTop: 10 }}>
+                Pick a row, or click a molecule in the viewer.
+              </p>
+            )}
+          </div>
+
           {info && (
             <div className="card">
               <div className="k-head">{info.id.toUpperCase()} · {info.variant}</div>
@@ -264,15 +366,31 @@ export default function ReceptorsStage({ stage }) {
                 </tbody>
               </table>
               <p className="note" style={{ marginBottom: 0, marginTop: 10 }}>
-                <strong>
-                  {r.provenance === 'native'
-                    ? 'Native centre'
-                    : `Transplanted from ${r.source}, carrying ${r.rmsdCarried} Å of superposition error`}
-                  .
-                </strong>{' '}
-                Limited by {r.limitingAtom} at {r.limitingDistance} Å. The side is
-                twice that distance, which is the largest cube on this centre
-                that keeps residue {data.excludedResidue} out in any orientation.
+                {r.region === 'M' ? (
+                  <>
+                    <strong>Union of A, B and X.</strong>{' '}
+                    The smallest axis-aligned box containing all three, so it
+                    is not sized by the exclusion rule and has no limiting
+                    atom. It encloses residue {data.excludedResidue} by
+                    necessity: A and B each touch that residue on a face and
+                    lie on opposite sides of it, so any region covering both
+                    contains it.
+                  </>
+                ) : (
+                  <>
+                    <strong>
+                      {r.provenance === 'native'
+                        ? 'Native centre'
+                        : `Transplanted from ${r.source}, carrying `
+                          + `${r.rmsdCarried} Å of superposition error`}
+                      .
+                    </strong>{' '}
+                    Limited by {r.limitingAtom} at {r.limitingDistance} Å. The
+                    side is twice that distance, which is the largest cube on
+                    this centre that keeps residue {data.excludedResidue} out
+                    in any orientation.
+                  </>
+                )}
               </p>
             </div>
           ))}
