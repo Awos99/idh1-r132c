@@ -168,6 +168,12 @@ def main() -> None:
                          "different settings cannot overwrite each other")
     ap.add_argument("--only", default=None,
                     help="restrict to one entry, e.g. 8t7o")
+    ap.add_argument("--region", default=None,
+                    help="dock into THIS region instead of the one that takes "
+                         "the copy as its own centre. Use M to redock into "
+                         "the merged region: same ligand, same settings, "
+                         "bigger box, which is the comparison between three "
+                         "boxes and one region covering the whole cleft")
     ap.add_argument("--cpu", type=int, default=None,
                     help="search threads. The pose search is CPU Monte Carlo, "
                          "so this is the wall-clock lever; it also changes "
@@ -194,6 +200,8 @@ def main() -> None:
             parts.append(f"exh{exh}")
         if cnn != scfg["cnn"]:
             parts.append(f"cnn{cnn}")
+        if args.region:
+            parts.append(f"region{args.region}")
         tag = ("_" + "_".join(parts)) if parts else ""
         threshold = cfg["validation"]["redock_rmsd_threshold_A"]
 
@@ -255,12 +263,19 @@ def main() -> None:
                 # Which region holds this copy. A copy sitting in A is redocked
                 # into A: redocking it into B would be a different experiment.
                 home = None
-                for reg in regions:
-                    if reg["entry"].lower() != entry or reg["region"] == "M":
-                        continue
-                    if reg.get("source", "").endswith(f":{label}"):
-                        home = reg
-                        break
+                if args.region:
+                    home = next((r for r in regions
+                                 if r["entry"].lower() == entry
+                                 and r["region"] == args.region), None)
+                    if home is None:
+                        fail(f"{entry} has no region {args.region}")
+                else:
+                    for reg in regions:
+                        if reg["entry"].lower() != entry or reg["region"] == "M":
+                            continue
+                        if reg.get("source", "").endswith(f":{label}"):
+                            home = reg
+                            break
                 if home is None:
                     run.say(f"  {label}: no region takes this copy as its own "
                             "centre, skipped")

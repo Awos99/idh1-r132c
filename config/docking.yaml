@@ -115,3 +115,45 @@ validation:
   # Reported, not just the threshold: symmetry-corrected RMSD, the rank of the
   # first pose under 2 A, and both scores. A protocol that only succeeds at
   # rank 9 has not really succeeded.
+
+region_equivalence:
+  # Does docking into region A ask the same question as docking into region B?
+  #
+  # Geometry says yes: within a dimer the two copies differ by 0.78 to 1.07 A
+  # over the pocket-lining Ca, against 2.12 to 2.66 A for the same copy across
+  # two structures, and against a redocking accuracy of 0.23 to 1.05 A. The
+  # two copies differ by less than the method can resolve.
+  #
+  # Geometry is not proof. The question is whether the SCORING FUNCTION
+  # treats them alike, and that has to be docked rather than measured with a
+  # ruler. This block is the test.
+
+  # PRE-REGISTERED, before any of these numbers exist, because a threshold
+  # chosen after seeing the result is not a threshold. Both must hold.
+  accept:
+    # Scores must agree. 0.5 kcal/mol is well inside the spread that
+    # separated ivosidenib's correct pose from its top-ranked wrong one
+    # (0.21 kcal/mol), so this is not a generous bar.
+    median_abs_delta_vina_kcal: 0.5
+    # And poses must agree. The pose found in A, carried into B by the
+    # chain A -> B superposition, must land on the pose found in B, for
+    # most compounds, at the same 2 A used for redocking.
+    pose_rmsd_A: 2.0
+    fraction_within_pose_rmsd: 0.80
+
+  sample:
+    # Reference ligands alone would be a weak test: they are the compounds
+    # that bind, and they are four of the five the protocol already
+    # reproduces. The sample is drawn from the library itself, stratified by
+    # size, because a large compound has less room to differ in and would
+    # flatter the result.
+    n_compounds: 24
+    stratify_by: longest_dimension_A
+    seed: 0xC0FFEE
+    include_reference_ligands: true
+
+  # 6IO0 and 6U4J only. Both hold two NATIVE copies, so the comparison is
+  # between two deposited observations of the same site. 8T7O's A and B are
+  # both transplanted from 6IO0, so comparing them would test the transplant,
+  # not the symmetry.
+  entries: [6io0, 6u4j]
