@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -146,10 +147,18 @@ def main() -> None:
                 "reruns": reruns,
             })
 
-        timings = []
+        # Timings, GROUPED BY EXHAUSTIVENESS, taken from the job filename.
+        # A single rerun at a higher setting is not the rate for the screen,
+        # and averaging the two together states a cost that was never
+        # measured at any setting.
+        timings_by_exh: dict[str, list] = {}
         tpath = WORK / "timings.json"
         if tpath.exists():
-            timings = json.loads(tpath.read_text(encoding="utf-8"))
+            default_exh = str(cfg["scoring"]["exhaustiveness"])
+            for t in json.loads(tpath.read_text(encoding="utf-8")):
+                m = re.search(r"_exh(\d+)_", t.get("job", ""))
+                timings_by_exh.setdefault(
+                    m.group(1) if m else default_exh, []).append(t)
 
         payload = {
             "threshold": threshold,
@@ -162,7 +171,12 @@ def main() -> None:
                 "cofactorKept": cfg["receptor"]["cofactor"]["keep"],
             },
             "results": results,
-            "timings": timings,
+            "timingsByExhaustiveness": {
+                k: {"runs": len(v),
+                    "meanSeconds": round(sum(x["seconds"] for x in v) / len(v), 1),
+                    "jobs": v}
+                for k, v in timings_by_exh.items() if v
+            },
             "siteRegionRuns": 48429,
         }
         (OUT / "validation.json").write_text(

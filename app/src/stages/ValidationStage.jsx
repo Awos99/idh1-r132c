@@ -6,6 +6,55 @@ const CRYSTAL = '#1F4E79'   // the deposited answer
 const POSE_OK = '#2A9D8F'   // a pose within the threshold
 const POSE_BAD = '#C62828'  // a pose outside it
 
+
+/**
+ * Residues of a PDB with any atom within `cut` of any ligand atom.
+ *
+ * Computed here rather than with 3Dmol's `within` selector, which did not
+ * match across models in this viewer: the result was either a wireframe of
+ * every atom in the dimer, because 3Dmol draws unstyled atoms as lines, or
+ * nothing at all once the model was blanked. Doing the arithmetic directly
+ * is a dozen lines and is verifiable.
+ *
+ * Only the pocket is then drawn, which also fixes the framing: the whole
+ * dimer fills the view and buries the ligand, answering the opposite of the
+ * question being asked, which is whether the pose sits IN the site.
+ */
+function pocketResidues(pdbText, ligandXyz, cut = 6.0) {
+  const byChain = {}
+  const cut2 = cut * cut
+  for (const line of pdbText.split('\n')) {
+    if (!line.startsWith('ATOM') && !line.startsWith('HETATM')) continue
+    const resn = line.slice(17, 20).trim()
+    if (resn === 'HOH') continue          // discarded before docking
+    const x = parseFloat(line.slice(30, 38))
+    const y = parseFloat(line.slice(38, 46))
+    const z = parseFloat(line.slice(46, 54))
+    for (const [lx, ly, lz] of ligandXyz) {
+      const dx = x - lx, dy = y - ly, dz = z - lz
+      if (dx * dx + dy * dy + dz * dz <= cut2) {
+        const chain = line.slice(21, 22)
+        const resi = parseInt(line.slice(22, 26), 10)
+        ;(byChain[chain] = byChain[chain] || new Set()).add(resi)
+        break
+      }
+    }
+  }
+  return Object.fromEntries(
+    Object.entries(byChain).map(([c, set]) => [c, [...set]]))
+}
+
+/** Atom coordinates from an SDF V2000 block. */
+function sdfCoords(sdf) {
+  const lines = sdf.split('\n')
+  const n = parseInt(lines[3]?.slice(0, 3), 10)
+  if (!Number.isFinite(n)) return []
+  return lines.slice(4, 4 + n).map((l) => [
+    parseFloat(l.slice(0, 10)), parseFloat(l.slice(10, 20)),
+    parseFloat(l.slice(20, 30)),
+  ]).filter((c) => c.every(Number.isFinite))
+}
+
 /**
  * Crystal pose and docked poses, overlaid in the deposited frame.
  *
@@ -14,7 +63,7 @@ const POSE_BAD = '#C62828'  // a pose outside it
  * viewer draws what was measured, so what you see and what the RMSD column
  * says are the same thing.
  */
-function PoseView({ result, shownRanks, threshold, posesFile }) {
+function PoseView({ result, shownRanks, threshold, posesFile, showProtein }) {
   const host = useRef(null)
   const viewer = useRef(null)
   const [state, setState] = useState('loading')
@@ -30,38 +79,85 @@ function PoseView({ result, shownRanks, threshold, posesFile }) {
     let cancelled = false
     setState('loading')
 
-    const want = [result.files.crystal, posesFile].filter(Boolean)
-    Promise.all(want.map((f) => fetch(`/data/validation/${f}`).then((r) => r.text())))
-      .then(([crystalSdf, posesSdf]) => {
+    const entry = result.entry.toLowerCase()
+    Promise.all([
+      fetch(`/data/validation/${result.files.crystal}`).then((r) => r.text()),
+      posesFile ? fetch(`/data/validation/${posesFile}`).then((r) => r.text()) : null,
+      showProtein
+        ? fetch(`/data/receptors/structures/${entry}.pdb`)
+          .then((r) => (r.ok ? r.text() : null)).catch(() => null)
+        : null,
+    ])
+      .then(([crystalSdf, posesSdf, proteinPdb]) => {
         if (cancelled) return
         v.clear()
 
+        // Style each model through the handle addModel returns, never through
+        // a {model: n} selector. An earlier version used {model: -1} meaning
+        // "the one just added"; 3Dmol does not read it that way, so every
+        // pose silently took the last style applied and the colour that
+        // encodes pass or fail was wrong.
+        // Models are styled through explicit indices. An earlier version
+        // used {model: -1} for "the one just added", which 3Dmol does not
+        // read that way, so every pose took the last style applied and the
+        // colour encoding pass or fail was wrong.
+        let idx = 0
         v.addModel(crystalSdf, 'sdf')
-        v.setStyle({ model: 0 }, { stick: { radius: 0.22, color: CRYSTAL } })
+        const crystalIdx = idx++
+        v.setStyle({ model: crystalIdx },
+          { stick: { radius: 0.22, color: CRYSTAL } })
+
+        if (proteinPdb) {
+          v.addModel(proteinPdb, 'pdb')
+          const protIdx = idx++
+          // Blank first: 3Dmol draws any atom with no style as a line, so an
+          // unstyled dimer appears as a wireframe over everything.
+          v.setStyle({ model: protIdx }, {})
+          const near = pocketResidues(proteinPdb, sdfCoords(crystalSdf), 6.0)
+          const colour = { A: '#7E8CA0', B: '#C9A978' }
+          for (const [chain, resi] of Object.entries(near)) {
+            if (!resi.length) continue
+            v.addStyle({ model: protIdx, chain, resi },
+              { cartoon: { color: colour[chain] || '#9A9A93', opacity: 0.5 },
+                stick: { radius: 0.1, colorscheme: 'grayCarbon' } })
+          }
+        }
 
         if (posesSdf) {
           // One model per pose, so each can be shown or hidden on its own.
-          const blocks = posesSdf.split('$$$$').filter((b) => b.trim())
+          //
+          // Split on the terminator INCLUDING its newline. Splitting on
+          // '$$$$' alone leaves the previous record's trailing newline at the
+          // head of the next block, which shifts the molfile's four-line
+          // header by one: the first pose parses and every later one does
+          // not. The symptom is a checkbox that ticks and changes nothing,
+          // with no error anywhere, because 3Dmol accepts the block and finds
+          // no atoms in it.
+          const blocks = posesSdf
+            .split(/\$\$\$\$\r?\n/)
+            .map((b) => b.replace(/^\r?\n(?=\r?\n)/, ''))
+            .filter((b) => b.trim())
           blocks.forEach((b, i) => {
             const rank = i + 1
             if (!shownRanks.includes(rank)) return
             const rec = result.allPosesShown?.[i]
             const good = rec && rec.rmsd_A <= threshold
             v.addModel(b + '$$$$\n', 'sdf')
-            v.setStyle({ model: -1 }, {
-              stick: { radius: 0.13, color: good ? POSE_OK : POSE_BAD },
+            v.setStyle({ model: idx++ }, {
+              stick: { radius: 0.14, color: good ? POSE_OK : POSE_BAD },
             })
           })
         }
 
-        v.zoomTo({ model: 0 })
+        v.zoomTo({ model: crystalIdx })
+        v.zoom(0.55)
         v.render()
         setState('ready')
       })
       .catch(() => setState('error'))
 
     return () => { cancelled = true }
-  }, [result?.copy, posesFile, shownRanks.join(','), threshold])
+  }, [result?.copy, posesFile, shownRanks.join(','), threshold, showProtein])
 
   useEffect(() => {
     if (!host.current) return
@@ -178,6 +274,7 @@ export default function ValidationStage({ stage }) {
   const [data, setData] = useState(null)
   const [selected, setSelected] = useState(0)
   const [shownRanks, setShownRanks] = useState([1])
+  const [showProtein, setShowProtein] = useState(true)
   const [variant, setVariant] = useState('base')
   const [open, setOpen] = useState(false)
 
@@ -198,9 +295,12 @@ export default function ValidationStage({ stage }) {
   const posesFile = rerun ? rerun.poses : r.files.poses
   const shownResult = { ...r, allPosesShown: poses }
   const passed = data.results.filter((x) => x.passed).length
-  const meanTime = data.timings?.length
-    ? data.timings.reduce((a, t) => a + t.seconds, 0) / data.timings.length
-    : null
+  // Cost is reported PER EXHAUSTIVENESS. Averaging a rerun at a higher
+  // setting together with the screen's own setting states a rate that was
+  // never measured at either.
+  const byExh = data.timingsByExhaustiveness || {}
+  const screenExh = String(data.settings.exhaustiveness)
+  const screenTiming = byExh[screenExh]
 
   return (
     <>
@@ -225,12 +325,26 @@ export default function ValidationStage({ stage }) {
           </div>
           <div className="k">best top-pose RMSD</div>
         </div>
-        {meanTime && (
+        {screenTiming ? (
           <div className="card stat">
-            <div className="n">{meanTime.toFixed(0)} s</div>
+            <div className="n">{screenTiming.meanSeconds.toFixed(0)} s</div>
             <div className="k">
-              mean per run · {(data.siteRegionRuns * meanTime / 3600).toFixed(0)}{' '}
+              mean per run at exhaustiveness {screenExh} ·{' '}
+              {(data.siteRegionRuns * screenTiming.meanSeconds / 3600)
+                .toLocaleString(undefined, { maximumFractionDigits: 0 })}{' '}
               GPU-hours for the full screen
+            </div>
+          </div>
+        ) : (
+          <div className="card stat">
+            <div className="n">
+              {Object.entries(byExh).map(([k, v]) =>
+                `${v.meanSeconds.toFixed(0)} s`).join(' / ') || '—'}
+            </div>
+            <div className="k">
+              measured at exhaustiveness {Object.keys(byExh).join(', ') || '—'}{' '}
+              only. The screen&rsquo;s own setting ({screenExh}) has no
+              timing in this run&rsquo;s log.
             </div>
           </div>
         )}
@@ -280,11 +394,28 @@ export default function ValidationStage({ stage }) {
       <div className="browser" style={{ gridTemplateColumns: '1fr 320px' }}>
         <div>
           <PoseView result={shownResult} shownRanks={shownRanks}
-            threshold={data.threshold} posesFile={posesFile} />
+            threshold={data.threshold} posesFile={posesFile}
+            showProtein={showProtein} />
           <div className="legend">
             <span><i style={{ background: CRYSTAL }} />crystal pose (the answer)</span>
             <span><i style={{ background: POSE_OK }} />docked, within {data.threshold} Å</span>
             <span><i style={{ background: POSE_BAD }} />docked, outside it</span>
+          </div>
+          <div className="toggles">
+            <label>
+              <input type="checkbox" checked={showProtein}
+                onChange={(e) => setShowProtein(e.target.checked)} />
+              show the receptor and the residues lining the site
+            </label>
+            <label>
+              <input type="checkbox"
+                checked={shownRanks.length === poses.length}
+                onChange={(e) => setShownRanks(
+                  e.target.checked
+                    ? poses.map((p) => Math.round(p.rank))
+                    : [1])} />
+              show all {poses.length} poses at once
+            </label>
           </div>
           <p className="note">
             Both are drawn in the deposited frame. The poses were carried out
