@@ -108,7 +108,13 @@ regions:
     # is a strictly larger object than the merged volume, and it reaches well
     # past the three sub-pockets M exists to cover. The error was double
     # counting, not the choice of percentile.
-    rule: smallest_axis_aligned_cube_containing_A_B_X
+    # Rectangular, not cubic: A, B and X must be cubes because their rule
+    # maximises over rotations, and only the cube makes "largest box
+    # excluding this atom" well posed with one free number. M is a union, so
+    # nothing forces its sides to agree, and gnina takes size_x, size_y and
+    # size_z independently. Rounding the short axis up to the long one would
+    # enclose volume no sub-pocket asked for.
+    rule: smallest_axis_aligned_box_containing_A_B_X
     centre: midpoint_of_the_union_bounding_box   # not the centroid of centres,
     # which need not lie in the middle of the union, so a cube hung on it can
     # fail to contain the very boxes M is defined as containing. The script

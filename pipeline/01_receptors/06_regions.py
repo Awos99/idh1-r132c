@@ -200,7 +200,10 @@ def main() -> None:
                                f"{limiting.name} chain {limiting.chain}")
                 limit_d = half
             else:
-                half = side / 2
+                # Three half-sides, so a region that is not an optimisation
+                # need not be a cube. A scalar broadcasts, so the cube case
+                # below is unchanged.
+                half = np.broadcast_to(np.asarray(side, float) / 2, (3,))
                 limiting, limit_label, limit_d = None, "fixed by the M size rule", 0.0
 
             other_xyz = coords(other) if other else np.empty((0, 3))
@@ -223,8 +226,10 @@ def main() -> None:
             (n_other, n_water, _), spin, R = best
 
             own_inside = int(inside_strict(coords(own), centre, R, half).sum()) if own else 0
-            headroom = (half - float(np.max(np.abs((coords(own) - centre) @ R.T)))) \
-                if own else None
+            headroom = (float(np.min(np.asarray(half, float)
+                                     - np.max(np.abs((coords(own) - centre) @ R.T),
+                                              axis=0)))
+                        if own else None)
             n_nadph = int(inside_strict(coords(nadph), centre, R, half).sum()) if nadph else 0
             n_132 = int(inside_strict(res_xyz, centre, R, half).sum())
             prot_mask = inside_strict(coords(protein), centre, R, half)
@@ -239,7 +244,9 @@ def main() -> None:
                 "centre_x": round(float(centre[0]), 4),
                 "centre_y": round(float(centre[1]), 4),
                 "centre_z": round(float(centre[2]), 4),
-                "side_A": round(2 * half, 4),
+                "side_A": round(float(np.max(2 * np.asarray(half, float))), 4),
+                "sides_xyz_A": ";".join(
+                    f"{v:.4f}" for v in np.broadcast_to(2 * np.asarray(half, float), (3,))),
                 "spin_deg": round(spin, 1),
                 "quaternion_wxyz": ";".join(f"{v:+.6f}" for v in matrix_to_quaternion(R)),
                 "limiting_atom": limit_label,
@@ -257,7 +264,10 @@ def main() -> None:
             regions_out.append({
                 **{k: row[k] for k in ("entry", "region", "provenance", "source")},
                 "centre": [row["centre_x"], row["centre_y"], row["centre_z"]],
-                "side": row["side_A"], "spin": row["spin_deg"],
+                "side": row["side_A"],
+                "sides": [round(float(v), 4) for v in
+                          np.broadcast_to(2 * np.asarray(half, float), (3,))],
+                "spin": row["spin_deg"],
                 "quaternion": [float(v) for v in row["quaternion_wxyz"].split(";")],
                 "corners": [[round(v, 4) for v in c]
                             for c in corners(centre, R, half)],
@@ -292,23 +302,31 @@ def main() -> None:
                         f"NADPH {r['nadph_atoms']:>2}  waters {r['waters']:>3}")
 
             # M is the union of A, B and X, and nothing else: the smallest
-            # axis-aligned cube containing all 24 of their corners. It carries
-            # no library term. A and B and X are each already sized so that a
-            # compound can rotate inside them; adding the library p95 again
-            # here would size M to rotate a compound anywhere in the merged
-            # volume, which is a larger object than the merged volume and
-            # reaches well past the three sub-pockets it is meant to cover.
+            # axis-aligned BOX containing all 24 of their corners, which is
+            # rectangular rather than cubic. A, B and X must be cubes, because
+            # their rule maximises over rotations and only the cube makes
+            # "largest box excluding this atom" a well-posed problem with one
+            # free number. M is not an optimisation but a union, so nothing
+            # forces its three sides to agree, and rounding the short axis up
+            # to the long one would enclose volume no sub-pocket asked for.
+            # gnina and Vina take size_x, size_y and size_z independently.
+            #
+            # It carries no library term. A, B and X are each already sized
+            # so that a compound can rotate inside them; adding the library
+            # p95 again here would size M to rotate a compound anywhere in the
+            # merged volume, which is a larger object than the merged volume
+            # and reaches well past the three sub-pockets it is meant to cover.
             #
             # The centre is the midpoint of that bounding box, not the centroid
             # of the three centres: the centroid need not sit in the middle of
-            # the union, and a cube hung on it can fail to contain the boxes it
+            # the union, and a box hung on it can fail to contain the boxes it
             # is defined as containing. Containment is asserted below.
             pts = np.array([c for lab in ("A", "B", "X")
                             for c in next(x["corners"] for x in regions_out
                                           if x["entry"] == entry.upper()
                                           and x["region"] == lab)])
             lo, hi = pts.min(axis=0), pts.max(axis=0)
-            side_m = float((hi - lo).max())
+            side_m = hi - lo
             centre_m = (lo + hi) / 2
             if np.any(np.abs(pts - centre_m) > side_m / 2 + 1e-9):
                 fail(f"{entry}: region M does not contain A, B and X. "
@@ -317,10 +335,9 @@ def main() -> None:
             r = build(entry, "M", centre_m, side_m,
                       {"provenance": "merged", "source": "union of A, B, X",
                        "rmsd_carried": 0.0, "chain_mapping": "", "own_copy": None})
-            run.say(f"  M  side {r['side_A']:7.3f} A  "
-                    f"(union of A, B, X; extents "
-                    f"{hi[0] - lo[0]:.2f} x {hi[1] - lo[1]:.2f} x "
-                    f"{hi[2] - lo[2]:.2f})  "
+            run.say(f"  M  longest {r['side_A']:7.3f} A  "
+                    f"(union of A, B, X: "
+                    f"{side_m[0]:.2f} x {side_m[1]:.2f} x {side_m[2]:.2f})  "
                     f"res132 inside {r['residue_132_inside']}  "
                     f"NADPH {r['nadph_atoms']:>3}  waters {r['waters']:>3}")
             run.say("")

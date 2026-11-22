@@ -95,12 +95,16 @@ def inside_strict(points: np.ndarray, centre: np.ndarray, R: np.ndarray,
     The tolerance exists for the same reason in the opposite direction. "On the
     face" is exact in the mathematics and approximate in floating point, so a
     bare ``<`` classifies the limiting atom by rounding noise.
+
+    ``half`` is a scalar for a cube, or three half-sides for a rectangular
+    box. The two agree where both apply: a scalar broadcasts to all axes.
     """
     local = (points - centre) @ R.T
-    return np.max(np.abs(local), axis=1) < half - tol
+    return np.all(np.abs(local) < np.asarray(half, float) - tol, axis=1)
 
 
 def corners(centre: np.ndarray, R: np.ndarray, half: float) -> list[list[float]]:
+    """The eight corners. ``half`` is a scalar, or three half-sides."""
     signs = np.array([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1)
                       for sz in (-1, 1)], dtype=float)
     return [(centre + (s * half) @ R).tolist() for s in signs]

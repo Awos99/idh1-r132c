@@ -193,7 +193,13 @@ export default function ReceptorsStage({ stage }) {
           )}
           <p className="note">
             Region <strong>M</strong> is the union of A, B and X: the smallest
-            axis-aligned cube containing all three, and nothing more. It
+            axis-aligned box containing all three, and nothing more. It is
+            rectangular, not cubic. A, B and X have to be cubes, because their
+            rule maximises over rotations and only a cube makes
+            &ldquo;largest box excluding this atom&rdquo; a well-posed problem
+            with a single free number. M is a union rather than an
+            optimisation, so nothing forces its three sides to agree, and
+            gnina takes them independently. It
             encloses residue {data.excludedResidue}, and that is forced rather
             than chosen. A and B are each the largest cube on their own centre
             that keeps residue {data.excludedResidue} out, so each touches it
@@ -233,7 +239,14 @@ export default function ReceptorsStage({ stage }) {
                 Region {r.region}
               </div>
               <div className="props" style={{ marginTop: 8 }}>
-                <div className="prop"><div className="k">Side</div><div className="v">{r.side} Å</div></div>
+                <div className="prop">
+                  <div className="k">{r.cubic ? 'Side' : 'Sides'}</div>
+                  <div className="v">
+                    {r.cubic
+                      ? `${r.side} Å`
+                      : r.sides.map((v) => v.toFixed(1)).join(' × ') + ' Å'}
+                  </div>
+                </div>
                 <div className="prop"><div className="k">Spin</div><div className="v">{r.spin}°</div></div>
                 <div className="prop">
                   <div className="k">Headroom</div>

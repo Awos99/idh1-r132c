@@ -96,12 +96,19 @@ def main() -> None:
                                float(b["centre_z"])])
             q = np.array([float(v) for v in b["quaternion_wxyz"].split(";")])
             R = quaternion_to_matrix(q)
-            half = float(b["side_A"]) / 2
+            # Three half-sides. M is rectangular, so taking side_A (the
+            # longest) for all three axes would draw a box larger than the
+            # one that was built, and draw it convincingly.
+            sides = np.array([float(v) for v in b["sides_xyz_A"].split(";")]) \
+                if b.get("sides_xyz_A") else np.full(3, float(b["side_A"]))
+            half = sides / 2
             regions.append({
                 "entry": b["entry"].lower(),
                 "region": b["region"],
                 "centre": [round(float(v), 4) for v in centre],
                 "side": round(float(b["side_A"]), 4),
+                "sides": [round(float(v), 4) for v in sides],
+                "cubic": bool(np.ptp(sides) < 1e-6),
                 "spin": float(b["spin_deg"]),
                 "quaternion": [round(float(v), 6) for v in q],
                 "corners": [[round(v, 4) for v in c]
