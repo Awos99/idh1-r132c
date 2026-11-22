@@ -142,8 +142,13 @@ export default function ReceptorsStage({ stage }) {
           <div className="k">centres transplanted by superposition</div>
         </div>
         <div className="card stat">
-          <div className="n">0</div>
-          <div className="k">boxes containing residue 132</div>
+          <div className="n">
+            {data.regions.filter((r) => r.region !== 'M'
+              && r.contents.residue132 > 0).length}
+          </div>
+          <div className="k">
+            site regions containing residue {data.excludedResidue}
+          </div>
         </div>
       </div>
 
@@ -187,12 +192,15 @@ export default function ReceptorsStage({ stage }) {
             <p className="note">No regions built for this structure yet.</p>
           )}
           <p className="note">
-            Region <strong>M</strong>, the merged comparison region, is not
-            built yet: its size rule needs the 95th-percentile longest dimension
-            of the finished library, and conformer generation is still running.
-            It is deliberately sized from the library rather than from the
-            pocket, which is why it is expected to enclose residue 132 and most
-            of the cofactor. Measuring that is the point of it.
+            Region <strong>M</strong> is the merged comparison region, sized
+            from the library rather than from the pocket: the union extent of
+            A, B and X, plus the library&rsquo;s 95th-percentile longest
+            dimension of 19.97 Å, plus 8 Å. It therefore <em>does</em> enclose
+            residue {data.excludedResidue} and the cofactor. That is not the
+            rule failing, it is the measurement: M exists to show what a box
+            large enough to rotate any approved drug necessarily takes in. A,
+            B and X are the site definitions; poses found in M are classified
+            afterwards by the contact rule, not by the box.
           </p>
         </div>
 

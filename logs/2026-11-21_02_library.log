@@ -1296,3 +1296,31 @@ summary
 finished in 2.3s
     4800/5407  (13 failures)  1.8/s  eta 5.7 min
     5000/5407  (13 failures)  1.7/s  eta 3.9 min
+    5200/5407  (14 failures)  1.5/s  eta 2.3 min
+    5400/5407  (21 failures)  1.1/s  eta 0.1 min
+
+     5,407  records in
+     5,381  conformers written
+        22  recovered by retry with random coordinates
+        26  embedding failures remaining
+     1,898  conformers carrying a force-field note
+
+longest heavy-atom dimension, Angstrom
+    median     11.48
+       p90     17.45
+       p95     19.97
+       max     55.42
+
+p95 is a floor, not an estimate: the embedding failures are not a random sample,
+and recovering them can only move it.
+
+written  ./data/processed/library/library_3d.sdf
+
+summary
+     5,407  records in
+     5,381  conformers written
+        22  recovered by retry with random coordinates
+        26  embedding failures remaining
+     1,898  conformers carrying a force-field note
+
+finished in 5037.0s
