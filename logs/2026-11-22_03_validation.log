@@ -244,3 +244,122 @@ summary
         12  regions checked
 
 finished in 0.2s
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-22T11:30:47+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+DRY RUN: inputs and commands are written, nothing is run
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn rescore
+
+=== 6IO0 · compound A (DS-1001B precursor chemotype) (AOU) ===
+
+FAILED after 0.0s: SystemExit: 1
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-22T11:31:01+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+DRY RUN: inputs and commands are written, nothing is run
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn rescore
+
+=== 6IO0 · compound A (DS-1001B precursor chemotype) (AOU) ===
+
+FAILED after 0.8s: SystemExit: 1
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-22T11:31:28+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+DRY RUN: inputs and commands are written, nothing is run
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn rescore
+
+=== 6IO0 · compound A (DS-1001B precursor chemotype) (AOU) ===
+  A501 -> region A  box 19.18 A  input conformer 43.27 A from the crystal pose
+  B506 -> region B  box 21.08 A  input conformer 33.98 A from the crystal pose
+
+=== 6U4J · olutasidenib (PWV) ===
+  A503 -> region A  box 18.39 A  input conformer 26.56 A from the crystal pose
+  B504 -> region B  box 18.32 A  input conformer 26.54 A from the crystal pose
+
+=== 8T7O · ivosidenib (IV3) ===
+  A502 -> region X  box 21.32 A  input conformer 29.87 A from the crystal pose
+
+         5  jobs written
+
+written  ./data/interim/docking/validation/jobs.json
+Inputs are ready. Run them where a GPU is, with the Colab notebook, then re-run this
+script without --dry-run to score and measure them.
+
+summary
+         5  jobs written
+
+finished in 0.6s
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-22T11:31:44+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+DRY RUN: inputs and commands are written, nothing is run
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn rescore
+
+=== 6IO0 · compound A (DS-1001B precursor chemotype) (AOU) ===
+  A501 -> region A  box 19.18 A  input conformer differs in shape by 0.79 A
+  B506 -> region B  box 21.08 A  input conformer differs in shape by 0.81 A
+
+=== 6U4J · olutasidenib (PWV) ===
+  A503 -> region A  box 18.39 A  input conformer differs in shape by 0.56 A
+  B504 -> region B  box 18.32 A  input conformer differs in shape by 0.58 A
+
+=== 8T7O · ivosidenib (IV3) ===
+  A502 -> region X  box 21.32 A  input conformer differs in shape by 3.64 A
+
+         5  jobs written
+
+written  ./data/interim/docking/validation/jobs.json
+Inputs are ready. Run them where a GPU is, with the Colab notebook, then re-run this
+script without --dry-run to score and measure them.
+
+summary
+         5  jobs written
+
+finished in 0.6s
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-22T11:31:48+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+DRY RUN: inputs and commands are written, nothing is run
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn rescore
+
+=== 6IO0 · compound A (DS-1001B precursor chemotype) (AOU) ===
+  A501 -> region A  box 19.18 A  input conformer differs in shape by 0.79 A
+  B506 -> region B  box 21.08 A  input conformer differs in shape by 0.81 A
+
+=== 6U4J · olutasidenib (PWV) ===
+  A503 -> region A  box 18.39 A  input conformer differs in shape by 0.56 A
+  B504 -> region B  box 18.32 A  input conformer differs in shape by 0.58 A
+
+=== 8T7O · ivosidenib (IV3) ===
+  A502 -> region X  box 21.32 A  input conformer differs in shape by 3.64 A
+
+         5  jobs written
+
+written  ./data/interim/docking/validation/jobs.json
+Inputs are ready. Run them where a GPU is, with the Colab notebook, then re-run this
+script without --dry-run to score and measure them.
+
+summary
+         5  jobs written
+
+finished in 0.6s

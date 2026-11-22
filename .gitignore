@@ -35,3 +35,6 @@ app/dist/
 # Everything under app/public/data/ is written by the stage export steps and is
 # rebuildable from the pipeline, so it is derived data like data/processed/.
 app/public/data/
+
+# Colab staging area, synced by hand to Drive
+data/interim/docking/
