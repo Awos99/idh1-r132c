@@ -168,6 +168,10 @@ def main() -> None:
                          "different settings cannot overwrite each other")
     ap.add_argument("--only", default=None,
                     help="restrict to one entry, e.g. 8t7o")
+    ap.add_argument("--cpu", type=int, default=None,
+                    help="search threads. The pose search is CPU Monte Carlo, "
+                         "so this is the wall-clock lever; it also changes "
+                         "the result, since there is one chain per thread")
     ap.add_argument("--cnn", default=None,
                     choices=["rescore", "refinement", "none", "all"],
                     help="override CNN scoring. 'none' leaves Vina-style "
@@ -180,6 +184,7 @@ def main() -> None:
         scfg = cfg["scoring"]
         exh = args.exhaustiveness or scfg["exhaustiveness"]
         cnn = args.cnn or scfg["cnn"]
+        cpu = args.cpu if args.cpu is not None else scfg.get("cpu")
 
         # Any setting that differs from the config appears in the output
         # names, so runs at different settings cannot overwrite each other or
@@ -224,7 +229,8 @@ def main() -> None:
             run.say("DRY RUN: inputs and commands are written, nothing is run")
         run.say(f"box      axis-aligned, origin-centred, in each region's own frame")
         run.say(f"search   exhaustiveness {exh}, {scfg['num_modes']} modes, "
-                f"seed {scfg['seed']:#x}, cnn {cnn}")
+                f"seed {scfg['seed']:#x}, cnn {cnn}, "
+                f"cpu {cpu if cpu else 'every core the machine reports'}")
         run.say("")
 
         rows, jobs = [], []
@@ -293,6 +299,7 @@ def main() -> None:
                             "exhaustiveness": exh,
                         "num_modes": scfg["num_modes"],
                         "seed": scfg["seed"], "cnn_scoring": cnn,
+                        "cpu": cpu,
                     })
                     continue
 
@@ -303,7 +310,7 @@ def main() -> None:
                     res = need_engine().dock(
                         receptor, lig_path, out_path, box,
                         exhaustiveness=exh, num_modes=scfg["num_modes"],
-                        seed=scfg["seed"], cnn_scoring=cnn)
+                        seed=scfg["seed"], cnn_scoring=cnn, cpu=cpu)
                     if not res["ok"]:
                         fail(f"gnina failed on {entry} {label}:\n"
                              f"{res['stderr'][-2000:]}")

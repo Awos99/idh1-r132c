@@ -28,6 +28,22 @@ scoring:
   exhaustiveness: 8             # provisional; set from the validation timings
   seed: 0xC0FFEE                # fixed, so a rerun reproduces
 
+  # Search threads. PINNED, not left to the machine, for two reasons.
+  #
+  # Reproducibility: the Monte Carlo search runs one independent chain per
+  # thread, so the seed alone does not fix the result. The same seed on a
+  # 2-core box and a 16-core box explores differently and can return
+  # different poses. A screen that changes machine mid-run would not be
+  # reproducible, and the change would be invisible.
+  #
+  # And it is the real cost lever. The pose search is Vina's Monte Carlo,
+  # which runs on the CPU; only the CNN runs on the GPU, and in `rescore`
+  # mode it touches just the final poses. So wall-clock here is set by core
+  # count, not by the GPU, which is why GPU utilisation looks near zero
+  # during a run. null means "use every core the machine reports", and the
+  # count actually used is recorded in the run log.
+  cpu: null
+
 receptor:
   # SETTLED, and each of these is a decision rather than a default.
 
