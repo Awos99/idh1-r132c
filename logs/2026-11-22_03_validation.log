@@ -112,3 +112,135 @@ summary
         12  receptor files written
 
 finished in 22.7s
+
+========================================================================
+03_validation / 02_selftest_frames
+started  2026-11-22T11:26:21+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+1. the rotation is a rotation
+   6IO0 A   orthogonality residual 4.44e-16  det 1.000000000000  [ok]
+   6IO0 B   orthogonality residual 6.66e-16  det 1.000000000000  [ok]
+   6IO0 X   orthogonality residual 8.88e-16  det 1.000000000000  [ok]
+   6IO0 M   orthogonality residual 0.00e+00  det 1.000000000000  [ok]
+   8T7O A   orthogonality residual 5.55e-17  det 1.000000000000  [ok]
+   8T7O B   orthogonality residual 5.55e-17  det 1.000000000000  [ok]
+   8T7O X   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   8T7O M   orthogonality residual 0.00e+00  det 1.000000000000  [ok]
+   6U4J A   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   6U4J B   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   6U4J X   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   6U4J M   orthogonality residual 0.00e+00  det 1.000000000000  [ok]
+
+2. forward then inverse is the identity
+   worst over all 12 regions and every atom: 5.329e-14 A  [ok]
+
+3. the deposited ligand lands inside its own region
+
+4. distances are preserved
+   worst pairwise distance change: 8.882e-15 A  [ok]
+
+5. the gate catches a wrong transform
+   perturbed quaternion round trip differs by 1.783 A  [ok, the check would catch it]
+        12  regions checked
+
+The frame change is reversible and rigid. Poses may be carried back for measurement.
+
+summary
+        12  regions checked
+
+finished in 0.2s
+
+========================================================================
+03_validation / 02_selftest_frames
+started  2026-11-22T11:26:37+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+1. the rotation is a rotation
+   6IO0 A   orthogonality residual 4.44e-16  det 1.000000000000  [ok]
+   6IO0 B   orthogonality residual 6.66e-16  det 1.000000000000  [ok]
+   6IO0 X   orthogonality residual 8.88e-16  det 1.000000000000  [ok]
+   6IO0 M   orthogonality residual 0.00e+00  det 1.000000000000  [ok]
+   8T7O A   orthogonality residual 5.55e-17  det 1.000000000000  [ok]
+   8T7O B   orthogonality residual 5.55e-17  det 1.000000000000  [ok]
+   8T7O X   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   8T7O M   orthogonality residual 0.00e+00  det 1.000000000000  [ok]
+   6U4J A   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   6U4J B   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   6U4J X   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   6U4J M   orthogonality residual 0.00e+00  det 1.000000000000  [ok]
+
+2. forward then inverse is the identity
+   worst over all 12 regions and every atom: 5.329e-14 A  [ok]
+
+3. the deposited ligand lands inside its own region
+   6io0 A   ligand atoms inside  33  expected  33  [ok]
+   6io0 B   ligand atoms inside  33  expected  33  [ok]
+   6io0 X   no own ligand copy in this region, nothing to reproduce  [skipped]
+   8t7o A   no own ligand copy in this region, nothing to reproduce  [skipped]
+   8t7o B   no own ligand copy in this region, nothing to reproduce  [skipped]
+   8t7o X   ligand atoms inside  41  expected  41  [ok]
+   6u4j A   ligand atoms inside  25  expected  25  [ok]
+   6u4j B   ligand atoms inside  25  expected  25  [ok]
+   6u4j X   no own ligand copy in this region, nothing to reproduce  [skipped]
+
+4. distances are preserved
+   worst pairwise distance change: 8.882e-15 A  [ok]
+
+5. the gate catches a wrong transform
+   perturbed quaternion round trip differs by 1.783 A  [ok, the check would catch it]
+        12  regions checked
+
+The frame change is reversible and rigid. Poses may be carried back for measurement.
+
+summary
+        12  regions checked
+
+finished in 0.2s
+
+========================================================================
+03_validation / 02_selftest_frames
+started  2026-11-22T11:26:44+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+1. the rotation is a rotation
+   6IO0 A   orthogonality residual 4.44e-16  det 1.000000000000  [ok]
+   6IO0 B   orthogonality residual 6.66e-16  det 1.000000000000  [ok]
+   6IO0 X   orthogonality residual 8.88e-16  det 1.000000000000  [ok]
+   6IO0 M   orthogonality residual 0.00e+00  det 1.000000000000  [ok]
+   8T7O A   orthogonality residual 5.55e-17  det 1.000000000000  [ok]
+   8T7O B   orthogonality residual 5.55e-17  det 1.000000000000  [ok]
+   8T7O X   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   8T7O M   orthogonality residual 0.00e+00  det 1.000000000000  [ok]
+   6U4J A   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   6U4J B   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   6U4J X   orthogonality residual 2.22e-16  det 1.000000000000  [ok]
+   6U4J M   orthogonality residual 0.00e+00  det 1.000000000000  [ok]
+
+2. forward then inverse is the identity
+   worst over all 12 regions and every atom: 5.329e-14 A  [ok]
+
+3. the deposited ligand lands inside its own region
+   6io0 A   ligand atoms inside  33  expected  33  [ok]
+   6io0 B   ligand atoms inside  33  expected  33  [ok]
+   6io0 X   no own ligand copy in this region, nothing to reproduce  [skipped]
+   8t7o A   no own ligand copy in this region, nothing to reproduce  [skipped]
+   8t7o B   no own ligand copy in this region, nothing to reproduce  [skipped]
+   8t7o X   ligand atoms inside  41  expected  41  [ok]
+   6u4j A   ligand atoms inside  25  expected  25  [ok]
+   6u4j B   ligand atoms inside  25  expected  25  [ok]
+   6u4j X   no own ligand copy in this region, nothing to reproduce  [skipped]
+
+4. distances are preserved
+   worst pairwise distance change: 8.882e-15 A  [ok]
+
+5. the gate catches a wrong transform
+   perturbed quaternion round trip differs by 1.783 A  [ok, the check would catch it]
+        12  regions checked
+
+The frame change is reversible and rigid. Poses may be carried back for measurement.
+
+summary
+        12  regions checked
+
+finished in 0.2s
