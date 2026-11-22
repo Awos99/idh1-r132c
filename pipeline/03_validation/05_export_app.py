@@ -111,15 +111,30 @@ def main() -> None:
             # Any rerun at a different exhaustiveness, so the viewer can show
             # whether more sampling fixed what failed.
             reruns = []
-            for extra in sorted(WORK.glob(f"{stem}_exh*_poses_deposited.sdf")):
-                exh = extra.name.split("_exh")[1].split("_")[0]
+            for extra in sorted(WORK.glob(f"{stem}_*_poses_deposited.sdf")):
+                # Any run at a setting other than the config's. The tag is
+                # whatever 03_redock.py put between the copy label and
+                # '_poses', so this picks up exhaustiveness variants, CNN
+                # variants and combinations without knowing about them.
+                tag = extra.name[len(stem) + 1:-len("_poses_deposited.sdf")]
+                if not tag:
+                    continue
                 shutil.copy(extra, OUT / "sdf" / extra.name)
-                table = read_csv(paths.TABLES / f"validation_redock_exh{exh}.csv")
+                table = read_csv(paths.TABLES / f"validation_redock_{tag}.csv")
                 match = next((t for t in table
                               if t["entry"].lower() == entry and t["copy"] == copy),
                              None)
+                exh_m = re.search(r"exh(\d+)", tag)
+                cnn_m = re.search(r"cnn(\w+)", tag)
                 reruns.append({
-                    "exhaustiveness": int(exh),
+                    "tag": tag,
+                    "label": " · ".join(
+                        ([f"exh {exh_m.group(1)}"] if exh_m else
+                         [f"exh {cfg['scoring']['exhaustiveness']}"])
+                        + ([f"cnn {cnn_m.group(1)}"] if cnn_m else [])),
+                    "exhaustiveness": int(exh_m.group(1)) if exh_m
+                        else cfg["scoring"]["exhaustiveness"],
+                    "cnn": cnn_m.group(1) if cnn_m else cfg["scoring"]["cnn"],
                     "poses": f"sdf/{extra.name}",
                     "topPoseRmsd": float(match["top_pose_rmsd_A"]) if match else None,
                     "bestRmsd": float(match["best_rmsd_A"]) if match else None,

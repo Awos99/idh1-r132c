@@ -691,3 +691,120 @@ summary
          4  reproduced within 2.0 A
 
 finished in 0.2s
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-22T14:59:40+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+DRY RUN: inputs and commands are written, nothing is run
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn none
+
+=== 6IO0 · compound A (DS-1001B precursor chemotype) (AOU) ===
+  A501 -> region A  box 19.18 A  input conformer differs in shape by 0.79 A
+  B506 -> region B  box 21.08 A  input conformer differs in shape by 0.81 A
+
+=== 6U4J · olutasidenib (PWV) ===
+  A503 -> region A  box 18.39 A  input conformer differs in shape by 0.56 A
+  B504 -> region B  box 18.32 A  input conformer differs in shape by 0.58 A
+
+=== 8T7O · ivosidenib (IV3) ===
+  A502 -> region X  box 21.32 A  input conformer differs in shape by 3.64 A
+
+         5  jobs written
+
+written  ./data/interim/docking/validation/jobs.json
+Inputs are ready. Run them where a GPU is, with the Colab notebook, then re-run this
+script without --dry-run to score and measure them.
+
+summary
+         5  jobs written
+
+finished in 0.4s
+
+========================================================================
+03_validation / 04_stage_for_colab
+started  2026-11-22T14:59:46+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+  data/interim/docking/receptors/6io0_A.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6io0_B.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6u4j_A.pdb                1,064,911 bytes
+  data/interim/docking/receptors/6u4j_B.pdb                1,064,911 bytes
+  data/interim/docking/receptors/8t7o_X.pdb                1,034,293 bytes
+  data/interim/docking/receptors/manifest.json                 6,884 bytes
+  data/interim/docking/validation/6io0_A501_input.sdf          4,515 bytes
+  data/interim/docking/validation/6io0_B506_input.sdf          4,515 bytes
+  data/interim/docking/validation/6u4j_A503_input.sdf          3,423 bytes
+  data/interim/docking/validation/6u4j_B504_input.sdf          3,423 bytes
+  data/interim/docking/validation/8t7o_A502_input.sdf          5,358 bytes
+  data/interim/docking/validation/jobs.json                    2,645 bytes
+
+  6 pose file(s) from an earlier run are NOT being staged:
+    6u4j_B504_poses.sdf
+    6io0_A501_poses.sdf
+    6u4j_A503_poses.sdf
+    8t7o_A502_exh64_poses.sdf
+    6io0_B506_poses.sdf
+    8t7o_A502_poses.sdf
+  The notebook skips jobs whose output exists, so uploading these would keep
+  the old results.
+        12  files staged
+
+staged   ./data/interim/colab_upload
+         5,257,956 bytes in 12 files
+
+WHAT TO DO, in order
+--------------------
+1. Upload the staged folder to Google Drive, so that it lands at
+
+       MyDrive/tfm-idh1/
+
+   The folder's INTERNAL layout must be preserved: the notebook expects
+   MyDrive/tfm-idh1/data/interim/docking/... exactly as staged. Dragging
+   the folder colab_upload/ into MyDrive and renaming it tfm-idh1 does this.
+
+2. Open notebooks/colab_dock.ipynb in Colab.
+   Runtime > Change runtime type > T4 GPU. Then run every cell in order.
+   It will verify the checksums before it docks anything.
+
+3. When it finishes, it writes the poses back to
+
+       MyDrive/tfm-idh1/results/
+
+   Download that folder and put its contents into
+
+       data/interim/docking/validation/
+
+4. Then, back here:
+
+       uv run python pipeline/03_validation/04_stage_for_colab.py --collect
+       uv run python pipeline/03_validation/03_redock.py
+
+   The first checks everything came back and reports the measured timing.
+   The second computes the RMSDs locally, with code that is under version
+   control, rather than in a notebook cell.
+
+
+summary
+        12  files staged
+
+finished in 0.0s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-22T15:00:09+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.1s

@@ -290,7 +290,7 @@ export default function ValidationStage({ stage }) {
 
   const r = data.results[selected]
   const rerun = variant === 'base' ? null
-    : r.reruns?.find((x) => String(x.exhaustiveness) === variant)
+    : r.reruns?.find((x) => x.tag === variant)
   const poses = rerun ? rerun.allPoses : r.allPoses
   const posesFile = rerun ? rerun.poses : r.files.poses
   const shownResult = { ...r, allPosesShown: poses }
@@ -428,26 +428,25 @@ export default function ValidationStage({ stage }) {
         <div style={{ display: 'grid', gap: 14 }}>
           {r.reruns?.length > 0 && (
             <div className="card">
-              <div className="k-head">Sampling</div>
+              <div className="k-head">Settings compared</div>
               <div className="tabs" style={{ marginTop: 8 }}>
                 <button className={`tab ${variant === 'base' ? 'active' : ''}`}
                   onClick={() => { setVariant('base'); setShownRanks([1]) }}>
-                  exh {data.settings.exhaustiveness}
+                  exh {data.settings.exhaustiveness} · cnn {data.settings.cnn}
                 </button>
                 {r.reruns.map((x) => (
-                  <button key={x.exhaustiveness}
-                    className={`tab ${variant === String(x.exhaustiveness) ? 'active' : ''}`}
-                    onClick={() => {
-                      setVariant(String(x.exhaustiveness)); setShownRanks([1])
-                    }}>
-                    exh {x.exhaustiveness}
+                  <button key={x.tag}
+                    className={`tab ${variant === x.tag ? 'active' : ''}`}
+                    onClick={() => { setVariant(x.tag); setShownRanks([1]) }}>
+                    {x.label}
                   </button>
                 ))}
               </div>
               <p className="note" style={{ marginBottom: 0, marginTop: 10 }}>
-                Whether more search fixes what failed. Cost rises roughly in
-                proportion, so this sets the screen&rsquo;s exhaustiveness
-                from evidence rather than from the default.
+                What each setting buys. More search costs roughly in
+                proportion; turning CNN rescoring off is the cheap first pass
+                a staged screen would use. Both are measured here rather than
+                assumed, because they set the screen&rsquo;s budget.
               </p>
             </div>
           )}

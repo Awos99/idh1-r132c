@@ -168,12 +168,28 @@ def main() -> None:
                          "different settings cannot overwrite each other")
     ap.add_argument("--only", default=None,
                     help="restrict to one entry, e.g. 8t7o")
+    ap.add_argument("--cnn", default=None,
+                    choices=["rescore", "refinement", "none", "all"],
+                    help="override CNN scoring. 'none' leaves Vina-style "
+                         "scoring alone, which is the cheap first pass: how "
+                         "much cheaper is the question this measures")
     args = ap.parse_args()
 
     with Run(STAGE, "03_redock", config="docking") as run:
         cfg = run.config
         scfg = cfg["scoring"]
         exh = args.exhaustiveness or scfg["exhaustiveness"]
+        cnn = args.cnn or scfg["cnn"]
+
+        # Any setting that differs from the config appears in the output
+        # names, so runs at different settings cannot overwrite each other or
+        # be silently reused as if they were comparable.
+        parts = []
+        if exh != scfg["exhaustiveness"]:
+            parts.append(f"exh{exh}")
+        if cnn != scfg["cnn"]:
+            parts.append(f"cnn{cnn}")
+        tag = ("_" + "_".join(parts)) if parts else ""
         threshold = cfg["validation"]["redock_rmsd_threshold_A"]
 
         regions = json.loads(REGIONS.read_text(encoding="utf-8"))["regions"]
@@ -208,7 +224,7 @@ def main() -> None:
             run.say("DRY RUN: inputs and commands are written, nothing is run")
         run.say(f"box      axis-aligned, origin-centred, in each region's own frame")
         run.say(f"search   exhaustiveness {exh}, {scfg['num_modes']} modes, "
-                f"seed {scfg['seed']:#x}, cnn {scfg['cnn']}")
+                f"seed {scfg['seed']:#x}, cnn {cnn}")
         run.say("")
 
         rows, jobs = [], []
@@ -254,7 +270,6 @@ def main() -> None:
                 w.close()
 
                 receptor = RECEPTORS / f"{entry}_{home['region']}.pdb"
-                tag = "" if exh == scfg["exhaustiveness"] else f"_exh{exh}"
                 out_path = WORK / f"{entry}_{label}{tag}_poses.sdf"
                 box = box_for_gnina(home)
 
@@ -277,7 +292,7 @@ def main() -> None:
                         "box": box,
                             "exhaustiveness": exh,
                         "num_modes": scfg["num_modes"],
-                        "seed": scfg["seed"], "cnn_scoring": scfg["cnn"],
+                        "seed": scfg["seed"], "cnn_scoring": cnn,
                     })
                     continue
 
@@ -288,7 +303,7 @@ def main() -> None:
                     res = need_engine().dock(
                         receptor, lig_path, out_path, box,
                         exhaustiveness=exh, num_modes=scfg["num_modes"],
-                        seed=scfg["seed"], cnn_scoring=scfg["cnn"])
+                        seed=scfg["seed"], cnn_scoring=cnn)
                     if not res["ok"]:
                         fail(f"gnina failed on {entry} {label}:\n"
                              f"{res['stderr'][-2000:]}")
@@ -353,8 +368,7 @@ def main() -> None:
             fail("nothing was redocked.")
 
         paths.ensure(paths.TABLES)
-        suffix = "" if exh == scfg["exhaustiveness"] else f"_exh{exh}"
-        with (paths.TABLES / f"validation_redock{suffix}.csv").open(
+        with (paths.TABLES / f"validation_redock{tag}.csv").open(
                 "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
             w.writeheader()
@@ -364,7 +378,7 @@ def main() -> None:
         run.count("ligand copies redocked", len(rows))
         run.count(f"top pose within {threshold} A", passed)
         run.say(f"\nwritten  "
-                f"{paths.TABLES / f'validation_redock{suffix}.csv'}")
+                f"{paths.TABLES / f'validation_redock{tag}.csv'}")
         if passed < len(rows):
             run.say("\nNOT every copy was reproduced. This is a result, not "
                     "an error, and it belongs in\nthe methods: it bounds what "
