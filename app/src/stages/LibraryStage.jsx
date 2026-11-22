@@ -1,16 +1,208 @@
 import { useEffect, useMemo, useState } from 'react'
 import MoleculeViewer from '../components/MoleculeViewer.jsx'
 import CrystalCheck from './CrystalCheck.jsx'
+import Modal from '../components/Modal.jsx'
 
 const MAX_ROWS = 400
 
-function Stat({ n, k }) {
-  return (
-    <div className="card stat">
+function Stat({ n, k, onOpen }) {
+  const body = (
+    <>
       <div className="n">{typeof n === 'number' ? n.toLocaleString() : n}</div>
       <div className="k">{k}</div>
-    </div>
+      {onOpen && <div className="stat-more">How this was built →</div>}
+    </>
   )
+  return onOpen
+    ? <button className="card stat" onClick={onOpen}>{body}</button>
+    : <div className="card stat">{body}</div>
+}
+
+/** The long explanation behind each library headline number. */
+const LIB_STATS = {
+  substances: {
+    title: 'Distinct approved substances',
+    subtitle: 'What one substance means here, and what it does not',
+  },
+  records: {
+    title: 'Library records',
+    subtitle: 'Why there are more records than substances',
+  },
+  with3d: {
+    title: 'The dockable library',
+    subtitle: 'Records that actually have a 3D structure',
+  },
+  failures: {
+    title: 'Embedding failures',
+    subtitle: 'What failed, and why it is not a random sample',
+  },
+}
+
+function LibDetail({ id, summary }) {
+  if (id === 'substances') {
+    return (
+      <>
+        <p>
+          Extracted from <strong>ChEMBL 37</strong> on{' '}
+          <code>max_phase = 4</code>, which means approved for human use
+          somewhere in the world. That is the whole inclusion rule. The query
+          and its field list are pinned in <code>config/library.yaml</code>,
+          and the downloaded extract is hash-checked on every run rather than
+          refetched, so the library cannot drift under the results.
+        </p>
+        <h3>From 4,225 to {summary.substances.toLocaleString()}</h3>
+        <p>
+          The reductions are <strong>structural only</strong>. Things that are
+          not a single discrete organic molecule cannot be docked: mixtures,
+          antibodies and proteins, inorganics, and entries with no deposited
+          structure. Salts and counter-ions are stripped to the largest
+          organic fragment, which is the species that does the binding.
+          Duplicates are then merged on InChIKey.
+        </p>
+        <p>
+          <strong>No drug-likeness filter is applied.</strong> No Lipinski, no
+          size cut, no PAINS. Filtering on the descriptors that drove oncology
+          development would reintroduce exactly the bias this work exists to
+          escape, and the compounds of interest here are approved drugs that
+          were never developed for this target.
+        </p>
+        <p className="note">
+          Three defects were found and fixed in this step, each of which
+          looked reasonable until it was measured: a tautomer canonicaliser
+          that silently destroyed stereochemistry; deduplication on InChIKey
+          that discarded protonation states, because a zwitterion and its
+          neutral form share a key; and a size threshold standing in for
+          &ldquo;is this organic&rdquo;, which dropped hydroxyurea, glycine,
+          cysteamine and DMSO.
+        </p>
+      </>
+    )
+  }
+
+  if (id === 'records') {
+    return (
+      <>
+        <p>
+          One substance becomes several records because a molecule in water is
+          not one fixed object. Each record is a specific{' '}
+          <strong>protonation state × stereoisomer</strong> combination, and
+          each is docked separately.
+        </p>
+        <h3>Protonation, at pH 7.1</h3>
+        <p>
+          Dimorphite-DL enumerates the ionisation states plausible at pH
+          7.1 ± 0.5. That value is the measured pH of cartilage matrix
+          (Wilkins &amp; Hall 1992, which gives 7.10), not the 7.4 of blood.
+          It matters because the target sits in cartilage, and a drug&rsquo;s
+          charge there decides whether it reaches the cell at all.
+        </p>
+        <p className="note">
+          The chapter originally asserted 7.4, then 7.2, neither with a
+          source. The current value has one, and the superseded figures are
+          recorded in the config beside it so the change is visible rather
+          than silent.
+        </p>
+        <h3>Stereochemistry</h3>
+        <p>
+          Unspecified stereocentres are enumerated, capped at 4 isomers per
+          record. Compounds with more stereocentres than the cap are flagged
+          rather than dropped, because silently taking 4 of 64 would
+          misrepresent what was screened.
+        </p>
+        <h3>3D structures</h3>
+        <p>
+          Ten conformers per record by ETKDGv3, minimised with MMFF94, best
+          kept, with a fixed seed so the build reproduces. A 120-second budget
+          per molecule stops one pathological macrocycle from stalling the
+          run.
+        </p>
+      </>
+    )
+  }
+
+  if (id === 'with3d') {
+    return (
+      <>
+        <p>
+          <strong>
+            This is the number that matters, and it is not the record count.
+          </strong>{' '}
+          Standardisation produced {summary.records.toLocaleString()} records,
+          but {summary.embeddingFailures} of them could not be built in 3D,
+          leaving <strong>{summary.with3d.toLocaleString()}</strong> that can
+          actually be docked. Every count reported downstream refers to this
+          figure.
+        </p>
+        <p>
+          The gap is not a filter. Nothing was excluded by a rule or a
+          threshold; the embedding simply failed on those records, and the
+          attrition table now carries the step so the two numbers cannot be
+          confused.
+        </p>
+        <h3>Does the preparation actually work?</h3>
+        <p>
+          Tested, not assumed. The pipeline rebuilds ivosidenib and
+          olutasidenib from their names alone and compares them with the
+          molecules in the deposited crystal structures. Identity matches
+          exactly. Ring puckers agree to within 0.25 Å and held bonds to
+          within a couple of degrees, and both of those survive into a docked
+          pose because docking does not change them.
+        </p>
+        <p>
+          The rotatable torsions differ more, and that is expected rather
+          than worrying: docking re-searches every one of them, so the
+          conformer&rsquo;s own torsion angles are discarded before scoring.
+          What has to be right is what docking <em>keeps</em>, and that is
+          what the Crystal check tab shows.
+        </p>
+      </>
+    )
+  }
+
+  if (id === 'failures') {
+    return (
+      <>
+        <p>
+          {summary.embeddingFailures} records produced no 3D conformer, after
+          a retry from random coordinates recovered some that first failed.
+        </p>
+        <h3>Why this is reported rather than buried</h3>
+        <p>
+          They are <strong>not a random sample</strong>, so they bias the
+          geometry they are missing from. They fall into two groups: large
+          macrocycles such as oritavancin and daptomycin, which belong in the
+          tail of the size distribution; and compact bridged polycyclics such
+          as memantine and mecamylamine, which ETKDG embeds poorly and which
+          belong near the median.
+        </p>
+        <p>
+          The missing tail is why the 95th-percentile longest dimension is
+          quoted as a <strong>floor, not an estimate</strong>. Recovering
+          these records can only move it upward, so any box sized from it is
+          sized from a lower bound.
+        </p>
+        {summary.failures?.length > 0 && (
+          <>
+            <h3>What failed</h3>
+            <table>
+              <thead>
+                <tr><th>Compound</th><th>Reason</th></tr>
+              </thead>
+              <tbody>
+                {summary.failures.slice(0, 40).map((f) => (
+                  <tr key={f.id}>
+                    <td>{f.name || f.id}</td>
+                    <td className="num">{f.reason}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+      </>
+    )
+  }
+  return null
 }
 
 function Browser({ index }) {
@@ -165,13 +357,39 @@ function Attrition({ summary }) {
           </thead>
           <tbody>
             {summary.attrition.map((a) => (
-              <tr key={a.step}>
-                <td>{a.step}</td>
-                <td className="num">{a.remaining.toLocaleString()}</td>
+              <tr key={a.step} style={a.final ? { fontWeight: 600 } : undefined}>
+                <td style={a.final ? { borderTop: '2px solid var(--rule-strong)' }
+                  : undefined}>{a.step}</td>
+                <td className="num"
+                  style={a.final ? { borderTop: '2px solid var(--rule-strong)' }
+                    : undefined}>
+                  {a.remaining.toLocaleString()}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
+        <p className="note">
+          <strong>
+            The last row is the library that is actually screened.
+          </strong>{' '}
+          Standardisation ends at {summary.records.toLocaleString()} records,
+          but {summary.embeddingFailures} of them produced no 3D conformer and
+          so cannot be docked, leaving{' '}
+          {summary.with3d.toLocaleString()}. Every later count refers to that
+          figure. The two differ by a step that is not a filter: nothing was
+          excluded by a rule, the embedding simply failed.
+        </p>
+        <p className="note">
+          Those {summary.embeddingFailures} are <em>not</em> a random sample,
+          so they bias the geometry they are missing from. They divide into
+          large macrocycles, which belong in the tail of the size
+          distribution, and compact bridged polycyclics, which belong near the
+          median. The missing tail is why the 95th-percentile longest
+          dimension is quoted as a <strong>floor rather than an
+          estimate</strong>: recovering these records can only move it
+          upward.
+        </p>
         <p className="note" style={{ marginBottom: 0 }}>
           The only exclusions are structural: things that are not a single
           discrete organic molecule and so cannot be docked. No drug-likeness,
@@ -228,6 +446,7 @@ export default function LibraryStage({ stage }) {
   const [index, setIndex] = useState(null)
   const [summary, setSummary] = useState(null)
   const [tab, setTab] = useState('browse')
+  const [open, setOpen] = useState(null)
 
   useEffect(() => {
     Promise.all([
@@ -252,11 +471,22 @@ export default function LibraryStage({ stage }) {
 
       {summary && (
         <div className="stats">
-          <Stat n={summary.substances} k="distinct approved substances" />
-          <Stat n={summary.records} k="library records (states × isomers)" />
-          <Stat n={summary.with3d} k="with a 3D conformer" />
-          <Stat n={summary.embeddingFailures} k="embedding failures" />
+          <Stat n={summary.substances} k="distinct approved substances"
+            onOpen={() => setOpen('substances')} />
+          <Stat n={summary.records} k="library records (states × isomers)"
+            onOpen={() => setOpen('records')} />
+          <Stat n={summary.with3d} k="with a 3D conformer (dockable)"
+            onOpen={() => setOpen('with3d')} />
+          <Stat n={summary.embeddingFailures} k="embedding failures"
+            onOpen={() => setOpen('failures')} />
         </div>
+      )}
+
+      {open && summary && (
+        <Modal title={LIB_STATS[open].title} subtitle={LIB_STATS[open].subtitle}
+          onClose={() => setOpen(null)}>
+          <LibDetail id={open} summary={summary} />
+        </Modal>
       )}
 
       <div className="tabs">

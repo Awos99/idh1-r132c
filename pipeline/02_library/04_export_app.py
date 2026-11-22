@@ -151,8 +151,20 @@ def main() -> None:
             "records": len(index),
             "with3d": len(written),
             "embeddingFailures": len(failures),
+            # The attrition table as written by 02_standardise.py ends at the
+            # standardised records, because that is where that stage ends. But
+            # a record with no 3D conformer cannot be docked, so stopping
+            # there reports a library larger than the one that is actually
+            # screened. The conformer step is appended here, where both counts
+            # are in hand, and it is the row every later count must agree with.
             "attrition": [
-                {"step": a["step"], "remaining": int(a["remaining"])} for a in attrition
+                {"step": ("standardised library records"
+                          if a["step"] == "final library records" else a["step"]),
+                 "remaining": int(a["remaining"])}
+                for a in attrition
+            ] + [
+                {"step": "3D conformer built (the dockable library)",
+                 "remaining": len(written), "final": True},
             ],
             "detail": [
                 {"reason": d["reason"], "count": int(d["count"])} for d in detail

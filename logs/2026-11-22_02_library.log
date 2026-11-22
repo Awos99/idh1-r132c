@@ -17,3 +17,22 @@ summary
      5,407  library records indexed
 
 finished in 1.5s
+
+========================================================================
+02_library / 04_export_app
+started  2026-11-22T10:37:13+00:00
+========================================================================
+splitting the 3D library into per-record files
+     5,381  3D structures exported
+     5,407  library records indexed
+
+written  ./app/public/data/library/index.json
+         ./app/public/data/library/summary.json
+         ./app/public/data/library/sdf/  (5381 files)
+         ./app/public/data/manifest.json
+
+summary
+     5,381  3D structures exported
+     5,407  library records indexed
+
+finished in 1.7s

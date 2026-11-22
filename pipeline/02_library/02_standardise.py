@@ -397,7 +397,7 @@ def main() -> None:
                 f"_s{row['stereo_index']}"
             )
             final.append(row)
-        steps.append(("final library records", len(final)))
+        steps.append(("standardised library records", len(final)))
 
         # ---- outputs --------------------------------------------------------
         columns = [

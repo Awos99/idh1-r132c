@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import * as $3Dmol from '3dmol'
+import Modal from '../components/Modal.jsx'
 
 const CHAIN_A = '#7E8CA0'
 const CHAIN_B = '#C9A978'
@@ -128,11 +129,317 @@ function StructureView({ entry, regions, markers, visible, selected, onSelect })
   )
 }
 
+/** The four headline statistics, each openable for how it was arrived at. */
+const STATS = [
+  {
+    id: 'structures',
+    value: (d) => d.entries.length,
+    label: () => 'structures prepared',
+    title: 'Three deposited structures',
+    subtitle: 'Which entries, and why these',
+  },
+  {
+    id: 'regions',
+    value: (d) => `${d.regions.length} / 12`,
+    label: () => 'search regions built',
+    title: 'Twelve search regions',
+    subtitle: 'Four positions per structure, and how each is sized',
+  },
+  {
+    id: 'transplanted',
+    value: (d) => d.regions.filter((r) => r.provenance === 'transplanted').length,
+    label: () => 'centres transplanted by superposition',
+    title: 'Four transplanted centres',
+    subtitle: 'How a centre moves from one structure to another',
+  },
+  {
+    id: 'residue132',
+    value: (d) => d.regions.filter(
+      (r) => r.region !== 'M' && r.contents.residue132 > 0).length,
+    label: (d) => `site regions containing residue ${d.excludedResidue}`,
+    title: `Residue ${132} is outside every site region`,
+    subtitle: 'The exclusion rule, and why the test is strict',
+  },
+]
+
+function StatDetail({ id, data }) {
+  const res = data.excludedResidue
+
+  if (id === 'structures') {
+    return (
+      <>
+        <p>
+          The binding site is the allosteric pocket at the <strong>dimer
+          interface</strong>, settled in chapter 2 §2.11 rather than here.
+          What this stage decides is which deposited entries represent it.
+        </p>
+        <table>
+          <thead>
+            <tr><th>Entry</th><th>Variant</th><th className="num">Resolution</th>
+              <th>Drug</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            {data.entries.map((e) => (
+              <tr key={e.id}>
+                <td>{e.id.toUpperCase()}</td>
+                <td>{e.variant}</td>
+                <td className="num">{e.resolution} Å</td>
+                <td>{e.drug}</td>
+                <td>{e.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <h3>Why more than one</h3>
+        <p>
+          The pocket superposes <em>worse</em> than the protein containing it:
+          local RMSD over the pocket-lining Cα exceeds the global RMSD for
+          both comparators. The interface site is the most variable part of
+          the structure, so one receptor conformation cannot represent it.
+        </p>
+        <p>
+          Only 6IO0 is the R132C mutant this work targets. The other two are
+          R132H, admissible as proxies because the pocket lies away from the
+          substituted residue, which is Deng&rsquo;s published reason one
+          pocket serves R132C, R132G and R132H alike. That is an argument,
+          not an assumption, and it is written down rather than relied on
+          silently.
+        </p>
+        <h3>What was stripped, and what was not</h3>
+        <p>
+          Glycerol, citrate and chloride are crystallisation additives and
+          are removed. The <strong>cofactor stays</strong>: NADP is part of
+          the working enzyme and occupies real volume. Waters are a decision
+          rather than a default, because five bridge ligand to protein and
+          three of those positions recur in both subunits.
+        </p>
+        <p className="note">
+          Ligand codes are never assumed from the entry. Groups are listed,
+          solvent and cofactor discarded, the drug-sized organic group taken,
+          and its identity then confirmed against <code>HETNAM</code> and the
+          title in the file itself.
+        </p>
+      </>
+    )
+  }
+
+  if (id === 'regions') {
+    const byEntry = data.entries.map((e) => ({
+      entry: e.id,
+      regions: data.regions.filter((r) => r.entry === e.id),
+    }))
+    return (
+      <>
+        <p>
+          Four positions per structure, so that a score from one structure
+          can be compared with a score from another. Every structure gets all
+          four even where its own drug occupies only some of them.
+        </p>
+        <h3>The four positions</h3>
+        <table>
+          <tbody>
+            <tr><td><strong>A</strong> and <strong>B</strong></td>
+              <td>The two symmetry-equivalent allosteric sub-pockets. IDH1
+                works as a dimer of identical chains, so the interface
+                carries the pocket twice.</td></tr>
+            <tr><td><strong>X</strong></td>
+              <td>The axis position, where ivosidenib sits: centrally between
+                the subunits rather than in either sub-pocket. Without it, a
+                box built on A or B misses where an approved drug actually
+                binds.</td></tr>
+            <tr><td><strong>M</strong></td>
+              <td>The union of A, B and X. A comparison object, not a site
+                definition.</td></tr>
+          </tbody>
+        </table>
+        <h3>How A, B and X are sized</h3>
+        <p>
+          <code>side = 2 × min<sub>j</sub> ‖a<sub>j</sub> − c‖₂</code> over the
+          heavy atoms of residue {res} in both chains. A cube can be rotated,
+          and whether an atom falls inside depends on orientation, so size and
+          orientation are one problem rather than two. Because the Chebyshev
+          norm never exceeds the Euclidean one, no rotation can push an atom
+          further from the centre than its own distance; the bound is reached
+          by rotating so the nearest atom points straight out of a face.
+        </p>
+        <p>
+          Confirmed, not just derived: two independent quasi-random searches
+          over SO(3), 400,000 orientations each by Hammersley and Sobol
+          sequences mapped to rotations by Shoemake&rsquo;s method. Both agree
+          with the analytic value. Exceeding it would mean the formula is
+          wrong; falling well short would mean the search is too sparse.
+        </p>
+        <h3>Why the cube, and why M is not one</h3>
+        <p>
+          A, B and X <strong>must</strong> be cubes. With three independent
+          side lengths there is no largest box at all: one axis can grow
+          without limit along any direction holding no residue-{res} atom. The
+          cube collapses the problem to a single free number, and that is what
+          makes the analytic ceiling exist. M is a union rather than an
+          optimisation, so nothing forces its sides to agree, and gnina takes
+          them independently.
+        </p>
+        <h3>The tie-break</h3>
+        <p>
+          One constraint is active, so many rotations tie on size and differ
+          only in what else they enclose. Resolved in a fixed order, frozen
+          before any result was looked at: fewest atoms of the other ligand
+          copy, then fewest waters, then lowest spin angle for determinism.
+          The cofactor is deliberately <em>not</em> a criterion, being real
+          volume either way; its count is reported, never selected on.
+        </p>
+        <h3>What was built</h3>
+        {byEntry.map(({ entry, regions }) => (
+          <table key={entry} style={{ marginBottom: 12 }}>
+            <thead>
+              <tr><th>{entry.toUpperCase()}</th><th className="num">Side</th>
+                <th className="num">Spin</th><th>Centre</th></tr>
+            </thead>
+            <tbody>
+              {regions.map((r) => (
+                <tr key={r.region}>
+                  <td>Region {r.region}</td>
+                  <td className="num">
+                    {r.cubic ? `${r.side} Å`
+                      : r.sides.map((v) => v.toFixed(1)).join(' × ') + ' Å'}
+                  </td>
+                  <td className="num">{r.region === 'M' ? '—' : `${r.spin}°`}</td>
+                  <td className="num">{r.provenance}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+        <p className="note">
+          Before any of these were built, the code had to reproduce two 6IO0
+          boxes computed independently in earlier work, to pre-registered
+          values: centre, side, limiting atom, headroom and every contents
+          count. That is a gate, not a report. Had it failed, none of the ten
+          remaining boxes would have been built, because the same code would
+          have built them wrong.
+        </p>
+      </>
+    )
+  }
+
+  if (id === 'transplanted') {
+    const moved = data.regions.filter((r) => r.provenance === 'transplanted')
+    return (
+      <>
+        <p>
+          Each structure needs all four positions, but each structure only
+          shows the ones its own drug occupies. 6IO0 and 6U4J have no
+          ivosidenib, so they have no native X; 8T7O&rsquo;s single copy sits
+          on the axis, so it has no native A or B. Those centres are carried
+          across by superposing the structures.
+        </p>
+        <h3>How the superposition is done</h3>
+        <p>
+          Kabsch fit on the <strong>dimer</strong> Cα, not one chain, because
+          the site spans the interface. The rotation is checked for{' '}
+          <code>det(R) = +1</code> so the SVD cannot return a reflection,
+          which would fit the mirror image of the protein.
+        </p>
+        <p>
+          A homodimer admits <strong>two</strong> chain assignments, and the
+          choice propagates into every distance measured afterwards, so both
+          are computed and reported. For 6U4J they differ by only 0.25 Å, so
+          the choice is close to arbitrary and saying so is part of the
+          result. A <em>pocket-local</em> RMSD is reported beside the global
+          one, because a centroid offset means little against a whole-protein
+          fit.
+        </p>
+        <h3>What moved, and what it cost</h3>
+        <table>
+          <thead>
+            <tr><th>Region</th><th>From</th><th className="num">RMSD carried</th></tr>
+          </thead>
+          <tbody>
+            {moved.map((r) => (
+              <tr key={`${r.entry}${r.region}`}>
+                <td>{r.entry.toUpperCase()} · {r.region}</td>
+                <td>{r.source}</td>
+                <td className="num">{r.rmsdCarried} Å</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          A transplanted centre is <strong>not the same kind of object</strong>{' '}
+          as a native one. It carries the superposition error shown above,
+          which a native centre does not, and each region in the panel states
+          which it is. The box is still sized natively, from that
+          structure&rsquo;s own residue {res}: only the centre is borrowed.
+        </p>
+      </>
+    )
+  }
+
+  if (id === 'residue132') {
+    const site = data.regions.filter((r) => r.region !== 'M')
+    const m = data.regions.filter((r) => r.region === 'M')
+    return (
+      <>
+        <p>
+          Residue {res} is the substituted residue: the mutation that causes
+          the disease. Chapter 2 §2.11 argues the allosteric pocket is
+          selective <em>because</em> it lies away from it, so a search region
+          enclosing it would let a pose sit at the catalytic site and still be
+          scored as allosteric. Keeping it out is what the box rule is for.
+        </p>
+        <h3>The result</h3>
+        <p>
+          All <strong>{site.length} site regions</strong> contain zero atoms
+          of residue {res}, in both chains. This is not a target that was
+          aimed at and hit; it is the definition of the side length, so a
+          non-zero value here would mean the implementation is broken.
+        </p>
+        <h3>Why the test is strict</h3>
+        <p>
+          The optimum lies <em>on the boundary</em>: the limiting atom sits
+          exactly on a face of the best cube. Containment is therefore tested
+          with <code>&lt;</code> and not <code>≤</code>. An earlier pass used{' '}
+          <code>≤</code> and reported the optimal box as violating its own
+          constraint.
+        </p>
+        <p>
+          There is a tolerance of 10⁻⁹ Å on the face, chosen from measurement
+          rather than taste. At the optimum the limiting atom&rsquo;s distance
+          equals the half-side to about 10⁻¹⁵ Å, so which side of the
+          comparison it falls on is decided by rounding: 6IO0 rounded outside,
+          6U4J&rsquo;s region B rounded inside and reported residue {res}{' '}
+          enclosed by a box defined to exclude it. The next nearest atom there
+          is 0.49 Å clear, so any tolerance far below atomic scale separates
+          the boundary from a real containment.
+        </p>
+        <h3>Why M is not counted here</h3>
+        <p>
+          The three M regions <em>do</em> contain residue {res} ({m.map(
+            (r) => r.contents.residue132).join(', ')} atoms), and that is
+          forced rather than chosen. A and B are each the largest cube on
+          their centre that keeps residue {res} out, so each touches it on a
+          face, and they lie on opposite sides of it. Any single region
+          covering both must contain it.
+        </p>
+        <p>
+          So for M, residue {res} is kept out of the ranking by the{' '}
+          <strong>pose rule</strong> and not by the box: a pose is classified
+          by its contacts after docking, and anything within 4.5 Å of residue
+          {' '}{res} is catalytic. A pose qualifying as both allosteric and
+          catalytic is flagged for inspection, never silently assigned.
+        </p>
+      </>
+    )
+  }
+  return null
+}
+
 export default function ReceptorsStage({ stage }) {
   const [data, setData] = useState(null)
   const [entry, setEntry] = useState('6io0')
   const [visible, setVisible] = useState({})
   const [selected, setSelected] = useState(null)
+  const [open, setOpen] = useState(null)
 
   useEffect(() => {
     fetch('/data/receptors/receptors.json')
@@ -157,30 +464,22 @@ export default function ReceptorsStage({ stage }) {
       <p className="lede">{stage.subtitle} · Chapter {stage.chapter}</p>
 
       <div className="stats">
-        <div className="card stat">
-          <div className="n">{data.entries.length}</div>
-          <div className="k">structures prepared</div>
-        </div>
-        <div className="card stat">
-          <div className="n">{data.regions.length} / 12</div>
-          <div className="k">search regions built</div>
-        </div>
-        <div className="card stat">
-          <div className="n">
-            {data.regions.filter((r) => r.provenance === 'transplanted').length}
-          </div>
-          <div className="k">centres transplanted by superposition</div>
-        </div>
-        <div className="card stat">
-          <div className="n">
-            {data.regions.filter((r) => r.region !== 'M'
-              && r.contents.residue132 > 0).length}
-          </div>
-          <div className="k">
-            site regions containing residue {data.excludedResidue}
-          </div>
-        </div>
+        {STATS.map((s) => (
+          <button className="card stat" key={s.id} onClick={() => setOpen(s.id)}>
+            <div className="n">{s.value(data)}</div>
+            <div className="k">{s.label(data)}</div>
+            <div className="stat-more">How this was built →</div>
+          </button>
+        ))}
       </div>
+
+      {open && (
+        <Modal title={STATS.find((s) => s.id === open).title}
+          subtitle={STATS.find((s) => s.id === open).subtitle}
+          onClose={() => setOpen(null)}>
+          <StatDetail id={open} data={data} />
+        </Modal>
+      )}
 
       <div className="tabs" style={{ marginBottom: 16 }}>
         {data.entries.map((e) => (
