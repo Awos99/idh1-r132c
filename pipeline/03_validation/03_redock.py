@@ -243,10 +243,17 @@ def main() -> None:
                         f"{start_rms:.2f} A")
 
                 if args.dry_run:
+                    # Paths RELATIVE TO THE REPOSITORY ROOT. Absolute paths
+                    # would name a directory that exists only on this machine,
+                    # so the job file would be unusable anywhere else, and
+                    # they would carry the author's home directory into a file
+                    # meant to be uploaded.
                     jobs.append({
                         "entry": entry, "copy": label, "region": home["region"],
-                        "receptor": str(receptor), "ligand": str(lig_path),
-                        "out": str(out_path), "box": box,
+                        "receptor": str(receptor.relative_to(paths.ROOT)),
+                        "ligand": str(lig_path.relative_to(paths.ROOT)),
+                        "out": str(out_path.relative_to(paths.ROOT)),
+                        "box": box,
                         "exhaustiveness": exh, "num_modes": scfg["num_modes"],
                         "seed": scfg["seed"], "cnn_scoring": scfg["cnn"],
                     })
