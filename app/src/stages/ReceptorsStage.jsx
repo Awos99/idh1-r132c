@@ -72,7 +72,7 @@ function StructureView({ entry, regions, markers, visible, selected, onSelect })
           v.setClickable(sel, true, () => onSelect(g))
           v.setHoverable(sel, true,
             (atom, vw) => {
-              vw.addLabel(`${g.label} · ${ROLE_LABEL[g.role]}`, {
+              vw.addLabel(`${g.name} (${g.label}) · ${ROLE_LABEL[g.role]}`, {
                 position: atom, backgroundColour: 'black', fontSize: 12,
                 backgroundOpacity: 0.75,
               })
@@ -265,7 +265,11 @@ export default function ReceptorsStage({ stage }) {
                         borderRadius: 2, marginRight: 7,
                         background: ROLE_COLOUR[g.role],
                       }} />
-                      {g.label}
+                      {g.name}
+                      <div className="muted"
+                        style={{ fontSize: 11.5, marginLeft: 16 }}>
+                        {g.label}
+                      </div>
                     </td>
                     <td className="num">{ROLE_LABEL[g.role]}</td>
                     <td className="num">{g.atoms}</td>
@@ -287,6 +291,7 @@ export default function ReceptorsStage({ stage }) {
                   ))}
                 </div>
                 <p className="note" style={{ marginBottom: 0, marginTop: 10 }}>
+                  <strong>{selected.name}</strong>, as {selected.label}.{' '}
                   {selected.role === 'drug' && (
                     <>This is the deposited drug. Its own sub-pocket region
                     holds all {selected.atoms} of its atoms; the other regions

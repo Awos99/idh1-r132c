@@ -234,3 +234,37 @@ summary
         12  regions exported
 
 finished in 0.1s
+
+========================================================================
+01_receptors / 05_export_app
+started  2026-11-22T10:34:06+00:00
+config   receptors.yaml  sha256 3e8846aea623d763
+========================================================================
+         3  structures copied
+        12  regions exported
+
+written  ./app/public/data/receptors/receptors.json
+         ./app/public/data/receptors/structures/
+
+summary
+         3  structures copied
+        12  regions exported
+
+finished in 0.1s
+
+========================================================================
+01_receptors / 05_export_app
+started  2026-11-22T10:34:25+00:00
+config   receptors.yaml  sha256 3e8846aea623d763
+========================================================================
+         3  structures copied
+        12  regions exported
+
+written  ./app/public/data/receptors/receptors.json
+         ./app/public/data/receptors/structures/
+
+summary
+         3  structures copied
+        12  regions exported
+
+finished in 0.1s

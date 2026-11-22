@@ -130,7 +130,32 @@ def main() -> None:
                 },
             })
 
-        def het_groups(entry_id: str, atoms: list, drug_code: str) -> list[dict]:
+        # Names for the groups a viewer will meet. The drug's own name comes
+        # from the entry (confirmed against HETNAM and the title, never
+        # assumed from the code); the rest are the standard PDB chemical
+        # component names. A three-letter code identifies a molecule without
+        # telling anyone what it is.
+        COMPONENT_NAMES = {
+            "NAP": "NADP+ (nicotinamide adenine dinucleotide phosphate)",
+            "NDP": "NADPH (reduced NADP+)",
+            # Both are citrate. 6IO0 deposits it as CIT (citric acid) and
+            # 6U4J as FLC (the anion). Same buffer component, different
+            # protonation state in the chemical component dictionary, which
+            # is why a discard list keyed on one code misses the other. FLC
+            # is the one that was missing from the usual list.
+            "CIT": "citrate (citric acid)",
+            "FLC": "citrate anion",
+            "GOL": "glycerol",
+            "CL": "chloride ion",
+            "SO4": "sulfate ion",
+            "EDO": "ethylene glycol",
+            "MG": "magnesium ion",
+            "CA": "calcium ion",
+            "ACT": "acetate ion",
+        }
+
+        def het_groups(entry_id: str, atoms: list, drug_code: str,
+                       drug_name: str | None) -> list[dict]:
             """Every non-water heteroatom group, named and placed.
 
             For each one, how many of its atoms fall inside each region of
@@ -150,15 +175,17 @@ def main() -> None:
                                        and a.resname != "HOH"])
             for (chain, resseq, icode), group in sorted(groups.items()):
                 xyz = np.array([[a.x, a.y, a.z] for a in group])
-                if group[0].resname == drug_code:
-                    role = "drug"
-                elif group[0].resname in ("NDP", "NAP"):
-                    role = "cofactor"
+                code = group[0].resname
+                if code == drug_code:
+                    role, name = "drug", (drug_name or code)
+                elif code in ("NDP", "NAP"):
+                    role, name = "cofactor", COMPONENT_NAMES.get(code, code)
                 else:
-                    role = "buffer"
+                    role, name = "buffer", COMPONENT_NAMES.get(code, code)
                 out.append({
-                    "label": f"{group[0].resname} {chain}{resseq}{icode.strip()}",
-                    "resname": group[0].resname,
+                    "label": f"{code} {chain}{resseq}{icode.strip()}",
+                    "name": name,
+                    "resname": code,
                     "chain": chain, "resseq": resseq,
                     "role": role,
                     "atoms": len(group),
@@ -194,7 +221,8 @@ def main() -> None:
                 # reasonable conclusion that a box has missed its ligand when
                 # what is actually outside it is NADP.
                 "hetGroups": het_groups(entry["id"], atoms,
-                                        ligands[entry["id"]]["code"]),
+                                        ligands[entry["id"]]["code"],
+                                        ligands[entry["id"]].get("drug")),
             }
 
         payload = {
