@@ -162,7 +162,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dry-run", action="store_true",
                     help="write the inputs and the commands, run nothing")
-    ap.add_argument("--exhaustiveness", type=int, default=None)
+    ap.add_argument("--exhaustiveness", type=int, default=None,
+                    help="override the config value. Output files carry the "
+                         "value in their name when it differs, so runs at "
+                         "different settings cannot overwrite each other")
+    ap.add_argument("--only", default=None,
+                    help="restrict to one entry, e.g. 8t7o")
     args = ap.parse_args()
 
     with Run(STAGE, "03_redock", config="docking") as run:
@@ -179,17 +184,27 @@ def main() -> None:
 
         paths.ensure(WORK)
 
+        # The engine is located LAZILY, only when a job actually has to be
+        # run. Poses produced on Colab are measured here, and this machine has
+        # no gnina; demanding one in order to read SDF files that already
+        # exist would make the results unmeasurable on the machine that owns
+        # the analysis.
         engine = None
-        if not args.dry_run:
-            try:
-                engine = Gnina.locate(cfg["engine"].get("container"))
-            except GninaMissing as exc:
-                fail(f"{exc}\n\nTo write the inputs without running anything, "
-                     "use --dry-run. The Colab notebook in notebooks/ runs "
-                     "this step where a GPU exists.")
-            run.say(f"engine   {engine.version}")
-            run.say(f"         {engine.binary or engine.docker_image}")
-        else:
+
+        def need_engine():
+            nonlocal engine
+            if engine is None:
+                try:
+                    engine = Gnina.locate(cfg["engine"].get("container"))
+                except GninaMissing as exc:
+                    fail(f"{exc}\n\nPoses already present are reused, so this "
+                         "is only needed for jobs that have\nnot been run. "
+                         "Use --dry-run to write inputs for Colab instead.")
+                run.say(f"engine   {engine.version}")
+                run.say(f"         {engine.binary or engine.docker_image}")
+            return engine
+
+        if args.dry_run:
             run.say("DRY RUN: inputs and commands are written, nothing is run")
         run.say(f"box      axis-aligned, origin-centred, in each region's own frame")
         run.say(f"search   exhaustiveness {exh}, {scfg['num_modes']} modes, "
@@ -197,7 +212,12 @@ def main() -> None:
         run.say("")
 
         rows, jobs = [], []
-        for entry in sorted({r["entry"].lower() for r in regions}):
+        entries = sorted({r["entry"].lower() for r in regions})
+        if args.only:
+            entries = [e for e in entries if e == args.only.lower()]
+            if not entries:
+                fail(f"--only {args.only} matches no entry")
+        for entry in entries:
             atoms = read_cif_atoms(paths.RAW / "pdb" / f"{entry}.cif")
             code = ligands[entry]["code"]
             copies = group_by_residue([a for a in atoms if a.resname == code])
@@ -234,7 +254,8 @@ def main() -> None:
                 w.close()
 
                 receptor = RECEPTORS / f"{entry}_{home['region']}.pdb"
-                out_path = WORK / f"{entry}_{label}_poses.sdf"
+                tag = "" if exh == scfg["exhaustiveness"] else f"_exh{exh}"
+                out_path = WORK / f"{entry}_{label}{tag}_poses.sdf"
                 box = box_for_gnina(home)
 
                 run.say(f"  {label} -> region {home['region']}  "
@@ -254,19 +275,23 @@ def main() -> None:
                         "ligand": str(lig_path.relative_to(paths.ROOT)),
                         "out": str(out_path.relative_to(paths.ROOT)),
                         "box": box,
-                        "exhaustiveness": exh, "num_modes": scfg["num_modes"],
+                            "exhaustiveness": exh,
+                        "num_modes": scfg["num_modes"],
                         "seed": scfg["seed"], "cnn_scoring": scfg["cnn"],
                     })
                     continue
 
-                res = engine.dock(receptor, lig_path, out_path, box,
-                                  exhaustiveness=exh,
-                                  num_modes=scfg["num_modes"],
-                                  seed=scfg["seed"],
-                                  cnn_scoring=scfg["cnn"])
-                if not res["ok"]:
-                    fail(f"gnina failed on {entry} {label}:\n"
-                         f"{res['stderr'][-2000:]}")
+                if out_path.exists() and out_path.stat().st_size > 0:
+                    run.say(f"      poses already present, reusing "
+                            f"{out_path.name}")
+                else:
+                    res = need_engine().dock(
+                        receptor, lig_path, out_path, box,
+                        exhaustiveness=exh, num_modes=scfg["num_modes"],
+                        seed=scfg["seed"], cnn_scoring=scfg["cnn"])
+                    if not res["ok"]:
+                        fail(f"gnina failed on {entry} {label}:\n"
+                             f"{res['stderr'][-2000:]}")
 
                 poses = read_poses(out_path)
                 if not poses:
@@ -305,7 +330,8 @@ def main() -> None:
                         f"{first_good or 'none'}  "
                         f"[{'PASS' if top['rmsd_A'] <= threshold else 'FAIL'}]")
 
-                w = Chem.SDWriter(str(WORK / f"{entry}_{label}_poses_deposited.sdf"))
+                w = Chem.SDWriter(str(
+                    WORK / f"{entry}_{label}{tag}_poses_deposited.sdf"))
                 for mol, scores in poses:
                     for k, v in scores.items():
                         mol.SetProp(str(k), str(v))
@@ -327,7 +353,8 @@ def main() -> None:
             fail("nothing was redocked.")
 
         paths.ensure(paths.TABLES)
-        with (paths.TABLES / "validation_redock.csv").open(
+        suffix = "" if exh == scfg["exhaustiveness"] else f"_exh{exh}"
+        with (paths.TABLES / f"validation_redock{suffix}.csv").open(
                 "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
             w.writeheader()
@@ -336,7 +363,8 @@ def main() -> None:
         passed = sum(1 for r in rows if r["passed"])
         run.count("ligand copies redocked", len(rows))
         run.count(f"top pose within {threshold} A", passed)
-        run.say(f"\nwritten  {paths.TABLES / 'validation_redock.csv'}")
+        run.say(f"\nwritten  "
+                f"{paths.TABLES / f'validation_redock{suffix}.csv'}")
         if passed < len(rows):
             run.say("\nNOT every copy was reproduced. This is a result, not "
                     "an error, and it belongs in\nthe methods: it bounds what "
