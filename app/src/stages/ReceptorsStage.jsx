@@ -192,15 +192,15 @@ export default function ReceptorsStage({ stage }) {
             <p className="note">No regions built for this structure yet.</p>
           )}
           <p className="note">
-            Region <strong>M</strong> is the merged comparison region, sized
-            from the library rather than from the pocket: the union extent of
-            A, B and X, plus the library&rsquo;s 95th-percentile longest
-            dimension of 19.97 Å, plus 8 Å. It therefore <em>does</em> enclose
-            residue {data.excludedResidue} and the cofactor. That is not the
-            rule failing, it is the measurement: M exists to show what a box
-            large enough to rotate any approved drug necessarily takes in. A,
-            B and X are the site definitions; poses found in M are classified
-            afterwards by the contact rule, not by the box.
+            Region <strong>M</strong> is the union of A, B and X: the smallest
+            axis-aligned cube containing all three, and nothing more. It
+            encloses residue {data.excludedResidue}, and that is forced rather
+            than chosen. A and B are each the largest cube on their own centre
+            that keeps residue {data.excludedResidue} out, so each touches it
+            on a face, and they lie on opposite sides of it. Any single region
+            covering both must therefore contain it. A, B and X stay the site
+            definitions; a pose found in M is classified afterwards by the
+            contact rule, not by the box.
           </p>
         </div>
 

@@ -95,19 +95,24 @@ regions:
     seed: 0xC0FFEE
 
   merged:
-    # Frozen before any result is looked at. The p95 term is the 95th
-    # percentile longest heavy-atom dimension of the PREPARED LIBRARY, so that
-    # a p95 compound can rotate anywhere inside.
+    # CORRECTED 22 November 2026, on the user's instruction: M is the union of
+    # A, B and X, and nothing more. The smallest axis-aligned cube containing
+    # all 24 corners of those three boxes, centred on the midpoint of that
+    # bounding box.
     #
-    # SETTLED 21 November 2026: the p95 comes from the REBUILT library, not
-    # from the superseded one. The box must be sized to the compounds actually
-    # being screened; keeping the old number would size M to a library that no
-    # longer exists. The superseded value is recorded beside it so the two
-    # generations stay comparable and the change is visible rather than silent.
-    p95_source: rebuilt_library_2026_11_21
-    p95_longest_dimension_A: null   # read from results/tables/library_geometry.csv
-    p95_superseded_value_A: 19.40   # SMARTS protonation at pH 7.4, for reference
-    translational_padding_A: 4.0
+    # What it was, and why that was wrong: the rule had been
+    # `union extent + library p95 + 2 x 4 A`, which gave 64.7 to 71.4 A and
+    # took in most of the dimer. A, B and X are each ALREADY sized so that a
+    # compound can rotate inside them, so adding the p95 again at the merged
+    # level sizes M to rotate a compound anywhere in the merged volume. That
+    # is a strictly larger object than the merged volume, and it reaches well
+    # past the three sub-pockets M exists to cover. The error was double
+    # counting, not the choice of percentile.
+    rule: smallest_axis_aligned_cube_containing_A_B_X
+    centre: midpoint_of_the_union_bounding_box   # not the centroid of centres,
+    # which need not lie in the middle of the union, so a cube hung on it can
+    # fail to contain the very boxes M is defined as containing. The script
+    # asserts containment and stops if it does not hold.
 
 # Pre-registered, from an independent earlier computation. 06_selftest.py must
 # reproduce these before the ten new boxes are built.

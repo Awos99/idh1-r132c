@@ -152,7 +152,10 @@ def main() -> None:
                     "chain_mapping": transforms["8t7o"]["chain_mapping"],
                 }
 
-        # ---- p95 for the merged region -------------------------------------
+        # ---- library geometry, for placeability ------------------------------
+        # Reported, not used to size anything. M is the union of A, B and X and
+        # carries no library term; this p95 is the reference for how much of
+        # the library each region can hold, which is a separate question.
         geom = paths.TABLES / "library_geometry.csv"
         p95 = None
         n_measured = 0
@@ -165,8 +168,8 @@ def main() -> None:
                 p95 = float(np.percentile(dims, 95))
         if p95 is None:
             run.say(f"NOTE: the library geometry table holds {n_measured} records, "
-                    "too few to take a p95 from.\n      Regions A, B and X are "
-                    "built; M is deferred until the library is complete.")
+                    "too few to take a p95 from.\n      All twelve regions are "
+                    "still built; only the placeability reference is missing.")
         else:
             run.say(f"p95 longest dimension from the rebuilt library: {p95:.2f} A "
                     f"(from {n_measured:,} records)")
@@ -288,22 +291,38 @@ def main() -> None:
                         f"{r['provenance']:<13s} res132 inside {r['residue_132_inside']}  "
                         f"NADPH {r['nadph_atoms']:>2}  waters {r['waters']:>3}")
 
-            if p95 is not None:
-                pts = np.array([c for lab in ("A", "B", "X")
-                                for c in next(x["corners"] for x in regions_out
-                                              if x["entry"] == entry.upper()
-                                              and x["region"] == lab)])
-                extent = float((pts.max(axis=0) - pts.min(axis=0)).max())
-                side_m = extent + p95 + 2 * cfg["regions"]["merged"]["translational_padding_A"]
-                centre_m = np.mean([centres[(entry, lab)]["centre"]
-                                    for lab in ("A", "B", "X")], axis=0)
-                r = build(entry, "M", centre_m, side_m,
-                          {"provenance": "merged", "source": "centroid of A, B, X",
-                           "rmsd_carried": 0.0, "chain_mapping": "", "own_copy": None})
-                run.say(f"  M  side {r['side_A']:7.3f} A  "
-                        f"(union extent {extent:.2f} + p95 {p95:.2f} + 8.00)  "
-                        f"res132 inside {r['residue_132_inside']}  "
-                        f"NADPH {r['nadph_atoms']:>3}  waters {r['waters']:>3}")
+            # M is the union of A, B and X, and nothing else: the smallest
+            # axis-aligned cube containing all 24 of their corners. It carries
+            # no library term. A and B and X are each already sized so that a
+            # compound can rotate inside them; adding the library p95 again
+            # here would size M to rotate a compound anywhere in the merged
+            # volume, which is a larger object than the merged volume and
+            # reaches well past the three sub-pockets it is meant to cover.
+            #
+            # The centre is the midpoint of that bounding box, not the centroid
+            # of the three centres: the centroid need not sit in the middle of
+            # the union, and a cube hung on it can fail to contain the boxes it
+            # is defined as containing. Containment is asserted below.
+            pts = np.array([c for lab in ("A", "B", "X")
+                            for c in next(x["corners"] for x in regions_out
+                                          if x["entry"] == entry.upper()
+                                          and x["region"] == lab)])
+            lo, hi = pts.min(axis=0), pts.max(axis=0)
+            side_m = float((hi - lo).max())
+            centre_m = (lo + hi) / 2
+            if np.any(np.abs(pts - centre_m) > side_m / 2 + 1e-9):
+                fail(f"{entry}: region M does not contain A, B and X. "
+                     "The merged region is defined as their union, so this "
+                     "is an implementation error, not a result.")
+            r = build(entry, "M", centre_m, side_m,
+                      {"provenance": "merged", "source": "union of A, B, X",
+                       "rmsd_carried": 0.0, "chain_mapping": "", "own_copy": None})
+            run.say(f"  M  side {r['side_A']:7.3f} A  "
+                    f"(union of A, B, X; extents "
+                    f"{hi[0] - lo[0]:.2f} x {hi[1] - lo[1]:.2f} x "
+                    f"{hi[2] - lo[2]:.2f})  "
+                    f"res132 inside {r['residue_132_inside']}  "
+                    f"NADPH {r['nadph_atoms']:>3}  waters {r['waters']:>3}")
             run.say("")
 
         paths.ensure(paths.TABLES, INTERIM)
