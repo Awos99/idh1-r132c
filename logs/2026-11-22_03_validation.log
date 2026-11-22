@@ -1653,3 +1653,47 @@ summary
         24  files staged
 
 finished in 0.0s
+
+========================================================================
+03_validation / 07_region_comparison
+started  2026-11-22T17:21:10+00:00
+config   docking.yaml  sha256 a56b30070f593633
+========================================================================
+
+compound                            heavy  top-pose RMSD   d Vina
+                                        5          25.38    0.496 DIFFERENT
+                                       13          11.42    0.531 DIFFERENT
+                                       13           8.56    0.418 DIFFERENT
+                                       17          10.96    0.185 DIFFERENT
+                                       20          10.62    0.643 DIFFERENT
+                                       21          13.45    0.522 DIFFERENT
+                                       22           4.21    9.131 DIFFERENT
+                                       24          11.64     5.89 DIFFERENT
+                                       25           0.96    0.071 same
+                                       26          12.69     2.53 DIFFERENT
+                                       26          14.66    0.065 DIFFERENT
+                                       27           1.14    0.476 same
+                                       28          14.96    4.691 DIFFERENT
+                                       29          11.79     5.82 DIFFERENT
+                                       30          19.39    0.074 DIFFERENT
+                                       31           0.34    0.063 same
+                                       31          12.92    1.261 DIFFERENT
+                                       38          15.83    1.726 DIFFERENT
+                                       47          16.58    7.861 DIFFERENT
+                                       79          21.89   61.117 DIFFERENT
+
+  same top pose                     0.150   threshold  0.800   [FAILS]
+  median |d Vina| (kcal/mol)        0.587   threshold  0.500   [FAILS]
+  rank correlation                  0.177   threshold  0.800   [FAILS]
+        20  compounds compared
+
+written  ./results/tables/validation_region_comparison.csv
+
+Region M does NOT reproduce region A on this sample. The small boxes
+are doing work the merged region does not. Which compounds disagree, and at
+what size, is in the table.
+
+summary
+        20  compounds compared
+
+finished in 0.0s
