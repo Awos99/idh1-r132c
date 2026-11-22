@@ -38,3 +38,4 @@ app/public/data/
 
 # Colab staging area, synced by hand to Drive
 data/interim/docking/
+app/.playwright-mcp/

@@ -122,3 +122,29 @@ RETRY: 26 record(s) with no conformer, merging into 5381 already built
 10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
 2 worker process(es); results reassembled in input order
 
+
+        26  records in
+     5,381  conformers written
+         0  recovered by retry with random coordinates
+        26  embedding failures remaining
+     1,898  conformers carrying a force-field note
+
+longest heavy-atom dimension, Angstrom
+    median     11.48
+       p90     17.45
+       p95     19.97
+       max     55.42
+
+p95 is a floor, not an estimate: the embedding failures are not a random sample,
+and recovering them can only move it.
+
+written  ./data/processed/library/library_3d.sdf
+
+summary
+        26  records in
+     5,381  conformers written
+         0  recovered by retry with random coordinates
+        26  embedding failures remaining
+     1,898  conformers carrying a force-field note
+
+finished in 3814.9s

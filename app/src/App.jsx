@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { STAGES } from './stages.js'
 import LibraryStage from './stages/LibraryStage.jsx'
+import ValidationStage from './stages/ValidationStage.jsx'
 import ReceptorsStage from './stages/ReceptorsStage.jsx'
 
 // One section component per stage. A stage with no entry here is listed in the
@@ -8,6 +9,7 @@ import ReceptorsStage from './stages/ReceptorsStage.jsx'
 const SECTIONS = {
   receptors: ReceptorsStage,
   library: LibraryStage,
+  validation: ValidationStage,
 }
 
 export default function App() {
