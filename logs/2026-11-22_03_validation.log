@@ -1697,3 +1697,93 @@ summary
         20  compounds compared
 
 finished in 0.0s
+
+========================================================================
+03_validation / 08_region_evidence
+started  2026-11-22T17:30:16+00:00
+config   docking.yaml  sha256 a56b30070f593633
+========================================================================
+A vs B, within one structure
+   6IO0 A vs B            pocket  1.07 A (57 res)
+   8T7O A vs B            pocket  0.91 A (46 res)
+   6U4J A vs B            pocket  0.78 A (57 res)
+
+same region, across structures
+   6IO0 A vs 6U4J A       pocket  2.12 A (57 res)
+   6IO0 A vs 8T7O A       pocket  2.53 A (57 res)
+   8T7O A vs 6U4J A       pocket  2.66 A (57 res)
+   6IO0 B vs 6U4J B       pocket  2.10 A (57 res)
+   6IO0 B vs 8T7O B       pocket  1.16 A (46 res)
+   8T7O B vs 6U4J B       pocket  1.31 A (46 res)
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+written  ./app/public/data/validation/regions.json
+
+summary
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+finished in 0.1s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-22T17:32:57+00:00
+config   docking.yaml  sha256 b7c0dfb8394c6cba
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.0s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-22T17:33:46+00:00
+config   docking.yaml  sha256 b7c0dfb8394c6cba
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.0s
+
+========================================================================
+03_validation / 08_region_evidence
+started  2026-11-22T17:33:46+00:00
+config   docking.yaml  sha256 b7c0dfb8394c6cba
+========================================================================
+A vs B, within one structure
+   6IO0 A vs B            pocket  1.07 A (57 res)
+   8T7O A vs B            pocket  0.91 A (46 res)
+   6U4J A vs B            pocket  0.78 A (57 res)
+
+same region, across structures
+   6IO0 A vs 6U4J A       pocket  2.12 A (57 res)
+   6IO0 A vs 8T7O A       pocket  2.53 A (57 res)
+   8T7O A vs 6U4J A       pocket  2.66 A (57 res)
+   6IO0 B vs 6U4J B       pocket  2.10 A (57 res)
+   6IO0 B vs 8T7O B       pocket  1.16 A (46 res)
+   8T7O B vs 6U4J B       pocket  1.31 A (46 res)
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+written  ./app/public/data/validation/regions.json
+
+summary
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+finished in 0.1s

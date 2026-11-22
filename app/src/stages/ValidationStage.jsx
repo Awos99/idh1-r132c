@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import * as $3Dmol from '3dmol'
 import Modal from '../components/Modal.jsx'
+import RegionEvidence from './RegionEvidence.jsx'
 
 const CRYSTAL = '#1F4E79'   // the deposited answer
 const POSE_OK = '#2A9D8F'   // a pose within the threshold
@@ -277,6 +278,7 @@ export default function ValidationStage({ stage }) {
   const [showProtein, setShowProtein] = useState(true)
   const [variant, setVariant] = useState('base')
   const [open, setOpen] = useState(false)
+  const [tab, setTab] = useState('redock')
 
   useEffect(() => {
     fetch('/data/validation/validation.json')
@@ -352,6 +354,16 @@ export default function ValidationStage({ stage }) {
 
       {open && <WhatThisMeans data={data} onClose={() => setOpen(false)} />}
 
+      <div className="tabs" style={{ marginBottom: 16 }}>
+        <button className={`tab ${tab === 'redock' ? 'active' : ''}`}
+          onClick={() => setTab('redock')}>Redocking</button>
+        <button className={`tab ${tab === 'regions' ? 'active' : ''}`}
+          onClick={() => setTab('regions')}>Region design</button>
+      </div>
+
+      {tab === 'regions' && <RegionEvidence />}
+
+      {tab === 'redock' && (<>
       <table style={{ marginBottom: 18 }}>
         <thead>
           <tr>
@@ -500,6 +512,7 @@ export default function ValidationStage({ stage }) {
           </div>
         </div>
       </div>
+      </>)}
     </>
   )
 }

@@ -87,12 +87,22 @@ def main() -> None:
         cfg = run.config
         threshold = cfg["validation"]["redock_rmsd_threshold_A"]
 
+        n_records = 0
+        geom = paths.TABLES / "library_geometry.csv"
+        if geom.exists():
+            with geom.open(encoding="utf-8") as fh:
+                n_records = sum(1 for _ in csv.DictReader(fh))
+
         rows = read_csv(paths.TABLES / "validation_redock.csv")
         if not rows:
             fail("no validation_redock.csv. Run 03_redock.py first.")
 
-        if OUT.exists():
-            shutil.rmtree(OUT)
+        # Only what this step owns is removed. An earlier version cleared the
+        # whole folder, which deleted regions.json written by 08_region_
+        # evidence.py and left the viewer reading an object without the field
+        # it needed. A step must not destroy another step's output.
+        if (OUT / "sdf").exists():
+            shutil.rmtree(OUT / "sdf")
         paths.ensure(OUT / "sdf")
 
         results = []
@@ -192,7 +202,13 @@ def main() -> None:
                     "jobs": v}
                 for k, v in timings_by_exh.items() if v
             },
-            "siteRegionRuns": 48429,
+            # Runs in the screen as currently designed, computed rather than
+            # typed: the figure was 48,429 when nine site regions were
+            # planned, and a stale constant would quietly misstate the cost
+            # of every later decision.
+            "screenRegions": run.config.get("screen", {}).get("regions", []),
+            "siteRegionRuns": (
+                len(run.config.get("screen", {}).get("regions", [])) * n_records),
         }
         (OUT / "validation.json").write_text(
             json.dumps(payload, indent=2) + "\n", encoding="utf-8")

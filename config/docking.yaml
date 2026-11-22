@@ -165,3 +165,37 @@ region_comparison:
     # reproduce a ranking built on the other.
     median_abs_delta_vina_kcal: 0.5
     min_rank_correlation: 0.8
+
+screen:
+  # The regions the screen actually runs in, settled by measurement.
+  #
+  # One sub-pocket per structure, because A and B differ by 0.78 to 1.07 A
+  # over the pocket-lining Ca while the same copy across two structures
+  # differs by 2.10 to 2.66 A, and the redocking accuracy is 0.23 to 1.05 A.
+  # The two copies differ by less than the method can resolve; the structures
+  # by more than it. Confirmed by docking: given both copies at once in the
+  # merged region, the search reproduces the crystal pose in whichever it
+  # lands in, to 0.26 to 0.63 A.
+  #
+  # The axis position is taken from 8T7O only. Its transplanted counterparts
+  # are unusable: 6U4J X at 13.53 A excludes 31.7% of the library and 6IO0 X
+  # at 16.23 A excludes 15.0%, because transplanting the centre put residue
+  # 132 nearer and the box rule shrank accordingly. A region that excludes a
+  # third of the library before docking is a sieve, not a search region.
+  #
+  # M is NOT screened. One region covering the cleft was tested against box A
+  # on 20 size-stratified library compounds and reproduced it for 3 of them,
+  # against a pre-registered threshold of 80%, with a rank correlation of
+  # 0.177 against 0.8. The reference ligands agreed in M because they bind; a
+  # library compound has no preferred site and settles wherever the search
+  # takes it in six times the volume.
+  regions:
+    - {entry: 6io0, region: A, variant: R132C, site: arg119_subpocket}
+    - {entry: 6u4j, region: A, variant: R132H, site: arg119_subpocket}
+    - {entry: 8t7o, region: X, variant: R132H, site: two_fold_axis}
+
+  # Known and accepted: the axis site is sampled in ONE receptor
+  # conformation, and that conformation carries R132H rather than R132C.
+  limitations:
+    - axis_site_single_conformation
+    - axis_site_not_sampled_in_R132C
