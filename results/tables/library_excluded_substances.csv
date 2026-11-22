@@ -1,0 +1,14 @@
+status,pref_name,parent_chembl_id,records_built,records_total,n_heavy_atoms,molecular_weight,reasons
+absent,BUPRENORPHINE,CHEMBL511142,0,4,34,467.6,embedding exceeded 120s and was abandoned
+absent,DOLASETRON,CHEMBL2368924,0,4,24,324.4,embedding exceeded 120s and was abandoned
+absent,PRAJMALIUM,CHEMBL3833382,0,2,27,369.5,embedding exceeded 120s and was abandoned
+partial,ACLIDINIUM,CHEMBL551466,1,2,33,484.7,embedding exceeded 120s and was abandoned
+partial,MAPROTILINE,CHEMBL21731,1,2,21,278.4,embedding exceeded 120s and was abandoned
+partial,PALONOSETRON,CHEMBL1720,2,4,22,296.4,embedding exceeded 120s and was abandoned
+partial,PEFICITINIB,CHEMBL3137308,1,2,24,326.4,embedding exceeded 120s and was abandoned
+partial,QUINIDINE,CHEMBL1294,1,2,24,325.4,embedding exceeded 120s and was abandoned
+partial,QUININE,CHEMBL170,1,2,24,325.4,embedding exceeded 120s and was abandoned
+partial,QUINUPRISTIN,CHEMBL1200649,4,8,73,1021.2,embedding exceeded 120s and was abandoned
+partial,SELPERCATINIB,CHEMBL4559134,2,4,39,525.6,embedding exceeded 120s and was abandoned
+partial,SOLIFENACIN,CHEMBL1734,2,4,27,362.5,embedding exceeded 120s and was abandoned
+partial,UMECLIDINIUM,CHEMBL523299,1,2,32,428.6,embedding exceeded 120s and was abandoned

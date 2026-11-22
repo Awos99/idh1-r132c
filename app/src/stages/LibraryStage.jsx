@@ -169,21 +169,78 @@ function LibDetail({ id, summary }) {
         <h3>Why this is reported rather than buried</h3>
         <p>
           They are <strong>not a random sample</strong>, so they bias the
-          geometry they are missing from. They fall into two groups: large
-          macrocycles such as oritavancin and daptomycin, which belong in the
-          tail of the size distribution; and compact bridged polycyclics such
-          as memantine and mecamylamine, which ETKDG embeds poorly and which
-          belong near the median.
+          geometry they are missing from. Every one is a bridged polycyclic
+          that exceeded the per-molecule time budget rather than being
+          refused: quinuclidines (quinine, quinidine, solifenacin,
+          palonosetron, dolasetron, umeclidinium, aclidinium), the bridged
+          morphinan buprenorphine, the ajmaline prajmalium, and maprotiline.
+          Compact molecules, so they belong near the median of the size
+          distribution rather than in its tail.
         </p>
         <p>
-          The missing tail is why the 95th-percentile longest dimension is
-          quoted as a <strong>floor, not an estimate</strong>. Recovering
-          these records can only move it upward, so any box sized from it is
-          sized from a lower bound.
+          The 95th-percentile longest dimension is nonetheless quoted as a{' '}
+          <strong>floor, not an estimate</strong>, because recovering missing
+          records can only move a percentile upward, and any box sized from
+          it is therefore sized from a lower bound.
         </p>
+        <h3>Which medicines are absent from the screen</h3>
+        <p>
+          A substance is only lost when <strong>every one</strong> of its
+          records failed. A drug with four stereoisomers of which one fails is
+          still screened, on the other three. So the{' '}
+          {summary.embeddingFailures} failed records are{' '}
+          <strong>not</strong> {summary.embeddingFailures} missing drugs:
+          they come to{' '}
+          <strong>{summary.excludedSubstances?.length ?? 0} medicines that
+          cannot be ranked at all</strong>, out of{' '}
+          {summary.substances.toLocaleString()}.
+        </p>
+        {summary.excludedSubstances?.length > 0 && (
+          <table>
+            <thead>
+              <tr><th>Medicine</th><th>ChEMBL</th>
+                <th className="num">Records</th><th className="num">Heavy</th></tr>
+            </thead>
+            <tbody>
+              {summary.excludedSubstances.map((e) => (
+                <tr key={e.id}>
+                  <td>{e.name}</td>
+                  <td className="num">{e.id}</td>
+                  <td className="num">0 / {e.records}</td>
+                  <td className="num">{e.heavy}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {summary.partialSubstances?.length > 0 && (
+          <>
+            <h3>Built in part</h3>
+            <p>
+              These {summary.partialSubstances.length} are screened, but on
+              fewer forms than were enumerated: some protonation state or
+              stereoisomer failed to embed. They are ranked on what was built,
+              so a form that might have scored better is simply not present.
+              Worth knowing if one of them appears near a cut-off.
+            </p>
+            <table>
+              <thead>
+                <tr><th>Medicine</th><th className="num">Built</th></tr>
+              </thead>
+              <tbody>
+                {summary.partialSubstances.map((e) => (
+                  <tr key={e.id}>
+                    <td>{e.name}</td>
+                    <td className="num">{e.built} / {e.records}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
         {summary.failures?.length > 0 && (
           <>
-            <h3>What failed</h3>
+            <h3>Every failed record</h3>
             <table>
               <thead>
                 <tr><th>Compound</th><th>Reason</th></tr>
@@ -390,12 +447,54 @@ function Attrition({ summary }) {
           estimate</strong>: recovering these records can only move it
           upward.
         </p>
-        <p className="note" style={{ marginBottom: 0 }}>
+        <p className="note">
           The only exclusions are structural: things that are not a single
           discrete organic molecule and so cannot be docked. No drug-likeness,
           size, Lipinski or PAINS filter is applied, because filtering on the
           descriptors that drove oncology development would reintroduce the bias
           this work exists to escape.
+        </p>
+
+        <h3 style={{ fontSize: 13, textTransform: 'uppercase',
+          letterSpacing: '0.04em', color: 'var(--ink-faint)',
+          margin: '20px 0 8px' }}>
+          Medicines absent from the screen
+        </h3>
+        <p className="note">
+          {summary.excludedSubstances?.length ?? 0} of{' '}
+          {summary.substances.toLocaleString()} substances have no 3D
+          structure at all and cannot be ranked. Not the same as the{' '}
+          {summary.embeddingFailures} failed records: a substance survives if
+          any one of its forms was built.
+        </p>
+        <table>
+          <tbody>
+            {(summary.excludedSubstances || []).map((e) => (
+              <tr key={e.id}>
+                <td>{e.name}</td>
+                <td className="num">{e.id}</td>
+                <td className="num">0 / {e.records} forms</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="note" style={{ marginBottom: 0 }}>
+          Every one of them <strong>ran out of time rather than
+          failing</strong>: the embedding was abandoned at the per-molecule
+          budget, not refused. They are bridged polycyclics, which
+          distance-geometry embeds slowly because the ring-closure
+          constraints are heavily coupled, and the budget exists so one such
+          molecule cannot stall the whole build. This is therefore a
+          recoverable gap rather than a structural one, and{' '}
+          <code>03_conformers.py --retry-failed --timeout N</code> rebuilds
+          exactly these records and merges them in. Listed by name here and
+          in{' '}
+          <code>results/tables/library_excluded_substances.csv</code>, so the
+          screen can state what it did not cover.
+          {summary.partialSubstances?.length > 0 && (
+            <> A further {summary.partialSubstances.length} are screened on
+            fewer forms than were enumerated; open the card above for those.</>
+          )}
         </p>
       </div>
 

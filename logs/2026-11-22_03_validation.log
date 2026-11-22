@@ -1,0 +1,114 @@
+
+========================================================================
+03_validation / 01_prepare_receptors
+started  2026-11-22T11:04:45+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+protonation: pdb2pqr / propka at pH 7.1
+waters kept: False   cofactor kept: True
+
+=== 6IO0 ===
+  protein atoms kept          6175
+  cofactor atoms kept           96
+  waters discarded             249
+  buffer atoms discarded        81
+  ligand atoms removed          66  (the thing to be found)
+  hydrogens added             6312
+    region A  box 19.18 x 19.18 x 19.18 A  receptor atoms inside 577
+    region B  box 21.08 x 21.08 x 21.08 A  receptor atoms inside 766
+    region X  box 16.23 x 16.23 x 16.23 A  receptor atoms inside 291
+    region M  box 31.54 x 36.70 x 36.45 A  receptor atoms inside 3016
+
+=== 6U4J ===
+  protein atoms kept          6649
+  cofactor atoms kept          144
+  waters discarded             860
+  buffer atoms discarded        15
+  ligand atoms removed          50  (the thing to be found)
+  hydrogens added             6496
+    region A  box 18.39 x 18.39 x 18.39 A  receptor atoms inside 574
+    region B  box 18.32 x 18.32 x 18.32 A  receptor atoms inside 560
+    region X  box 13.53 x 13.53 x 13.53 A  receptor atoms inside 184
+    region M  box 29.71 x 36.76 x 33.90 A  receptor atoms inside 2867
+
+=== 8T7O ===
+  protein atoms kept          6343
+  cofactor atoms kept           96
+  waters discarded             156
+  buffer atoms discarded         0
+  ligand atoms removed          41  (the thing to be found)
+  hydrogens added             6328
+    region A  box 19.94 x 19.94 x 19.94 A  receptor atoms inside 664
+    region B  box 26.18 x 26.18 x 26.18 A  receptor atoms inside 1234
+    region X  box 21.32 x 21.32 x 21.32 A  receptor atoms inside 708
+    region M  box 38.68 x 43.47 x 43.31 A  receptor atoms inside 4607
+
+        12  receptor files written
+
+written  ./data/interim/docking/receptors/
+
+Each region has its own receptor, rotated into that region's frame, where the box
+is axis-aligned and centred on the origin. Poses must be rotated back before they
+are measured against anything in the deposited frame.
+
+summary
+        12  receptor files written
+
+finished in 19.1s
+
+========================================================================
+03_validation / 01_prepare_receptors
+started  2026-11-22T11:06:10+00:00
+config   docking.yaml  sha256 92907e20e60c8d1d
+========================================================================
+protonation: pdb2pqr / propka at pH 7.1
+waters kept: False   cofactor kept: True
+
+=== 6IO0 ===
+  protein atoms kept          6175
+  cofactor atoms kept           96
+  waters discarded             249
+  buffer atoms discarded        81
+  ligand atoms removed          66  (the thing to be found)
+  hydrogens added             6312
+    region A  box 19.18 x 19.18 x 19.18 A  receptor atoms inside 577  res132 H inside 0
+    region B  box 21.08 x 21.08 x 21.08 A  receptor atoms inside 766  res132 H inside 0
+    region X  box 16.23 x 16.23 x 16.23 A  receptor atoms inside 291  res132 H inside 0
+    region M  box 31.54 x 36.70 x 36.45 A  receptor atoms inside 3016
+
+=== 6U4J ===
+  protein atoms kept          6649
+  cofactor atoms kept          144
+  waters discarded             860
+  buffer atoms discarded        15
+  ligand atoms removed          50  (the thing to be found)
+  hydrogens added             6496
+    region A  box 18.39 x 18.39 x 18.39 A  receptor atoms inside 574  res132 H inside 1 (deepest 0.01 A)
+    region B  box 18.32 x 18.32 x 18.32 A  receptor atoms inside 560  res132 H inside 1 (deepest 0.03 A)
+    region X  box 13.53 x 13.53 x 13.53 A  receptor atoms inside 184  res132 H inside 1 (deepest 0.85 A)
+    region M  box 29.71 x 36.76 x 33.90 A  receptor atoms inside 2867
+
+=== 8T7O ===
+  protein atoms kept          6343
+  cofactor atoms kept           96
+  waters discarded             156
+  buffer atoms discarded         0
+  ligand atoms removed          41  (the thing to be found)
+  hydrogens added             6328
+    region A  box 19.94 x 19.94 x 19.94 A  receptor atoms inside 664  res132 H inside 0
+    region B  box 26.18 x 26.18 x 26.18 A  receptor atoms inside 1234  res132 H inside 2 (deepest 0.90 A)
+    region X  box 21.32 x 21.32 x 21.32 A  receptor atoms inside 708  res132 H inside 2 (deepest 0.69 A)
+    region M  box 38.68 x 43.47 x 43.31 A  receptor atoms inside 4607
+
+        12  receptor files written
+
+written  ./data/interim/docking/receptors/
+
+Each region has its own receptor, rotated into that region's frame, where the box
+is axis-aligned and centred on the origin. Poses must be rotated back before they
+are measured against anything in the deposited frame.
+
+summary
+        12  receptor files written
+
+finished in 22.7s

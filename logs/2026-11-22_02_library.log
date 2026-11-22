@@ -36,3 +36,68 @@ summary
      5,407  library records indexed
 
 finished in 1.7s
+
+========================================================================
+02_library / 04_export_app
+started  2026-11-22T10:42:32+00:00
+========================================================================
+splitting the 3D library into per-record files
+     5,381  3D structures exported
+     5,407  library records indexed
+         3  medicines absent from the screen
+        10  medicines built in part
+    EXCLUDED  BUPRENORPHINE          CHEMBL511142     0 of 4 records, 34 heavy atoms
+    EXCLUDED  DOLASETRON             CHEMBL2368924    0 of 4 records, 24 heavy atoms
+    EXCLUDED  PRAJMALIUM             CHEMBL3833382    0 of 2 records, 27 heavy atoms
+
+written  ./app/public/data/library/index.json
+         ./app/public/data/library/summary.json
+         ./app/public/data/library/sdf/  (5381 files)
+         ./app/public/data/manifest.json
+
+summary
+     5,381  3D structures exported
+     5,407  library records indexed
+         3  medicines absent from the screen
+        10  medicines built in part
+
+finished in 1.7s
+
+========================================================================
+02_library / 04_export_app
+started  2026-11-22T10:43:11+00:00
+========================================================================
+splitting the 3D library into per-record files
+     5,381  3D structures exported
+     5,407  library records indexed
+
+written  ./results/tables/library_excluded_substances.csv
+         3  medicines absent from the screen
+        10  medicines built in part
+    EXCLUDED  BUPRENORPHINE          CHEMBL511142     0 of 4 records, 34 heavy atoms
+    EXCLUDED  DOLASETRON             CHEMBL2368924    0 of 4 records, 24 heavy atoms
+    EXCLUDED  PRAJMALIUM             CHEMBL3833382    0 of 2 records, 27 heavy atoms
+
+written  ./app/public/data/library/index.json
+         ./app/public/data/library/summary.json
+         ./app/public/data/library/sdf/  (5381 files)
+         ./app/public/data/manifest.json
+
+summary
+     5,381  3D structures exported
+     5,407  library records indexed
+         3  medicines absent from the screen
+        10  medicines built in part
+
+finished in 1.7s
+
+========================================================================
+02_library / 03_conformers
+started  2026-11-22T10:44:28+00:00
+config   library.yaml  sha256 bc4c27a959cc7957
+========================================================================
+TIMEOUT overridden to 900s (config says 120s)
+RETRY: 26 record(s) with no conformer, merging into 5381 already built
+10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
+7 worker process(es); results reassembled in input order
+

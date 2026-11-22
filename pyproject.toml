@@ -26,6 +26,8 @@ requires-python = ">=3.13"
 dependencies = [
     "dimorphite-dl>=2.1.0",
     "numpy>=2.5.5",
+    "openbabel-wheel>=3.1.1.23",
+    "pdb2pqr>=3.8.0",
     "pyyaml>=6.0.4",
     "rdkit>=2026.9.2",
     "scipy>=1.18.1",

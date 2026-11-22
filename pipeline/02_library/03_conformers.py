@@ -195,6 +195,14 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1),
                         help="worker processes; 1 runs serially")
+    parser.add_argument("--timeout", type=int, default=None,
+                        help="override the per-molecule budget, in seconds")
+    parser.add_argument("--retry-failed", action="store_true",
+                        help="rebuild ONLY the records that have no conformer, "
+                             "merging the result into the existing library. "
+                             "Use with a larger --timeout: every failure so "
+                             "far has been a timeout rather than a refusal, "
+                             "so the budget is the thing to change.")
     args = parser.parse_args()
 
     with Run(STAGE, "03_conformers", config="library") as run:
@@ -204,9 +212,44 @@ def main() -> None:
 
         with STANDARDISED.open("r", encoding="utf-8") as fh:
             rows = list(csv.DictReader(fh))
+        all_rows = rows
         if args.limit:
             rows = rows[: args.limit]
             run.say(f"LIMIT {args.limit}: this is a test run, not a library")
+
+        if args.timeout:
+            cfg = dict(cfg, per_molecule_timeout_s=args.timeout)
+            run.say(f"TIMEOUT overridden to {args.timeout}s "
+                    f"(config says {run.config['conformers']['per_molecule_timeout_s']}s)")
+
+        # Rebuild only what has no conformer, and merge rather than replace.
+        # Every failure so far has been a timeout, which means the molecule
+        # was not refused but abandoned, so the budget is the variable to
+        # change. Rerunning the whole library to recover a handful of records
+        # would cost 80 minutes and re-derive 5,381 structures that are
+        # already correct and already hashed.
+        carried: list[str] = []
+        if args.retry_failed:
+            prior = paths.TABLES / "library_embedding_failures.csv"
+            if not prior.exists():
+                fail(f"no failure table at {prior}. Run the full build first.")
+            with prior.open("r", encoding="utf-8") as fh:
+                wanted = {r["library_id"] for r in csv.DictReader(fh)}
+            sdf_existing = LIB_DIR / "library_3d.sdf"
+            if not sdf_existing.exists():
+                fail(f"no library at {sdf_existing} to merge into.")
+            blocks = sdf_existing.read_text(encoding="utf-8").split("$$$$\n")
+            # Keyed by library_id, which is the first line of a molblock, so
+            # the merge is by identity rather than by position. Matching on
+            # position would silently misalign if one record moved.
+            carried_by_id = {b.strip().split("\n", 1)[0].strip(): b + "$$$$\n"
+                             for b in blocks if b.strip()}
+            carried = list(carried_by_id)
+            rows = [r for r in rows if r["library_id"] in wanted]
+            run.say(f"RETRY: {len(rows)} record(s) with no conformer, "
+                    f"merging into {len(carried)} already built")
+            if not rows:
+                fail("nothing to retry: every record already has a conformer.")
 
         run.say(f"{cfg['n_conformers']} conformers by {cfg['method']}, "
                 f"{cfg['forcefield']} ({cfg['max_iterations']} iterations), "
@@ -246,29 +289,54 @@ def main() -> None:
         failures: list[dict] = []
         retried = notes = 0
 
-        with sdf_path.open("w", encoding="utf-8") as sdf:
-            for res in results:
-                if not res["ok"]:
-                    failures.append({
-                        "library_id": res["library_id"],
-                        "pref_name": res["pref_name"],
-                        "reason": res["reason"],
-                    })
-                    continue
-                sdf.write(res["molblock"])
-                sdf.write("$$$$\n")
-                retried += int(res["recovered"])
-                notes += int(bool(res["note"]))
-                geometry.append({
+        new_blocks, new_geom = {}, {}
+        for res in results:
+            if not res["ok"]:
+                failures.append({
+                    "library_id": res["library_id"],
+                    "pref_name": res["pref_name"],
+                    "reason": res["reason"],
+                })
+                continue
+            new_blocks[res["library_id"]] = res["molblock"] + "$$$$\n"
+            retried += int(res["recovered"])
+            notes += int(bool(res["note"]))
+            new_geom[res["library_id"]] = {
                     "library_id": res["library_id"],
                     "parent_chembl_id": res["parent_chembl_id"],
                     "pref_name": res["pref_name"],
                     "n_heavy_atoms": res["n_heavy_atoms"],
                     "molecular_weight": res["molecular_weight"],
                     "formal_charge": res["formal_charge"],
-                    "longest_dimension_A": res["longest_dimension_A"],
-                    "note": res["note"],
-                })
+                "longest_dimension_A": res["longest_dimension_A"],
+                "note": res["note"],
+            }
+
+        if args.retry_failed:
+            # Carry forward everything that was already built, and carry
+            # forward the failures that this run did not attempt, so the
+            # failure table stays a complete account rather than a record of
+            # the last attempt only.
+            prior_geom = {}
+            gpath = paths.TABLES / "library_geometry.csv"
+            if gpath.exists():
+                with gpath.open("r", encoding="utf-8") as fh:
+                    prior_geom = {r["library_id"]: r for r in csv.DictReader(fh)}
+            merged_blocks = dict(carried_by_id)
+            merged_blocks.update(new_blocks)
+            merged_geom = dict(prior_geom)
+            merged_geom.update(new_geom)
+        else:
+            merged_blocks, merged_geom = new_blocks, new_geom
+
+        # Written in standardised-library order, by identity, so a retry run
+        # produces the same file a full run would.
+        order = [r["library_id"] for r in all_rows]
+        with sdf_path.open("w", encoding="utf-8") as sdf:
+            for lid in order:
+                if lid in merged_blocks:
+                    sdf.write(merged_blocks[lid])
+        geometry = [merged_geom[lid] for lid in order if lid in merged_geom]
 
         with (paths.TABLES / "library_geometry.csv").open("w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(geometry[0].keys()) if geometry else ["library_id"])

@@ -146,8 +146,65 @@ def main() -> None:
         run.count("library records indexed", len(index))
 
         substances = {r["parent_chembl_id"] for r in standardised}
+
+        # Which MEDICINES, as opposed to which records, are absent from the
+        # screen. A substance is only lost when EVERY one of its records
+        # failed to embed: a drug with four stereoisomers of which one fails
+        # is still screened, on the other three. Reporting the 26 failed
+        # records as 26 missing drugs would overstate the loss by an order of
+        # magnitude, and reporting only the record count would hide which
+        # drugs cannot be ranked at all.
+        by_parent: dict[str, list[dict]] = {}
+        for rec in index:
+            by_parent.setdefault(rec["parent"], []).append(rec)
+
+        excluded, partial = [], []
+        for parent, recs in by_parent.items():
+            built = sum(1 for r in recs if r["has3d"])
+            entry = {
+                "id": parent,
+                "name": recs[0]["name"],
+                "records": len(recs),
+                "built": built,
+                "heavy": recs[0]["heavy"],
+                "mw": round(recs[0]["mw"], 1),
+                "reasons": sorted({f["reason"] for f in failures
+                                   if f["library_id"].startswith(parent + "_")}),
+            }
+            if built == 0:
+                excluded.append(entry)
+            elif built < len(recs):
+                partial.append(entry)
+        excluded.sort(key=lambda e: e["name"])
+        partial.sort(key=lambda e: e["name"])
+
+        # Written as a table as well as to the viewer: the memoria has to be
+        # able to name the drugs it did not screen, and a JSON blob inside
+        # the app is not a citable figure.
+        paths.ensure(paths.TABLES)
+        with (paths.TABLES / "library_excluded_substances.csv").open(
+                "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["status", "pref_name", "parent_chembl_id",
+                        "records_built", "records_total", "n_heavy_atoms",
+                        "molecular_weight", "reasons"])
+            for status, group in (("absent", excluded), ("partial", partial)):
+                for e in group:
+                    w.writerow([status, e["name"], e["id"], e["built"],
+                                e["records"], e["heavy"], e["mw"],
+                                "; ".join(e["reasons"])])
+        run.say(f"\nwritten  {paths.TABLES / 'library_excluded_substances.csv'}")
+
+        run.count("medicines absent from the screen", len(excluded))
+        run.count("medicines built in part", len(partial))
+        for e in excluded:
+            run.say(f"    EXCLUDED  {e['name']:<22s} {e['id']:<16s} "
+                    f"0 of {e['records']} records, {e['heavy']} heavy atoms")
+
         summary = {
             "substances": len(substances),
+            "excludedSubstances": excluded,
+            "partialSubstances": partial,
             "records": len(index),
             "with3d": len(written),
             "embeddingFailures": len(failures),

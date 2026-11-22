@@ -1,0 +1,101 @@
+# Docking: the engine, how the receptor is prepared, and the frames.
+#
+# Stage 03 (validation) and stage 04 (screening) both read this file. Chapter 3
+# §3.4 and §3.5.
+
+engine:
+  name: gnina
+  # Pinned at the point of use and recorded by the runner from `gnina --version`
+  # into the run log, because this is a binary rather than a PyPI package and uv
+  # cannot lock it. A result is attributable to a build or it is not
+  # reproducible.
+  expected_version: null        # filled from the first successful run
+  source: https://github.com/gnina/gnina/releases
+  container: docker://gnina/gnina:latest
+
+  # CUDA. There is no GPU on the authoring machine, so the screen runs on
+  # Colab Pro; the same scripts run locally under Docker on CPU for
+  # correctness checks, which is slow and is not used for timings.
+  device: cuda
+
+scoring:
+  # Vina-style empirical scoring plus gnina's CNN rescoring. Both are kept per
+  # pose: they disagree, and which one is used for the ranking is a decision
+  # the results chapter has to defend, not one to bury here.
+  cnn: rescore
+  cnn_model: default
+  num_modes: 9
+  exhaustiveness: 8             # provisional; set from the validation timings
+  seed: 0xC0FFEE                # fixed, so a rerun reproduces
+
+receptor:
+  # SETTLED, and each of these is a decision rather than a default.
+
+  waters:
+    keep: false
+    # Discarded. Five waters bridge ligand to protein in 6IO0 and three of
+    # those positions recur in both subunits, so this is not free. The reason
+    # to discard anyway: a conserved water is conserved for THAT ligand, and
+    # the screen asks about compounds that have never been seen in this
+    # pocket. Keeping them would impose one ligand's hydration pattern on
+    # every candidate. The count discarded per entry is reported.
+    bridging_waters_noted: true
+
+  cofactor:
+    keep: true
+    # NADP is part of the working enzyme and occupies real volume. Removing it
+    # would open space that does not exist in vivo and invite poses into it.
+    # It comes within 3.08 A of a box surface in 6IO0, so it is load-bearing
+    # even where it is outside the region.
+    codes: [NDP, NAP]
+
+  buffers:
+    keep: false
+    # Crystallisation additives: glycerol, citrate (deposited as CIT in 6IO0
+    # and FLC in 6U4J, the same component in two protonation states),
+    # chloride. Not part of the biology.
+    codes: [GOL, CIT, FLC, CL, SO4, EDO, ACT]
+
+  protonation:
+    # The protein's ionisation is assigned here, at the same pH as the
+    # library, by PROPKA through pdb2pqr. This is where "the charges of the
+    # protein" are defined: not by gnina, which types atoms but does not
+    # titrate them.
+    tool: pdb2pqr
+    method: propka
+    ph: 7.1
+    ph_source: >
+      Cartilage matrix pH, Wilkins & Hall 1992, which reports 7.10. The same
+      value as the library, so ligand and receptor are protonated at one pH
+      rather than two.
+    # PROPKA titrates standard residues. The cofactor is not one, and is not
+    # predicted: NADP's phosphates are fully deprotonated at any physiological
+    # pH, so there is nothing to predict, and its deposited form is kept.
+    cofactor_protonation: deposited
+
+frames:
+  # gnina's search box is AXIS-ALIGNED. It takes a centre and three side
+  # lengths and nothing else. Nine of the twelve regions are rotated cubes, so
+  # they cannot be expressed to gnina in the deposited frame.
+  #
+  # The receptor is therefore written once per region, rotated into that
+  # region's own frame, where the box becomes axis-aligned by construction.
+  # The convention, as in box_orientation.yaml: a' = R (a - centre).
+  #
+  # The alternative, taking the axis-aligned bounding box of the rotated cube,
+  # is wrong: for a cube that box is up to sqrt(3) times the side, which
+  # re-admits residue 132 and discards the whole point of the rule.
+  #
+  # Poses come back in the region frame and are rotated into the deposited
+  # frame before anything is measured or drawn.
+  per_region_receptor: true
+  M_is_axis_aligned: true       # M's rotation is the identity; asserted on write
+
+validation:
+  # Stage 03. Redock each deposited ligand copy into its own structure and
+  # measure how far the top pose lands from the crystal pose. This is the
+  # check that the whole chain works before 48,429 screening runs are started.
+  redock_rmsd_threshold_A: 2.0  # the conventional success criterion
+  # Reported, not just the threshold: symmetry-corrected RMSD, the rank of the
+  # first pose under 2 A, and both scores. A protocol that only succeeds at
+  # rank 9 has not really succeeded.

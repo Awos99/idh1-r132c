@@ -101,3 +101,50 @@ different procedure.
   `uv add` as each stage reaches them, so that the toolchain is justified in
   Materials and Methods before it is fixed here. An empty-looking list is the
   convention, not an omission.
+
+---
+
+## G4 — Residue 132's hydrogens protrude into five site regions
+
+**Opened 22 November 2026**, by the verification in
+`pipeline/03_validation/01_prepare_receptors.py` rather than by reading.
+
+**Chapter.** §3.3.2 sizes each region as `side = 2 x min over residue-132
+HEAVY atoms of ||a - c||`. Heavy atoms, explicitly, which is also what the
+pre-registered self-test reproduces.
+
+**What the measurement shows.** The docked receptor is protonated, and
+hydrogens sit about 1 A beyond the heavy atoms they hang off. So residue 132's
+hydrogens can fall inside a box its heavy atoms are excluded from, and in five
+of the nine site regions they do:
+
+| Region | Hydrogens inside | Deepest |
+|---|---|---|
+| 6U4J A | 1 | 0.01 A |
+| 6U4J B | 1 | 0.03 A |
+| 6U4J X | 1 | 0.85 A |
+| 8T7O B | 2 | 0.90 A |
+| 8T7O X | 2 | 0.69 A |
+
+**6IO0, the only R132C entry and the primary receptor, is clean**: zero
+hydrogens inside any of its three regions. The protrusions are all in the
+R132H proxies, where His132 is a larger residue than Cys132.
+
+**Why it is not being fixed by re-deriving the boxes.** Re-sizing on protonated
+coordinates would change a rule the chapter states, invalidate every
+pre-registered self-test value, and make the regions depend on which
+protonation tool was run. The box was never the guard against a pose reaching
+residue 132: the **4.5 A contact rule** applied after docking is, and it
+operates on the pose, not on the box.
+
+**Consequence if left.** A pose could in principle make van der Waals contact
+with a hydrogen of residue 132 while lying inside a region defined to exclude
+that residue. Such a pose would be caught by the contact rule and classified
+`catalytic`, so it would not be ranked as allosteric; but the claim "the
+region excludes residue 132" is true of heavy atoms only and must be written
+that way.
+
+**To change.** Nothing in the geometry. The methods text must say *heavy
+atoms* wherever it says the regions exclude residue 132, and quote the
+measured hydrogen protrusion. The per-region counts are in
+`data/interim/docking/receptors/manifest.json`.
