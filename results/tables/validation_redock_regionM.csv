@@ -1,0 +1,6 @@
+entry,copy,region,ligand,drug,input_shape_rmsd_A,top_pose_rmsd_A,best_rmsd_A,first_rank_under_threshold,vina_kcal_per_mol,cnn_score,cnn_affinity,n_poses,passed
+6IO0,A501,M,AOU,compound A (DS-1001B precursor chemotype),0.79,13.881,12.87,,-11.05346,0.9826108813,8.2149848938,9,False
+6IO0,B506,M,AOU,compound A (DS-1001B precursor chemotype),0.807,0.596,0.596,1,-11.02033,0.975399673,8.1501836777,9,True
+6U4J,A503,M,PWV,olutasidenib,0.56,0.26,0.26,1,-11.45686,0.9933363199,7.678296566,9,True
+6U4J,B504,M,PWV,olutasidenib,0.582,16.616,6.521,,-11.47496,0.9926760793,7.6715278625,9,False
+8T7O,A502,M,IV3,ivosidenib,3.639,4.216,1.634,2,-9.59195,0.9922639728,7.7304821014,9,False

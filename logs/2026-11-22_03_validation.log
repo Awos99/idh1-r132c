@@ -1259,3 +1259,154 @@ summary
         20  files staged
 
 finished in 0.0s
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-22T16:17:23+00:00
+config   docking.yaml  sha256 61fe00d130804342
+========================================================================
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn rescore, cpu every core the machine reports
+
+=== 6IO0 · compound A (DS-1001B precursor chemotype) (AOU) ===
+  A501 -> region M  box 31.54 A  input conformer differs in shape by 0.79 A
+      poses already present, reusing 6io0_A501_regionM_poses.sdf
+      top pose 13.88 A  best of 9 12.87 A  first under 2.0 A at rank none  [FAIL]
+  B506 -> region M  box 31.54 A  input conformer differs in shape by 0.81 A
+      poses already present, reusing 6io0_B506_regionM_poses.sdf
+      top pose 0.60 A  best of 9 0.60 A  first under 2.0 A at rank 1  [PASS]
+
+=== 6U4J · olutasidenib (PWV) ===
+  A503 -> region M  box 29.71 A  input conformer differs in shape by 0.56 A
+      poses already present, reusing 6u4j_A503_regionM_poses.sdf
+      top pose 0.26 A  best of 9 0.26 A  first under 2.0 A at rank 1  [PASS]
+  B504 -> region M  box 29.71 A  input conformer differs in shape by 0.58 A
+      poses already present, reusing 6u4j_B504_regionM_poses.sdf
+      top pose 16.62 A  best of 9 6.52 A  first under 2.0 A at rank none  [FAIL]
+
+=== 8T7O · ivosidenib (IV3) ===
+  A502 -> region M  box 38.68 A  input conformer differs in shape by 3.64 A
+      poses already present, reusing 8t7o_A502_regionM_poses.sdf
+      top pose 4.22 A  best of 9 1.63 A  first under 2.0 A at rank 2  [FAIL]
+
+         5  ligand copies redocked
+         2  top pose within 2.0 A
+
+written  ./results/tables/validation_redock_regionM.csv
+
+NOT every copy was reproduced. This is a result, not an error, and it belongs in
+the methods: it bounds what the screen can be expected to find.
+
+summary
+         5  ligand copies redocked
+         2  top pose within 2.0 A
+
+finished in 0.3s
+
+========================================================================
+03_validation / 06_split_check
+started  2026-11-22T16:17:55+00:00
+config   docking.yaml  sha256 61fe00d130804342
+========================================================================
+--- 6io0_A501 ---
+   rank  1  one pass cnn 0.9511  split 0.9250  delta 0.0261  [DIFFERS]
+   rank  2  one pass cnn 0.9436  split 0.9511  delta 0.0075  [ok]
+   rank  3  one pass cnn 0.9250  split 0.9436  delta 0.0186  [DIFFERS]
+   rank  4  one pass cnn 0.8157  split 0.8157  delta 0.0000  [ok]
+   rank  5  one pass cnn 0.7959  split 0.7958  delta 0.0000  [ok]
+   rank  6  one pass cnn 0.7428  split 0.3907  delta 0.3521  [DIFFERS]
+   rank  7  one pass cnn 0.7383  split 0.2422  delta 0.4961  [DIFFERS]
+   rank  8  one pass cnn 0.7048  split 0.2273  delta 0.4775  [DIFFERS]
+   rank  9  one pass cnn 0.6941  split 0.3151  delta 0.3790  [DIFFERS]
+--- 6io0_B506 ---
+   rank  1  one pass cnn 0.9724  split 0.9683  delta 0.0041  [ok]
+   rank  2  one pass cnn 0.9709  split 0.9678  delta 0.0031  [ok]
+   rank  3  one pass cnn 0.9683  split 0.9709  delta 0.0025  [ok]
+   rank  4  one pass cnn 0.9678  split 0.9724  delta 0.0046  [ok]
+   rank  5  one pass cnn 0.8166  split 0.4239  delta 0.3927  [DIFFERS]
+   rank  6  one pass cnn 0.8153  split 0.4106  delta 0.4047  [DIFFERS]
+   rank  7  one pass cnn 0.7440  split 0.5167  delta 0.2273  [DIFFERS]
+   rank  8  one pass cnn 0.7438  split 0.5595  delta 0.1843  [DIFFERS]
+   rank  9  one pass cnn 0.7376  split 0.4271  delta 0.3105  [DIFFERS]
+--- 6u4j_A503 ---
+   rank  1  one pass cnn 0.9940  split 0.9940  delta 0.0000  [ok]
+   rank  2  one pass cnn 0.6579  split 0.4795  delta 0.1784  [DIFFERS]
+   rank  3  one pass cnn 0.6540  split 0.5880  delta 0.0660  [DIFFERS]
+   rank  4  one pass cnn 0.6092  split 0.6539  delta 0.0448  [DIFFERS]
+   rank  5  one pass cnn 0.5879  split 0.1016  delta 0.4863  [DIFFERS]
+   rank  6  one pass cnn 0.5076  split 0.6092  delta 0.1016  [DIFFERS]
+   rank  7  one pass cnn 0.3430  split 0.3430  delta 0.0000  [ok]
+   rank  8  one pass cnn 0.2635  split 0.2479  delta 0.0156  [DIFFERS]
+   rank  9  one pass cnn 0.2591  split 0.2043  delta 0.0548  [DIFFERS]
+--- 6u4j_B504 ---
+   rank  1  one pass cnn 0.9781  split 0.9781  delta 0.0000  [ok]
+   rank  2  one pass cnn 0.8328  split 0.7492  delta 0.0836  [DIFFERS]
+   rank  3  one pass cnn 0.7492  split 0.6310  delta 0.1182  [DIFFERS]
+   rank  4  one pass cnn 0.6471  split 0.8329  delta 0.1858  [DIFFERS]
+   rank  5  one pass cnn 0.6310  split 0.2414  delta 0.3896  [DIFFERS]
+   rank  6  one pass cnn 0.5966  split 0.1446  delta 0.4520  [DIFFERS]
+   rank  7  one pass cnn 0.5007  split 0.6471  delta 0.1464  [DIFFERS]
+   rank  8  one pass cnn 0.4652  split 0.4653  delta 0.0000  [ok]
+   rank  9  one pass cnn 0.4411  split 0.0882  delta 0.3530  [DIFFERS]
+--- 8t7o_A502 ---
+   rank  1  one pass cnn 0.9878  split 0.8819  delta 0.1059  [DIFFERS]
+   rank  2  one pass cnn 0.9714  split 0.9714  delta 0.0000  [ok]
+   rank  3  one pass cnn 0.9516  split 0.9516  delta 0.0000  [ok]
+   rank  4  one pass cnn 0.9255  split 0.9878  delta 0.0622  [DIFFERS]
+   rank  5  one pass cnn 0.9024  split 0.6100  delta 0.2923  [DIFFERS]
+   rank  6  one pass cnn 0.9007  split 0.8772  delta 0.0235  [DIFFERS]
+   rank  7  one pass cnn 0.8945  split 0.8945  delta 0.0000  [ok]
+   rank  8  one pass cnn 0.8866  split 0.9024  delta 0.0158  [DIFFERS]
+   rank  9  one pass cnn 0.8819  split 0.6608  delta 0.2211  [DIFFERS]
+        45  poses compared
+        14  within tolerance
+
+written  ./results/tables/validation_split_check.csv
+
+  DIFFERS  6io0_A501 rank 1: cnn 0.0261, affinity 0.0870
+  DIFFERS  6io0_A501 rank 3: cnn 0.0186, affinity 0.0646
+  DIFFERS  6io0_A501 rank 6: cnn 0.3521, affinity 0.3067
+  DIFFERS  6io0_A501 rank 7: cnn 0.4961, affinity 0.8518
+  DIFFERS  6io0_A501 rank 8: cnn 0.4775, affinity 0.8163
+  DIFFERS  6io0_A501 rank 9: cnn 0.3790, affinity 0.9167
+  DIFFERS  6io0_B506 rank 5: cnn 0.3927, affinity 0.7930
+  DIFFERS  6io0_B506 rank 6: cnn 0.4047, affinity 0.8049
+  DIFFERS  6io0_B506 rank 7: cnn 0.2273, affinity 0.2007
+  DIFFERS  6io0_B506 rank 8: cnn 0.1843, affinity 0.2846
+  DIFFERS  6io0_B506 rank 9: cnn 0.3105, affinity 0.7468
+  DIFFERS  6u4j_A503 rank 2: cnn 0.1784, affinity 0.2491
+  DIFFERS  6u4j_A503 rank 3: cnn 0.0660, affinity 0.2726
+  DIFFERS  6u4j_A503 rank 4: cnn 0.0448, affinity 0.3175
+  DIFFERS  6u4j_A503 rank 5: cnn 0.4863, affinity 1.1534
+  DIFFERS  6u4j_A503 rank 6: cnn 0.1016, affinity 0.1065
+  DIFFERS  6u4j_A503 rank 8: cnn 0.0156, affinity 1.0418
+  DIFFERS  6u4j_A503 rank 9: cnn 0.0548, affinity 0.7310
+  DIFFERS  6u4j_B504 rank 2: cnn 0.0836, affinity 0.0250
+  DIFFERS  6u4j_B504 rank 3: cnn 0.1182, affinity 0.3065
+
+--score_only does NOT reproduce the one-pass scores. The search and the CNN
+cannot be run on separate machines without changing the answer. The size of the
+difference is in the table; whether it would change a ranking is the next question.
+
+summary
+        45  poses compared
+        14  within tolerance
+
+finished in 0.0s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-22T16:18:16+00:00
+config   docking.yaml  sha256 61fe00d130804342
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.1s
