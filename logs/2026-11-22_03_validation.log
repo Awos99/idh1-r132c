@@ -1410,3 +1410,246 @@ summary
          4  reproduced within 2.0 A
 
 finished in 0.1s
+
+========================================================================
+03_validation / 07_region_comparison
+started  2026-11-22T16:27:38+00:00
+config   docking.yaml  sha256 a56b30070f593633
+========================================================================
+  stratum 1:  2.25 to  8.45 A, 422 records, took 4
+        ACETOHYDROXAMIC ACID                3.47 A
+        LEVONORDEFRIN                       5.86 A
+        PHENACEMIDE                         7.08 A
+        LORAZEPAM                           8.32 A
+  stratum 2:  8.47 to 10.36 A, 422 records, took 4
+        TRELAGLIPTIN                        8.49 A
+        AZATADINE                           8.55 A
+        CHLORPROPAMIDE                      9.27 A
+        IDELALISIB                         10.12 A
+  stratum 3: 10.36 to 12.43 A, 422 records, took 4
+        PIRENZEPINE                        10.54 A
+        FLUOXYMESTERONE                    10.97 A
+        PREDNISOLONE PHOSPHORIC ACID       11.89 A
+        NEDOCROMIL                         12.07 A
+  stratum 4: 12.43 to 15.13 A, 422 records, took 4
+        DEOXYCHOLIC ACID                   12.51 A
+        DILTIAZEM                          13.47 A
+        BENFLUOREX                         13.98 A
+        RANOLAZINE                         15.06 A
+  stratum 5: 15.13 to 42.55 A, 423 records, took 4
+        PITOLISANT                         15.53 A
+        MONENSIN SODIUM                    16.07 A
+        PLITIDEPSIN                        19.44 A
+        ENSARTINIB                         19.49 A
+        20  compounds sampled
+        40  jobs appended
+
+written  ./data/interim/docking/comparison/
+         ./data/interim/docking/validation/jobs.json
+
+Next: 04_stage_for_colab.py, run the notebook, bring the poses back,
+then --compare.
+
+summary
+        20  compounds sampled
+        40  jobs appended
+
+finished in 0.5s
+
+========================================================================
+03_validation / 04_stage_for_colab
+started  2026-11-22T16:27:43+00:00
+config   docking.yaml  sha256 a56b30070f593633
+========================================================================
+  data/interim/docking/comparison/CHEMBL1201014_p0_s0.sdf      4,892 bytes
+  data/interim/docking/comparison/CHEMBL1404_p0_s0.sdf         5,431 bytes
+  data/interim/docking/comparison/CHEMBL1445_p0_s0.sdf         4,531 bytes
+  data/interim/docking/comparison/CHEMBL1650443_p0_s0.sdf      3,940 bytes
+  data/interim/docking/comparison/CHEMBL2216870_p0_s0.sdf      4,215 bytes
+  data/interim/docking/comparison/CHEMBL23_p0_s0.sdf           4,682 bytes
+  data/interim/docking/comparison/CHEMBL400599_p0_s0.sdf       3,843 bytes
+  data/interim/docking/comparison/CHEMBL406393_p0_s0.sdf       5,713 bytes
+  data/interim/docking/comparison/CHEMBL4113131_p0_s0.sdf      5,530 bytes
+  data/interim/docking/comparison/CHEMBL451930_p0_s0.sdf      13,912 bytes
+  data/interim/docking/comparison/CHEMBL462605_p0_s0.sdf       3,926 bytes
+  data/interim/docking/comparison/CHEMBL498_p0_s0.sdf          2,517 bytes
+  data/interim/docking/comparison/CHEMBL5314365_p0_s0.sdf      9,130 bytes
+  data/interim/docking/comparison/CHEMBL580_p0_s0.sdf          2,691 bytes
+  data/interim/docking/comparison/CHEMBL677_p0_s0.sdf          2,201 bytes
+  data/interim/docking/comparison/CHEMBL734_p0_s0.sdf            909 bytes
+  data/interim/docking/comparison/CHEMBL746_p0_s0.sdf          3,630 bytes
+  data/interim/docking/comparison/CHEMBL918_p0_s0.sdf          2,001 bytes
+  data/interim/docking/comparison/CHEMBL946_p0_s0.sdf          3,884 bytes
+  data/interim/docking/comparison/CHEMBL9967_p0_s0.sdf         4,033 bytes
+  data/interim/docking/receptors/6io0_A.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6io0_B.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6io0_M.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6u4j_A.pdb                1,064,911 bytes
+  data/interim/docking/receptors/6u4j_B.pdb                1,064,911 bytes
+  data/interim/docking/receptors/6u4j_M.pdb                1,064,911 bytes
+  data/interim/docking/receptors/8t7o_M.pdb                1,034,293 bytes
+  data/interim/docking/receptors/8t7o_X.pdb                1,034,293 bytes
+  data/interim/docking/receptors/manifest.json                 6,884 bytes
+  data/interim/docking/validation/6io0_A501_cnnnone_poses.sdf    26,533 bytes
+  data/interim/docking/validation/6io0_A501_input.sdf          4,515 bytes
+  data/interim/docking/validation/6io0_B506_cnnnone_poses.sdf    26,541 bytes
+  data/interim/docking/validation/6io0_B506_input.sdf          4,515 bytes
+  data/interim/docking/validation/6u4j_A503_cnnnone_poses.sdf    21,190 bytes
+  data/interim/docking/validation/6u4j_A503_input.sdf          3,423 bytes
+  data/interim/docking/validation/6u4j_B504_cnnnone_poses.sdf    21,189 bytes
+  data/interim/docking/validation/6u4j_B504_input.sdf          3,423 bytes
+  data/interim/docking/validation/8t7o_A502_cnnnone_poses.sdf    32,625 bytes
+  data/interim/docking/validation/8t7o_A502_input.sdf          5,358 bytes
+  data/interim/docking/validation/jobs.json                   27,812 bytes
+
+  16 pose file(s) from an earlier run are NOT being staged:
+    6u4j_A503_regionM_poses.sdf
+    6io0_A501_cnnnone_poses.sdf
+    6u4j_B504_poses.sdf
+    6io0_A501_poses.sdf
+    6u4j_A503_cnnnone_poses.sdf
+    6io0_A501_regionM_poses.sdf
+    6u4j_A503_poses.sdf
+    6io0_B506_cnnnone_poses.sdf
+    8t7o_A502_regionM_poses.sdf
+    6u4j_B504_regionM_poses.sdf
+    8t7o_A502_exh64_poses.sdf
+    6io0_B506_regionM_poses.sdf
+    8t7o_A502_cnnnone_poses.sdf
+    6u4j_B504_cnnnone_poses.sdf
+    6io0_B506_poses.sdf
+    8t7o_A502_poses.sdf
+  The notebook skips jobs whose output exists, so uploading these would keep
+  the old results.
+        40  files staged
+
+staged   ./data/interim/colab_upload
+         8,633,555 bytes in 40 files
+
+WHAT TO DO, in order
+--------------------
+1. Upload the staged folder to Google Drive, so that it lands at
+
+       MyDrive/tfm-idh1/
+
+   The folder's INTERNAL layout must be preserved: the notebook expects
+   MyDrive/tfm-idh1/data/interim/docking/... exactly as staged. Dragging
+   the folder colab_upload/ into MyDrive and renaming it tfm-idh1 does this.
+
+2. Open notebooks/colab_dock.ipynb in Colab.
+   Runtime > Change runtime type > T4 GPU. Then run every cell in order.
+   It will verify the checksums before it docks anything.
+
+3. When it finishes, it writes the poses back to
+
+       MyDrive/tfm-idh1/results/
+
+   Download that folder and put its contents into
+
+       data/interim/docking/validation/
+
+4. Then, back here:
+
+       uv run python pipeline/03_validation/04_stage_for_colab.py --collect
+       uv run python pipeline/03_validation/03_redock.py
+
+   The first checks everything came back and reports the measured timing.
+   The second computes the RMSDs locally, with code that is under version
+   control, rather than in a notebook cell.
+
+
+summary
+        40  files staged
+
+finished in 0.0s
+
+========================================================================
+03_validation / 04_stage_for_colab
+started  2026-11-22T16:28:02+00:00
+config   docking.yaml  sha256 a56b30070f593633
+========================================================================
+  10 job(s) already have results here and are not being sent again
+  data/interim/docking/comparison/CHEMBL1201014_p0_s0.sdf      4,892 bytes
+  data/interim/docking/comparison/CHEMBL1404_p0_s0.sdf         5,431 bytes
+  data/interim/docking/comparison/CHEMBL1445_p0_s0.sdf         4,531 bytes
+  data/interim/docking/comparison/CHEMBL1650443_p0_s0.sdf      3,940 bytes
+  data/interim/docking/comparison/CHEMBL2216870_p0_s0.sdf      4,215 bytes
+  data/interim/docking/comparison/CHEMBL23_p0_s0.sdf           4,682 bytes
+  data/interim/docking/comparison/CHEMBL400599_p0_s0.sdf       3,843 bytes
+  data/interim/docking/comparison/CHEMBL406393_p0_s0.sdf       5,713 bytes
+  data/interim/docking/comparison/CHEMBL4113131_p0_s0.sdf      5,530 bytes
+  data/interim/docking/comparison/CHEMBL451930_p0_s0.sdf      13,912 bytes
+  data/interim/docking/comparison/CHEMBL462605_p0_s0.sdf       3,926 bytes
+  data/interim/docking/comparison/CHEMBL498_p0_s0.sdf          2,517 bytes
+  data/interim/docking/comparison/CHEMBL5314365_p0_s0.sdf      9,130 bytes
+  data/interim/docking/comparison/CHEMBL580_p0_s0.sdf          2,691 bytes
+  data/interim/docking/comparison/CHEMBL677_p0_s0.sdf          2,201 bytes
+  data/interim/docking/comparison/CHEMBL734_p0_s0.sdf            909 bytes
+  data/interim/docking/comparison/CHEMBL746_p0_s0.sdf          3,630 bytes
+  data/interim/docking/comparison/CHEMBL918_p0_s0.sdf          2,001 bytes
+  data/interim/docking/comparison/CHEMBL946_p0_s0.sdf          3,884 bytes
+  data/interim/docking/comparison/CHEMBL9967_p0_s0.sdf         4,033 bytes
+  data/interim/docking/receptors/6io0_A.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6io0_M.pdb                1,031,539 bytes
+  data/interim/docking/receptors/manifest.json                 6,884 bytes
+
+  16 pose file(s) from an earlier run are NOT being staged:
+    6u4j_A503_regionM_poses.sdf
+    6io0_A501_cnnnone_poses.sdf
+    6u4j_B504_poses.sdf
+    6io0_A501_poses.sdf
+    6u4j_A503_cnnnone_poses.sdf
+    6io0_A501_regionM_poses.sdf
+    6u4j_A503_poses.sdf
+    6io0_B506_cnnnone_poses.sdf
+    8t7o_A502_regionM_poses.sdf
+    6u4j_B504_regionM_poses.sdf
+    8t7o_A502_exh64_poses.sdf
+    6io0_B506_regionM_poses.sdf
+    8t7o_A502_cnnnone_poses.sdf
+    6u4j_B504_cnnnone_poses.sdf
+    6io0_B506_poses.sdf
+    8t7o_A502_poses.sdf
+  The notebook skips jobs whose output exists, so uploading these would keep
+  the old results.
+        24  files staged
+
+staged   ./data/interim/colab_upload
+         2,184,980 bytes in 24 files
+
+WHAT TO DO, in order
+--------------------
+1. Upload the staged folder to Google Drive, so that it lands at
+
+       MyDrive/tfm-idh1/
+
+   The folder's INTERNAL layout must be preserved: the notebook expects
+   MyDrive/tfm-idh1/data/interim/docking/... exactly as staged. Dragging
+   the folder colab_upload/ into MyDrive and renaming it tfm-idh1 does this.
+
+2. Open notebooks/colab_dock.ipynb in Colab.
+   Runtime > Change runtime type > T4 GPU. Then run every cell in order.
+   It will verify the checksums before it docks anything.
+
+3. When it finishes, it writes the poses back to
+
+       MyDrive/tfm-idh1/results/
+
+   Download that folder and put its contents into
+
+       data/interim/docking/validation/
+
+4. Then, back here:
+
+       uv run python pipeline/03_validation/04_stage_for_colab.py --collect
+       uv run python pipeline/03_validation/03_redock.py
+
+   The first checks everything came back and reports the measured timing.
+   The second computes the RMSDs locally, with code that is under version
+   control, rather than in a notebook cell.
+
+
+summary
+        24  files staged
+
+finished in 0.0s

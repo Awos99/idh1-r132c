@@ -88,12 +88,24 @@ def main() -> None:
         if STAGED.exists():
             shutil.rmtree(STAGED)
 
+        # Jobs whose output already exists here are DROPPED from the staged
+        # copy. Their outputs are not uploaded (that would make the notebook
+        # skip them while hiding stale results), so leaving them in the job
+        # list means Colab re-runs work that is already finished and paid for.
+        done = [j for j in jobs if (paths.ROOT / j["out"]).exists()
+                and (paths.ROOT / j["out"]).stat().st_size > 0]
+        jobs = [j for j in jobs if j not in done]
+        if done:
+            run.say(f"  {len(done)} job(s) already have results here and are "
+                    "not being sent again")
+        if not jobs:
+            fail("every job already has a result. Nothing to send.")
+
         wanted: list[Path] = []
         for j in jobs:
             wanted.append(paths.ROOT / j["receptor"])
             wanted.append(paths.ROOT / j["ligand"])
         wanted.append(DOCKING / "receptors" / "manifest.json")
-        wanted.append(jobs_path)
         wanted = sorted(set(wanted))
 
         absent = [w for w in wanted if not w.exists()]
@@ -103,7 +115,16 @@ def main() -> None:
             fail("inputs are missing. Run 01_prepare_receptors.py and "
                  "03_redock.py --dry-run.")
 
-        manifest = []
+        # The pruned job list is written into the staged copy, not over the
+        # local one, so the local file stays the full record of what was run.
+        paths.ensure(STAGED / jobs_path.relative_to(paths.ROOT).parent)
+        staged_jobs = STAGED / jobs_path.relative_to(paths.ROOT)
+        staged_jobs.write_text(json.dumps(jobs, indent=2) + "\n",
+                               encoding="utf-8")
+
+        manifest = [{"path": str(jobs_path.relative_to(paths.ROOT)),
+                     "sha256": paths.sha256(staged_jobs),
+                     "bytes": staged_jobs.stat().st_size}]
         for src in wanted:
             rel = src.relative_to(paths.ROOT)
             dst = STAGED / rel

@@ -116,44 +116,52 @@ validation:
   # first pose under 2 A, and both scores. A protocol that only succeeds at
   # rank 9 has not really succeeded.
 
-region_equivalence:
-  # Does docking into region A ask the same question as docking into region B?
+region_comparison:
+  # Three small boxes, or one region covering the whole cleft? Settled by
+  # running both on the same compounds, as the tutor asked, rather than by
+  # argument.
   #
-  # Geometry says yes: within a dimer the two copies differ by 0.78 to 1.07 A
-  # over the pocket-lining Ca, against 2.12 to 2.66 A for the same copy across
-  # two structures, and against a redocking accuracy of 0.23 to 1.05 A. The
-  # two copies differ by less than the method can resolve.
+  # The five reference ligands already say M reproduces the crystal pose: 0.26
+  # to 0.63 A against the nearest deposited copy, four of four, and ivosidenib
+  # better in M than in its own box (1.63 A against 3.49 A on best-of-nine).
+  # But those are LARGE ligands, 25 to 41 heavy atoms, that genuinely bind.
   #
-  # Geometry is not proof. The question is whether the SCORING FUNCTION
-  # treats them alike, and that has to be docked rather than measured with a
-  # ruler. This block is the test.
-
-  # PRE-REGISTERED, before any of these numbers exist, because a threshold
-  # chosen after seeing the result is not a threshold. Both must hold.
-  accept:
-    # Scores must agree. 0.5 kcal/mol is well inside the spread that
-    # separated ivosidenib's correct pose from its top-ranked wrong one
-    # (0.21 kcal/mol), so this is not a generous bar.
-    median_abs_delta_vina_kcal: 0.5
-    # And poses must agree. The pose found in A, carried into B by the
-    # chain A -> B superposition, must land on the pose found in B, for
-    # most compounds, at the same 2 A used for redocking.
-    pose_rmsd_A: 2.0
-    fraction_within_pose_rmsd: 0.80
+  # The library is not like that. Its median longest dimension is 11.48 A, and
+  # almost none of it binds. A small compound in a 36 to 43 A box is the worst
+  # case for sampling: six times the volume at the same exhaustiveness, with
+  # far more irrelevant space to wander into. That is where M would fail if it
+  # fails, and it is untested.
 
   sample:
-    # Reference ligands alone would be a weak test: they are the compounds
-    # that bind, and they are four of the five the protocol already
-    # reproduces. The sample is drawn from the library itself, stratified by
-    # size, because a large compound has less room to differ in and would
-    # flatter the result.
-    n_compounds: 24
+    # Stratified by size, because size is the variable under suspicion. Equal
+    # numbers from each quintile of the library's longest-dimension
+    # distribution, so the small end is represented by design rather than by
+    # luck of the draw.
+    n_compounds: 20
+    strata: 5
     stratify_by: longest_dimension_A
     seed: 0xC0FFEE
-    include_reference_ligands: true
+    # One record per substance, the lowest protonation and stereo index, so
+    # the comparison is between regions and not between forms.
+    one_record_per_substance: true
 
-  # 6IO0 and 6U4J only. Both hold two NATIVE copies, so the comparison is
-  # between two deposited observations of the same site. 8T7O's A and B are
-  # both transplanted from 6IO0, so comparing them would test the transplant,
-  # not the symmetry.
-  entries: [6io0, 6u4j]
+  # 6IO0 only: the one R132C entry, and the structure whose small box and M
+  # are both native. Adding structures would test transferability, which is a
+  # different question.
+  entry: 6io0
+  regions: [A, M]
+
+  # PRE-REGISTERED, before the numbers exist.
+  #
+  # There is no crystal pose for a library compound, so correctness cannot be
+  # measured here. What can be measured is AGREEMENT: if the two regions are
+  # interchangeable they should find the same pose and score it alike.
+  accept:
+    # The top pose from M should be the top pose from A, within the same
+    # tolerance used for redocking.
+    pose_rmsd_A: 2.0
+    fraction_within_pose_rmsd: 0.80
+    # And the scores should track, or a ranking built on one would not
+    # reproduce a ranking built on the other.
+    median_abs_delta_vina_kcal: 0.5
+    min_rank_correlation: 0.8
