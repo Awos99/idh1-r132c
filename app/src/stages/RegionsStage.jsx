@@ -25,17 +25,16 @@ export default function RegionsStage({ stage, onOpen, ready }) {
         { n: '3', k: 'structures they were built on' },
         { n: '20', k: 'library compounds, size-stratified, from step 02' },
         { n: '5', k: 'deposited ligands with a known answer' },
-      ]} />
+      ]}>
+        <p>
+          The twelve regions are three per structure (two copies of the
+          Arg119 sub-pocket, plus the position ivosidenib occupies on the
+          two-fold axis) and a fourth, M, that is their union. Keeping all of
+          them costs twelve docking runs per compound.
+        </p>
+      </Inputs>
 
       <Band hint="two questions, each settled by measurement">Analysis</Band>
-      <p className="note" style={{ marginTop: 0 }}>
-        The twelve regions are three per structure (two copies of the
-        Arg119 sub-pocket, plus the position ivosidenib occupies on the
-        two-fold axis) and a fourth, M, that is their union. Twelve docking
-        runs per compound is the cost if all are kept. Two questions decide
-        how many are really needed, and both are answered by running the
-        experiment rather than by argument.
-      </p>
 
       <RegionEvidence />
 

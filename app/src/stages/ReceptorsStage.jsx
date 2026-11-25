@@ -488,13 +488,14 @@ export default function ReceptorsStage({ stage, onOpen, ready }) {
         { n: '1', k: 'carrying R132C, the target variant' },
         { n: '2', k: 'carrying R132H, used as proxies' },
         { n: 'pH 7.1', k: 'cartilage matrix, PROPKA' },
-      ]} />
-      <p className="note">
+      ]}>
+      <p>
         Waters are discarded and buffers stripped; the NADPH cofactor is kept,
         because it occupies real volume next to the site. Each region is the
         largest box on its centre, in any orientation, that keeps residue 132
         outside.
       </p>
+      </Inputs>
 
       <Band hint="three per structure, plus their union">Analysis</Band>
 
@@ -660,82 +661,90 @@ export default function ReceptorsStage({ stage, onOpen, ready }) {
             </div>
           )}
 
+        </div>
+      </div>
+
+      <h2 style={{ fontSize: 15, margin: '26px 0 2px' }}>
+        The four regions built on {info.id.toUpperCase()}
+      </h2>
+      <p className="muted" style={{ fontSize: 12.5, margin: '0 0 12px' }}>
+        A region is the largest box on its centre, in any orientation, that
+        keeps residue {data.excludedResidue} outside. Its size is therefore
+        set by how close that residue is, not chosen. Side by side, because
+        the question this table answers is how they differ.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Region</th><th>Centre</th>
+            <th className="num">Side</th><th>Limited by</th>
+            <th className="num">Own ligand</th><th className="num">Other copy</th>
+            <th className="num">NADPH</th><th className="num">Waters</th>
+            <th className="num">Residues</th>
+            <th className="num">Res {data.excludedResidue}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
           {regions.map((r) => (
-            <div className="card" key={r.region}>
-              <div className="k-head">
+            <tr key={r.region}>
+              <td>
                 <i style={{
-                  display: 'inline-block', width: 10, height: 10, borderRadius: 2,
+                  display: 'inline-block', width: 9, height: 9, borderRadius: 2,
                   background: BOX_COLOUR[r.region], marginRight: 7,
                 }} />
-                Region {r.region}
+                {r.region}
+              </td>
+              <td className="muted" style={{ fontSize: 12 }}>
+                {r.region === 'M' ? 'union of A, B and X'
+                  : r.provenance === 'native' ? 'native'
+                    : `from ${r.source} (${r.rmsdCarried} Å)`}
+              </td>
+              <td className="num">
+                {r.cubic ? Number(r.side).toFixed(2)
+                  : r.sides.map((v) => v.toFixed(1)).join('×')} Å
+              </td>
+              <td className="muted" style={{ fontSize: 12 }}>
+                {r.region === 'M' ? 'not sized by the rule'
+                  : `${r.limitingAtom} at ${Number(r.limitingDistance).toFixed(2)} Å`}
+              </td>
+              <td className="num">{r.contents.ownLigand}</td>
+              <td className="num">{r.contents.otherCopy}</td>
+              <td className="num">{r.contents.nadph}</td>
+              <td className="num">{r.contents.waters}</td>
+              <td className="num">{r.contents.proteinResidues}</td>
+              <td className="num"
+                style={{ color: r.contents.residue132 > 0 ? 'var(--warn)' : undefined }}>
+                {r.contents.residue132}
+              </td>
+              <td>
                 <span className={`chip ${isScreened(entry, r.region) ? 'on' : ''}`}>
-                  {isScreened(entry, r.region) ? 'used by the screen' : 'not used'}
+                  {isScreened(entry, r.region) ? 'used' : 'not used'}
                 </span>
-              </div>
-              <div className="props" style={{ marginTop: 8 }}>
-                <div className="prop">
-                  <div className="k">{r.cubic ? 'Side' : 'Sides'}</div>
-                  <div className="v">
-                    {r.cubic
-                      ? `${r.side} Å`
-                      : r.sides.map((v) => v.toFixed(1)).join(' × ') + ' Å'}
-                  </div>
-                </div>
-                <div className="prop"><div className="k">Spin</div><div className="v">{r.spin}°</div></div>
-                <div className="prop">
-                  <div className="k">Headroom</div>
-                  <div className="v">{r.contents.headroom != null ? `${r.contents.headroom} Å` : '—'}</div>
-                </div>
-                <div className="prop"><div className="k">Residue 132</div><div className="v">{r.contents.residue132} inside</div></div>
-              </div>
-              <table style={{ marginTop: 10 }}>
-                <tbody>
-                  <tr><td>Own ligand atoms</td><td className="num">{r.contents.ownLigand}</td></tr>
-                  <tr><td>Other copy</td><td className="num">{r.contents.otherCopy}</td></tr>
-                  <tr><td>NADPH</td><td className="num">{r.contents.nadph}</td></tr>
-                  <tr><td>Waters</td><td className="num">{r.contents.waters}</td></tr>
-                  <tr><td>Protein residues</td><td className="num">{r.contents.proteinResidues}</td></tr>
-                </tbody>
-              </table>
-              <p className="note" style={{ marginBottom: 0, marginTop: 10 }}>
-                {r.region === 'M' ? (
-                  <>
-                    <strong>Union of A, B and X.</strong>{' '}
-                    The smallest axis-aligned box containing all three, so it
-                    is not sized by the exclusion rule and has no limiting
-                    atom. It encloses residue {data.excludedResidue} by
-                    necessity: A and B each touch that residue on a face and
-                    lie on opposite sides of it, so any region covering both
-                    contains it.
-                  </>
-                ) : (
-                  <>
-                    <strong>
-                      {r.provenance === 'native'
-                        ? 'Native centre'
-                        : `Transplanted from ${r.source}, carrying `
-                          + `${r.rmsdCarried} Å of superposition error`}
-                      .
-                    </strong>{' '}
-                    Limited by {r.limitingAtom} at {r.limitingDistance} Å. The
-                    side is twice that distance, which is the largest cube on
-                    this centre that keeps residue {data.excludedResidue} out
-                    in any orientation.
-                  </>
-                )}
-              </p>
-            </div>
+              </td>
+            </tr>
           ))}
+        </tbody>
+      </table>
+      <p className="note">
+        <strong>A, B and X are cubes; M is not.</strong> The first three are
+        sized by maximising over rotations, which only makes sense for a cube.
+        M is the smallest box containing all three, so nothing forces its
+        sides to agree. M is also the only one that contains residue{' '}
+        {data.excludedResidue}, and that is forced rather than chosen: A and B
+        each touch that residue on a face and lie on opposite sides of it, so
+        any region covering both must enclose it.
+      </p>
 
-          {data.superpositionRows?.length > 0 && (
-            <div className="card">
+      {data.superpositionRows?.length > 0 && (
+        <div className="card">
               <div className="k-head">Superposition onto 6IO0</div>
               <table style={{ marginTop: 6 }}>
                 <thead>
                   <tr><th>Fit</th><th className="num">Global</th><th className="num">Pocket</th></tr>
                 </thead>
                 <tbody>
-                  {data.superpositionRows.map((s, i) => (
+              {data.superpositionRows.map((s, i) => (
                     <tr key={i} style={{ opacity: s.used === '1' ? 1 : 0.5 }}>
                       <td>{s.mobile} {s.chain_mapping}</td>
                       <td className="num">{s.global_rmsd_A}</td>
@@ -759,8 +768,6 @@ export default function ReceptorsStage({ stage, onOpen, ready }) {
               </Verdict>
             </div>
           )}
-        </div>
-      </div>
 
       <StepConclusion
         headline="Three receptors prepared, and twelve candidate regions built on them."

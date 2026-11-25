@@ -597,13 +597,14 @@ export default function ValidationStage({ stage, onOpen, ready }) {
         { n: '3', k: 'drugs they belong to' },
         { n: `${data.settings.exhaustiveness}`, k: 'exhaustiveness' },
         { n: data.settings.cnn, k: 'CNN scoring' },
-      ]} />
-      <p className="note">
+      ]}>
+      <p>
         Each ligand is rebuilt from its chemical template, given a fresh
         conformer, and docked back into the region it came from. The crystal
         pose is never shown to the search; it is used only afterwards, to
         measure how close the answer came.
       </p>
+      </Inputs>
 
       <Band hint="the measurement, then what it bounds">Analysis</Band>
       <>

@@ -629,13 +629,14 @@ export default function LibraryStage({ stage, onOpen, ready }) {
         { n: 'approved', k: 'somewhere in the world, not only EU or US' },
         { n: 'pH 7.1', k: 'protonation states enumerated' },
         { n: 'no filter', k: 'on size, Lipinski or drug-likeness' },
-      ]} />
-      <p className="note">
+      ]}>
+      <p>
         Deliberately unfiltered on the descriptors that drove oncology
         development: filtering on them would reintroduce the bias this work
         exists to escape. The only exclusions are structural, things that are
         not a single discrete organic molecule and so cannot be docked.
       </p>
+      </Inputs>
 
       <Band hint="standardised, then built in 3D">Analysis</Band>
 

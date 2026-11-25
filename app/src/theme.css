@@ -492,3 +492,24 @@ button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
   background: var(--accent-soft); color: var(--accent);
   border-color: var(--accent);
 }
+
+/* ---- the box a step opens on ----------------------------------------- */
+/*
+   Same weight as .stepend, different fill. The pair bookends the step: what
+   it was given, and what it concluded, with the analysis between them.
+*/
+.stepstart {
+  background: var(--surface);
+  border: 2px solid var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 16px 20px 15px;
+}
+.stepstart .inputs { gap: 12px 30px; }
+.stepstart .inputs .ii b { font-size: 18px; }
+.stepstart .ssbody {
+  margin-top: 13px; padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px; line-height: 1.55; color: var(--ink-soft);
+}
+.stepstart .ssbody p { margin: 0; }
+.stepstart .ssbody p + p { margin-top: 6px; }

@@ -21,12 +21,23 @@ export function Band({ children, hint }) {
   )
 }
 
-export function Inputs({ items }) {
+/**
+ * The box a step opens on.
+ *
+ * Given the same weight as `StepConclusion` on purpose: a step is bookended
+ * by what it was handed and what it concluded, and the analysis sits between
+ * them. Different fill, so the two are told apart at a glance rather than
+ * read to find out which is which.
+ */
+export function Inputs({ items, children }) {
   return (
-    <div className="inputs">
-      {items.filter(Boolean).map((i) => (
-        <div className="ii" key={i.k}><b>{i.n}</b>{i.k}</div>
-      ))}
+    <div className="stepstart">
+      <div className="inputs">
+        {items.filter(Boolean).map((i) => (
+          <div className="ii" key={i.k}><b>{i.n}</b>{i.k}</div>
+        ))}
+      </div>
+      {children && <div className="ssbody">{children}</div>}
     </div>
   )
 }
