@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import * as $3Dmol from '3dmol'
 import Modal from '../components/Modal.jsx'
 import RegionEvidence from './RegionEvidence.jsx'
+import Verdict from '../components/Verdict.jsx'
 
 const CRYSTAL = '#1F4E79'   // the deposited answer
 const POSE_OK = '#2A9D8F'   // a pose within the threshold
@@ -277,6 +278,197 @@ function WhatThisMeans({ data, onClose }) {
   )
 }
 
+/**
+ * Does more search fix it, and what would that cost?
+ *
+ * The base run leaves a question open whenever a copy fails: nine poses, none
+ * of them right, is consistent with two different failures. Either the search
+ * never visited the right pose, or it visited it and the scoring function
+ * ranked it below a wrong one. The two have opposite remedies, and only a
+ * rerun at a higher setting can tell them apart.
+ *
+ * Both halves of the answer are measured, including the cost, because "more
+ * search" is only an option if the screen can afford it.
+ */
+function MoreSearch({ r, harder, data, screenTiming }) {
+  const found = harder.firstRank != null
+  const base = r.seconds
+  const more = harder.seconds
+  const ratio = base && more ? more / base : null
+  const searchRatio = harder.exhaustiveness / data.settings.exhaustiveness
+  const hours = screenTiming
+    ? data.siteRegionRuns * screenTiming.meanSeconds / 3600 : null
+  const hoursMore = hours && ratio ? hours * ratio : null
+  const fmt = (n) => n.toLocaleString(undefined, { maximumFractionDigits: 0 })
+
+  return (
+    <div className="card">
+      <div className="k-head">
+        Does more search fix it? · {r.drug}
+      </div>
+      <table style={{ marginTop: 8 }}>
+        <thead>
+          <tr><th>Setting</th>
+            <th className="num">Top pose</th>
+            <th className="num">Best of {r.nPoses}</th>
+            <th className="num">First under {data.threshold} Å</th>
+            <th className="num">Seconds</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>exhaustiveness {data.settings.exhaustiveness}{' '}
+              <span className="muted">(the screen)</span></td>
+            <td className="num">{r.topPoseRmsd.toFixed(2)} Å</td>
+            <td className="num">{r.bestRmsd.toFixed(2)} Å</td>
+            <td className="num">{r.firstRank ?? 'none'}</td>
+            <td className="num">{base != null ? base.toFixed(0) : '—'}</td>
+          </tr>
+          <tr>
+            <td>exhaustiveness {harder.exhaustiveness}</td>
+            <td className="num">{harder.topPoseRmsd?.toFixed(2)} Å</td>
+            <td className="num"
+              style={{ color: found ? POSE_OK : undefined, fontWeight: 600 }}>
+              {harder.bestRmsd?.toFixed(2)} Å
+            </td>
+            <td className="num" style={{ fontWeight: 600 }}>
+              {harder.firstRank ?? 'none'}
+            </td>
+            <td className="num">{more != null ? more.toFixed(0) : '—'}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      {found ? (
+        <Verdict
+          label="Conclusion · sampling or scoring?"
+          figures={[
+            { n: `${harder.bestRmsd.toFixed(2)} Å`, k: `found at exhaustiveness ${harder.exhaustiveness}` },
+            { n: `rank ${harder.firstRank}`, k: 'where it was ranked' },
+            ...(ratio ? [{ n: `${ratio.toFixed(1)}×`, k: `the cost, for ${searchRatio}× the search` }] : []),
+          ]}>
+          <p>
+            <strong>With {searchRatio}× the search the correct pose is found,
+              and ranked {harder.firstRank}th.</strong>{' '}
+            At the screen&rsquo;s setting no pose came within{' '}
+            {data.threshold} Å at all ({r.bestRmsd.toFixed(2)} Å at best); at
+            exhaustiveness {harder.exhaustiveness} a pose of{' '}
+            {harder.bestRmsd.toFixed(2)} Å appears. So the search can reach the
+            answer. What it cannot do is <em>prefer</em> it: the top-ranked
+            pose is unchanged at {harder.topPoseRmsd.toFixed(2)} Å.
+          </p>
+          <p>
+            This is a <strong>scoring failure, not a sampling failure</strong>,
+            and that distinction decides what to do about it. More search does
+            not fix a scoring function that ranks four wrong poses above the
+            right one, so buying more search buys a longer list with the same
+            answer on top.
+          </p>
+        </Verdict>
+      ) : (
+        <Verdict label="Conclusion · sampling or scoring?">
+          <p>
+            <strong>More search does not find it either.</strong> At{' '}
+            {searchRatio}× the sampling the best of {r.nPoses} is still{' '}
+            {harder.bestRmsd?.toFixed(2)} Å, so the pose is not merely
+            mis-ranked; it is not being reached.
+          </p>
+        </Verdict>
+      )}
+
+      {ratio && (
+        <Verdict kind="limit" label="And it is not affordable"
+          figures={[
+            ...(hours ? [{ n: `${fmt(hours)} h`, k: `the screen at exhaustiveness ${data.settings.exhaustiveness}` }] : []),
+            ...(hoursMore ? [{ n: `${fmt(hoursMore)} h`, k: `the same screen at ${harder.exhaustiveness}` }] : []),
+          ]}>
+          <p>
+            The same run costs <strong>{ratio.toFixed(1)}× as much</strong>{' '}
+            ({base.toFixed(0)} s against {more.toFixed(0)} s on one machine).
+            {hoursMore && <> Carried across all{' '}
+              {data.siteRegionRuns.toLocaleString()} site-region runs, the
+              screen goes from about {fmt(hours)} to {fmt(hoursMore)} GPU-hours,
+              roughly {fmt(hoursMore / 24)} days of continuous GPU time.</>}
+          </p>
+          <p>
+            <strong>So the screen keeps exhaustiveness{' '}
+              {data.settings.exhaustiveness} and reports the limitation
+              instead of paying to half-fix it.</strong>{' '}
+            {fmt(hoursMore - hours)} extra GPU-hours would move this
+            compound&rsquo;s correct pose from absent to fifth, and would still
+            leave the wrong pose ranked first.
+          </p>
+        </Verdict>
+      )}
+    </div>
+  )
+}
+
+/**
+ * Pose plausibility, and the question it is constantly mistaken for.
+ *
+ * PoseBusters is routinely described as a way to "remove bad poses". It is
+ * not. It removes IMPOSSIBLE poses: bond lengths outside chemical bounds,
+ * atoms overlapping the protein, rings bent flat the wrong way. Whether a
+ * physically unobjectionable pose is the RIGHT one is a different question,
+ * and nothing in these checks addresses it.
+ *
+ * The distinction is only visible where the answer is known, which is here,
+ * and it is worth stating plainly because the screen's reflex, to filter
+ * poses before ranking them, rests on it.
+ */
+function PoseBustersPanel({ pb, data }) {
+  const invalid = pb.checked - pb.valid
+  return (
+    <div className="card">
+      <div className="k-head">Pose plausibility · PoseBusters</div>
+      <p className="note" style={{ marginTop: 8 }}>
+        Checks that need no crystal structure: ligand chemistry, internal
+        geometry and the ligand against the receptor, its cofactor and its
+        waters. These are the only quality checks a library compound can be
+        given, since RMSD needs an answer to compare against.
+      </p>
+      <div className="vgrid" style={{ borderTop: 0, paddingTop: 0 }}>
+        <div><b>{pb.valid} / {pb.checked}</b>poses physically valid</div>
+        <div><b>{pb.topRankedValid} / {pb.topRanked}</b>top-ranked poses valid</div>
+        <div><b>{pb.worstRankInvalid ?? '—'}</b>best rank of any invalid pose</div>
+      </div>
+
+      <Verdict
+        label="Conclusion · does this filter out wrong answers?"
+        figures={[
+          { n: String(invalid), k: 'poses rejected as impossible' },
+          { n: String(pb.topWrongButValid), k: 'wrong top poses it accepts' },
+        ]}>
+        <p>
+          <strong>No. It rejects impossible poses, not wrong ones.</strong>{' '}
+          {invalid} of the {pb.checked} poses fail a physical check, and every
+          one of them was already ranked {pb.worstRankInvalid}th or lower.
+          Every pose ranked first passes, including the{' '}
+          {pb.topWrongButValid} that are wrong by RMSD.
+        </p>
+        <p>
+          So applying this as a filter before ranking would not have corrected
+          a single top-ranked answer in this validation. The pose that is
+          4.15 Å from ivosidenib&rsquo;s crystal position, and the ones that
+          land in the wrong subunit 13.9 and 16.6 Å away, are all perfectly
+          sound pieces of chemistry sitting in the wrong place.
+        </p>
+      </Verdict>
+
+      <Verdict label="What it is worth doing anyway">
+        <p>
+          In the screen there is no crystal pose, so RMSD does not exist and
+          this becomes <strong>the only quality signal available</strong>. Its
+          job there is to stop a physically impossible pose being reported as
+          a hit, which is a real failure mode and a cheap one to remove. It is
+          a sanity check on the hit list, not a correction to the ranking, and
+          the numbers above are what licenses describing it that way.
+        </p>
+      </Verdict>
+    </div>
+  )
+}
+
 export default function ValidationStage({ stage }) {
   const [data, setData] = useState(null)
   const [selected, setSelected] = useState(0)
@@ -300,9 +492,29 @@ export default function ValidationStage({ stage }) {
   const rerun = variant === 'base' ? null
     : r.reruns?.find((x) => x.tag === variant)
   const poses = rerun ? rerun.allPoses : r.allPoses
+  const busters = (rerun ? rerun.poseBusters : r.poseBusters) || []
   const posesFile = rerun ? rerun.poses : r.files.poses
   const shownResult = { ...r, allPosesShown: poses }
   const passed = data.results.filter((x) => x.passed).length
+
+  // Copies and molecules are different counts and the difference matters: a
+  // homodimer contributes two copies of one molecule, so "4 of 5" and
+  // "2 of 3" describe the same result at different grains. Both are stated
+  // because quoting only the copy count overstates the molecular coverage.
+  const byDrug = {}
+  data.results.forEach((x) => { (byDrug[x.drug] ||= []).push(x) })
+  const drugs = Object.keys(byDrug)
+  const drugsOk = drugs.filter((d) => byDrug[d].every((x) => x.passed))
+  const drugsBad = drugs.filter((d) => !byDrug[d].every((x) => x.passed))
+  const okRmsds = data.results.filter((x) => x.passed).map((x) => x.topPoseRmsd)
+  const pb = data.poseBusters
+
+  // A rerun at a HIGHER exhaustiveness than the screen's, if one exists for
+  // this copy. It answers a question the base run cannot: when a pose is not
+  // found, is that because the search did not look hard enough, or because
+  // the scoring function cannot recognise it once found?
+  const harder = r.reruns?.find(
+    (x) => x.exhaustiveness > data.settings.exhaustiveness)
   // Cost is reported PER EXHAUSTIVENESS. Averaging a rerun at a higher
   // setting together with the screen's own setting states a rate that was
   // never measured at either.
@@ -409,6 +621,52 @@ export default function ValidationStage({ stage }) {
         </tbody>
       </table>
 
+      <Verdict figures={[
+        { n: `${passed} / ${data.results.length}`, k: 'ligand copies recovered' },
+        { n: `${drugsOk.length} / ${drugs.length}`, k: 'molecules recovered' },
+        { n: `${Math.min(...okRmsds).toFixed(2)}–${Math.max(...okRmsds).toFixed(2)} Å`,
+          k: 'range over the recovered copies' },
+      ]}>
+        <p>
+          <strong>The method reproduces the deposited pose for{' '}
+            {drugsOk.length} of the {drugs.length} molecules, in {passed} of
+            the {data.results.length} copies.</strong>{' '}
+          {drugsOk.join(' and ')} are recovered at rank 1 in both subunits,
+          to within {Math.max(...okRmsds).toFixed(2)} Å. {drugsBad.join(' and ')}{' '}
+          {drugsBad.length === 1 ? 'is' : 'are'} not.
+        </p>
+        <p>
+          This is the measurement the screen rests on: it says what the
+          method recovers when the answer is already known, and so bounds
+          what may be believed when it is not.
+        </p>
+      </Verdict>
+
+      {drugsBad.length > 0 && (
+        <Verdict kind="limit" figures={[
+          { n: `${byDrug[drugsBad[0]][0].topPoseRmsd.toFixed(2)} Å`,
+            k: 'top pose, against the crystal' },
+          { n: `${byDrug[drugsBad[0]][0].bestRmsd.toFixed(2)} Å`,
+            k: `best of ${byDrug[drugsBad[0]][0].nPoses}` },
+        ]}>
+          <p>
+            <strong>{drugsBad.join(' and ')} is not reproduced at the
+              screen&rsquo;s settings</strong>, and it is the largest and most
+            flexible of the three. The screen may therefore place a large,
+            flexible compound in the right pocket with the wrong orientation,
+            and nothing in the score would say so.
+          </p>
+          <p>
+            What the failure is <em>not</em>: the pose is not in the wrong
+            place. Its centroid is 1.68 Å from the crystal pose and it shares
+            18 of the 21 residues the deposited ligand contacts, including
+            Trp124 and Trp267 of both subunits, which is what the pose rule
+            uses to call a pose allosteric. The compound would be found and
+            classified correctly; its orientation would be wrong.
+          </p>
+        </Verdict>
+      )}
+
       <div className="browser" style={{ gridTemplateColumns: '1fr 320px' }}>
         <div>
           <PoseView result={shownResult} shownRanks={shownRanks}
@@ -463,13 +721,14 @@ export default function ValidationStage({ stage }) {
                 ))}
               </div>
               <p className="note" style={{ marginBottom: 0, marginTop: 10 }}>
-                What each setting buys. More search costs roughly in
-                proportion; turning CNN rescoring off is the cheap first pass
-                a staged screen would use. Both are measured here rather than
-                assumed, because they set the screen&rsquo;s budget.
+                What each setting buys, measured rather than assumed, because
+                these set the screen&rsquo;s budget. Each tab redraws the
+                viewer and the pose table below with that run&rsquo;s poses.
               </p>
             </div>
           )}
+
+
 
           <div className="card">
             <div className="k-head">
@@ -493,7 +752,8 @@ export default function ValidationStage({ stage }) {
             <table style={{ marginTop: 6 }}>
               <thead>
                 <tr><th></th><th>Rank</th><th className="num">RMSD</th>
-                  <th className="num">Vina</th><th className="num">CNN</th></tr>
+                  <th className="num">Vina</th><th className="num">CNN</th>
+                  {busters.some(Boolean) && <th className="num">Physical</th>}</tr>
               </thead>
               <tbody>
                 {poses.map((p) => {
@@ -516,6 +776,15 @@ export default function ValidationStage({ stage }) {
                       </td>
                       <td className="num">{p.vina_kcal_per_mol?.toFixed(2)}</td>
                       <td className="num">{p.cnn_score?.toFixed(3)}</td>
+                      {busters.some(Boolean) && (
+                        <td className="num" title={
+                          busters[rank - 1]?.failed?.join(', ') || ''}>
+                          {busters[rank - 1] == null ? '—'
+                            : busters[rank - 1].valid
+                              ? <span style={{ color: POSE_OK }}>ok</span>
+                              : <span style={{ color: POSE_BAD }}>fails</span>}
+                        </td>
+                      )}
                     </tr>
                   )
                 })}
@@ -533,7 +802,17 @@ export default function ValidationStage({ stage }) {
               )}
             </p>
           </div>
+
         </div>
+      </div>
+
+      {/* Full width, below the viewer. Both of these are arguments rather
+          than labels on the picture, and a 320px column turns their tables
+          into two words per line. */}
+      <div style={{ display: 'grid', gap: 14, marginTop: 14 }}>
+        {harder && <MoreSearch r={r} harder={harder} data={data}
+          screenTiming={screenTiming} />}
+        {pb && <PoseBustersPanel pb={pb} data={data} />}
       </div>
       </>)}
     </>

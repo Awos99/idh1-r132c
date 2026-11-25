@@ -1,3 +1,4 @@
+import Verdict from '../components/Verdict.jsx'
 import { useEffect, useState } from 'react'
 
 const OK = '#2A9D8F'
@@ -206,18 +207,24 @@ export default function RegionEvidence() {
             { title: 'The same copy across two structures', colour: BAD,
               rows: d.across.map((r) => ({ label: r.label, value: r.pocket })) },
           ]} />
-        <p className="note" style={{ marginBottom: 0 }}>
-          <strong>
-            Within a dimer the copies differ by at most {maxWithin.toFixed(2)} Å.
-            Across structures, by at least {minAcross.toFixed(2)} Å.
-          </strong>{' '}
-          Set that against the redocking accuracy of 0.23 to 1.05 Å: the two
-          copies differ by less than the method can resolve, so docking both
-          asks the same question twice. The structures differ by more than it,
-          so they are not interchangeable. That is the measured basis for
-          screening one sub-pocket per structure and keeping all three
-          structures.
-        </p>
+        <Verdict label="Conclusion · A and B are the same question"
+          figures={[
+            { n: `≤ ${maxWithin.toFixed(2)} Å`, k: 'between copies, one structure' },
+            { n: `≥ ${minAcross.toFixed(2)} Å`, k: 'same copy, two structures' },
+            { n: '0.23–1.05 Å', k: 'what redocking can resolve' },
+          ]}>
+          <p>
+            <strong>Within a dimer the two copies differ by less than the
+              method can resolve; across structures they differ by more.</strong>{' '}
+            Docking both copies therefore asks the same question twice, while
+            the three structures are genuinely different questions.
+          </p>
+          <p>
+            That is the measured basis for <strong>one sub-pocket per
+              structure, and all three structures kept</strong>: three search
+            regions where there were twelve.
+          </p>
+        </Verdict>
       </div>
 
       {d.mReference?.length > 0 && (
@@ -251,16 +258,23 @@ export default function RegionEvidence() {
                 <td className="num" style={{ color: OK }}>0.26 Å</td></tr>
             </tbody>
           </table>
-          <p className="note" style={{ marginBottom: 0 }}>
-            Given both copies at once, the search lands in whichever it prefers
-            and reproduces the crystal pose there to <strong>0.26 to 0.63 Å,
-            four times out of four</strong>. The scoring function cannot tell
-            the copies apart either. The two apparent failures are not failures
-            of geometry: they are the region being unable to express which of
-            two equivalent sites was meant, which is the reason a pose rule is
-            needed when one large region is used and not when the boxes are
-            separate.
-          </p>
+          <Verdict label="Conclusion · confirmed by docking, not only geometry"
+            figures={[{ n: '0.26–0.63 Å', k: 'to the nearest copy, 4 of 4' }]}>
+            <p>
+              <strong>Given both copies at once, the search reproduces the
+                crystal pose in whichever copy it lands in.</strong> The
+              scoring function cannot tell the copies apart either, which is
+              the same conclusion the Cα geometry reaches, reached by an
+              independent route.
+            </p>
+            <p>
+              The two apparent failures are not failures of geometry: they are
+              the merged region being unable to express which of two
+              equivalent sites was meant. That is why a pose rule is needed
+              when one large region is used, and not when the boxes are
+              separate.
+            </p>
+          </Verdict>
         </div>
       )}
 
@@ -328,24 +342,39 @@ export default function RegionEvidence() {
           </div>
         </div>
 
-        <p className="note" style={{ marginBottom: 0 }}>
-          <strong>M does not replace the boxes.</strong> The five reference
-          ligands suggested it might, reproducing their crystal poses in M. The
-          difference between those two answers is the finding: the reference
-          ligands <em>bind</em>, so they find the same place in either region.
-          A library compound mostly does not bind, has no strongly preferred
-          site, and in six times the volume it settles wherever the search
-          takes it. M discriminates well exactly where discrimination is not
-          needed, and poorly where it is.
-        </p>
-        <p className="note" style={{ marginBottom: 0 }}>
-          Cost is not the deciding factor either way. Paired on the same
-          machine, M costs{' '}
-          {haveTimings ? `${((timeM / timeA - 1) * 100).toFixed(0)}% more than` : 'about the same as'}{' '}
-          A per compound, because the search&rsquo;s cost follows
-          exhaustiveness and the ligand&rsquo;s rotatable bonds rather than the
-          volume of the box.
-        </p>
+        <Verdict label="Conclusion · one big region cannot replace the boxes"
+          figures={[
+            { n: `${(frac * 100).toFixed(0)}%`,
+              k: `same top pose · threshold ${((d.accept?.fraction_within_pose_rmsd ?? 0.8) * 100).toFixed(0)}%` },
+            { n: String(d.comparison.length), k: 'library compounds tested' },
+            ...(haveTimings
+              ? [{ n: `${((timeM / timeA - 1) * 100).toFixed(0)}%`,
+                   k: 'extra cost for M, so cost does not decide it' }]
+              : []),
+          ]}>
+          <p>
+            <strong>M does not replace the boxes, and it fails the test it was
+              given before the numbers existed.</strong> The five reference
+            ligands suggested it might, reproducing their crystal poses in M.
+            Twenty library compounds say otherwise.
+          </p>
+          <p>
+            The difference between those two answers is the finding: the
+            reference ligands <em>bind</em>, so they find the same place in
+            either region. A library compound mostly does not bind, has no
+            strongly preferred site, and in six times the volume it settles
+            wherever the search takes it. <strong>M discriminates well exactly
+              where discrimination is not needed, and poorly where it is.</strong>
+          </p>
+          <p>
+            Cost does not rescue it either way. Paired on the same machine M
+            costs{' '}
+            {haveTimings ? `${((timeM / timeA - 1) * 100).toFixed(0)}% more than` : 'about the same as'}{' '}
+            A per compound, because the search&rsquo;s cost follows
+            exhaustiveness and rotatable bonds rather than the volume of the
+            box. The decision rests on agreement, not on price.
+          </p>
+        </Verdict>
       </div>
 
       <div className="card">

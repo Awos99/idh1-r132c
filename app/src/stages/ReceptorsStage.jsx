@@ -1,3 +1,4 @@
+import Verdict from '../components/Verdict.jsx'
 import { useEffect, useRef, useState } from 'react'
 import * as $3Dmol from '3dmol'
 import Modal from '../components/Modal.jsx'
@@ -473,6 +474,39 @@ export default function ReceptorsStage({ stage }) {
         ))}
       </div>
 
+      <Verdict label="Conclusion · how many regions the screen actually uses"
+        figures={[
+          { n: `${data.regions.length}`, k: 'regions built and measured' },
+          { n: '3', k: 'regions screened' },
+          { n: '1', k: 'sub-pocket per structure' },
+        ]}>
+        <p>
+          <strong>Twelve regions were built; three are screened, one per
+            structure.</strong> Within a dimer the two copies of the pocket
+          differ by less than redocking can resolve, so A and B ask the same
+          question and only one is needed. Across structures they differ by
+          more than it, so all three structures are kept.
+        </p>
+        <p>
+          The merged region M was built and tested rather than assumed away,
+          and rejected: it reproduced box A for 3 of 20 library compounds
+          against a threshold of 80% fixed beforehand. The evidence for both
+          decisions is under <strong>Validation → Region design</strong>.
+        </p>
+      </Verdict>
+
+      <Verdict kind="limit" label="What this leaves uncovered">
+        <p>
+          The axis site is sampled in <strong>one receptor conformation
+            only</strong>, and that conformation carries R132H rather than the
+          R132C this work targets. Its transplanted counterparts were
+          unusable: the transplanted centre put residue 132 nearer, the box
+          rule shrank accordingly, and the resulting regions excluded 15% and
+          32% of the library before any docking. A region that excludes a
+          third of the library is a sieve, not a search region.
+        </p>
+      </Verdict>
+
       {open && (
         <Modal title={STATS.find((s) => s.id === open).title}
           subtitle={STATS.find((s) => s.id === open).subtitle}
@@ -716,12 +750,19 @@ export default function ReceptorsStage({ stage }) {
                   ))}
                 </tbody>
               </table>
-              <p className="note" style={{ marginBottom: 0, marginTop: 10 }}>
-                The pocket superposes <em>worse</em> than the protein containing
-                it, in both cases. That is the holo bias as a measurement rather
-                than a caveat, and the reason one receptor conformation cannot
-                represent this site. Greyed rows are the chain mapping not used.
-              </p>
+              <Verdict label="Conclusion · one conformation is not enough">
+                <p>
+                  <strong>The pocket superposes worse than the protein
+                    containing it, in both cases.</strong> The site is the most
+                  variable part of the structure, not the most conserved.
+                </p>
+                <p>
+                  That is the holo bias as a measurement rather than a caveat,
+                  and it is why the screen keeps three structures instead of
+                  picking the best one. Greyed rows are the chain mapping not
+                  used.
+                </p>
+              </Verdict>
             </div>
           )}
         </div>

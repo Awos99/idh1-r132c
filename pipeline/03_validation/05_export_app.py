@@ -105,6 +105,32 @@ def main() -> None:
             shutil.rmtree(OUT / "sdf")
         paths.ensure(OUT / "sdf")
 
+        # Pose plausibility, keyed by (entry, copy, variant, rank). Absent if
+        # 09_posebusters.py has not run, and the viewer says so rather than
+        # implying every pose passed.
+        pb_rows = read_csv(paths.TABLES / "validation_posebusters.csv")
+        pb = {(x["entry"].lower(), x["copy"], x["variant"], int(x["rank"])): x
+              for x in pb_rows}
+
+        def pb_for(entry, copy, variant, rank):
+            x = pb.get((entry, copy, variant, rank))
+            if not x:
+                return None
+            fails = [k for k, v in x.items()
+                     if v == "False" and k not in
+                     ("pb_valid", "chemistry_ok", "geometry_ok", "protein_ok",
+                      "identity_ok", "rmsd_within_threshold")]
+            return {"valid": x["pb_valid"] == "True", "failed": fails}
+
+        # Measured seconds per job, so the cost of a setting is read from the
+        # run that produced it rather than inferred from the setting's name.
+        secs = {}
+        tp = WORK / "timings.json"
+        if tp.exists():
+            for t in json.loads(tp.read_text(encoding="utf-8")):
+                if t.get("mode", "dock") == "dock" and t.get("ok", True):
+                    secs[t.get("job", "")] = t["seconds"]
+
         results = []
         for r in rows:
             entry, copy = r["entry"].lower(), r["copy"]
@@ -152,6 +178,9 @@ def main() -> None:
                                   if match and match["first_rank_under_threshold"]
                                   else None),
                     "allPoses": poses_from(extra),
+                    "poseBusters": [pb_for(entry, copy, tag, i + 1)
+                                    for i in range(len(poses_from(extra)))],
+                    "seconds": secs.get(f"{stem}_{tag}_poses.sdf"),
                 })
 
             results.append({
@@ -169,6 +198,10 @@ def main() -> None:
                 "passed": r["passed"] in ("True", "true", "1"),
                 "files": files,
                 "allPoses": poses_from(WORK / f"{stem}_poses_deposited.sdf"),
+                "poseBusters": [
+                    pb_for(entry, copy, "base", i + 1) for i in
+                    range(len(poses_from(WORK / f"{stem}_poses_deposited.sdf")))],
+                "seconds": secs.get(f"{stem}_poses.sdf"),
                 "reruns": reruns,
             })
 
@@ -235,6 +268,25 @@ def main() -> None:
             # typed: the figure was 48,429 when nine site regions were
             # planned, and a stale constant would quietly misstate the cost
             # of every later decision.
+            # What plausibility adds over RMSD, as a headline the viewer can
+            # state rather than leaving the reader to count rows.
+            "poseBusters": {
+                "checked": len(pb_rows),
+                "valid": sum(1 for x in pb_rows if x["pb_valid"] == "True"),
+                "topRanked": sum(1 for x in pb_rows if int(x["rank"]) == 1),
+                "topRankedValid": sum(1 for x in pb_rows if int(x["rank"]) == 1
+                                      and x["pb_valid"] == "True"),
+                # The one that matters: a pose ranked first, wrong by RMSD,
+                # and physically unobjectionable. These are what a
+                # plausibility filter cannot catch.
+                "topWrongButValid": sum(
+                    1 for x in pb_rows if int(x["rank"]) == 1
+                    and x["pb_valid"] == "True"
+                    and x["rmsd_within_threshold"] == "False"),
+                "worstRankInvalid": (
+                    min((int(x["rank"]) for x in pb_rows
+                         if x["pb_valid"] == "False"), default=None)),
+            } if pb_rows else None,
             "screenRegions": run.config.get("screen", {}).get("regions", []),
             "siteRegionRuns": (
                 len(run.config.get("screen", {}).get("regions", [])) * n_records),

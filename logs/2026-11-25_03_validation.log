@@ -244,3 +244,402 @@ summary
         20  paired timings
 
 finished in 0.1s
+
+========================================================================
+03_validation / 09_posebusters
+started  2026-11-25T19:36:40+00:00
+config   docking.yaml  sha256 54ae808fc96e6afa
+========================================================================
+--- 6IO0 A501 · base (9 poses) ---
+   rank  1  rmsd  1.048 A  valid
+   rank  2  rmsd  0.942 A  valid
+   rank  3  rmsd  2.106 A  valid
+   rank  4  rmsd  4.566 A  valid
+   rank  5  rmsd  4.612 A  valid
+   rank  6  rmsd  4.051 A  valid
+   rank  7  rmsd  2.059 A  valid
+   rank  8  rmsd  2.529 A  valid
+   rank  9  rmsd  2.661 A  valid
+--- 6IO0 A501 · cnnnone (9 poses) ---
+   rank  1  rmsd  2.106 A  valid
+   rank  2  rmsd  1.048 A  valid
+   rank  3  rmsd  0.942 A  valid
+   rank  4  rmsd  4.566 A  valid
+   rank  5  rmsd  4.612 A  valid
+   rank  6  rmsd   2.97 A  valid
+   rank  7  rmsd  5.253 A  valid
+   rank  8  rmsd  7.803 A  valid
+   rank  9  rmsd  5.029 A  valid
+--- 6IO0 A501 · regionM (9 poses) ---
+   rank  1  rmsd 13.881 A  valid
+   rank  2  rmsd 14.149 A  valid
+   rank  3  rmsd  14.26 A  valid
+   rank  4  rmsd 14.078 A  valid
+   rank  5  rmsd  12.87 A  valid
+   rank  6  rmsd 12.996 A  valid
+   rank  7  rmsd 14.054 A  valid
+   rank  8  rmsd 13.255 A  valid
+   rank  9  rmsd 13.228 A  valid
+--- 6IO0 B506 · base (9 poses) ---
+   rank  1  rmsd  0.668 A  valid
+   rank  2  rmsd  0.621 A  valid
+   rank  3  rmsd  2.108 A  valid
+   rank  4  rmsd  2.115 A  valid
+   rank  5  rmsd  2.608 A  valid
+   rank  6  rmsd  4.234 A  valid
+   rank  7  rmsd  4.507 A  valid
+   rank  8  rmsd  3.096 A  valid
+   rank  9  rmsd   4.87 A  valid
+--- 6IO0 B506 · cnnnone (9 poses) ---
+   rank  1  rmsd  2.108 A  valid
+   rank  2  rmsd  2.115 A  valid
+   rank  3  rmsd  0.621 A  valid
+   rank  4  rmsd  0.668 A  valid
+   rank  5  rmsd  4.308 A  valid
+   rank  6  rmsd  4.302 A  valid
+   rank  7  rmsd  4.607 A  valid
+   rank  8  rmsd  4.615 A  valid
+   rank  9  rmsd  4.759 A  valid
+--- 6IO0 B506 · regionM (9 poses) ---
+   rank  1  rmsd  0.596 A  valid
+   rank  2  rmsd   0.97 A  valid
+   rank  3  rmsd  2.229 A  valid
+   rank  4  rmsd  2.241 A  valid
+   rank  5  rmsd  3.174 A  valid
+   rank  6  rmsd  2.611 A  valid
+   rank  7  rmsd  2.284 A  valid
+   rank  8  rmsd  2.196 A  valid
+   rank  9  rmsd  4.528 A  valid
+--- 6U4J A503 · base (9 poses) ---
+   rank  1  rmsd  0.234 A  valid
+   rank  2  rmsd  2.296 A  valid
+   rank  3  rmsd  1.601 A  valid
+   rank  4  rmsd  2.016 A  valid
+   rank  5  rmsd  6.685 A  valid
+   rank  6  rmsd  6.766 A  valid
+   rank  7  rmsd   6.52 A  valid
+   rank  8  rmsd  5.829 A  valid
+   rank  9  rmsd  6.852 A  valid
+--- 6U4J A503 · cnnnone (9 poses) ---
+   rank  1  rmsd  0.234 A  valid
+   rank  2  rmsd  6.746 A  valid
+   rank  3  rmsd  6.685 A  valid
+   rank  4  rmsd  1.601 A  valid
+   rank  5  rmsd  3.047 A  valid
+   rank  6  rmsd  2.016 A  valid
+   rank  7  rmsd   6.52 A  valid
+   rank  8  rmsd  6.718 A  valid
+   rank  9  rmsd    9.6 A  valid
+--- 6U4J A503 · regionM (9 poses) ---
+   rank  1  rmsd   0.26 A  valid
+   rank  2  rmsd 16.603 A  valid
+   rank  3  rmsd  1.652 A  valid
+   rank  4  rmsd   6.64 A  valid
+   rank  5  rmsd  2.027 A  valid
+   rank  6  rmsd  6.737 A  valid
+   rank  7  rmsd   6.54 A  valid
+   rank  8  rmsd  9.699 A  valid
+   rank  9  rmsd   6.72 A  valid
+--- 6U4J B504 · base (9 poses) ---
+   rank  1  rmsd  0.286 A  valid
+   rank  2  rmsd  1.906 A  valid
+   rank  3  rmsd  6.532 A  valid
+   rank  4  rmsd   2.04 A  valid
+   rank  5  rmsd  6.815 A  valid
+   rank  6  rmsd  7.757 A  valid
+   rank  7  rmsd   8.09 A  valid
+   rank  8  rmsd  6.544 A  valid
+   rank  9  rmsd  5.501 A  valid
+--- 6U4J B504 · cnnnone (9 poses) ---
+   rank  1  rmsd  0.286 A  valid
+   rank  2  rmsd  6.532 A  valid
+   rank  3  rmsd  6.815 A  valid
+   rank  4  rmsd  1.906 A  valid
+   rank  5  rmsd  6.346 A  valid
+   rank  6  rmsd  8.577 A  valid
+   rank  7  rmsd   2.04 A  valid
+   rank  8  rmsd  6.544 A  valid
+   rank  9  rmsd  2.903 A  valid
+--- 6U4J B504 · regionM (9 poses) ---
+   rank  1  rmsd 16.616 A  valid
+   rank  2  rmsd 17.221 A  valid
+   rank  3  rmsd 16.431 A  valid
+   rank  4  rmsd 12.893 A  valid
+   rank  5  rmsd  6.521 A  valid
+   rank  6  rmsd  6.537 A  valid
+   rank  7  rmsd 14.595 A  valid
+   rank  8  rmsd 17.257 A  valid
+   rank  9  rmsd  14.47 A  valid
+--- 8T7O A502 · base (9 poses) ---
+   rank  1  rmsd   4.15 A  valid
+   rank  2  rmsd  4.831 A  valid
+   rank  3  rmsd  4.822 A  valid
+   rank  4  rmsd  5.849 A  valid
+   rank  5  rmsd  3.492 A  valid
+   rank  6  rmsd  4.552 A  valid
+   rank  7  rmsd  6.143 A  valid
+   rank  8  rmsd  5.085 A  valid
+   rank  9  rmsd  6.995 A  valid
+--- 8T7O A502 · cnnnone (9 poses) ---
+   rank  1  rmsd  6.995 A  valid
+   rank  2  rmsd  4.831 A  valid
+   rank  3  rmsd  4.822 A  valid
+   rank  4  rmsd   4.15 A  valid
+   rank  5  rmsd  6.667 A  valid
+   rank  6  rmsd  4.842 A  valid
+   rank  7  rmsd  6.143 A  valid
+   rank  8  rmsd  3.492 A  valid
+   rank  9  rmsd  5.746 A  valid
+--- 8T7O A502 · exh64 (9 poses) ---
+   rank  1  rmsd   4.15 A  valid
+   rank  2  rmsd  5.168 A  valid
+   rank  3  rmsd  2.432 A  valid
+   rank  4  rmsd  5.954 A  valid
+   rank  5  rmsd  1.866 A  valid
+   rank  6  rmsd  4.811 A  valid
+   rank  7  rmsd  6.144 A  valid
+   rank  8  rmsd  5.068 A  valid
+   rank  9  rmsd  3.967 A  valid
+--- 8T7O A502 · regionM (9 poses) ---
+   rank  1  rmsd  4.216 A  valid
+   rank  2  rmsd  1.634 A  valid
+   rank  3  rmsd  4.846 A  valid
+   rank  4  rmsd  5.366 A  valid
+   rank  5  rmsd  3.081 A  valid
+   rank  6  rmsd  4.461 A  valid
+   rank  7  rmsd   4.99 A  valid
+   rank  8  rmsd  5.623 A  valid
+   rank  9  rmsd  6.189 A  valid
+
+       144  poses checked
+       144  physically valid
+         5  top-ranked poses at the screen's settings
+         5  of those, physically valid
+
+  6IO0 A501  compound A (DS-1001B precurs rmsd WRONG         physically valid
+  6IO0 B506  compound A (DS-1001B precurs rmsd WRONG         physically valid
+  6U4J A503  olutasidenib                 rmsd WRONG         physically valid
+  6U4J B504  olutasidenib                 rmsd WRONG         physically valid
+  8T7O A502  ivosidenib                   rmsd WRONG         physically valid
+
+5 top-ranked pose(s) are wrong by RMSD and physically valid. A plausibility
+filter would NOT have caught them: the screen's ranking is as blind as the
+RMSD table says, and PoseBusters does not rescue it.
+
+written  ./results/tables/validation_posebusters.csv
+
+summary
+       144  poses checked
+       144  physically valid
+         5  top-ranked poses at the screen's settings
+         5  of those, physically valid
+
+finished in 64.1s
+
+========================================================================
+03_validation / 09_posebusters
+started  2026-11-25T19:39:18+00:00
+config   docking.yaml  sha256 54ae808fc96e6afa
+========================================================================
+--- 6IO0 A501 · base (9 poses) ---
+   rank  1  rmsd  1.048 A  valid
+   rank  2  rmsd  0.942 A  valid
+   rank  3  rmsd  2.106 A  valid
+   rank  4  rmsd  4.566 A  INVALID   internal_steric_clash
+   rank  5  rmsd  4.612 A  INVALID   internal_steric_clash
+   rank  6  rmsd  4.051 A  valid
+   rank  7  rmsd  2.059 A  valid
+   rank  8  rmsd  2.529 A  valid
+   rank  9  rmsd  2.661 A  valid
+--- 6IO0 A501 · cnnnone (9 poses) ---
+   rank  1  rmsd  2.106 A  valid
+   rank  2  rmsd  1.048 A  valid
+   rank  3  rmsd  0.942 A  valid
+   rank  4  rmsd  4.566 A  INVALID   internal_steric_clash
+   rank  5  rmsd  4.612 A  INVALID   internal_steric_clash
+   rank  6  rmsd   2.97 A  valid
+   rank  7  rmsd  5.253 A  valid
+   rank  8  rmsd  7.803 A  valid
+   rank  9  rmsd  5.029 A  valid
+--- 6IO0 A501 · regionM (9 poses) ---
+   rank  1  rmsd 13.881 A  valid
+   rank  2  rmsd 14.149 A  valid
+   rank  3  rmsd  14.26 A  valid
+   rank  4  rmsd 14.078 A  valid
+   rank  5  rmsd  12.87 A  valid
+   rank  6  rmsd 12.996 A  valid
+   rank  7  rmsd 14.054 A  INVALID   internal_steric_clash
+   rank  8  rmsd 13.255 A  valid
+   rank  9  rmsd 13.228 A  valid
+--- 6IO0 B506 · base (9 poses) ---
+   rank  1  rmsd  0.668 A  valid
+   rank  2  rmsd  0.621 A  valid
+   rank  3  rmsd  2.108 A  valid
+   rank  4  rmsd  2.115 A  valid
+   rank  5  rmsd  2.608 A  valid
+   rank  6  rmsd  4.234 A  INVALID   internal_steric_clash
+   rank  7  rmsd  4.507 A  valid
+   rank  8  rmsd  3.096 A  valid
+   rank  9  rmsd   4.87 A  valid
+--- 6IO0 B506 · cnnnone (9 poses) ---
+   rank  1  rmsd  2.108 A  valid
+   rank  2  rmsd  2.115 A  valid
+   rank  3  rmsd  0.621 A  valid
+   rank  4  rmsd  0.668 A  valid
+   rank  5  rmsd  4.308 A  valid
+   rank  6  rmsd  4.302 A  valid
+   rank  7  rmsd  4.607 A  valid
+   rank  8  rmsd  4.615 A  valid
+   rank  9  rmsd  4.759 A  valid
+--- 6IO0 B506 · regionM (9 poses) ---
+   rank  1  rmsd  0.596 A  valid
+   rank  2  rmsd   0.97 A  valid
+   rank  3  rmsd  2.229 A  valid
+   rank  4  rmsd  2.241 A  valid
+   rank  5  rmsd  3.174 A  valid
+   rank  6  rmsd  2.611 A  valid
+   rank  7  rmsd  2.284 A  valid
+   rank  8  rmsd  2.196 A  valid
+   rank  9  rmsd  4.528 A  valid
+--- 6U4J A503 · base (9 poses) ---
+   rank  1  rmsd  0.234 A  valid
+   rank  2  rmsd  2.296 A  valid
+   rank  3  rmsd  1.601 A  valid
+   rank  4  rmsd  2.016 A  valid
+   rank  5  rmsd  6.685 A  valid
+   rank  6  rmsd  6.766 A  valid
+   rank  7  rmsd   6.52 A  valid
+   rank  8  rmsd  5.829 A  INVALID   minimum_distance_to_protein, volume_overlap_with_protein
+   rank  9  rmsd  6.852 A  valid
+--- 6U4J A503 · cnnnone (9 poses) ---
+   rank  1  rmsd  0.234 A  valid
+   rank  2  rmsd  6.746 A  valid
+   rank  3  rmsd  6.685 A  valid
+   rank  4  rmsd  1.601 A  valid
+   rank  5  rmsd  3.047 A  valid
+   rank  6  rmsd  2.016 A  valid
+   rank  7  rmsd   6.52 A  valid
+   rank  8  rmsd  6.718 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd    9.6 A  valid
+--- 6U4J A503 · regionM (9 poses) ---
+   rank  1  rmsd   0.26 A  valid
+   rank  2  rmsd 16.603 A  valid
+   rank  3  rmsd  1.652 A  valid
+   rank  4  rmsd   6.64 A  valid
+   rank  5  rmsd  2.027 A  valid
+   rank  6  rmsd  6.737 A  valid
+   rank  7  rmsd   6.54 A  valid
+   rank  8  rmsd  9.699 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd   6.72 A  INVALID   minimum_distance_to_protein
+--- 6U4J B504 · base (9 poses) ---
+   rank  1  rmsd  0.286 A  valid
+   rank  2  rmsd  1.906 A  valid
+   rank  3  rmsd  6.532 A  valid
+   rank  4  rmsd   2.04 A  valid
+   rank  5  rmsd  6.815 A  valid
+   rank  6  rmsd  7.757 A  INVALID   minimum_distance_to_protein, volume_overlap_with_protein
+   rank  7  rmsd   8.09 A  valid
+   rank  8  rmsd  6.544 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd  5.501 A  valid
+--- 6U4J B504 · cnnnone (9 poses) ---
+   rank  1  rmsd  0.286 A  valid
+   rank  2  rmsd  6.532 A  valid
+   rank  3  rmsd  6.815 A  valid
+   rank  4  rmsd  1.906 A  valid
+   rank  5  rmsd  6.346 A  valid
+   rank  6  rmsd  8.577 A  valid
+   rank  7  rmsd   2.04 A  valid
+   rank  8  rmsd  6.544 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd  2.903 A  valid
+--- 6U4J B504 · regionM (9 poses) ---
+   rank  1  rmsd 16.616 A  valid
+   rank  2  rmsd 17.221 A  valid
+   rank  3  rmsd 16.431 A  valid
+   rank  4  rmsd 12.893 A  valid
+   rank  5  rmsd  6.521 A  valid
+   rank  6  rmsd  6.537 A  INVALID   minimum_distance_to_protein
+   rank  7  rmsd 14.595 A  INVALID   minimum_distance_to_protein
+   rank  8  rmsd 17.257 A  valid
+   rank  9  rmsd  14.47 A  valid
+--- 8T7O A502 · base (9 poses) ---
+   rank  1  rmsd   4.15 A  valid
+   rank  2  rmsd  4.831 A  valid
+   rank  3  rmsd  4.822 A  valid
+   rank  4  rmsd  5.849 A  valid
+   rank  5  rmsd  3.492 A  valid
+   rank  6  rmsd  4.552 A  valid
+   rank  7  rmsd  6.143 A  valid
+   rank  8  rmsd  5.085 A  valid
+   rank  9  rmsd  6.995 A  valid
+--- 8T7O A502 · cnnnone (9 poses) ---
+   rank  1  rmsd  6.995 A  valid
+   rank  2  rmsd  4.831 A  valid
+   rank  3  rmsd  4.822 A  valid
+   rank  4  rmsd   4.15 A  valid
+   rank  5  rmsd  6.667 A  valid
+   rank  6  rmsd  4.842 A  valid
+   rank  7  rmsd  6.143 A  valid
+   rank  8  rmsd  3.492 A  valid
+   rank  9  rmsd  5.746 A  valid
+--- 8T7O A502 · exh64 (9 poses) ---
+   rank  1  rmsd   4.15 A  valid
+   rank  2  rmsd  5.168 A  valid
+   rank  3  rmsd  2.432 A  valid
+   rank  4  rmsd  5.954 A  valid
+   rank  5  rmsd  1.866 A  valid
+   rank  6  rmsd  4.811 A  valid
+   rank  7  rmsd  6.144 A  valid
+   rank  8  rmsd  5.068 A  valid
+   rank  9  rmsd  3.967 A  valid
+--- 8T7O A502 · regionM (9 poses) ---
+   rank  1  rmsd  4.216 A  valid
+   rank  2  rmsd  1.634 A  valid
+   rank  3  rmsd  4.846 A  valid
+   rank  4  rmsd  5.366 A  valid
+   rank  5  rmsd  3.081 A  valid
+   rank  6  rmsd  4.461 A  valid
+   rank  7  rmsd   4.99 A  valid
+   rank  8  rmsd  5.623 A  valid
+   rank  9  rmsd  6.189 A  INVALID   internal_energy
+
+       144  poses checked
+       128  physically valid
+         5  top-ranked poses at the screen's settings
+         5  of those, physically valid
+
+  6IO0 A501  compound A (DS-1001B precurs rmsd near-native   physically valid
+  6IO0 B506  compound A (DS-1001B precurs rmsd near-native   physically valid
+  6U4J A503  olutasidenib                 rmsd near-native   physically valid
+  6U4J B504  olutasidenib                 rmsd near-native   physically valid
+  8T7O A502  ivosidenib                   rmsd WRONG         physically valid
+
+1 top-ranked pose(s) are wrong by RMSD and physically valid. A plausibility
+filter would NOT have caught them: the screen's ranking is as blind as the
+RMSD table says, and PoseBusters does not rescue it.
+
+written  ./results/tables/validation_posebusters.csv
+
+summary
+       144  poses checked
+       128  physically valid
+         5  top-ranked poses at the screen's settings
+         5  of those, physically valid
+
+finished in 63.8s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-25T19:41:06+00:00
+config   docking.yaml  sha256 54ae808fc96e6afa
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.2s

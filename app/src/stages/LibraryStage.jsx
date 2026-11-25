@@ -1,3 +1,4 @@
+import Verdict from '../components/Verdict.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import MoleculeViewer from '../components/MoleculeViewer.jsx'
 import CrystalCheck from './CrystalCheck.jsx'
@@ -426,18 +427,32 @@ function Attrition({ summary }) {
             ))}
           </tbody>
         </table>
-        <p className="note">
-          <strong>
-            The last row is the library that is actually screened.
-          </strong>{' '}
-          Standardisation ends at {summary.records.toLocaleString()} records,
-          but {summary.embeddingFailures} of them produced no 3D conformer and
-          so cannot be docked, leaving{' '}
-          {summary.with3d.toLocaleString()}. Every later count refers to that
-          figure. The two differ by a step that is not a filter: nothing was
-          excluded by a rule, the embedding simply failed.
-        </p>
-        <p className="note">
+        <Verdict label="Conclusion · what is actually screened"
+          figures={[
+            { n: summary.with3d.toLocaleString(), k: 'records entering the screen' },
+            { n: summary.substances.toLocaleString(), k: 'distinct substances' },
+            { n: String(summary.excludedSubstances?.length ?? 0),
+              k: 'substances with no 3D structure at all' },
+          ]}>
+          <p>
+            <strong>{summary.with3d.toLocaleString()} records is the library
+              the screen runs on</strong>, not the{' '}
+            {summary.records.toLocaleString()} that standardisation ends with.
+            The {summary.embeddingFailures} between them produced no 3D
+            conformer and cannot be docked. Every later count refers to the
+            smaller figure.
+          </p>
+          <p>
+            The difference is <strong>not a filter</strong>: nothing was
+            excluded by a rule, the embedding simply failed. The only rule-based
+            exclusions in the whole table are structural, things that are not a
+            single discrete organic molecule. No drug-likeness, size, Lipinski
+            or PAINS filter is applied, because filtering on the descriptors
+            that drove oncology development would reintroduce the bias this
+            work exists to escape.
+          </p>
+        </Verdict>
+        <p className="note" style={{ marginTop: 16 }}>
           Those {summary.embeddingFailures} are <em>not</em> a random sample,
           so they bias the geometry they are missing from. They divide into
           large macrocycles, which belong in the tail of the size
@@ -447,13 +462,7 @@ function Attrition({ summary }) {
           estimate</strong>: recovering these records can only move it
           upward.
         </p>
-        <p className="note">
-          The only exclusions are structural: things that are not a single
-          discrete organic molecule and so cannot be docked. No drug-likeness,
-          size, Lipinski or PAINS filter is applied, because filtering on the
-          descriptors that drove oncology development would reintroduce the bias
-          this work exists to escape.
-        </p>
+
 
         <h3 style={{ fontSize: 13, textTransform: 'uppercase',
           letterSpacing: '0.04em', color: 'var(--ink-faint)',

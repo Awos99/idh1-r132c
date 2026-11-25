@@ -199,3 +199,28 @@ screen:
   limitations:
     - axis_site_single_conformation
     - axis_site_not_sampled_in_R132C
+
+# ----------------------------------------------------------------------
+# Pose plausibility, independent of RMSD.
+#
+# RMSD asks "is this the crystal pose". It cannot ask "is this pose
+# physically possible at all", and a low-RMSD pose with a bond length no
+# chemistry allows is still wrong. PoseBusters applies the checks that a
+# crystallographer would: geometry internal to the ligand, and the ligand
+# against the protein it was docked into.
+#
+# This matters most where RMSD cannot be computed. The screen docks library
+# compounds that have no crystal pose, so RMSD is unavailable by definition
+# and plausibility is the only quality signal left. Measuring it here, where
+# the answer IS known, is what licenses using it there.
+posebusters:
+  # 'redock' is the full set: ligand chemistry, ligand geometry, ligand
+  # against protein, plus the RMSD check. 'dock' is the same without RMSD,
+  # which is what a library compound can be given.
+  config: redock
+  # Checked for every setting that was run, not only the chosen one, so the
+  # question "did the failing pose also fail physically" can be asked.
+  variants: [base, cnnnone, exh64, regionM]
+  # The RMSD threshold PoseBusters is told to use, kept equal to the
+  # redocking threshold so the two tables cannot disagree.
+  rmsd_threshold_A: 2.0
