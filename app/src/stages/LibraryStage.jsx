@@ -1,4 +1,5 @@
 import Verdict from '../components/Verdict.jsx'
+import { Band, Inputs } from '../components/StepFrame.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import MoleculeViewer from '../components/MoleculeViewer.jsx'
 import CrystalCheck from './CrystalCheck.jsx'
@@ -621,6 +622,22 @@ export default function LibraryStage({ stage }) {
           <LibDetail id={open} summary={summary} />
         </Modal>
       )}
+
+      <Band hint="what this step was given">Input</Band>
+      <Inputs items={[
+        { n: '4,225', k: 'ChEMBL records at max_phase 4' },
+        { n: 'approved', k: 'somewhere in the world, not only EU or US' },
+        { n: 'pH 7.1', k: 'protonation states enumerated' },
+        { n: 'no filter', k: 'on size, Lipinski or drug-likeness' },
+      ]} />
+      <p className="note">
+        Deliberately unfiltered on the descriptors that drove oncology
+        development: filtering on them would reintroduce the bias this work
+        exists to escape. The only exclusions are structural, things that are
+        not a single discrete organic molecule and so cannot be docked.
+      </p>
+
+      <Band hint="standardised, then built in 3D">Analysis</Band>
 
       <div className="tabs">
         <button className={`tab ${tab === 'browse' ? 'active' : ''}`} onClick={() => setTab('browse')}>

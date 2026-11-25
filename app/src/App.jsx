@@ -3,18 +3,27 @@ import { STAGES } from './stages.js'
 import LibraryStage from './stages/LibraryStage.jsx'
 import ValidationStage from './stages/ValidationStage.jsx'
 import ReceptorsStage from './stages/ReceptorsStage.jsx'
+import RegionsStage from './stages/RegionsStage.jsx'
+import Overview from './stages/Overview.jsx'
 
 // One section component per stage. A stage with no entry here is listed in the
 // sidebar but not selectable, which is the honest rendering of "not built yet".
 const SECTIONS = {
   receptors: ReceptorsStage,
   library: LibraryStage,
+  regions: RegionsStage,
   validation: ValidationStage,
 }
 
+// Which exported dataset each stage needs before it can be opened. Most
+// stages are named after their own data; `regions` reads what the validation
+// export writes, because the evidence for choosing a region is produced by
+// docking into the candidates.
+const NEEDS = { regions: 'validation' }
+
 export default function App() {
   const [ready, setReady] = useState(null)
-  const [active, setActive] = useState('receptors')
+  const [active, setActive] = useState('overview')
 
   useEffect(() => {
     fetch('/data/manifest.json')
@@ -23,9 +32,16 @@ export default function App() {
       .catch(() => setReady(new Set()))
   }, [])
 
-  const available = (slug) => ready?.has(slug) && SECTIONS[slug]
+  const has = (slug) => ready?.has(NEEDS[slug] || slug)
+  const available = (slug) =>
+    slug === 'overview' ? true : has(slug) && SECTIONS[slug]
   const Section = available(active) ? SECTIONS[active] : null
   const stage = STAGES.find((s) => s.slug === active)
+
+  // The map's own readiness set, in the slugs the map names.
+  const mapReady = new Set(
+    STAGES.filter((s) => s.slug !== 'overview' && available(s.slug))
+      .map((s) => s.slug))
 
   return (
     <div className="shell">
@@ -41,7 +57,7 @@ export default function App() {
             onClick={() => setActive(s.slug)}
             title={available(s.slug) ? s.subtitle : 'Not built yet'}
           >
-            <span className="step">{s.step}</span>
+            <span className="step">{s.step || '—'}</span>
             {s.title}
           </button>
         ))}
@@ -50,10 +66,20 @@ export default function App() {
       <main className="main">
         {ready === null ? (
           <p className="muted">Loading…</p>
+        ) : active === 'overview' ? (
+          <Overview onOpen={setActive} ready={mapReady} />
         ) : Section ? (
-          <Section stage={stage} />
+          <>
+            <button className="backlink" onClick={() => setActive('overview')}>
+              ← How it was built
+            </button>
+            <Section stage={stage} />
+          </>
         ) : (
           <>
+            <button className="backlink" onClick={() => setActive('overview')}>
+              ← How it was built
+            </button>
             <h1>{stage.title}</h1>
             <p className="lede">{stage.subtitle}</p>
             <div className="card">

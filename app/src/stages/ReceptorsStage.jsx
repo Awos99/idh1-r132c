@@ -1,4 +1,5 @@
 import Verdict from '../components/Verdict.jsx'
+import { Band, Inputs } from '../components/StepFrame.jsx'
 import { useEffect, useRef, useState } from 'react'
 import * as $3Dmol from '3dmol'
 import Modal from '../components/Modal.jsx'
@@ -480,6 +481,22 @@ export default function ReceptorsStage({ stage }) {
           </button>
         ))}
       </div>
+
+      <Band hint="what this step was given">Input</Band>
+      <Inputs items={[
+        { n: '3', k: 'PDB entries, fetched and hashed' },
+        { n: '1', k: 'carrying R132C, the target variant' },
+        { n: '2', k: 'carrying R132H, used as proxies' },
+        { n: 'pH 7.1', k: 'cartilage matrix, PROPKA' },
+      ]} />
+      <p className="note">
+        Waters are discarded and buffers stripped; the NADPH cofactor is kept,
+        because it occupies real volume next to the site. Each region is the
+        largest box on its centre, in any orientation, that keeps residue 132
+        outside.
+      </p>
+
+      <Band hint="twelve regions built, then narrowed">Analysis</Band>
 
       <Verdict label="Conclusion · how many regions the screen actually uses"
         figures={[
