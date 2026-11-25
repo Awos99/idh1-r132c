@@ -198,6 +198,30 @@ screen:
     - {entry: 6u4j, region: A, variant: R132H, site: arg119_subpocket}
     - {entry: 8t7o, region: X, variant: R132H, site: two_fold_axis}
 
+  # Not every compound is docked into every region.
+  #
+  # A region is a box of a fixed side, and a molecule longer than that side
+  # cannot be enclosed by it in any orientation that leaves the search
+  # anything to do. Running it there produces a pose that is either clipped
+  # or pinned along one diagonal, scored, and ranked against poses that had
+  # room to move. That is not a result, it is an artefact.
+  #
+  # So the rule is applied AT DOCKING, per region, not as a filter on the
+  # library. The library stays complete and a compound excluded from one
+  # region is still screened in the others; what is lost is recorded per
+  # compound rather than silently dropped.
+  placement:
+    criterion: longest_heavy_atom_dimension_le_region_side
+    # The SIDE, not the body diagonal (side x sqrt(3)). A molecule that fits
+    # only along a diagonal has essentially no rotational freedom left, so
+    # the search cannot explore alternatives and the single pose it returns
+    # is not comparable with poses found in open space.
+    measured_from: results/tables/library_geometry.csv
+    # Reported, never silent: a compound placed in fewer than all three
+    # regions is flagged in the results so a reader can see which parts of
+    # the site it was never offered.
+    report_partial_coverage: true
+
   # Known and accepted: the axis site is sampled in ONE receptor
   # conformation, and that conformation carries R132H rather than R132C.
   limitations:

@@ -297,7 +297,7 @@ function MoreSearch({ r, harder, data, screenTiming }) {
   const ratio = base && more ? more / base : null
   const searchRatio = harder.exhaustiveness / data.settings.exhaustiveness
   const hours = screenTiming
-    ? data.siteRegionRuns * screenTiming.meanSeconds / 3600 : null
+    ? (f.cost?.runs ?? data.siteRegionRuns) * screenTiming.meanSeconds / 3600 : null
   const hoursMore = hours && ratio ? hours * ratio : null
   const fmt = (n) => n.toLocaleString(undefined, { maximumFractionDigits: 0 })
 
@@ -385,7 +385,7 @@ function MoreSearch({ r, harder, data, screenTiming }) {
             The same run costs <strong>{ratio.toFixed(1)}× as much</strong>{' '}
             ({base.toFixed(0)} s against {more.toFixed(0)} s on one machine).
             {hoursMore && <> Carried across all{' '}
-              {data.siteRegionRuns.toLocaleString()} site-region runs, the
+              {(f.cost?.runs ?? data.siteRegionRuns).toLocaleString()} docking runs, the
               screen goes from about {fmt(hours)} to {fmt(hoursMore)} GPU-hours,
               roughly {fmt(hoursMore / 24)} days of continuous GPU time.</>}
           </p>
@@ -971,7 +971,7 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
             k: 'accuracy where it works' },
           ...(screenTiming ? [{
             n: `${screenTiming.meanSeconds.toFixed(0)} s`,
-            k: `mean per library compound · ~${(data.siteRegionRuns * screenTiming.meanSeconds / 3600).toLocaleString(undefined, { maximumFractionDigits: 0 })} GPU-hours for the screen`,
+            k: `mean per library compound · ~${((f.cost?.runs ?? data.siteRegionRuns) * screenTiming.meanSeconds / 3600).toLocaleString(undefined, { maximumFractionDigits: 0 })} GPU-hours for the screen`,
           }] : []),
         ]}
         onFigure={() => setOpen(true)}

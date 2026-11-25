@@ -722,6 +722,19 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
             A sample of this library is what the next step uses to decide how
             many search regions are really needed.
           </p>
+          {facts?.placement && (
+            <p>
+              <strong>One filter is applied, and not here.</strong> A compound
+              longer than a search region&rsquo;s side cannot be placed in it,
+              so it is skipped <em>for that region</em> at docking rather than
+              removed from the library. {facts.placement.regions.map((r) =>
+                `${r.excluded} are too long for ${r.entry} ${r.region}`)
+                .join(', ')}.{' '}
+              {facts.placement.inNoRegion} fit no region at all and are
+              therefore not screened; the rest are screened everywhere they
+              fit.
+            </p>
+          )}
         </StepConclusion>
       )}
     </>

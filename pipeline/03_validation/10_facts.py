@@ -138,16 +138,57 @@ def main() -> None:
             "threshold": acc["fraction_within_pose_rmsd"],
         }
 
+        # ---- how many docking runs the screen is, actually -----------
+        # Not regions x records. A compound longer than a region's side
+        # cannot be placed in it, so it is not run there (screen.placement in
+        # config/docking.yaml). The screen is the sum over regions of the
+        # compounds each one can hold, and that is a smaller number than the
+        # product by about six per cent.
+        geom = read("library_geometry.csv")
+        dims = [float(g["longest_dimension_A"]) for g in geom
+                if g.get("longest_dimension_A")]
+        reg_by = {(r["entry"].lower(), r["region"]): r for r in regions}
+        placement, runs = [], 0
+        for sc in screen:
+            reg = reg_by.get((sc["entry"].lower(), sc["region"]))
+            if not reg or not dims:
+                continue
+            side = float(reg["side"]) if reg.get("side") else min(reg["sides"])
+            fits = sum(1 for d in dims if d <= side)
+            runs += fits
+            placement.append({
+                "entry": sc["entry"].upper(), "region": sc["region"],
+                "side": round(side, 2), "placeable": fits,
+                "excluded": len(dims) - fits,
+                "excludedPct": round((len(dims) - fits) / len(dims) * 100, 1),
+            })
+        # A compound placed in no region at all is not screened by this
+        # design, and that is a coverage statement the memoria has to make.
+        smallest = min((p["side"] for p in placement), default=None)
+        largest = max((p["side"] for p in placement), default=None)
+        f["placement"] = {
+            "regions": placement,
+            "records": len(dims),
+            "runs": runs,
+            "runsIfUnfiltered": len(dims) * len(screen),
+            "inEveryRegion": sum(1 for d in dims if smallest and d <= smallest),
+            "inNoRegion": sum(1 for d in dims if largest and d > largest),
+        }
+
         # ---- cost ----------------------------------------------------
         val = json.loads((paths.APP_DATA / "validation" / "validation.json")
                          .read_text(encoding="utf-8"))
         t = (val.get("timingsByExhaustiveness") or {}).get(
             str(cfg["scoring"]["exhaustiveness"]))
-        runs = val.get("siteRegionRuns")
+        # The run count comes from the placement rule, not from
+        # regions x records, so the GPU-hours quoted are for the screen that
+        # is actually run.
+        runs = f["placement"]["runs"] or val.get("siteRegionRuns")
         f["cost"] = {
             "runs": runs,
-            "runsIfAllRegions": (runs // len(screen) * len(regions)
-                                 if runs and screen else None),
+            "runsIfAllRegions": (f["placement"]["runsIfUnfiltered"]
+                                 // len(screen) * len(regions)
+                                 if screen else None),
             "meanSeconds": t["meanSeconds"] if t else None,
             "gpuHours": (round(runs * t["meanSeconds"] / 3600)
                          if runs and t else None),
@@ -197,9 +238,7 @@ def main() -> None:
         # ---- what the unused axis regions would exclude --------------
         # The reason 6IO0 X and 6U4J X are not screened: a transplanted centre
         # shrinks the box until a large part of the library cannot be placed.
-        geom = read("library_geometry.csv")
-        dims = sorted(float(g["longest_dimension_A"]) for g in geom
-                      if g.get("longest_dimension_A"))
+        dims = sorted(dims)
         f["axisRegions"] = []
         for reg in regions:
             if reg["region"] != "X":
@@ -229,6 +268,18 @@ def main() -> None:
             w = f["wrongPose"]
             run.say(f"  {w['drug']}'s wrong pose: centroid {w['centroidOffset']} A, "
                     f"{w['sharedContacts']} of {w['crystalContacts']} contacts kept")
+        run.say("")
+        for p_ in f["placement"]["regions"]:
+            run.say(f"  {p_['entry']} {p_['region']}  side {p_['side']:5.2f} A  "
+                    f"{p_['placeable']:>5,} placeable, {p_['excluded']:>4} too "
+                    f"long ({p_['excludedPct']}%)")
+        pl = f["placement"]
+        run.say(f"\n  docking runs in the screen      {pl['runs']:>7,}")
+        run.say(f"  if every record went everywhere {pl['runsIfUnfiltered']:>7,}"
+                f"   ({pl['runsIfUnfiltered'] - pl['runs']:,} avoided)")
+        run.say(f"  records placeable in all three  {pl['inEveryRegion']:>7,}")
+        run.say(f"  records placeable in none       {pl['inNoRegion']:>7,}")
+        run.say("")
         for a in f["axisRegions"]:
             run.say(f"  axis region {a['entry']} X  side {a['side']} A  "
                     f"excludes {a['excludedPct']}% of the library"
