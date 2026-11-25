@@ -1,5 +1,5 @@
 import Verdict from '../components/Verdict.jsx'
-import { Band, Inputs } from '../components/StepFrame.jsx'
+import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
 import { useEffect, useRef, useState } from 'react'
 import * as $3Dmol from '3dmol'
 import Modal from '../components/Modal.jsx'
@@ -436,7 +436,7 @@ function StatDetail({ id, data }) {
   return null
 }
 
-export default function ReceptorsStage({ stage }) {
+export default function ReceptorsStage({ stage, onOpen, ready }) {
   const [data, setData] = useState(null)
   const [entry, setEntry] = useState('6io0')
   const [visible, setVisible] = useState({})
@@ -496,40 +496,7 @@ export default function ReceptorsStage({ stage }) {
         outside.
       </p>
 
-      <Band hint="twelve regions built, then narrowed">Analysis</Band>
-
-      <Verdict label="Conclusion · how many regions the screen actually uses"
-        figures={[
-          { n: `${data.regions.length}`, k: 'regions built and measured' },
-          { n: '3', k: 'regions screened' },
-          { n: '1', k: 'sub-pocket per structure' },
-        ]}>
-        <p>
-          <strong>Twelve regions were built; three are screened, one per
-            structure.</strong> Within a dimer the two copies of the pocket
-          differ by less than redocking can resolve, so A and B ask the same
-          question and only one is needed. Across structures they differ by
-          more than it, so all three structures are kept.
-        </p>
-        <p>
-          The merged region M was built and tested rather than assumed away,
-          and rejected: it reproduced box A for 3 of 20 library compounds
-          against a threshold of 80% fixed beforehand. The evidence for both
-          decisions is under <strong>Validation → Region design</strong>.
-        </p>
-      </Verdict>
-
-      <Verdict kind="limit" label="What this leaves uncovered">
-        <p>
-          The axis site is sampled in <strong>one receptor conformation
-            only</strong>, and that conformation carries R132H rather than the
-          R132C this work targets. Its transplanted counterparts were
-          unusable: the transplanted centre put residue 132 nearer, the box
-          rule shrank accordingly, and the resulting regions excluded 15% and
-          32% of the library before any docking. A region that excludes a
-          third of the library is a sieve, not a search region.
-        </p>
-      </Verdict>
+      <Band hint="three per structure, plus their union">Analysis</Band>
 
       {open && (
         <Modal title={STATS.find((s) => s.id === open).title}
@@ -701,6 +668,9 @@ export default function ReceptorsStage({ stage }) {
                   background: BOX_COLOUR[r.region], marginRight: 7,
                 }} />
                 Region {r.region}
+                <span className={`chip ${isScreened(entry, r.region) ? 'on' : ''}`}>
+                  {isScreened(entry, r.region) ? 'used by the screen' : 'not used'}
+                </span>
               </div>
               <div className="props" style={{ marginTop: 8 }}>
                 <div className="prop">
@@ -754,52 +724,6 @@ export default function ReceptorsStage({ stage }) {
                   </>
                 )}
               </p>
-              <Verdict
-                kind={isScreened(entry, r.region) ? undefined : 'limit'}
-                label={isScreened(entry, r.region)
-                  ? 'This region is screened'
-                  : 'This region is not screened'}>
-                <p>
-                  {isScreened(entry, r.region) ? (
-                    <>
-                      <strong>One of the three regions the screen actually
-                        runs in.</strong> Every library compound is docked
-                      here.
-                    </>
-                  ) : r.region === 'M' ? (
-                    <>
-                      <strong>Built and tested, then rejected.</strong> It
-                      reproduced box A for 3 of 20 library compounds against a
-                      threshold of 80% fixed before the numbers existed. Kept
-                      here because the test is part of the result.
-                    </>
-                  ) : r.region === 'X' ? (
-                    <>
-                      <strong>Built, measured, and unusable here.</strong>{' '}
-                      This structure&rsquo;s axis centre is transplanted
-                      rather than native, which puts residue{' '}
-                      {data.excludedResidue} nearer, so the exclusion rule
-                      shrinks the box until it excludes a large part of the
-                      library before any docking. The axis site is screened in
-                      8T7O, where the centre is native.
-                    </>
-                  ) : screened.size && regions.some(
-                      (o) => o.region !== r.region && isScreened(entry, o.region)) ? (
-                    <>
-                      <strong>Built, measured, and not used.</strong> Another
-                      region of this structure is screened instead: one
-                      sub-pocket per structure, because within a dimer the two
-                      copies differ by less than redocking can resolve, so
-                      docking both would ask the same question twice.
-                    </>
-                  ) : (
-                    <>
-                      <strong>Built and measured, not screened.</strong> This
-                      structure contributes a different site to the screen.
-                    </>
-                  )}
-                </p>
-              </Verdict>
             </div>
           ))}
 
@@ -837,6 +761,24 @@ export default function ReceptorsStage({ stage }) {
           )}
         </div>
       </div>
+
+      <StepConclusion
+        headline="Three receptors prepared, and twelve candidate regions built on them."
+        figures={[
+          { n: '3', k: 'receptors, 1 R132C and 2 R132H' },
+          { n: '12', k: 'candidate regions' },
+          { n: '0', k: 'site regions containing residue 132' },
+        ]}
+        next={{ step: '03', slug: 'regions', title: 'Which regions',
+                ready: ready?.has('regions') }}
+        onOpen={onOpen}>
+        <p>
+          Each structure gives two copies of the Arg119 sub-pocket, the
+          position ivosidenib occupies on the two-fold axis, and a fourth
+          region covering all three. Which of them the screen actually needs
+          is the next step&rsquo;s question.
+        </p>
+      </StepConclusion>
     </>
   )
 }

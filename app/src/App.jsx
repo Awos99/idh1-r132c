@@ -73,7 +73,8 @@ export default function App() {
             <button className="backlink" onClick={() => setActive('overview')}>
               ← How it was built
             </button>
-            <Section stage={stage} />
+            <Section stage={stage} onOpen={setActive}
+              ready={mapReady} />
           </>
         ) : (
           <>

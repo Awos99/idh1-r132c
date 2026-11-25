@@ -1,5 +1,5 @@
 import Verdict from '../components/Verdict.jsx'
-import { Band, Inputs } from '../components/StepFrame.jsx'
+import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import MoleculeViewer from '../components/MoleculeViewer.jsx'
 import CrystalCheck from './CrystalCheck.jsx'
@@ -576,7 +576,7 @@ function Attrition({ summary }) {
   )
 }
 
-export default function LibraryStage({ stage }) {
+export default function LibraryStage({ stage, onOpen, ready }) {
   const [index, setIndex] = useState(null)
   const [summary, setSummary] = useState(null)
   const [tab, setTab] = useState('browse')
@@ -654,6 +654,30 @@ export default function LibraryStage({ stage }) {
       {tab === 'browse' && <Browser index={index} />}
       {tab === 'attrition' && summary && <Attrition summary={summary} />}
       {tab === 'crystal' && <CrystalCheck />}
+
+      {summary && (
+        <StepConclusion
+          headline={`${summary.with3d.toLocaleString()} drug records are ready to dock, covering ${summary.substances.toLocaleString()} distinct substances.`}
+          figures={[
+            { n: summary.with3d.toLocaleString(), k: 'dockable records' },
+            { n: summary.substances.toLocaleString(), k: 'distinct substances' },
+            { n: String(summary.excludedSubstances?.length ?? 0),
+              k: 'substances with no 3D structure' },
+          ]}
+          next={{ step: '03', slug: 'regions', title: 'Which regions',
+                  ready: ready?.has('regions') }}
+          onOpen={onOpen}>
+          <p>
+            Nothing was filtered on size or drug-likeness, so the library is
+            not pre-shaped by the assumptions it is meant to test. The only
+            exclusions are structural.
+          </p>
+          <p>
+            A sample of this library is what the next step uses to decide how
+            many search regions are really needed.
+          </p>
+        </StepConclusion>
+      )}
     </>
   )
 }

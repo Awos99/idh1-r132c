@@ -271,12 +271,19 @@ button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
    it must be findable without reading the panel. Hence the tint, the rule and
    the label: three signals rather than one, so it survives being skimmed.
 */
+/*
+   Deliberately LIGHTER than .stepend. A page carries several of these, one
+   per panel, and one .stepend. When both were filled panels they competed,
+   and a reader could not tell which was the step's answer. These are a rule
+   and a label on the page background; the step's own conclusion is the only
+   filled box.
+*/
 .verdict {
-  background: var(--accent-soft);
-  border: 1px solid var(--rule);
+  background: transparent;
+  border: 0;
   border-left: 3px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 12px 15px;
+  border-radius: 0;
+  padding: 2px 0 2px 14px;
   margin: 16px 0 0;
 }
 .verdict + .verdict { margin-top: 10px; }
@@ -296,10 +303,7 @@ button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
 /* A verdict that reports a limit rather than a result. Same structure, so it
    reads as a conclusion and not as an error; different colour, so a reader
    skimming for problems finds them. */
-.verdict.limit {
-  background: color-mix(in srgb, var(--warn) 9%, var(--surface));
-  border-left-color: var(--warn);
-}
+.verdict.limit { border-left-color: var(--warn); }
 .verdict.limit .vlabel { color: var(--warn); }
 
 .vgrid {
@@ -427,3 +431,64 @@ button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
   padding: 0; margin: 0 0 10px;
 }
 .backlink:hover { color: var(--accent); }
+
+/* ---- the box a step ends on ------------------------------------------ */
+/*
+   Deliberately the heaviest element on the page. A reader who scrolls to the
+   bottom of a step should not have to decide which of several panels was the
+   answer.
+*/
+.stepend {
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 18px 20px 16px;
+}
+.stepend .seheadline {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.stepend .sebody {
+  margin-top: 9px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.stepend .sebody p { margin: 0; }
+.stepend .sebody p + p { margin-top: 6px; }
+.stepend .sefigs {
+  display: flex; flex-wrap: wrap; gap: 10px 28px;
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.stepend .sefigs div { font-size: 12px; color: var(--ink-soft); }
+.stepend .sefigs b {
+  display: block; font-size: 18px; font-weight: 600; color: var(--ink);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
+}
+.stepend .senext { margin-top: 14px; font-size: 12.5px; }
+.stepend .senext button {
+  border: 1px solid var(--accent); background: var(--surface);
+  color: var(--accent); font: inherit; font-weight: 550;
+  padding: 6px 12px; border-radius: 7px; cursor: pointer;
+}
+.stepend .senext button:hover { background: var(--accent); color: #fff; }
+
+/* A factual marker, not a conclusion: which regions the screen ends up using
+   is decided in step 03, and step 01 only points at it. */
+.k-head .chip {
+  float: right;
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px; border-radius: 20px;
+  background: var(--paper); color: var(--ink-faint);
+  border: 1px solid var(--rule);
+}
+.k-head .chip.on {
+  background: var(--accent-soft); color: var(--accent);
+  border-color: var(--accent);
+}

@@ -1,5 +1,6 @@
 import RegionEvidence from './RegionEvidence.jsx'
-import { Band, Inputs } from '../components/StepFrame.jsx'
+import Verdict from '../components/Verdict.jsx'
+import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
 
 /*
   Step 3: choosing where to search.
@@ -12,7 +13,7 @@ import { Band, Inputs } from '../components/StepFrame.jsx'
 
   The evidence itself is unchanged; only where it lives and how it is framed.
 */
-export default function RegionsStage({ stage }) {
+export default function RegionsStage({ stage, onOpen, ready }) {
   return (
     <>
       <h1>{stage.title}</h1>
@@ -37,6 +38,42 @@ export default function RegionsStage({ stage }) {
       </p>
 
       <RegionEvidence />
+
+      <Verdict kind="limit" label="What this decision leaves uncovered">
+        <p>
+          The axis site is sampled in <strong>one receptor conformation
+            only</strong>, and that conformation carries R132H rather than the
+          R132C this work targets. Its counterparts in the other two
+          structures were built and measured, but a transplanted centre put
+          residue 132 nearer, the box rule shrank accordingly, and they
+          excluded 15% and 32% of the library before any docking. A region
+          that excludes a third of the library is a sieve, not a search
+          region.
+        </p>
+      </Verdict>
+
+      <StepConclusion
+        headline="The screen searches three regions, not twelve: one sub-pocket in each structure."
+        figures={[
+          { n: '12 → 3', k: 'regions built, regions screened' },
+          { n: '16,143', k: 'site-region runs, down from 64,572' },
+          { n: '~133 h', k: 'GPU time that implies' },
+        ]}
+        next={{ step: '04', slug: 'validation', title: 'Does it work',
+                ready: ready?.has('validation') }}
+        onOpen={onOpen}>
+        <p>
+          <strong>6IO0 A · 6U4J A · 8T7O X.</strong> The two copies of the
+          pocket inside one structure are closer to each other than redocking
+          can resolve, so only one of them is needed. The same pocket in two
+          different structures is not, so all three structures are kept.
+        </p>
+        <p>
+          One region covering the whole cleft was built as the alternative and
+          failed the test set for it beforehand, agreeing with the small box
+          for 3 of 20 library compounds against a threshold of 80%.
+        </p>
+      </StepConclusion>
     </>
   )
 }

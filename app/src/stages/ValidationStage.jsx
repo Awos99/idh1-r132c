@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import * as $3Dmol from '3dmol'
 import Modal from '../components/Modal.jsx'
 import Verdict from '../components/Verdict.jsx'
-import { Band, Inputs } from '../components/StepFrame.jsx'
+import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
 
 const CRYSTAL = '#1F4E79'   // the deposited answer
 const POSE_OK = '#2A9D8F'   // a pose within the threshold
@@ -469,7 +469,7 @@ function PoseBustersPanel({ pb, data }) {
   )
 }
 
-export default function ValidationStage({ stage }) {
+export default function ValidationStage({ stage, onOpen, ready }) {
   const [data, setData] = useState(null)
   const [selected, setSelected] = useState(0)
   const [shownRanks, setShownRanks] = useState([1])
@@ -905,6 +905,29 @@ export default function ValidationStage({ stage }) {
           screenTiming={screenTiming} />}
         {pb && <PoseBustersPanel pb={pb} data={data} />}
       </div>
+
+      <StepConclusion
+        headline={`The method recovers the known answer for ${drugsOk.length} of the ${drugs.length} drugs, and is trusted only that far.`}
+        figures={[
+          { n: `${passed} / ${data.results.length}`, k: 'ligand copies recovered' },
+          { n: `${drugsOk.length} / ${drugs.length}`, k: 'molecules recovered' },
+          { n: `${Math.min(...okRmsds).toFixed(2)}–${Math.max(...okRmsds).toFixed(2)} Å`,
+            k: 'accuracy where it works' },
+        ]}
+        next={{ step: '05', slug: 'screening', title: 'Screening',
+                ready: ready?.has('screening') }}
+        onOpen={onOpen}>
+        <p>
+          Both copies of {drugsOk.join(' and ')} come back at rank 1. {drugsBad.join(' and ')}{' '}
+          {drugsBad.length === 1 ? 'does' : 'do'} not: the pocket is right, the
+          orientation is wrong, and the score cannot tell.
+        </p>
+        <p>
+          <strong>What the screen may claim, therefore:</strong> that a
+          compound is worth looking at, not where exactly it sits. Ranking is
+          sound, poses of large flexible compounds are not.
+        </p>
+      </StepConclusion>
       </>
     </>
   )
