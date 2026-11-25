@@ -222,6 +222,29 @@ screen:
     # the site it was never offered.
     report_partial_coverage: true
 
+  # How the work is divided.
+  #
+  # Not an optimisation: a Colab session is capped near 12 hours and
+  # disconnects sooner, and the screen is far longer than that, so it CANNOT
+  # run in one session however many are available. The work is therefore cut
+  # into independent shards that can be run in any order, on any number of
+  # machines, and resumed after a session dies.
+  #
+  # Each shard is self-contained: it carries its own ligand files, and a job
+  # whose output already exists is skipped, so re-running a shard costs
+  # nothing and a half-finished shard loses nothing.
+  sharding:
+    # All of one record's regions go in the SAME shard, so its ligand file is
+    # uploaded once rather than up to three times.
+    by: record
+    # Sized to finish inside a session with room to spare, from the measured
+    # rate rather than a guess. Raise it if sessions prove stable.
+    target_hours_per_shard: 8
+    # Deterministic: the shard a record lands in depends only on its id, so
+    # re-planning after the library changes does not reshuffle work that has
+    # already been done.
+    assignment: stable_hash
+
   # Known and accepted: the axis site is sampled in ONE receptor
   # conformation, and that conformation carries R132H rather than R132C.
   limitations:

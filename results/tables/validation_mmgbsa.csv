@@ -1,0 +1,5 @@
+entry,copy,drug,rank,mmgbsa_kcal_per_mol,e_complex,e_receptor,e_ligand,mobile_atoms,seconds
+6U4J,A503,olutasidenib,1,-58.55,-14594.7,-14469.6,-66.6,1380,47.8
+6U4J,A503,olutasidenib,2,-39.13,-14554.4,-14456.6,-58.7,1396,49.6
+6U4J,B504,olutasidenib,1,-60.37,-14544.9,-14418.1,-66.4,1393,42.8
+6U4J,B504,olutasidenib,2,-39.81,-14479.1,-14381.7,-57.5,1383,37.1

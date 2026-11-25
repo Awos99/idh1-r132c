@@ -39,3 +39,6 @@ app/public/data/
 # Colab staging area, synced by hand to Drive
 data/interim/docking/
 app/.playwright-mcp/
+
+# Screening work: job lists and shards are rebuildable from 04_screening/01_plan.py
+data/interim/docking/screen/

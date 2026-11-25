@@ -1,0 +1,35 @@
+
+========================================================================
+04_screening / 01_plan
+started  2026-11-25T22:33:24+00:00
+config   docking.yaml  sha256 d4da240091d02d6b
+========================================================================
+
+  6io0_A     side 19.18 A    5,036 runs    345 too large
+  6u4j_A     side 18.39 A    4,970 runs    411 too large
+  8t7o_X     side 21.32 A    5,184 runs    197 too large
+
+    15,190  docking runs planned
+       953  runs skipped, compound too large
+     5,184  records in the screen
+
+  29.7s per run measured  ->  125 GPU-hours
+  cut into 16 shards of about 8h each:
+      shard 00    991 runs   335 records  ~8.2h
+      shard 01    971 runs   331 records  ~8.0h
+      shard 02    917 runs   313 records  ~7.6h
+      ... and 13 more
+
+written  ./data/interim/docking/screen/jobs.json
+         ./data/interim/docking/screen/shards/  (16 files)
+         ./results/tables/screen_plan.csv
+
+Next: 02_stage_shard.py <n> writes the upload for one shard.
+Shards are independent: run them in any order, on any number of machines.
+
+summary
+    15,190  docking runs planned
+       953  runs skipped, compound too large
+     5,184  records in the screen
+
+finished in 19.8s

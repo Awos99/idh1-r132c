@@ -840,3 +840,64 @@ summary
          4  copies reproduced
 
 finished in 0.1s
+
+========================================================================
+03_validation / 11_mmgbsa
+started  2026-11-25T21:53:56+00:00
+config   mmgbsa.yaml  sha256 0653a124ff459748
+========================================================================
+
+--- 6U4J A503 · olutasidenib (2 poses) ---
+   rank  1  dG    -58.55 kcal/mol   [48s]
+   rank  2  dG    -39.13 kcal/mol   [50s]
+
+--- 6U4J B504 · olutasidenib (2 poses) ---
+   rank  1  dG    -60.37 kcal/mol   [43s]
+   rank  2  dG    -39.81 kcal/mol   [37s]
+         4  poses rescored
+        44  mean seconds per pose
+
+written  ./results/tables/validation_mmgbsa.csv
+
+Next: 12_scoring_compare.py ranks the poses by each scorer and
+reports which one puts the near-native pose first.
+
+summary
+         4  poses rescored
+        44  mean seconds per pose
+
+finished in 178.6s
+
+========================================================================
+03_validation / 11_mmgbsa
+started  2026-11-25T21:57:14+00:00
+config   mmgbsa.yaml  sha256 0653a124ff459748
+========================================================================
+
+--- 6IO0 A501 · compound A (DS-1001B precursor chemotype) (9 poses) ---
+   rank  1  dG    -43.61 kcal/mol   [109s]
+   rank  2  dG    -44.95 kcal/mol   [101s]
+   rank  3  dG    -46.79 kcal/mol   [105s]
+   rank  4  dG    -38.58 kcal/mol   [113s]
+   rank  5  dG    -40.46 kcal/mol   [107s]
+   rank  6  dG    -33.19 kcal/mol   [101s]
+   rank  7  dG    -44.62 kcal/mol   [109s]
+   rank  8  dG    -45.33 kcal/mol   [106s]
+   rank  9  dG    -42.12 kcal/mol   [86s]
+
+--- 6IO0 B506 · compound A (DS-1001B precursor chemotype) (9 poses) ---
+   rank  1  dG    -48.06 kcal/mol   [116s]
+   rank  2  dG    -47.45 kcal/mol   [116s]
+   rank  3  dG    -49.43 kcal/mol   [70s]
+   rank  4  dG    -49.54 kcal/mol   [69s]
+   rank  5  dG    -40.94 kcal/mol   [63s]
+   rank  6  dG    -43.87 kcal/mol   [140s]
+   rank  7  dG    -42.48 kcal/mol   [112s]
+   rank  8  dG    -47.74 kcal/mol   [65s]
+   rank  9  dG    -45.02 kcal/mol   [122s]
+
+--- 6U4J A503 · olutasidenib (9 poses) ---
+   rank  1  dG    -58.50 kcal/mol   [48s]
+   rank  2  dG    -39.50 kcal/mol   [65s]
+   rank  3  dG    -48.97 kcal/mol   [150s]
+   rank  4  dG    -39.77 kcal/mol   [160s]

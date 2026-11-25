@@ -1,0 +1,66 @@
+# MM-GBSA rescoring of docked poses.
+#
+# WHAT THIS IS FOR, AND WHAT IT CANNOT DO.
+#
+# The screen ranks compounds by a docking score. MM-GBSA is a second, more
+# physical opinion on the same poses: minimise in a force field with implicit
+# solvent, then take dG = G(complex) - G(receptor) - G(ligand).
+#
+# It is run here as a TEST, not as a scoring axis. With three known binders
+# and no known non-binders, no enrichment can be measured, so no claim that
+# MM-GBSA ranks COMPOUNDS better is available. What the validation set can
+# answer is narrower and still useful: given the same nine poses with known
+# RMSD, does MM-GBSA pick the near-native one more often than the CNN does?
+# That is pose selection, and it is decided by RMSD, which we have.
+
+engine:
+  # Pure PyPI, no AmberTools: ligand charges come from a graph neural network
+  # (NAGL) trained to reproduce AM1-BCC, rather than from a semi-empirical QM
+  # calculation. Stated because it is a real substitution, not a detail:
+  # NAGL reproduces AM1-BCC to about 0.02 e RMS on drug-like molecules, which
+  # is well inside the error of the GB model it feeds.
+  protein_forcefield: amber14-all.xml
+  implicit_solvent: implicit/gbn2.xml
+  ligand_forcefield: openff-2.2.1
+  ligand_charges: openff-gnn-am1bcc-1.0.0.pt
+  solute_dielectric: 1.0
+  solvent_dielectric: 78.5
+  nonbonded_cutoff_nm: 1.2
+
+minimisation:
+  # Only the pocket moves. Everything beyond this distance from the ligand is
+  # frozen, so the dimer cannot drift and the energies stay comparable across
+  # poses of the same copy.
+  mobile_radius_nm: 1.2
+  # Deliberately limited. MM-GBSA evaluates the pose the docking produced;
+  # minimising to convergence walks away from that pose and scores a
+  # different one.
+  max_iterations: 500
+  # Constraints are for dynamics with long timesteps. They also cannot be
+  # applied to the frozen atoms, which have zero mass.
+  constraints: none
+
+model:
+  # The cofactor is NOT in the MM-GBSA model.
+  #
+  # NADPH has no Amber residue template and parameterising it is a separate
+  # piece of work. It touches no pose in any screened region (PoseBusters
+  # reports no ligand-cofactor contacts within the clash cutoff), and its
+  # contribution is identical for every pose of a given copy, so it cancels
+  # in the within-copy pose ranking this step is built to test.
+  #
+  # It would NOT cancel in a between-compound comparison, which is one more
+  # reason this step does not make one.
+  cofactor: excluded
+  waters: excluded
+  # No entropy term. Normal-mode analysis costs 10 to 100 times the rest and
+  # would make even this pilot impractical. The consequence is stated rather
+  # than hidden: what remains is enthalpy-like and scales with buried
+  # surface, so it favours large ligands. Any use of these numbers to compare
+  # DIFFERENT compounds has to carry ligand efficiency beside it.
+  entropy: omitted
+
+test:
+  # The five redocked copies, nine poses each.
+  source: validation_redock
+  compare_against: [cnn_score, vina, rmsd]
