@@ -193,3 +193,37 @@ rule rather than the top pose only. The poses are already computed, so this
 costs nothing in docking time. The number carried is a parameter that belongs
 in config and in the methods, and the honest statement of the bound belongs
 in the results chapter whatever is chosen.
+
+## The per-molecule conformer timeout does not work
+
+Found 25 November 2026, while re-running `03_conformers.py --retry-failed`.
+
+`_embed_one` sets `signal.alarm(budget)` and treats `_Timeout` as a named
+failure. **That cannot interrupt RDKit.** A Python signal handler only runs
+between bytecode instructions, and `EmbedMolecule` is a single long C++ call,
+so the alarm is delivered and then waits for control to return to the
+interpreter. If one embedding call does not return, neither does the handler.
+
+Observed: a retry at the configured 120 s budget was still running after
+**94 minutes**, with seven of eight workers idle and one stuck on a single
+molecule. Killed.
+
+Why the earlier runs looked fine: with a 1 s budget the alarm fires at the
+first return to Python, which happens between the ten conformer attempts, so
+it appears to work. The longer the budget, the more likely a run enters a
+single call that outlasts it.
+
+**What this does and does not affect.** It does not affect the library:
+`library_3d.sdf` has 5,381 records and the 26 failures are real, having also
+failed a 900 s run. It affects the *reason text* recorded for those failures,
+which currently reads "exceeded 1s" because a throwaway test overwrote a
+stronger result, and it means the budget in `config/library.yaml` is not
+enforceable as written.
+
+**The fix** is to run each embedding in a child process and kill the process
+on timeout, rather than relying on a signal inside it. Not done: the library
+is built and correct, and this only matters when records are retried.
+
+Mitigated meanwhile by recording `timeout_s` as its own column in
+`results/tables/library_embedding_failures.csv`, so a run at a short budget
+can no longer be mistaken for a thorough one.

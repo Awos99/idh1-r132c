@@ -901,3 +901,7 @@ config   mmgbsa.yaml  sha256 0653a124ff459748
    rank  2  dG    -39.50 kcal/mol   [65s]
    rank  3  dG    -48.97 kcal/mol   [150s]
    rank  4  dG    -39.77 kcal/mol   [160s]
+   rank  5  dG    -31.94 kcal/mol   [62s]
+   rank  6  dG    -35.79 kcal/mol   [41s]
+   rank  7  dG    -25.67 kcal/mol   [35s]
+   rank  8  dG    -30.64 kcal/mol   [268s]
