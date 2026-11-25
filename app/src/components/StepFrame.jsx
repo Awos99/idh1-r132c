@@ -50,7 +50,8 @@ export function Inputs({ items, children }) {
  * `next` names the step this one feeds, which is what turns a list of pages
  * back into the flow the map draws.
  */
-export function StepConclusion({ headline, children, figures, next, onOpen }) {
+export function StepConclusion({ headline, children, figures, next, onOpen,
+                                onFigure }) {
   return (
     <>
       <Band hint={next ? `what this hands to step ${next.step}` : undefined}>
@@ -62,7 +63,20 @@ export function StepConclusion({ headline, children, figures, next, onOpen }) {
         {figures?.length > 0 && (
           <div className="sefigs">
             {figures.map((f) => (
-              <div key={f.k}><b>{f.n}</b>{f.k}</div>
+              f.open && onFigure ? (
+                // The figure IS the link to how it was built. These used to
+                // be a separate row of cards at the top of the page, which
+                // put the step's results before its inputs and printed every
+                // number twice.
+                <button key={f.k} className="sefig-open"
+                  onClick={() => onFigure(f.open)}
+                  title={`How ${f.k} was built`}>
+                  <b>{f.n}</b>{f.k}
+                  <span className="sefig-more">how this was built →</span>
+                </button>
+              ) : (
+                <div key={f.k}><b>{f.n}</b>{f.k}</div>
+              )
             ))}
           </div>
         )}

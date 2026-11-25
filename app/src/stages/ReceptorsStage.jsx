@@ -471,16 +471,6 @@ export default function ReceptorsStage({ stage, onOpen, ready }) {
       <h1>{stage.title}</h1>
       <p className="lede">{stage.subtitle} · Chapter {stage.chapter}</p>
 
-      <div className="stats">
-        {STATS.map((s) => (
-          <button className="card stat" key={s.id} onClick={() => setOpen(s.id)}>
-            <div className="n">{s.value(data)}</div>
-            <div className="k">{s.label(data)}</div>
-            <div className="stat-more">How this was built →</div>
-          </button>
-        ))}
-      </div>
-
       <Band hint="what this step was given">Input</Band>
       <Inputs items={[
         { n: '3', k: 'PDB entries, fetched and hashed' },
@@ -770,11 +760,10 @@ export default function ReceptorsStage({ stage, onOpen, ready }) {
 
       <StepConclusion
         headline="Three receptors prepared, and twelve candidate regions built on them."
-        figures={[
-          { n: '3', k: 'receptors, 1 R132C and 2 R132H' },
-          { n: '12', k: 'candidate regions' },
-          { n: '0', k: 'site regions containing residue 132' },
-        ]}
+        figures={STATS.map((st) => ({
+          n: st.value(data), k: st.label(data), open: st.id,
+        }))}
+        onFigure={setOpen}
         next={{ step: '03', slug: 'regions', title: 'Which regions',
                 ready: ready?.has('regions') }}
         onOpen={onOpen}>

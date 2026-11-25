@@ -656,19 +656,6 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
         {stage.subtitle} · Chapter {stage.chapter}
       </p>
 
-      {summary && (
-        <div className="stats">
-          <Stat n={summary.substances} k="distinct approved substances"
-            onOpen={() => setOpen('substances')} />
-          <Stat n={summary.records} k="library records (states × isomers)"
-            onOpen={() => setOpen('records')} />
-          <Stat n={summary.with3d} k="with a 3D conformer (dockable)"
-            onOpen={() => setOpen('with3d')} />
-          <Stat n={summary.embeddingFailures} k="embedding failures"
-            onOpen={() => setOpen('failures')} />
-        </div>
-      )}
-
       {open && summary && (
         <Modal title={LIB_STATS[open].title} subtitle={LIB_STATS[open].subtitle}
           onClose={() => setOpen(null)}>
@@ -713,11 +700,16 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
         <StepConclusion
           headline={`${summary.with3d.toLocaleString()} drug records are ready to dock, covering ${summary.substances.toLocaleString()} distinct substances.`}
           figures={[
-            { n: summary.with3d.toLocaleString(), k: 'dockable records' },
-            { n: summary.substances.toLocaleString(), k: 'distinct substances' },
-            { n: String(summary.excludedSubstances?.length ?? 0),
-              k: 'substances with no 3D structure' },
+            { n: summary.with3d.toLocaleString(), k: 'dockable records',
+              open: 'with3d' },
+            { n: summary.records.toLocaleString(),
+              k: 'library records (states × isomers)', open: 'records' },
+            { n: summary.substances.toLocaleString(),
+              k: 'distinct substances', open: 'substances' },
+            { n: String(summary.embeddingFailures),
+              k: 'embedding failures', open: 'failures' },
           ]}
+          onFigure={setOpen}
           next={{ step: '03', slug: 'regions', title: 'Which regions',
                   ready: ready?.has('regions') }}
           onOpen={onOpen}>

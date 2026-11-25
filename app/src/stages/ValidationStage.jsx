@@ -661,49 +661,6 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
       <h1>{stage.title}</h1>
       <p className="lede">Redocking the deposited ligands · Chapter {stage.chapter}</p>
 
-      <div className="stats">
-        <button className="card stat" onClick={() => setOpen(true)}>
-          <div className="n">{passed} / {data.results.length}</div>
-          <div className="k">reproduced within {data.threshold} Å</div>
-          <div className="stat-more">What this tests →</div>
-        </button>
-        <div className="card stat">
-          <div className="n">
-            {data.results.filter((x) => x.firstRank === 1).length}
-          </div>
-          <div className="k">correct at rank 1, not merely present</div>
-        </div>
-        <div className="card stat">
-          <div className="n">
-            {Math.min(...data.results.map((x) => x.topPoseRmsd)).toFixed(2)} Å
-          </div>
-          <div className="k">best top-pose RMSD</div>
-        </div>
-        {screenTiming ? (
-          <div className="card stat">
-            <div className="n">{screenTiming.meanSeconds.toFixed(0)} s</div>
-            <div className="k">
-              mean per run at exhaustiveness {screenExh} ·{' '}
-              {(data.siteRegionRuns * screenTiming.meanSeconds / 3600)
-                .toLocaleString(undefined, { maximumFractionDigits: 0 })}{' '}
-              GPU-hours for the full screen
-            </div>
-          </div>
-        ) : (
-          <div className="card stat">
-            <div className="n">
-              {Object.entries(byExh).map(([k, v]) =>
-                `${v.meanSeconds.toFixed(0)} s`).join(' / ') || '—'}
-            </div>
-            <div className="k">
-              measured at exhaustiveness {Object.keys(byExh).join(', ') || '—'}{' '}
-              only. The screen&rsquo;s own setting ({screenExh}) has no
-              timing in this run&rsquo;s log.
-            </div>
-          </div>
-        )}
-      </div>
-
       {open && <WhatThisMeans data={data} onClose={() => setOpen(false)} />}
 
       <Band hint="what this step was given">Input</Band>
@@ -1007,11 +964,17 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
       <StepConclusion
         headline={`The method recovers the known answer for ${drugsOk.length} of the ${drugs.length} drugs, and is trusted only that far.`}
         figures={[
-          { n: `${passed} / ${data.results.length}`, k: 'ligand copies recovered' },
+          { n: `${passed} / ${data.results.length}`,
+            k: `ligand copies within ${data.threshold} Å`, open: true },
           { n: `${drugsOk.length} / ${drugs.length}`, k: 'molecules recovered' },
           { n: `${Math.min(...okRmsds).toFixed(2)}–${Math.max(...okRmsds).toFixed(2)} Å`,
             k: 'accuracy where it works' },
+          ...(screenTiming ? [{
+            n: `${screenTiming.meanSeconds.toFixed(0)} s`,
+            k: `mean per library compound · ~${(data.siteRegionRuns * screenTiming.meanSeconds / 3600).toLocaleString(undefined, { maximumFractionDigits: 0 })} GPU-hours for the screen`,
+          }] : []),
         ]}
+        onFigure={() => setOpen(true)}
         next={{ step: '05', slug: 'screening', title: 'Screening',
                 ready: ready?.has('screening') }}
         onOpen={onOpen}>
