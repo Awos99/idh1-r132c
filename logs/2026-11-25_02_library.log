@@ -164,3 +164,23 @@ RETRY: 26 record(s) with no conformer, merging into 5381 already built
 10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
 7 worker process(es); results reassembled in input order
 
+
+========================================================================
+02_library / 03_conformers
+started  2026-11-25T20:37:34+00:00
+config   library.yaml  sha256 23404a452a322efe
+========================================================================
+RETRY: 26 record(s) with no conformer, merging into 5381 already built
+10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
+7 worker process(es); results reassembled in input order
+
+
+========================================================================
+02_library / 03_conformers
+started  2026-11-25T21:08:10+00:00
+config   library.yaml  sha256 23404a452a322efe
+========================================================================
+RETRY: 26 record(s) with no conformer, merging into 5381 already built
+10 conformers by ETKDGv3, MMFF94 (400 iterations), seed 0xc0ffee, keeping the lowest energy
+7 worker process(es); results reassembled in input order
+

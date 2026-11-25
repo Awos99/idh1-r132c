@@ -469,6 +469,120 @@ function PoseBustersPanel({ pb, data }) {
   )
 }
 
+/**
+ * Does the neural network earn its place?
+ *
+ * The honest way to ask this is not "is the answer better with it", which
+ * confounds searching and choosing. The two runs share a seed, so the search
+ * visits the same places and returns the same nine poses; the best-of-nine
+ * column below is identical in every row, which is the proof of that. The
+ * only thing that differs is which of those nine is ranked first.
+ *
+ * So the comparison isolates one question: given an identical set of
+ * candidates, does the CNN pick a better one than Vina's own score does?
+ */
+function ScoringCompared({ data }) {
+  const rows = data.results.map((x) => {
+    const off = x.reruns?.find((v) => v.tag === 'cnnnone')
+    return off ? {
+      key: `${x.entry}${x.copy}`, entry: x.entry, copy: x.copy, drug: x.drug,
+      best: x.bestRmsd, offBest: off.bestRmsd,
+      on: x.topPoseRmsd, off: off.topPoseRmsd,
+    } : null
+  }).filter(Boolean)
+  if (!rows.length) return null
+
+  const t = data.threshold
+  const better = rows.filter((r) => r.on < r.off - 0.005)
+  const worse = rows.filter((r) => r.on > r.off + 0.005)
+  const rescued = rows.filter((r) => r.on <= t && r.off > t)
+  const sameSearch = rows.every((r) => Math.abs(r.best - r.offBest) < 0.005)
+
+  return (
+    <div className="card">
+      <div className="k-head">Does the neural network earn its place?</div>
+      <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 10px' }}>
+        Both runs use the same seed, so the search is identical and returns
+        the same nine poses. Only the ranking differs. That makes this a clean
+        test of one thing: given the same candidates, which scorer picks the
+        better one?
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Copy</th><th>Drug</th>
+            <th className="num">Best of {data.results[0]?.nPoses} available</th>
+            <th className="num">Vina alone picks</th>
+            <th className="num">With CNN picks</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => {
+            const onOk = r.on <= t
+            const offOk = r.off <= t
+            return (
+              <tr key={r.key}>
+                <td>{r.entry} · {r.copy}</td>
+                <td>{r.drug}</td>
+                <td className="num muted">{r.best?.toFixed(2)} Å</td>
+                <td className="num" style={{ color: offOk ? POSE_OK : POSE_BAD }}>
+                  {r.off?.toFixed(2)} Å
+                </td>
+                <td className="num" style={{
+                  color: onOk ? POSE_OK : POSE_BAD,
+                  fontWeight: r.on < r.off - 0.005 ? 600 : 400 }}>
+                  {r.on?.toFixed(2)} Å
+                </td>
+                <td className="num" style={{ fontSize: 11.5 }}>
+                  {r.on <= t && r.off > t
+                    ? <span style={{ color: POSE_OK, fontWeight: 600 }}>
+                        fail → pass</span>
+                    : r.on < r.off - 0.005
+                      ? <span style={{ color: POSE_OK }}>closer</span>
+                      : <span className="muted">unchanged</span>}
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+
+      <Verdict label="Conclusion · the CNN is doing the discriminating"
+        figures={[
+          { n: `${better.length} / ${rows.length}`, k: 'copies where the CNN picks better' },
+          { n: String(worse.length), k: 'copies where it picks worse' },
+          { n: `${rescued.length}`, k: 'copies it moves from fail to pass' },
+        ]}>
+        <p>
+          {sameSearch && (
+            <><strong>The search finds the same poses either way.</strong>{' '}
+            The best-of-{data.results[0]?.nPoses} column is identical in every
+            row, so nothing here is about sampling. </>)}
+          <strong>The CNN picks a better pose in {better.length} of{' '}
+            {rows.length} copies and a worse one in {worse.length}.</strong>{' '}
+          {rescued.length > 0 && <>On that alone, {rescued.length} copies move
+            from outside the {t} Å threshold to inside it.</>}
+        </p>
+        <p>
+          This reverses the obvious economy. The CNN is the part that needs
+          the GPU, so dropping it looks like the cheap first pass a staged
+          screen would use. Measured, it is the part separating a right answer
+          from a wrong one, and Vina&rsquo;s own score cannot do it: the
+          correct poses were already in its list and it ranked them below
+          worse ones.
+        </p>
+      </Verdict>
+
+      <p className="note" style={{ marginBottom: 0 }}>
+        What this does <em>not</em> measure: the CNN-off runs carry no timing,
+        so the saving from dropping it is not quantified here. The comparison
+        above is about quality only.
+      </p>
+    </div>
+  )
+}
+
 export default function ValidationStage({ stage, onOpen, ready, facts }) {
   const f = facts || {}
   const wp = f.wrongPose
@@ -789,29 +903,6 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
                 these set the screen&rsquo;s budget. Each tab redraws the
                 viewer and the pose table below with that run&rsquo;s poses.
               </p>
-              {anyCnnOff && (
-                <Verdict label="Conclusion · CNN rescoring earns its cost"
-                  figures={[
-                    { n: `${passed} / ${data.results.length}`, k: 'with CNN rescoring' },
-                    { n: `${cnnOffPass} / ${data.results.length}`, k: 'with Vina scoring alone' },
-                    { n: '+8.8%', k: 'what it adds to the runtime' },
-                  ]}>
-                  <p>
-                    <strong>Turning CNN rescoring off halves the copies
-                      recovered</strong>, from {passed} to {cnnOffPass} of{' '}
-                    {data.results.length}, for a saving of about 8.8% of the
-                    runtime. The poses are the same; only their ordering
-                    changes, so this is the scoring function being worth more
-                    than its price.
-                  </p>
-                  <p>
-                    This reverses the obvious economy. The CNN is the part
-                    that needs the GPU, and dropping it looked like the cheap
-                    first pass a staged screen would use; measured, it is the
-                    part doing the discriminating.
-                  </p>
-                </Verdict>
-              )}
             </div>
           )}
 
@@ -907,6 +998,7 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
           than labels on the picture, and a 320px column turns their tables
           into two words per line. */}
       <div style={{ display: 'grid', gap: 14, marginTop: 14 }}>
+        {anyCnnOff && <ScoringCompared data={data} />}
         {harder && <MoreSearch r={r} harder={harder} data={data}
           screenTiming={screenTiming} />}
         {pb && <PoseBustersPanel pb={pb} data={data} />}

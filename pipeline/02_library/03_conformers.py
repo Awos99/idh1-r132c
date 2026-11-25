@@ -145,7 +145,11 @@ def build(indexed: tuple[int, dict]) -> dict:
     index, row = indexed
     cfg = _CFG
     out = {"index": index, "library_id": row["library_id"],
-           "pref_name": row["pref_name"]}
+           "pref_name": row["pref_name"],
+           # Carried out of the worker so a failure row can say how long the
+           # record was actually given, rather than leaving that only in the
+           # prose of the reason.
+           "timeout_s": int(cfg.get("per_molecule_timeout_s", 120))}
 
     mol = Chem.MolFromSmiles(row["smiles"])
     if mol is None:
@@ -296,6 +300,13 @@ def main() -> None:
                     "library_id": res["library_id"],
                     "pref_name": res["pref_name"],
                     "reason": res["reason"],
+                    # The budget this record was actually given, as a column
+                    # rather than only inside the sentence. A retry run at a
+                    # short timeout produces the same rows as a long one, and
+                    # with the number buried in prose the two are
+                    # indistinguishable at a glance: a 1-second test reads as
+                    # the same evidence as a 900-second one.
+                    "timeout_s": res.get("timeout_s", ""),
                 })
                 continue
             new_blocks[res["library_id"]] = res["molblock"] + "$$$$\n"
@@ -364,7 +375,8 @@ def main() -> None:
             w.writerows(geometry)
 
         with (paths.TABLES / "library_embedding_failures.csv").open("w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=["library_id", "pref_name", "reason"])
+            w = csv.DictWriter(
+                fh, fieldnames=["library_id", "pref_name", "reason", "timeout_s"])
             w.writeheader()
             w.writerows(failures)
 
