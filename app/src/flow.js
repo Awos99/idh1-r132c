@@ -17,20 +17,22 @@
   renders greyed and unclickable.
 */
 
-export const NODES = [
+export function nodes(f = {}) {
+  const n = (v, alt = '…') => v == null ? alt : v.toLocaleString()
+  return [
   {
     id: 'protein', slug: 'receptors', step: '1', col: 0,
     title: 'The protein',
-    lines: ['3 crystal structures, one R132C and two R132H',
-            'waters discarded, cofactor kept, protonated at pH 7.1'],
-    out: '3 prepared receptors · 12 candidate regions',
+    lines: [`${n(f.regions?.entries)} crystal structures, one R132C and two R132H`,
+            `waters discarded, cofactor kept, protonated at pH ${n(f.protonation?.ph)}`],
+    out: `${n(f.regions?.entries)} prepared receptors · ${n(f.regions?.built)} candidate regions`,
   },
   {
     id: 'library', slug: 'library', step: '2', col: 1,
     title: 'The drug library',
     lines: ['ChEMBL, approved somewhere in the world',
-            'salts stripped, pH 7.1, 3D conformers built'],
-    out: '5,381 dockable records · 2,114 substances',
+            `salts stripped, pH ${n(f.protonation?.ph)}, 3D conformers built`],
+    out: `${n(f.library?.with3d)} dockable records · ${n(f.library?.substances)} substances`,
   },
   {
     id: 'selection', slug: 'regions', step: '3', col: 'span', kind: 'group',
@@ -38,26 +40,27 @@ export const NODES = [
     lines: ['a · are the two copies of the pocket the same?  Cα geometry',
             'b · the same question asked by docking, not geometry',
             'c · can one region covering the cleft replace them?',
-            '      20 library compounds, threshold fixed beforehand'],
+            `      ${n(f.merged?.compounds)} library compounds, threshold fixed beforehand`],
     out: null,
   },
   {
     id: 'answer', col: 'span', kind: 'answer',
-    title: 'Three search regions',
-    lines: ['6IO0 A (R132C) · 6U4J A (R132H) · 8T7O X (R132H)',
-            'one sub-pocket per structure, down from twelve'],
+    title: `${n(f.regions?.screened)} search regions`.replace(/^3 /, 'Three '),
+    lines: [(f.regions?.list || []).join(' · ') || '…',
+            `one sub-pocket per structure, down from ${n(f.regions?.built)}`],
   },
   {
     id: 'validation', slug: 'validation', step: '4', col: 'span', kind: 'group',
     title: 'Does the method work?',
     lines: ['redock the three known drugs into those regions',
             'settings compared · pose plausibility · cost measured'],
-    out: '4 of 5 copies · 2 of 3 molecules · limits recorded',
+    out: `${n(f.redock?.copiesOk)} of ${n(f.redock?.copies)} copies · `
+       + `${n(f.redock?.drugsOk)} of ${n(f.redock?.drugs)} molecules · limits recorded`,
   },
   {
     id: 'screen', step: '5', col: 'span', kind: 'todo',
     title: 'Screen the library',
-    lines: ['16,143 site-region runs at exhaustiveness 8, about 133 GPU-hours'],
+    lines: [`${n(f.cost?.runs)} site-region runs, about ${n(f.cost?.gpuHours)} GPU-hours`],
   },
   {
     id: 'rank', step: '6', col: 0, kind: 'todo',
@@ -74,7 +77,8 @@ export const NODES = [
     title: 'A hypothesis set',
     lines: ['the three axes reported separately, never as a treatment'],
   },
-]
+  ]
+}
 
 export const EDGES = [
   ['protein', 'selection'],

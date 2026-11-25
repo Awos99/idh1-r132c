@@ -201,10 +201,39 @@ def main() -> None:
             run.say(f"    EXCLUDED  {e['name']:<22s} {e['id']:<16s} "
                     f"0 of {e['records']} records, {e['heavy']} heavy atoms")
 
+        # Substances whose stereocentres exceed the enumeration cap. The
+        # library says these are "flagged rather than dropped"; a flag nobody
+        # can look up is not a flag, so they are named here and written to a
+        # table, exactly as the absent medicines are.
+        capped: dict[str, dict] = {}
+        for r in index:
+            if not r.get("beyondCap"):
+                continue
+            e = capped.setdefault(r["parent"], {
+                "id": r["parent"], "name": r["name"], "records": 0,
+                "built": 0, "heavy": r["heavy"], "smiles": r["smiles"]})
+            e["records"] += 1
+            e["built"] += 1 if r["has3d"] else 0
+
+        capped_list = sorted(capped.values(), key=lambda e: e["name"])
+        for e in capped_list:
+            e.pop("smiles", None)
+
+        with (paths.TABLES / "library_stereo_capped.csv").open(
+                "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["pref_name", "parent_chembl_id", "records_screened",
+                        "n_heavy_atoms"])
+            for e in capped_list:
+                w.writerow([e["name"], e["id"], e["built"], e["heavy"]])
+        run.say(f"written  {paths.TABLES / 'library_stereo_capped.csv'}")
+        run.count("substances past the stereocentre cap", len(capped_list))
+
         summary = {
             "substances": len(substances),
             "excludedSubstances": excluded,
             "partialSubstances": partial,
+            "stereoCapped": capped_list,
             "records": len(index),
             "with3d": len(written),
             "embeddingFailures": len(failures),

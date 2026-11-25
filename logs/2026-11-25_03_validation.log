@@ -660,3 +660,119 @@ summary
          4  reproduced within 2.0 A
 
 finished in 0.2s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-25T20:27:26+00:00
+config   docking.yaml  sha256 54ae808fc96e6afa
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.1s
+
+========================================================================
+03_validation / 10_facts
+started  2026-11-25T20:32:24+00:00
+config   docking.yaml  sha256 b9c5220fe4f6f3d0
+========================================================================
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+  pocket, within a dimer   0.78 to 1.07 A
+  pocket, across structures 1.16 to 2.66 A
+  ivosidenib's wrong pose: centroid 1.68 A, 18 of 21 contacts kept
+  axis region 6IO0 X  side 16.23 A  excludes 15.0% of the library
+  axis region 8T7O X  side 21.32 A  excludes 3.7% of the library  (native)
+  axis region 6U4J X  side 13.53 A  excludes 31.7% of the library
+
+written  ./app/public/data/facts.json
+
+summary
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+finished in 0.1s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-25T20:35:44+00:00
+config   docking.yaml  sha256 b9c5220fe4f6f3d0
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.1s
+
+========================================================================
+03_validation / 08_region_evidence
+started  2026-11-25T20:35:44+00:00
+config   docking.yaml  sha256 b9c5220fe4f6f3d0
+========================================================================
+A vs B, within one structure
+   6IO0 A vs B            pocket  1.07 A (57 res)
+   8T7O A vs B            pocket  0.91 A (46 res)
+   6U4J A vs B            pocket  0.78 A (57 res)
+
+same region, across structures
+   6IO0 A vs 6U4J A       pocket  2.12 A (57 res)
+   6IO0 A vs 8T7O A       pocket  2.53 A (57 res)
+   8T7O A vs 6U4J A       pocket  2.66 A (57 res)
+   6IO0 B vs 6U4J B       pocket  2.10 A (57 res)
+   6IO0 B vs 8T7O B       pocket  1.16 A (46 res)
+   8T7O B vs 6U4J B       pocket  1.31 A (46 res)
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+written  ./app/public/data/validation/regions.json
+
+summary
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+finished in 0.1s
+
+========================================================================
+03_validation / 10_facts
+started  2026-11-25T20:35:44+00:00
+config   docking.yaml  sha256 b9c5220fe4f6f3d0
+========================================================================
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+  pocket, within a dimer   0.78 to 1.07 A
+  pocket, across structures 1.16 to 2.66 A
+  ivosidenib's wrong pose: centroid 1.68 A, 18 of 21 contacts kept
+  axis region 6IO0 X  side 16.23 A  excludes 15.0% of the library
+  axis region 8T7O X  side 21.32 A  excludes 3.7% of the library  (native)
+  axis region 6U4J X  side 13.53 A  excludes 31.7% of the library
+
+written  ./app/public/data/facts.json
+
+summary
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+finished in 0.1s

@@ -36,23 +36,15 @@ excluded_chains: [A, B]
 # 4.5 A throughout the project, so every contact measurement is commensurable.
 contact_cutoff_A: 4.5
 
-preparation:
-  protonation:
-    tool: pdb2pqr
-    pka_predictor: propka
-    # 7.2, NOT 7.4. Chapter 3 contains both values: the 3.1.3 table still says
-    # "assign at pH 7.4", and 3.2.2 corrects it to 7.2 while explicitly noting
-    # it is "correcting an earlier statement in this document". The edit was
-    # never made in 3.1.3, so the stale value is still sitting in the section
-    # that describes THIS step.
-    #
-    # The reason is the compartment: IDH1 is cytosolic, so binding happens
-    # inside the chondrocyte, where pH is about 7.2. 7.4 is plasma pH and would
-    # be convention rather than justification. Receptor and ligand do not need
-    # the same tool, since protein and small-molecule pKa are different
-    # problems, but they must use the same pH, and the ligands are at 7.2.
-    ph: 7.2
-    stale_value_in_chapter: 7.4   # 3.1.3 table, pending a chapter edit
+# Protonation is NOT set here. The receptors are prepared by
+# pipeline/03_validation/01_prepare_receptors.py, which reads
+# config/docking.yaml, so that is where the pH lives: 7.1, the same value the
+# library uses, so ligand and receptor are titrated at one pH rather than two.
+#
+# This block previously carried its own value and was read by nothing, which
+# is worse than carrying none: Materials and Methods quotes these files, and
+# a parameter stated in two places can be quoted from the one that did not
+# run.
 
 # Pocket-lining residues, from the 6IO0 contact analysis. Used for the
 # pocket-local superposition RMSD and for the pose rule's anchors.

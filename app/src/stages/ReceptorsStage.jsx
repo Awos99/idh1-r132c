@@ -400,9 +400,8 @@ function StatDetail({ id, data }) {
         <p>
           The optimum lies <em>on the boundary</em>: the limiting atom sits
           exactly on a face of the best cube. Containment is therefore tested
-          with <code>&lt;</code> and not <code>≤</code>. An earlier pass used{' '}
-          <code>≤</code> and reported the optimal box as violating its own
-          constraint.
+          with <code>&lt;</code> and not <code>≤</code>: with <code>≤</code>,
+          the optimal box reports itself as violating its own constraint.
         </p>
         <p>
           There is a tolerance of 10⁻⁹ Å on the face, chosen from measurement

@@ -76,6 +76,39 @@ standardisation:
     # for all 400. The +/- 0.5 window is wider than the disagreement.
     ph: 7.1
     ph_window: 0.5
+    # The citation as DATA, not as a comment above it. The viewer and the
+    # methods chapter both have to name this source, and a source kept in a
+    # comment can be read by a person editing the file and by nobody else.
+    ph_reference:
+      authors: Wilkins RJ, Hall AC
+      year: 1992
+      title: >
+        Measurement of intracellular pH in isolated bovine articular
+        chondrocytes
+      journal: Experimental Physiology
+      locator: 77(3):521-524
+      doi: 10.1113/expphysiol.1992.sp003615
+      pmid: '1321643'
+      url: https://doi.org/10.1113/expphysiol.1992.sp003615
+      # What was actually measured, which is NOT what "cartilage pH" suggests.
+      measured: >
+        Mean intracellular pH of 7.10 +/- 0.04 (S.E.M., n = 22) in isolated
+        bovine articular chondrocytes, by BCECF fluorescence.
+      # Carried with the number wherever it is quoted, because the number is
+      # weaker than it looks and a reader is entitled to know how.
+      caveats:
+        - the cells were bovine, not human
+        - they were isolated rather than in intact matrix
+        - >
+          they were bathed at pH 7.4 while cartilage matrix sits at 6.9 to
+          7.2, and chondrocytes set internal pH against the outside through
+          Na+/H+ exchange, so the in-situ value is more likely below 7.10
+          than above it
+      # Why the intracellular value is the right one to use here.
+      rationale: >
+        IDH1 is a cytosolic enzyme, so a drug binds it inside the chondrocyte.
+        The relevant pH is the one inside that cell, not plasma pH and not
+        the pH of the surrounding matrix.
     # All states are docked and the best per compound kept, following the same
     # logic already used for poses in §3.5.1.
     enumerate_states: true

@@ -13,7 +13,10 @@ import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
 
   The evidence itself is unchanged; only where it lives and how it is framed.
 */
-export default function RegionsStage({ stage, onOpen, ready }) {
+export default function RegionsStage({ stage, onOpen, ready, facts }) {
+  const f = facts || {}
+  const num = (v, d = 0) => v == null ? '…' : Number(v).toFixed(d)
+  const axis = (f.axisRegions || []).filter((a) => !a.native)
   return (
     <>
       <h1>{stage.title}</h1>
@@ -21,10 +24,11 @@ export default function RegionsStage({ stage, onOpen, ready }) {
 
       <Band hint="what this step was given">Input</Band>
       <Inputs items={[
-        { n: '12', k: 'candidate regions, from step 01' },
-        { n: '3', k: 'structures they were built on' },
-        { n: '20', k: 'library compounds, size-stratified, from step 02' },
-        { n: '5', k: 'deposited ligands with a known answer' },
+        { n: num(f.regions?.built), k: 'candidate regions, from step 01' },
+        { n: num(f.regions?.entries), k: 'structures they were built on' },
+        { n: num(f.merged?.compounds),
+          k: 'library compounds, size-stratified, from step 02' },
+        { n: num(f.redock?.copies), k: 'deposited ligands with a known answer' },
       ]}>
         <p>
           The twelve regions are three per structure (two copies of the
@@ -45,24 +49,30 @@ export default function RegionsStage({ stage, onOpen, ready }) {
           R132C this work targets. Its counterparts in the other two
           structures were built and measured, but a transplanted centre put
           residue 132 nearer, the box rule shrank accordingly, and they
-          excluded 15% and 32% of the library before any docking. A region
-          that excludes a third of the library is a sieve, not a search
-          region.
+          excluded{' '}
+          {axis.map((a) => `${num(a.excludedPct, 1)}%`).join(' and ') || '…'}{' '}
+          of the library before any docking ({axis.map((a) =>
+            `${a.entry} at ${num(a.side, 2)} Å`).join(', ')}). A region that
+          excludes a third of the library is a sieve, not a search region.
         </p>
       </Verdict>
 
       <StepConclusion
-        headline="The screen searches three regions, not twelve: one sub-pocket in each structure."
+        headline={`The screen searches ${num(f.regions?.screened)} regions, `
+          + `not ${num(f.regions?.built)}: one sub-pocket in each structure.`}
         figures={[
-          { n: '12 → 3', k: 'regions built, regions screened' },
-          { n: '16,143', k: 'site-region runs, down from 64,572' },
-          { n: '~133 h', k: 'GPU time that implies' },
+          { n: `${num(f.regions?.built)} → ${num(f.regions?.screened)}`,
+            k: 'regions built, regions screened' },
+          { n: f.cost?.runs?.toLocaleString() ?? '…',
+            k: `site-region runs, down from ${f.cost?.runsIfAllRegions?.toLocaleString() ?? '…'}` },
+          { n: `~${f.cost?.gpuHours?.toLocaleString() ?? '…'} h`,
+            k: 'GPU time that implies' },
         ]}
         next={{ step: '04', slug: 'validation', title: 'Does it work',
                 ready: ready?.has('validation') }}
         onOpen={onOpen}>
         <p>
-          <strong>6IO0 A · 6U4J A · 8T7O X.</strong> The two copies of the
+          <strong>{(f.regions?.list || []).join(' · ')}.</strong> The two copies of the
           pocket inside one structure are closer to each other than redocking
           can resolve, so only one of them is needed. The same pocket in two
           different structures is not, so all three structures are kept.
@@ -70,7 +80,9 @@ export default function RegionsStage({ stage, onOpen, ready }) {
         <p>
           One region covering the whole cleft was built as the alternative and
           failed the test set for it beforehand, agreeing with the small box
-          for 3 of 20 library compounds against a threshold of 80%.
+          for {num(f.merged?.agreed)} of {num(f.merged?.compounds)} library
+          compounds against a threshold of{' '}
+          {num((f.merged?.threshold ?? 0) * 100)}%.
         </p>
       </StepConclusion>
     </>

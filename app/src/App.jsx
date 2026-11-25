@@ -23,6 +23,10 @@ const NEEDS = { regions: 'validation' }
 
 export default function App() {
   const [ready, setReady] = useState(null)
+  // Every figure the prose asserts, computed by
+  // pipeline/03_validation/10_facts.py. Nothing in the interface may state a
+  // measured number that is not read from here.
+  const [facts, setFacts] = useState({})
   const [active, setActive] = useState('overview')
 
   useEffect(() => {
@@ -30,6 +34,10 @@ export default function App() {
       .then((r) => (r.ok ? r.json() : { stages: [] }))
       .then((m) => setReady(new Set((m.stages || []).filter((s) => s.ready).map((s) => s.slug))))
       .catch(() => setReady(new Set()))
+    fetch('/data/facts.json')
+      .then((r) => (r.ok ? r.json() : {}))
+      .then(setFacts)
+      .catch(() => setFacts({}))
   }, [])
 
   const has = (slug) => ready?.has(NEEDS[slug] || slug)
@@ -67,14 +75,14 @@ export default function App() {
         {ready === null ? (
           <p className="muted">Loading…</p>
         ) : active === 'overview' ? (
-          <Overview onOpen={setActive} ready={mapReady} />
+          <Overview onOpen={setActive} ready={mapReady} facts={facts} />
         ) : Section ? (
           <>
             <button className="backlink" onClick={() => setActive('overview')}>
               ← How it was built
             </button>
             <Section stage={stage} onOpen={setActive}
-              ready={mapReady} />
+              ready={mapReady} facts={facts} />
           </>
         ) : (
           <>

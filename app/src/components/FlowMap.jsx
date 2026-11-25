@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { NODES, EDGES } from '../flow.js'
+import { nodes as buildNodes, EDGES } from '../flow.js'
 
 /*
   The study as a clickable map.
@@ -10,7 +10,8 @@ import { NODES, EDGES } from '../flow.js'
   changes size. The boxes are laid out by CSS grid, the browser decides where
   they land, and the arrows are then drawn to where they actually are.
 */
-export default function FlowMap({ onOpen, ready }) {
+export default function FlowMap({ onOpen, ready, facts }) {
+  const NODES = buildNodes(facts || {})
   const wrap = useRef(null)
   const boxes = useRef({})
   const [paths, setPaths] = useState([])
@@ -42,7 +43,7 @@ export default function FlowMap({ onOpen, ready }) {
           ? `M ${a.cx} ${a.bottom} L ${b.cx} ${b.top - 7}`
           : `M ${a.cx} ${a.bottom} L ${a.cx} ${a.bottom + gap / 2} `
             + `L ${b.cx} ${a.bottom + gap / 2} L ${b.cx} ${b.top - 7}`
-        next.push({ key: `${from}-${to}`, d, faded: isTodo(to) })
+        next.push({ key: `${from}-${to}`, d, faded: isTodo(to, NODES) })
       }
       setPaths(next)
       setSize({ w: base.width, h: base.height })
@@ -52,7 +53,7 @@ export default function FlowMap({ onOpen, ready }) {
     if (wrap.current) ro.observe(wrap.current)
     window.addEventListener('resize', draw)
     return () => { ro.disconnect(); window.removeEventListener('resize', draw) }
-  }, [ready])
+  }, [ready, facts])
 
   return (
     <div className="flowmap" ref={wrap}>
@@ -108,6 +109,6 @@ export default function FlowMap({ onOpen, ready }) {
   )
 }
 
-function isTodo(id) {
-  return NODES.find((n) => n.id === id)?.kind === 'todo'
+function isTodo(id, all) {
+  return all.find((n) => n.id === id)?.kind === 'todo'
 }

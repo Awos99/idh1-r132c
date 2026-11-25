@@ -9,38 +9,52 @@ import Verdict from '../components/Verdict.jsx'
   drug library is one of its inputs, or that "three regions" is the answer to
   it rather than a setting someone chose.
 */
-export default function Overview({ onOpen, ready }) {
+export default function Overview({ onOpen, ready, facts }) {
+  const f = facts || {}
+  const num = (v, d = 0) => v == null ? '…' : Number(v).toFixed(d)
   return (
     <>
       <h1>How the screen was built</h1>
       <p className="lede">
-        From three crystal structures and about 3,300 approved drugs to a
-        ranked hypothesis set. Click any step for its inputs, its analysis and
+        From {num(f.regions?.entries)} crystal structures and{' '}
+        {f.library?.substances?.toLocaleString() ?? '…'} approved substances
+        to a ranked hypothesis set. Click any step for its inputs, its analysis and
         what it concluded.
       </p>
 
       <Verdict label="The question this page answers first"
         figures={[
-          { n: '12', k: 'search regions built' },
-          { n: '3', k: 'search regions screened' },
-          { n: '16,143', k: 'site-region runs that implies' },
+          { n: num(f.regions?.built), k: 'search regions built' },
+          { n: num(f.regions?.screened), k: 'search regions screened' },
+          { n: f.cost?.runs?.toLocaleString() ?? '…',
+            k: 'site-region runs that implies' },
         ]}>
         <p>
-          <strong>The calculations say to search in three regions, one
-            sub-pocket per structure.</strong> Twelve were built and measured;
-          nine are not used, and each one says why on its own card.
+          <strong>The calculations say to search in{' '}
+            {num(f.regions?.screened)} regions, one sub-pocket per
+            structure.</strong>{' '}
+          {num(f.regions?.built)} were built and measured;{' '}
+          {num((f.regions?.built ?? 0) - (f.regions?.screened ?? 0))} are not
+          used, and each one says why on its own card.
         </p>
         <p>
           That reduction is a <strong>result, not a decision</strong>. Within a
-          dimer the two copies of the pocket differ by 0.78 to 1.07 Å over the
-          pocket-lining Cα, while the same copy across two structures differs
-          by 2.10 to 2.66 Å, against a redocking accuracy of 0.23 to 1.05 Å.
-          The copies differ by less than the method can resolve, so docking
-          both asks one question twice; the structures differ by more, so all
-          three are kept. One region covering the whole cleft was built as the
-          alternative and tested on 20 library compounds against a threshold
-          set beforehand: it reproduced the small box for 3 of them, and was
-          rejected.
+          dimer the two copies of the pocket differ by{' '}
+          {num(f.pocket?.within?.min, 2)} to {num(f.pocket?.within?.max, 2)} Å
+          over the {num(f.pocket?.residues)} pocket-lining Cα, while the same
+          copy across two structures differs by{' '}
+          {num(f.pocket?.across?.min, 2)} to {num(f.pocket?.across?.max, 2)} Å,
+          against a redocking accuracy of {num(f.redock?.accuracy?.min, 2)} to{' '}
+          {num(f.redock?.accuracy?.max, 2)} Å. The copies differ by less than
+          the method can resolve, so docking both asks one question twice; the
+          structures differ by more, so all three are kept.
+        </p>
+        <p>
+          One region covering the whole cleft was built as the alternative and
+          tested on {num(f.merged?.compounds)} library compounds against a
+          threshold set beforehand: it reproduced the small box for{' '}
+          {num(f.merged?.agreed)} of them against a required{' '}
+          {num((f.merged?.threshold ?? 0) * 100)}%, and was rejected.
         </p>
       </Verdict>
 
@@ -50,7 +64,7 @@ export default function Overview({ onOpen, ready }) {
         <span className="bhint">dashed boxes are not built yet</span>
       </div>
 
-      <FlowMap onOpen={onOpen} ready={ready} />
+      <FlowMap onOpen={onOpen} ready={ready} facts={facts} />
     </>
   )
 }

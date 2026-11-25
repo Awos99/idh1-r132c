@@ -81,9 +81,13 @@ receptor:
     method: propka
     ph: 7.1
     ph_source: >
-      Cartilage matrix pH, Wilkins & Hall 1992, which reports 7.10. The same
-      value as the library, so ligand and receptor are protonated at one pH
-      rather than two.
+      Intracellular pH of articular chondrocytes, Wilkins & Hall 1992, which
+      reports 7.10. NOT cartilage matrix pH, which is lower (6.9 to 7.2): the
+      target is a cytosolic enzyme, so the relevant compartment is the inside
+      of the cell. The full citation and its caveats are in
+      config/library.yaml under standardisation.protonation.ph_reference. The
+      same value as the library, so ligand and receptor are protonated at one
+      pH rather than two.
     # PROPKA titrates standard residues. The cofactor is not one, and is not
     # predicted: NADP's phosphates are fully deprotonated at any physiological
     # pH, so there is nothing to predict, and its deposited form is kept.

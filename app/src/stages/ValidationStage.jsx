@@ -469,7 +469,9 @@ function PoseBustersPanel({ pb, data }) {
   )
 }
 
-export default function ValidationStage({ stage, onOpen, ready }) {
+export default function ValidationStage({ stage, onOpen, ready, facts }) {
+  const f = facts || {}
+  const wp = f.wrongPose
   const [data, setData] = useState(null)
   const [selected, setSelected] = useState(0)
   const [shownRanks, setShownRanks] = useState([1])
@@ -682,14 +684,17 @@ export default function ValidationStage({ stage, onOpen, ready }) {
             flexible compound in the right pocket with the wrong orientation,
             and nothing in the score would say so.
           </p>
-          <p>
-            What the failure is <em>not</em>: the pose is not in the wrong
-            place. Its centroid is 1.68 Å from the crystal pose and it shares
-            18 of the 21 residues the deposited ligand contacts, including
-            Trp124 and Trp267 of both subunits, which is what the pose rule
-            uses to call a pose allosteric. The compound would be found and
-            classified correctly; its orientation would be wrong.
-          </p>
+          {wp && (
+            <p>
+              What the failure is <em>not</em>: the pose is not in the wrong
+              place. Its centroid is {wp.centroidOffset} Å from the crystal
+              pose and it shares {wp.sharedContacts} of the{' '}
+              {wp.crystalContacts} residues the deposited ligand contacts,
+              including {wp.anchors.join(' and ')}, which is what the pose
+              rule uses to call a pose allosteric. The compound would be found
+              and classified correctly; its orientation would be wrong.
+            </p>
+          )}
         </Verdict>
       )}
 

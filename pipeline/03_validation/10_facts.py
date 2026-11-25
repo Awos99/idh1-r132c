@@ -1,0 +1,240 @@
+"""Stage 03, step 10: every number the viewer asserts in prose, computed here.
+
+A figure typed into a sentence is a figure that stops being true silently. The
+viewer's prose was full of them: "0.78 to 1.07 A", "3 of 20 compounds", "about
+133 GPU-hours". Each was correct when written and none of them would change if
+the pipeline were rerun with different data, because they are not connected to
+it.
+
+This computes them from the tables and writes one file the viewer reads, so
+the text and the measurement cannot drift apart. Nothing is defined here that
+a table does not already contain, except two measurements that were made ad
+hoc while writing and had no home:
+
+* **what ivosidenib's wrong pose actually touches**, which is the evidence for
+  saying the screen would find it despite the 4.15 A error;
+* **how much of the library each transplanted axis region excludes**, which is
+  the reason those regions are not screened.
+
+Usage::
+
+    uv run python pipeline/03_validation/10_facts.py
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+import numpy as np  # noqa: E402
+from rdkit import Chem, RDLogger  # noqa: E402
+
+from tfm import paths  # noqa: E402
+from tfm.run import Run, fail  # noqa: E402
+from tfm.structure import read_cif_atoms  # noqa: E402
+
+STAGE = "03_validation"
+OUT = paths.APP_DATA / "facts.json"
+
+
+def read(name: str) -> list[dict]:
+    p = paths.TABLES / name
+    if not p.exists():
+        return []
+    with p.open(encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def rng(vals) -> dict:
+    vals = [v for v in vals if v is not None]
+    return {"min": round(min(vals), 2), "max": round(max(vals), 2)} if vals else None
+
+
+def main() -> None:
+    RDLogger.DisableLog("rdApp.*")
+
+    with Run(STAGE, "10_facts", config="docking") as run:
+        cfg = run.config
+        f: dict = {}
+
+        # ---- regions -------------------------------------------------
+        regions = json.loads(
+            (paths.INTERIM / "receptors" / "regions.json").read_text(
+                encoding="utf-8"))["regions"]
+        screen = cfg.get("screen", {}).get("regions", [])
+        f["regions"] = {
+            "built": len(regions),
+            "screened": len(screen),
+            "entries": len({r["entry"] for r in regions}),
+            "list": [f'{s["entry"].upper()} {s["region"]}' for s in screen],
+        }
+
+        # ---- library -------------------------------------------------
+        lib = json.loads((paths.APP_DATA / "library" / "summary.json")
+                         .read_text(encoding="utf-8")) \
+            if (paths.APP_DATA / "library" / "summary.json").exists() else {}
+        attrition = read("library_attrition.csv")
+        f["library"] = {
+            "records": lib.get("records"),
+            "with3d": lib.get("with3d"),
+            "substances": lib.get("substances"),
+            "raw": int(attrition[0]["remaining"]) if attrition else None,
+            "excludedSubstances": len(lib.get("excludedSubstances") or []),
+            "stereoCapped": len(lib.get("stereoCapped") or []),
+            "stereoCap": cfg.get("stereochemistry", {}).get("max_isomers"),
+        }
+
+        # ---- protonation, with its source ----------------------------
+        # The viewer states a pH and names a paper. Both come from here, so
+        # the citation in the interface is the citation the run used.
+        from tfm.run import load_config  # noqa: PLC0415
+        lcfg = load_config("library")["standardisation"]["protonation"]
+        f["protonation"] = {
+            "ph": lcfg["ph"],
+            "window": lcfg["ph_window"],
+            "tool": cfg["receptor"]["protonation"]["tool"],
+            "method": cfg["receptor"]["protonation"]["method"],
+            "reference": lcfg.get("ph_reference"),
+        }
+
+        # ---- the A-vs-B evidence -------------------------------------
+        ev = json.loads((paths.APP_DATA / "validation" / "regions.json")
+                        .read_text(encoding="utf-8"))
+        f["pocket"] = {
+            "within": rng(x["pocket"] for x in ev["within"]),
+            "across": rng(x["pocket"] for x in ev["across"]),
+            "residues": ev["pocketResidues"],
+        }
+
+        # ---- redocking -----------------------------------------------
+        rows = read("validation_redock.csv")
+        if not rows:
+            fail("no validation_redock.csv")
+        thr = cfg["validation"]["redock_rmsd_threshold_A"]
+        ok = [r for r in rows if float(r["top_pose_rmsd_A"]) <= thr]
+        drugs = {r["drug"] for r in rows}
+        drugs_ok = {d for d in drugs
+                    if all(float(r["top_pose_rmsd_A"]) <= thr
+                           for r in rows if r["drug"] == d)}
+        f["redock"] = {
+            "copies": len(rows), "copiesOk": len(ok),
+            "drugs": len(drugs), "drugsOk": len(drugs_ok),
+            "drugsOkNames": sorted(drugs_ok),
+            "drugsBadNames": sorted(drugs - drugs_ok),
+            "accuracy": rng(float(r["top_pose_rmsd_A"]) for r in ok),
+            "threshold": thr,
+        }
+
+        # ---- the A versus M comparison -------------------------------
+        comp = read("validation_region_comparison.csv")
+        acc = cfg["region_comparison"]["accept"]
+        same = [c for c in comp if c["same_pose"] == "True"]
+        f["merged"] = {
+            "compounds": len(comp), "agreed": len(same),
+            "threshold": acc["fraction_within_pose_rmsd"],
+        }
+
+        # ---- cost ----------------------------------------------------
+        val = json.loads((paths.APP_DATA / "validation" / "validation.json")
+                         .read_text(encoding="utf-8"))
+        t = (val.get("timingsByExhaustiveness") or {}).get(
+            str(cfg["scoring"]["exhaustiveness"]))
+        runs = val.get("siteRegionRuns")
+        f["cost"] = {
+            "runs": runs,
+            "runsIfAllRegions": (runs // len(screen) * len(regions)
+                                 if runs and screen else None),
+            "meanSeconds": t["meanSeconds"] if t else None,
+            "gpuHours": (round(runs * t["meanSeconds"] / 3600)
+                         if runs and t else None),
+        }
+
+        # ---- what ivosidenib's wrong pose touches --------------------
+        # Quoted in the viewer as the reason a 4.15 A error would still have
+        # been found by the screen. Measured rather than asserted.
+        sdf = paths.APP_DATA / "validation" / "sdf"
+        bad = f["redock"]["drugsBadNames"]
+        f["wrongPose"] = None
+        if bad:
+            r = next(x for x in rows if x["drug"] == bad[0])
+            stem = f'{r["entry"].lower()}_{r["copy"]}'
+            cry = Chem.MolFromMolFile(str(sdf / f"{stem}_crystal.sdf"),
+                                      removeHs=True, sanitize=False)
+            poses = [m for m in Chem.SDMolSupplier(
+                str(sdf / f"{stem}_poses_deposited.sdf"),
+                removeHs=True, sanitize=False) if m]
+            if cry is not None and poses:
+                c = cry.GetConformer().GetPositions()
+                p = poses[0].GetConformer().GetPositions()
+                atoms = [a for a in read_cif_atoms(
+                    paths.RAW / "pdb" / f'{r["entry"].lower()}.cif')
+                    if a.group == "ATOM" and a.element != "H"]
+                xyz = np.array([[a.x, a.y, a.z] for a in atoms])
+                cut = cfg["receptor"].get("contact_cutoff_A", 4.5)
+
+                def shell(pos):
+                    d = np.linalg.norm(xyz[:, None, :] - pos[None, :, :],
+                                       axis=2).min(1)
+                    return {(atoms[i].chain, atoms[i].resseq, atoms[i].resname)
+                            for i in np.where(d < cut)[0]}
+
+                sc, sp = shell(c), shell(p)
+                f["wrongPose"] = {
+                    "drug": r["drug"],
+                    "rmsd": round(float(r["top_pose_rmsd_A"]), 2),
+                    "centroidOffset": round(
+                        float(np.linalg.norm(p.mean(0) - c.mean(0))), 2),
+                    "crystalContacts": len(sc),
+                    "sharedContacts": len(sc & sp),
+                    "anchors": sorted({f"{x[2]}{x[1]}" for x in sp
+                                       if x[2] in ("TRP", "ARG", "TYR")}),
+                }
+
+        # ---- what the unused axis regions would exclude --------------
+        # The reason 6IO0 X and 6U4J X are not screened: a transplanted centre
+        # shrinks the box until a large part of the library cannot be placed.
+        geom = read("library_geometry.csv")
+        dims = sorted(float(g["longest_dimension_A"]) for g in geom
+                      if g.get("longest_dimension_A"))
+        f["axisRegions"] = []
+        for reg in regions:
+            if reg["region"] != "X":
+                continue
+            side = reg.get("side") or min(reg.get("sides", [0]))
+            excl = sum(1 for d in dims if d > side) / len(dims) if dims else None
+            f["axisRegions"].append({
+                "entry": reg["entry"].upper(),
+                "side": round(float(side), 2),
+                "native": reg.get("provenance") == "native",
+                "excludedPct": round(excl * 100, 1) if excl is not None else None,
+            })
+
+        paths.ensure(OUT.parent)
+        OUT.write_text(json.dumps(f, indent=2) + "\n", encoding="utf-8")
+
+        run.count("regions built", f["regions"]["built"])
+        run.count("regions screened", f["regions"]["screened"])
+        run.count("library records with 3D", f["library"]["with3d"] or 0)
+        run.count("copies reproduced", f["redock"]["copiesOk"])
+        run.say("")
+        run.say(f"  pocket, within a dimer   {f['pocket']['within']['min']}"
+                f" to {f['pocket']['within']['max']} A")
+        run.say(f"  pocket, across structures {f['pocket']['across']['min']}"
+                f" to {f['pocket']['across']['max']} A")
+        if f["wrongPose"]:
+            w = f["wrongPose"]
+            run.say(f"  {w['drug']}'s wrong pose: centroid {w['centroidOffset']} A, "
+                    f"{w['sharedContacts']} of {w['crystalContacts']} contacts kept")
+        for a in f["axisRegions"]:
+            run.say(f"  axis region {a['entry']} X  side {a['side']} A  "
+                    f"excludes {a['excludedPct']}% of the library"
+                    + ("  (native)" if a["native"] else ""))
+        run.say(f"\nwritten  {OUT}")
+
+
+if __name__ == "__main__":
+    main()

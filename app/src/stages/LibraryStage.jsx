@@ -40,7 +40,9 @@ const LIB_STATS = {
   },
 }
 
-function LibDetail({ id, summary }) {
+function LibDetail({ id, summary, facts }) {
+  const ref = facts?.protonation?.reference
+  const ph = facts?.protonation
   if (id === 'substances') {
     return (
       <>
@@ -90,27 +92,78 @@ function LibDetail({ id, summary }) {
           <strong>protonation state × stereoisomer</strong> combination, and
           each is docked separately.
         </p>
-        <h3>Protonation, at pH 7.1</h3>
+        <h3>Protonation, at pH {ph?.ph ?? '…'}</h3>
         <p>
-          Dimorphite-DL enumerates the ionisation states plausible at pH
-          7.1 ± 0.5. That value is the measured pH of cartilage matrix
-          (Wilkins &amp; Hall 1992, which gives 7.10), not the 7.4 of blood.
-          It matters because the target sits in cartilage, and a drug&rsquo;s
-          charge there decides whether it reaches the cell at all.
+          Dimorphite-DL enumerates the ionisation states plausible at pH{' '}
+          {ph?.ph ?? '…'} ± {ph?.window ?? '…'}. That value is the measured{' '}
+          <strong>intracellular</strong> pH of articular chondrocytes, not the
+          pH of cartilage matrix, which is lower, and not the 7.4 of blood.
+          IDH1 is a cytosolic enzyme, so a drug binds it inside the cell and
+          the inside of the cell is the compartment that matters.
         </p>
-        <p className="note">
-          The chapter originally asserted 7.4, then 7.2, neither with a
-          source. The current value has one, and the superseded figures are
-          recorded in the config beside it so the change is visible rather
-          than silent.
-        </p>
+        {ref && (
+          <div className="cite">
+            <div className="ctitle">
+              {ref.authors} ({ref.year}). {ref.title}
+            </div>
+            <div className="cmeta">
+              <em>{ref.journal}</em> {ref.locator} ·{' '}
+              <a href={ref.url} target="_blank" rel="noopener noreferrer">
+                doi:{ref.doi}
+              </a>{' '}
+              · PMID {ref.pmid}
+            </div>
+            <div className="cmeta">{ref.measured}</div>
+            {ref.caveats?.length > 0 && (
+              <ul className="ccav">
+                {ref.caveats.map((c) => <li key={c}>{c}</li>)}
+              </ul>
+            )}
+          </div>
+        )}
         <h3>Stereochemistry</h3>
         <p>
-          Unspecified stereocentres are enumerated, capped at 4 isomers per
-          record. Compounds with more stereocentres than the cap are flagged
-          rather than dropped, because silently taking 4 of 64 would
-          misrepresent what was screened.
+          Unspecified stereocentres are enumerated, capped at{' '}
+          {facts?.library?.stereoCap ?? '…'} isomers per record. Compounds
+          with more stereocentres than the cap are flagged rather than
+          dropped, because silently taking a few of many would misrepresent
+          what was screened. <strong>They are listed below</strong>, and in{' '}
+          <code>results/tables/library_stereo_capped.csv</code>.
         </p>
+        {summary.stereoCapped?.length > 0 && (
+          <details className="listing">
+            <summary>
+              {summary.stereoCapped.length} substances past the cap, screened
+              on one stereoisomer each
+            </summary>
+            <p className="note" style={{ marginTop: 10 }}>
+              The flag counts stereocentres RDKit reports as unassigned, and
+              that <strong>over-reports for cage systems</strong>: the four
+              bridgehead carbons of an adamantane are returned as unassigned
+              centres although the cage is rigid and has one form. Amantadine,
+              which has no stereochemistry at all, is in this list for that
+              reason. The count is therefore an upper bound on how many
+              substances are genuinely represented by one of several forms.
+            </p>
+            <table>
+              <thead>
+                <tr><th>Substance</th><th>ChEMBL</th>
+                  <th className="num">Records screened</th>
+                  <th className="num">Heavy atoms</th></tr>
+              </thead>
+              <tbody>
+                {summary.stereoCapped.map((e) => (
+                  <tr key={e.id}>
+                    <td>{e.name}</td>
+                    <td className="mono">{e.id}</td>
+                    <td className="num">{e.built}</td>
+                    <td className="num">{e.heavy}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+        )}
         <h3>3D structures</h3>
         <p>
           Ten conformers per record by ETKDGv3, minimised with MMFF94, best
@@ -405,7 +458,7 @@ function Browser({ index }) {
   )
 }
 
-function Attrition({ summary }) {
+function Attrition({ summary, facts }) {
   return (
     <div style={{ display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
       <div className="card">
@@ -576,7 +629,7 @@ function Attrition({ summary }) {
   )
 }
 
-export default function LibraryStage({ stage, onOpen, ready }) {
+export default function LibraryStage({ stage, onOpen, ready, facts }) {
   const [index, setIndex] = useState(null)
   const [summary, setSummary] = useState(null)
   const [tab, setTab] = useState('browse')
@@ -619,7 +672,7 @@ export default function LibraryStage({ stage, onOpen, ready }) {
       {open && summary && (
         <Modal title={LIB_STATS[open].title} subtitle={LIB_STATS[open].subtitle}
           onClose={() => setOpen(null)}>
-          <LibDetail id={open} summary={summary} />
+          <LibDetail id={open} summary={summary} facts={facts} />
         </Modal>
       )}
 
