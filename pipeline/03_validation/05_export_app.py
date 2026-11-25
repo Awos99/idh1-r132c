@@ -287,6 +287,19 @@ def main() -> None:
                     min((int(x["rank"]) for x in pb_rows
                          if x["pb_valid"] == "False"), default=None)),
             } if pb_rows else None,
+            # Where the known binders' scores sit against ordinary library
+            # compounds. Redocking says whether the POSE is right; this says
+            # whether the RANKING would retain the compound, which is the
+            # thing the screen actually does. The two can disagree, and for
+            # ivosidenib they do.
+            #
+            # Caveat carried into the viewer: these 20 were docked into 6IO0
+            # region A, so the comparison is exact for the 6IO0 ligands and
+            # indicative across regions.
+            "libraryScores": sorted(
+                float(x["vina_A"]) for x in
+                read_csv(paths.TABLES / "validation_region_comparison.csv")
+                if x.get("vina_A")) or None,
             "screenRegions": run.config.get("screen", {}).get("regions", []),
             "siteRegionRuns": (
                 len(run.config.get("screen", {}).get("regions", [])) * n_records),

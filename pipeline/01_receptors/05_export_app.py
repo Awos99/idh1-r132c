@@ -31,7 +31,7 @@ import numpy as np  # noqa: E402
 
 from tfm import paths  # noqa: E402
 from tfm.boxes import corners, inside_strict  # noqa: E402
-from tfm.run import Run, fail  # noqa: E402
+from tfm.run import Run, load_config, fail  # noqa: E402
 from tfm.structure import group_by_residue, quaternion_to_matrix, read_cif_atoms  # noqa: E402
 
 STAGE = "01_receptors"
@@ -246,6 +246,13 @@ def main() -> None:
             "markers": markers,
             "excludedResidue": cfg["excluded_residue"],
             "contactCutoff": cfg["contact_cutoff_A"],
+            # Which (entry, region) pairs the screen actually runs in, read
+            # from the docking config rather than restated here. Twelve
+            # regions are built and three are screened; the viewer marks which
+            # is which, and must not be able to disagree with the file the
+            # screen reads.
+            "screenRegions": load_config("docking").get("screen", {})
+                .get("regions", []),
         }
         (OUT / "receptors.json").write_text(
             json.dumps(payload, indent=2) + "\n", encoding="utf-8")

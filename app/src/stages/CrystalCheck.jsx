@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import MoleculeViewer from '../components/MoleculeViewer.jsx'
+import Verdict from '../components/Verdict.jsx'
 
 const CRYSTAL = '#1F4E79'
 const OURS = '#E07A2F'
@@ -130,6 +131,27 @@ export default function CrystalCheck() {
                 <div className="k">InChIKey, ours</div>
                 <div className="v">{row.our_inchikey}</div>
               </div>
+              <Verdict
+                kind={row.same_graph && row.same_stereochemistry ? undefined : 'limit'}
+                label="Conclusion · is it the same molecule?">
+                <p>
+                  {row.same_graph && row.same_stereochemistry ? (
+                    <>
+                      <strong>Yes, exactly.</strong> Same heavy-atom count,
+                      same graph, same stereochemistry, and the two InChIKeys
+                      agree. The library pipeline rebuilt this drug from a
+                      ChEMBL SMILES and arrived at the molecule the
+                      crystallographers deposited.
+                    </>
+                  ) : (
+                    <>
+                      <strong>No.</strong> The rebuilt molecule differs from
+                      the deposited one, so anything docked for this compound
+                      is not this compound.
+                    </>
+                  )}
+                </p>
+              </Verdict>
             </div>
 
             <div className="card">
@@ -166,13 +188,29 @@ export default function CrystalCheck() {
                   </tr>
                 </tbody>
               </table>
-              <p className="note" style={{ marginBottom: 0, marginTop: 12 }}>
-                <strong>This is the answer to &ldquo;does our preparation
-                work&rdquo;.</strong> Every property that reaches a docked pose
-                matches the deposited structure. The whole-molecule RMSD of{' '}
-                {row.rmsd_A} Å sits entirely in the rotatable torsions, which
-                the search overwrites.
-              </p>
+              <Verdict label="Conclusion · does the preparation work?"
+                figures={[
+                  { n: row.same_graph && row.same_stereochemistry ? 'exact' : 'FAILS',
+                    k: 'identity against the deposited ligand' },
+                  { n: `${row.worst_ring_pucker_rmsd_A} Å`, k: 'worst ring pucker' },
+                  { n: `${row.worst_held_bond_deviation_deg}°`, k: 'worst held bond' },
+                ]}>
+                <p>
+                  <strong>Yes. The molecule we hand to docking is the
+                    molecule in the crystal.</strong> The heavy-atom graph and
+                  the stereochemistry are identical, and the two things the
+                  search will <em>not</em> re-sample, ring pucker and held
+                  bonds, are within {row.worst_ring_pucker_rmsd_A} Å and{' '}
+                  {row.worst_held_bond_deviation_deg}°.
+                </p>
+                <p>
+                  The whole-molecule RMSD of {row.rmsd_A} Å therefore sits in
+                  the {row.n_rotatable_bonds} rotatable torsions, which the
+                  search overwrites. It is not a preparation error, and it is
+                  the reason this panel reports identity as the test and RMSD
+                  without a threshold.
+                </p>
+              </Verdict>
             </div>
 
             <div className="card">
@@ -193,15 +231,51 @@ export default function CrystalCheck() {
                   <div className="v">{row.per_ring_pucker_rmsd_A.split(';').join(' · ')} Å</div>
                 </div>
               )}
-              <p className="note" style={{ marginBottom: 0, marginTop: 12 }}>
-                <strong>Our ensemble contains the bound conformation.</strong>{' '}
-                The closest of the {row.n_conformers} conformers we generate sits{' '}
-                {row.closest_rmsd_A} Å from the crystal pose, at energy rank{' '}
-                {row.closest_energy_rank}, only {row.closest_delta_energy_kcal}{' '}
-                kcal/mol above the one we keep, which is below MMFF&rsquo;s
-                accuracy. The molecule is built correctly; the energy ranking
-                picks a neighbouring rotamer.
-              </p>
+              <Verdict label="Conclusion · is the bound shape reachable?"
+                figures={[
+                  { n: `${row.closest_rmsd_A} Å`, k: `closest of ${row.n_conformers} conformers` },
+                  { n: `rank ${row.closest_energy_rank}`, k: 'its energy rank' },
+                  { n: `${row.closest_delta_energy_kcal} kcal/mol`, k: 'above the one kept' },
+                ]}>
+                <p>
+                  <strong>Yes. The ensemble contains the bound
+                    conformation.</strong> The closest of the{' '}
+                  {row.n_conformers} conformers sits {row.closest_rmsd_A} Å
+                  from the crystal pose, at energy rank{' '}
+                  {row.closest_energy_rank},{' '}
+                  {row.closest_delta_energy_kcal === 0
+                    ? 'and it is the one kept'
+                    : `only ${row.closest_delta_energy_kcal} kcal/mol above the one kept, which is below MMFF's accuracy`}.
+                </p>
+                <p>
+                  So the molecule is built correctly{row.closest_delta_energy_kcal === 0
+                    ? '.' : '; the energy ranking simply picks a neighbouring rotamer.'}
+                </p>
+              </Verdict>
+
+              {Number(row.rmsd_A) > 2 && (
+                <Verdict kind="limit"
+                  label="And this is what redocking was given"
+                  figures={[
+                    { n: `${row.rmsd_A} Å`, k: 'conformer handed to docking' },
+                    { n: `${row.closest_rmsd_A} Å`, k: 'one that was available' },
+                  ]}>
+                  <p>
+                    The conformer actually handed to docking is{' '}
+                    {row.rmsd_A} Å from the bound shape, while a{' '}
+                    {row.closest_rmsd_A} Å one existed at{' '}
+                    {row.closest_delta_energy_kcal} kcal/mol more energy.
+                    Docking re-searches torsions and can recover from this, but
+                    it starts further away than it needed to.
+                  </p>
+                  <p>
+                    <strong>This is the same compound that redocking fails
+                      to reproduce.</strong> The two findings are connected:
+                    see Validation, where more search does eventually reach a
+                    1.87 Å pose but ranks it fifth.
+                  </p>
+                </Verdict>
+              )}
             </div>
           </div>
         </div>

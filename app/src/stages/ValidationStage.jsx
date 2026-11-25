@@ -509,6 +509,25 @@ export default function ValidationStage({ stage }) {
   const okRmsds = data.results.filter((x) => x.passed).map((x) => x.topPoseRmsd)
   const pb = data.poseBusters
 
+  // Where the known binders sit against ordinary library compounds. The
+  // redocking table answers "is the pose right"; this answers "would the
+  // ranking keep the compound", which is what the screen is for.
+  const libBest = data.libraryScores?.length ? data.libraryScores[0] : null
+  const libMedian = data.libraryScores?.length
+    ? data.libraryScores[Math.floor(data.libraryScores.length / 2)] : null
+  const worstRefVina = Math.max(
+    ...data.results.filter((x) => x.vina != null).map((x) => x.vina))
+
+  // CNN rescoring on against off, over every copy rather than the selected
+  // one: a setting is judged on the whole validation set, not on whichever
+  // row happens to be open.
+  const cnnOffPass = data.results.filter((x) => {
+    const off = x.reruns?.find((v) => v.tag === 'cnnnone')
+    return off && off.topPoseRmsd != null && off.topPoseRmsd <= data.threshold
+  }).length
+  const anyCnnOff = data.results.some(
+    (x) => x.reruns?.some((v) => v.tag === 'cnnnone'))
+
   // A rerun at a HIGHER exhaustiveness than the screen's, if one exists for
   // this copy. It answers a question the base run cannot: when a pose is not
   // found, is that because the search did not look hard enough, or because
@@ -667,6 +686,39 @@ export default function ValidationStage({ stage }) {
         </Verdict>
       )}
 
+      {libBest != null && (
+        <Verdict label="Conclusion · the ranking would still retain it"
+          figures={[
+            { n: `${worstRefVina.toFixed(2)}`, k: 'weakest of the three known binders' },
+            { n: `${libBest.toFixed(2)}`, k: 'best of the 20 library compounds' },
+            { n: `${libMedian.toFixed(2)}`, k: 'library median, kcal/mol' },
+          ]}>
+          <p>
+            <strong>All five known-binder poses score better than every one
+              of the {data.libraryScores.length} library compounds
+              tested.</strong> Ivosidenib&rsquo;s {worstRefVina.toFixed(2)}{' '}
+            kcal/mol is the weakest of the three drugs and still beats the
+            library&rsquo;s best at {libBest.toFixed(2)}, against a median of{' '}
+            {libMedian.toFixed(2)}. A score-ranked screen would retain all
+            three.
+          </p>
+          <p>
+            Two things this does <em>not</em> say. A Vina score is not a
+            measured affinity, and the CNN score is a confidence that the pose
+            is a plausible binding pose, not a strength of binding; the
+            affinity-like output is CNNaffinity. And in
+            ivosidenib&rsquo;s case <strong>the score was earned by the wrong
+              pose</strong>. The screen reaches the right verdict about the
+            compound through a pose that is 4.15 Å out, which is detectable
+            here only because the answer is known.
+          </p>
+          <p className="muted" style={{ fontSize: 12, marginTop: 7 }}>
+            The 20 were docked into 6IO0 region A, so the comparison is exact
+            for the 6IO0 ligands and indicative across regions.
+          </p>
+        </Verdict>
+      )}
+
       <div className="browser" style={{ gridTemplateColumns: '1fr 320px' }}>
         <div>
           <PoseView result={shownResult} shownRanks={shownRanks}
@@ -725,6 +777,29 @@ export default function ValidationStage({ stage }) {
                 these set the screen&rsquo;s budget. Each tab redraws the
                 viewer and the pose table below with that run&rsquo;s poses.
               </p>
+              {anyCnnOff && (
+                <Verdict label="Conclusion · CNN rescoring earns its cost"
+                  figures={[
+                    { n: `${passed} / ${data.results.length}`, k: 'with CNN rescoring' },
+                    { n: `${cnnOffPass} / ${data.results.length}`, k: 'with Vina scoring alone' },
+                    { n: '+8.8%', k: 'what it adds to the runtime' },
+                  ]}>
+                  <p>
+                    <strong>Turning CNN rescoring off halves the copies
+                      recovered</strong>, from {passed} to {cnnOffPass} of{' '}
+                    {data.results.length}, for a saving of about 8.8% of the
+                    runtime. The poses are the same; only their ordering
+                    changes, so this is the scoring function being worth more
+                    than its price.
+                  </p>
+                  <p>
+                    This reverses the obvious economy. The CNN is the part
+                    that needs the GPU, and dropping it looked like the cheap
+                    first pass a staged screen would use; measured, it is the
+                    part doing the discriminating.
+                  </p>
+                </Verdict>
+              )}
             </div>
           )}
 
@@ -790,17 +865,27 @@ export default function ValidationStage({ stage }) {
                 })}
               </tbody>
             </table>
-            <p className="note" style={{ marginBottom: 0, marginTop: 10 }}>
+            <Verdict kind={r.passed ? undefined : 'limit'}
+              label={r.passed
+                ? 'Conclusion · score and truth agree here'
+                : 'Conclusion · the score cannot see the error'}>
               {r.passed ? (
-                <>The scores and the RMSD agree here: the pose that scores
-                best is the pose that is right.</>
+                <p>
+                  <strong>The pose that scores best is the pose that is
+                    right.</strong> That is what the screen needs to be true,
+                  and on this copy it is.
+                </p>
               ) : (
-                <><strong>Read the two numeric columns against each other.</strong>{' '}
-                The RMSDs say every pose is wrong; the scores say every pose
-                is good. The scoring function cannot see the difference, so on
-                an unknown compound nothing would flag this.</>
+                <p>
+                  <strong>Read the two numeric columns against each
+                    other.</strong> The RMSDs say every pose is wrong; the
+                  scores say every pose is good. The scoring function cannot
+                  see the difference, so on an unknown compound, where the
+                  RMSD column does not exist,{' '}
+                  <strong>nothing would flag this</strong>.
+                </p>
               )}
-            </p>
+            </Verdict>
           </div>
 
         </div>

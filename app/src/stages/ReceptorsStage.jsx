@@ -457,6 +457,13 @@ export default function ReceptorsStage({ stage }) {
   if (!data) return <p className="muted">Loading…</p>
 
   const regions = data.regions.filter((r) => r.entry === entry)
+
+  // Which (entry, region) pairs the screen runs in. Read from the exported
+  // config rather than listed here, so the viewer cannot drift from the
+  // decision the pipeline acts on.
+  const screened = new Set(
+    (data.screenRegions || []).map((x) => `${x.entry}:${x.region}`))
+  const isScreened = (e, region) => screened.has(`${e}:${region}`)
   const info = data.entries.find((e) => e.id === entry)
 
   return (
@@ -730,6 +737,52 @@ export default function ReceptorsStage({ stage }) {
                   </>
                 )}
               </p>
+              <Verdict
+                kind={isScreened(entry, r.region) ? undefined : 'limit'}
+                label={isScreened(entry, r.region)
+                  ? 'This region is screened'
+                  : 'This region is not screened'}>
+                <p>
+                  {isScreened(entry, r.region) ? (
+                    <>
+                      <strong>One of the three regions the screen actually
+                        runs in.</strong> Every library compound is docked
+                      here.
+                    </>
+                  ) : r.region === 'M' ? (
+                    <>
+                      <strong>Built and tested, then rejected.</strong> It
+                      reproduced box A for 3 of 20 library compounds against a
+                      threshold of 80% fixed before the numbers existed. Kept
+                      here because the test is part of the result.
+                    </>
+                  ) : r.region === 'X' ? (
+                    <>
+                      <strong>Built, measured, and unusable here.</strong>{' '}
+                      This structure&rsquo;s axis centre is transplanted
+                      rather than native, which puts residue{' '}
+                      {data.excludedResidue} nearer, so the exclusion rule
+                      shrinks the box until it excludes a large part of the
+                      library before any docking. The axis site is screened in
+                      8T7O, where the centre is native.
+                    </>
+                  ) : screened.size && regions.some(
+                      (o) => o.region !== r.region && isScreened(entry, o.region)) ? (
+                    <>
+                      <strong>Built, measured, and not used.</strong> Another
+                      region of this structure is screened instead: one
+                      sub-pocket per structure, because within a dimer the two
+                      copies differ by less than redocking can resolve, so
+                      docking both would ask the same question twice.
+                    </>
+                  ) : (
+                    <>
+                      <strong>Built and measured, not screened.</strong> This
+                      structure contributes a different site to the screen.
+                    </>
+                  )}
+                </p>
+              </Verdict>
             </div>
           ))}
 

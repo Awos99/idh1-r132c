@@ -325,20 +325,27 @@ export default function RegionEvidence() {
               points={d.comparison
                 .filter((c) => c.vinaA != null && c.vinaM != null)
                 .map((c) => ({ x: c.vinaA, y: c.vinaM, good: c.same }))} />
-            <p className="note">
-              Points on the dashed line would mean the two regions score a
-              compound alike. They do not. A ranking built on one would not
-              reproduce a ranking built on the other.
-            </p>
+            <Verdict label="What this chart says">
+              <p>
+                Points on the dashed line would mean the two regions score a
+                compound alike. <strong>They do not.</strong> A ranking built
+                on one would not reproduce a ranking built on the other, which
+                is the whole purpose a search region serves.
+              </p>
+            </Verdict>
           </div>
           <div>
             <div className="k-head">Agreement against compound size</div>
             <BySize rows={d.comparison} threshold={d.accept?.pose_rmsd_A ?? 2} />
-            <p className="note">
-              Green agrees, red does not. The few that agree sit at the large
-              end: a compound big enough to fill the box is constrained by it,
-              and a small one is not.
-            </p>
+            <Verdict label="What this chart says">
+              <p>
+                Green agrees, red does not. <strong>The few that agree sit at
+                  the large end.</strong> A compound big enough to fill the
+                box is constrained by it; a small one is free to settle
+                anywhere in six times the volume, which is most of the
+                library.
+              </p>
+            </Verdict>
           </div>
         </div>
 

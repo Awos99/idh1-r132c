@@ -643,3 +643,20 @@ summary
          4  reproduced within 2.0 A
 
 finished in 0.2s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-25T19:55:04+00:00
+config   docking.yaml  sha256 54ae808fc96e6afa
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.2s

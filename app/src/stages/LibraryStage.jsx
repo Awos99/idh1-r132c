@@ -452,16 +452,21 @@ function Attrition({ summary }) {
             work exists to escape.
           </p>
         </Verdict>
-        <p className="note" style={{ marginTop: 16 }}>
-          Those {summary.embeddingFailures} are <em>not</em> a random sample,
-          so they bias the geometry they are missing from. They divide into
-          large macrocycles, which belong in the tail of the size
-          distribution, and compact bridged polycyclics, which belong near the
-          median. The missing tail is why the 95th-percentile longest
-          dimension is quoted as a <strong>floor rather than an
-          estimate</strong>: recovering these records can only move it
-          upward.
-        </p>
+        <Verdict kind="limit" label="What the missing records do to the numbers">
+          <p>
+            Those {summary.embeddingFailures} are <em>not</em> a random
+            sample, so they bias the geometry they are missing from. They
+            divide into large macrocycles, which belong in the tail of the
+            size distribution, and compact bridged polycyclics, which belong
+            near the median.
+          </p>
+          <p>
+            The missing tail is why the 95th-percentile longest dimension is
+            quoted as a <strong>floor rather than an estimate</strong>:
+            recovering these records can only move it upward, so every box
+            sized against it is sized against a lower bound.
+          </p>
+        </Verdict>
 
 
         <h3 style={{ fontSize: 13, textTransform: 'uppercase',
@@ -487,7 +492,13 @@ function Attrition({ summary }) {
             ))}
           </tbody>
         </table>
-        <p className="note" style={{ marginBottom: 0 }}>
+        <Verdict label="Conclusion · a recoverable gap, not a structural one"
+          figures={[
+            { n: String(summary.excludedSubstances?.length ?? 0),
+              k: 'substances absent from the screen' },
+            { n: '0', k: 'refused by a rule' },
+          ]}>
+          <p>
           Every one of them <strong>ran out of time rather than
           failing</strong>: the embedding was abandoned at the per-molecule
           budget, not refused. They are bridged polycyclics, which
@@ -504,7 +515,8 @@ function Attrition({ summary }) {
             <> A further {summary.partialSubstances.length} are screened on
             fewer forms than were enumerated; open the card above for those.</>
           )}
-        </p>
+          </p>
+        </Verdict>
       </div>
 
       <div className="card">
@@ -522,6 +534,19 @@ function Attrition({ summary }) {
             ))}
           </tbody>
         </table>
+        <Verdict label="Conclusion · what this table is, and is not">
+          <p>
+            These are <strong>reasons, not filters</strong>. Most rows record
+            a change made to a record (a salt stripped, a tautomer
+            canonicalised, a protonation state added), not a record removed.
+            Only the rows naming a structural disqualification take anything
+            out of the library.
+          </p>
+          <p>
+            Counts here therefore do not sum to the attrition above, and are
+            not meant to: a single compound can appear in several rows.
+          </p>
+        </Verdict>
       </div>
 
       {summary.failures.length > 0 && (
