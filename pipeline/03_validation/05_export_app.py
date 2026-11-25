@@ -172,18 +172,43 @@ def main() -> None:
                 "reruns": reruns,
             })
 
-        # Timings, GROUPED BY EXHAUSTIVENESS, taken from the job filename.
-        # A single rerun at a higher setting is not the rate for the screen,
-        # and averaging the two together states a cost that was never
-        # measured at any setting.
+        # Timings. Three things are separated here that a mean over the file
+        # would silently mix, each of which would misstate the screen's cost.
+        #
+        # **score_only runs do no search.** Their seconds measure a CNN pass
+        # over poses already found, so they are not a docking cost at all.
+        #
+        # **The reference ligands are not typical of the library.** They are
+        # 25 to 41 heavy atoms and they genuinely bind; the library's median
+        # longest dimension is 11.48 A and most of it does not. They cost
+        # three to seven times as much per run. The screen docks library
+        # compounds, so the rate quoted for the screen is measured on library
+        # compounds and the reference runs are reported separately.
+        #
+        # **Exhaustiveness is taken from the job filename**, because a single
+        # rerun at a higher setting is not the rate for the screen and
+        # averaging the two states a cost measured at neither.
+        entries = {r["entry"].lower() for r in results}
+
+        def is_reference(job: str) -> bool:
+            """A redock of a deposited ligand, as opposed to a library run."""
+            return any(job.lower().startswith(f"{e}_") for e in entries)
+
         timings_by_exh: dict[str, list] = {}
+        reference_timings: list = []
         tpath = WORK / "timings.json"
         if tpath.exists():
             default_exh = str(cfg["scoring"]["exhaustiveness"])
             for t in json.loads(tpath.read_text(encoding="utf-8")):
-                m = re.search(r"_exh(\d+)_", t.get("job", ""))
-                timings_by_exh.setdefault(
-                    m.group(1) if m else default_exh, []).append(t)
+                if t.get("mode", "dock") != "dock" or not t.get("ok", True):
+                    continue
+                job = t.get("job", "")
+                m = re.search(r"_exh(\d+)_", job)
+                exh = m.group(1) if m else default_exh
+                if is_reference(job):
+                    reference_timings.append({**t, "exhaustiveness": int(exh)})
+                else:
+                    timings_by_exh.setdefault(exh, []).append(t)
 
         payload = {
             "threshold": threshold,
@@ -202,6 +227,10 @@ def main() -> None:
                     "jobs": v}
                 for k, v in timings_by_exh.items() if v
             },
+            # The deposited-ligand redocks, kept apart from the rate above:
+            # they are what the settings comparison is measured on, and they
+            # are the wrong basis for a per-compound screen cost.
+            "referenceTimings": reference_timings,
             # Runs in the screen as currently designed, computed rather than
             # typed: the figure was 48,429 when nine site regions were
             # planned, and a stale constant would quietly misstate the cost

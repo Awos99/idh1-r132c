@@ -425,15 +425,17 @@ export default function ValidationStage({ stage }) {
                 onChange={(e) => setShowProtein(e.target.checked)} />
               show the receptor and the residues lining the site
             </label>
-            <label>
-              <input type="checkbox"
-                checked={shownRanks.length === poses.length}
-                onChange={(e) => setShownRanks(
-                  e.target.checked
-                    ? poses.map((p) => Math.round(p.rank))
-                    : [1])} />
-              show all {poses.length} poses at once
-            </label>
+            {poses.length > 1 && (
+              <label>
+                <input type="checkbox"
+                  checked={shownRanks.length === poses.length}
+                  onChange={(e) => setShownRanks(
+                    e.target.checked
+                      ? poses.map((p) => Math.round(p.rank))
+                      : [1])} />
+                show all {poses.length} poses at once
+              </label>
+            )}
           </div>
           <p className="note">
             Both are drawn in the deposited frame. The poses were carried out

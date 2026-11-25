@@ -341,7 +341,7 @@ export default function RegionEvidence() {
         <p className="note" style={{ marginBottom: 0 }}>
           Cost is not the deciding factor either way. Paired on the same
           machine, M costs{' '}
-          {haveTimings ? `${((timeM / timeA - 1) * 100).toFixed(0)}% more` : 'about the same as'}{' '}
+          {haveTimings ? `${((timeM / timeA - 1) * 100).toFixed(0)}% more than` : 'about the same as'}{' '}
           A per compound, because the search&rsquo;s cost follows
           exhaustiveness and the ligand&rsquo;s rotatable bonds rather than the
           volume of the box.

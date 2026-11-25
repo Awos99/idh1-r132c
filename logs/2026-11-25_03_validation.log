@@ -1,0 +1,246 @@
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-25T19:23:38+00:00
+config   docking.yaml  sha256 b7c0dfb8394c6cba
+========================================================================
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn rescore, cpu every core the machine reports
+
+=== 6IO0 · compound A (DS-1001B precursor chemotype) (AOU) ===
+  A501 -> region A  box 19.18 A  input conformer differs in shape by 0.79 A
+      poses already present, reusing 6io0_A501_poses.sdf
+      top pose 1.05 A  best of 9 0.94 A  first under 2.0 A at rank 1  [PASS]
+  B506 -> region B  box 21.08 A  input conformer differs in shape by 0.81 A
+      poses already present, reusing 6io0_B506_poses.sdf
+      top pose 0.67 A  best of 9 0.62 A  first under 2.0 A at rank 1  [PASS]
+
+=== 6U4J · olutasidenib (PWV) ===
+  A503 -> region A  box 18.39 A  input conformer differs in shape by 0.56 A
+      poses already present, reusing 6u4j_A503_poses.sdf
+      top pose 0.23 A  best of 9 0.23 A  first under 2.0 A at rank 1  [PASS]
+  B504 -> region B  box 18.32 A  input conformer differs in shape by 0.58 A
+      poses already present, reusing 6u4j_B504_poses.sdf
+      top pose 0.29 A  best of 9 0.29 A  first under 2.0 A at rank 1  [PASS]
+
+=== 8T7O · ivosidenib (IV3) ===
+  A502 -> region X  box 21.32 A  input conformer differs in shape by 3.64 A
+      poses already present, reusing 8t7o_A502_poses.sdf
+      top pose 4.15 A  best of 9 3.49 A  first under 2.0 A at rank none  [FAIL]
+
+         5  ligand copies redocked
+         4  top pose within 2.0 A
+
+written  ./results/tables/validation_redock.csv
+
+NOT every copy was reproduced. This is a result, not an error, and it belongs in
+the methods: it bounds what the screen can be expected to find.
+
+summary
+         5  ligand copies redocked
+         4  top pose within 2.0 A
+
+finished in 0.4s
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-25T19:23:47+00:00
+config   docking.yaml  sha256 b7c0dfb8394c6cba
+========================================================================
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn none, cpu every core the machine reports
+
+=== 6IO0 · compound A (DS-1001B precursor chemotype) (AOU) ===
+  A501 -> region A  box 19.18 A  input conformer differs in shape by 0.79 A
+      poses already present, reusing 6io0_A501_cnnnone_poses.sdf
+      top pose 2.11 A  best of 9 0.94 A  first under 2.0 A at rank 2  [FAIL]
+  B506 -> region B  box 21.08 A  input conformer differs in shape by 0.81 A
+      poses already present, reusing 6io0_B506_cnnnone_poses.sdf
+      top pose 2.11 A  best of 9 0.62 A  first under 2.0 A at rank 3  [FAIL]
+
+=== 6U4J · olutasidenib (PWV) ===
+  A503 -> region A  box 18.39 A  input conformer differs in shape by 0.56 A
+      poses already present, reusing 6u4j_A503_cnnnone_poses.sdf
+      top pose 0.23 A  best of 9 0.23 A  first under 2.0 A at rank 1  [PASS]
+  B504 -> region B  box 18.32 A  input conformer differs in shape by 0.58 A
+      poses already present, reusing 6u4j_B504_cnnnone_poses.sdf
+      top pose 0.29 A  best of 9 0.29 A  first under 2.0 A at rank 1  [PASS]
+
+=== 8T7O · ivosidenib (IV3) ===
+  A502 -> region X  box 21.32 A  input conformer differs in shape by 3.64 A
+      poses already present, reusing 8t7o_A502_cnnnone_poses.sdf
+      top pose 6.99 A  best of 9 3.49 A  first under 2.0 A at rank none  [FAIL]
+
+         5  ligand copies redocked
+         2  top pose within 2.0 A
+
+written  ./results/tables/validation_redock_cnnnone.csv
+
+NOT every copy was reproduced. This is a result, not an error, and it belongs in
+the methods: it bounds what the screen can be expected to find.
+
+summary
+         5  ligand copies redocked
+         2  top pose within 2.0 A
+
+finished in 0.3s
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-25T19:23:51+00:00
+config   docking.yaml  sha256 b7c0dfb8394c6cba
+========================================================================
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 64, 9 modes, seed 0xc0ffee, cnn rescore, cpu every core the machine reports
+
+=== 8T7O · ivosidenib (IV3) ===
+  A502 -> region X  box 21.32 A  input conformer differs in shape by 3.64 A
+      poses already present, reusing 8t7o_A502_exh64_poses.sdf
+      top pose 4.15 A  best of 9 1.87 A  first under 2.0 A at rank 5  [FAIL]
+
+         1  ligand copies redocked
+         0  top pose within 2.0 A
+
+written  ./results/tables/validation_redock_exh64.csv
+
+NOT every copy was reproduced. This is a result, not an error, and it belongs in
+the methods: it bounds what the screen can be expected to find.
+
+summary
+         1  ligand copies redocked
+         0  top pose within 2.0 A
+
+finished in 0.1s
+
+========================================================================
+03_validation / 03_redock
+started  2026-11-25T19:23:53+00:00
+config   docking.yaml  sha256 b7c0dfb8394c6cba
+========================================================================
+box      axis-aligned, origin-centred, in each region's own frame
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn rescore, cpu every core the machine reports
+
+=== 6IO0 · compound A (DS-1001B precursor chemotype) (AOU) ===
+  A501 -> region M  box 31.54 A  input conformer differs in shape by 0.79 A
+      poses already present, reusing 6io0_A501_regionM_poses.sdf
+      top pose 13.88 A  best of 9 12.87 A  first under 2.0 A at rank none  [FAIL]
+  B506 -> region M  box 31.54 A  input conformer differs in shape by 0.81 A
+      poses already present, reusing 6io0_B506_regionM_poses.sdf
+      top pose 0.60 A  best of 9 0.60 A  first under 2.0 A at rank 1  [PASS]
+
+=== 6U4J · olutasidenib (PWV) ===
+  A503 -> region M  box 29.71 A  input conformer differs in shape by 0.56 A
+      poses already present, reusing 6u4j_A503_regionM_poses.sdf
+      top pose 0.26 A  best of 9 0.26 A  first under 2.0 A at rank 1  [PASS]
+  B504 -> region M  box 29.71 A  input conformer differs in shape by 0.58 A
+      poses already present, reusing 6u4j_B504_regionM_poses.sdf
+      top pose 16.62 A  best of 9 6.52 A  first under 2.0 A at rank none  [FAIL]
+
+=== 8T7O · ivosidenib (IV3) ===
+  A502 -> region M  box 38.68 A  input conformer differs in shape by 3.64 A
+      poses already present, reusing 8t7o_A502_regionM_poses.sdf
+      top pose 4.22 A  best of 9 1.63 A  first under 2.0 A at rank 2  [FAIL]
+
+         5  ligand copies redocked
+         2  top pose within 2.0 A
+
+written  ./results/tables/validation_redock_regionM.csv
+
+NOT every copy was reproduced. This is a result, not an error, and it belongs in
+the methods: it bounds what the screen can be expected to find.
+
+summary
+         5  ligand copies redocked
+         2  top pose within 2.0 A
+
+finished in 0.3s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-25T19:24:01+00:00
+config   docking.yaml  sha256 b7c0dfb8394c6cba
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.1s
+
+========================================================================
+03_validation / 08_region_evidence
+started  2026-11-25T19:24:06+00:00
+config   docking.yaml  sha256 b7c0dfb8394c6cba
+========================================================================
+A vs B, within one structure
+   6IO0 A vs B            pocket  1.07 A (57 res)
+   8T7O A vs B            pocket  0.91 A (46 res)
+   6U4J A vs B            pocket  0.78 A (57 res)
+
+same region, across structures
+   6IO0 A vs 6U4J A       pocket  2.12 A (57 res)
+   6IO0 A vs 8T7O A       pocket  2.53 A (57 res)
+   8T7O A vs 6U4J A       pocket  2.66 A (57 res)
+   6IO0 B vs 6U4J B       pocket  2.10 A (57 res)
+   6IO0 B vs 8T7O B       pocket  1.16 A (46 res)
+   8T7O B vs 6U4J B       pocket  1.31 A (46 res)
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+written  ./app/public/data/validation/regions.json
+
+summary
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+finished in 0.1s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-25T19:25:56+00:00
+config   docking.yaml  sha256 b7c0dfb8394c6cba
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.2s
+
+========================================================================
+03_validation / 08_region_evidence
+started  2026-11-25T19:26:15+00:00
+config   docking.yaml  sha256 b7c0dfb8394c6cba
+========================================================================
+A vs B, within one structure
+   6IO0 A vs B            pocket  1.07 A (57 res)
+   8T7O A vs B            pocket  0.91 A (46 res)
+   6U4J A vs B            pocket  0.78 A (57 res)
+
+same region, across structures
+   6IO0 A vs 6U4J A       pocket  2.12 A (57 res)
+   6IO0 A vs 8T7O A       pocket  2.53 A (57 res)
+   8T7O A vs 6U4J A       pocket  2.66 A (57 res)
+   6IO0 B vs 6U4J B       pocket  2.10 A (57 res)
+   6IO0 B vs 8T7O B       pocket  1.16 A (46 res)
+   8T7O B vs 6U4J B       pocket  1.31 A (46 res)
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+written  ./app/public/data/validation/regions.json
+
+summary
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+finished in 0.1s
