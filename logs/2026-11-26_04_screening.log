@@ -990,3 +990,82 @@ summary
      2,066  distinct substances
 
 finished in 0.7s
+
+========================================================================
+04_screening / 06_rank
+started  2026-11-26T21:31:52+00:00
+config   docking.yaml  sha256 2c080da27a99718c
+========================================================================
+     2,066  substances ranked
+     5,184  records behind them
+     2,024  substances docked in all three regions
+        42  substances docked in fewer than three
+
+TOP 30 BY CNN_VS, pooled over all three structures
+============================================================================================================
+   #  compound                       heavy   cnn_vs  cnn_sc  cnn_aff    vina  best in   regions
+------------------------------------------------------------------------------------------------------------
+   1  BOSUTINIB                         36     8.57   0.963     8.90  -10.60  6U4J A          3
+   2  VANDETANIB                        30     8.31   0.982     8.47  -11.61  6U4J A          3
+   3  OLUTASIDENIB                      25     7.86   0.996     7.89  -11.44  6U4J A          3 <-- known drug
+   4  NINTEDANIB                        40     7.79   0.914     8.68  -11.11  6U4J A          3
+   5  IVOSIDENIB                        41     7.78   0.981     8.45   -9.82  8T7O X          3 <-- known drug
+   6  AMIODARONE                        31     7.70   0.917     8.40   -8.04  6U4J A          3
+   7  TELMISARTAN                       39     7.60   0.923     8.24   -9.95  6U4J A          3
+   8  LENACAPAVIR                       64     7.60   0.808     9.42  -11.59  8T7O X          3
+   9  RITONAVIR                         50     7.55   0.946     8.53   -9.90  8T7O X          3
+  10  REGORAFENIB                       33     7.52   0.925     8.23  -11.76  6U4J A          3
+  11  LENVATINIB                        30     7.52   0.915     8.24  -10.49  6U4J A          3
+  12  OSIMERTINIB                       37     7.51   0.925     8.67   -8.90  6U4J A          3
+  13  RELUGOLIX                         44     7.48   0.918     8.23   -8.94  8T7O X          3
+  14  PACLITAXEL                        62     7.43   0.907     8.24   -9.81  8T7O X          3
+  15  ACETOPHENAZINE                    29     7.41   0.936     7.92   -7.95  6U4J A          3
+  16  LAPATINIB                         40     7.39   0.891     8.29   -9.92  8T7O X          1
+  17  BENZIODARONE                      22     7.39   0.961     7.69   -9.07  6U4J A          3
+  18  DOCETAXEL                         58     7.39   0.925     8.50  -10.47  8T7O X          3
+  19  OXICONAZOLE                       26     7.35   0.987     7.52   -9.72  8T7O X          3
+  20  DANICOPAN                         38     7.35   0.886     8.49  -10.62  6U4J A          3
+  21  TIPIRACIL                         16     7.32   0.953     7.71   -7.91  6U4J A          3
+  22  DORAVIRINE                        29     7.32   0.909     8.05   -8.90  6U4J A          3
+  23  BENZBROMARONE                     22     7.31   0.965     7.58  -10.23  6U4J A          3
+  24  LOSARTAN                          30     7.31   0.909     8.04   -9.56  6U4J A          3
+  25  SULPIRIDE                         23     7.28   0.979     7.50   -8.18  6U4J A          3
+  26  CRAVACITINIB                      31     7.26   0.892     8.15   -8.43  6U4J A          3
+  27  BACAMPICILLIN                     32     7.24   0.896     8.22   -8.69  6U4J A          3
+  28  MACIMORELIN                       35     7.24   0.935     8.07   -9.74  6U4J A          3
+  29  VEMURAFENIB                       33     7.23   0.871     8.30  -11.71  6U4J A          3
+  30  SORAFENIB                         32     7.23   0.936     7.81  -11.80  8T7O X          3
+
+============================================================================================================
+WHERE THE APPROVED IDH1 INHIBITORS LAND IN THIS LIST
+============================================================================================================
+  + IVOSIDENIB     rank     5 of 2,066  (top 0.24%)   cnn_vs    7.78   best in 8T7O X   <-- its OWN co-crystal, so this is recall
+                    IDH1 R132, positive; per structure: 6IO0_A 6.00  6U4J_A 4.46  8T7O_X 7.78
+  + OLUTASIDENIB   rank     3 of 2,066  (top 0.15%)   cnn_vs    7.86   best in 6U4J A   <-- its OWN co-crystal, so this is recall
+                    IDH1 R132, positive; per structure: 6IO0_A 4.64  6U4J_A 7.86  8T7O_X 6.24
+  + VORASIDENIB    rank   117 of 2,066  (top 5.66%)   cnn_vs    6.54   best in 8T7O X
+                    IDH1 and IDH2, positive; per structure: 6IO0_A 5.35  6U4J_A 4.74  8T7O_X 6.54
+  ~ ENASIDENIB     rank   242 of 2,066  (top 11.71%)   cnn_vs    6.14   best in 8T7O X
+                    IDH2, near-negative; per structure: 6IO0_A 5.58  6U4J_A 4.95  8T7O_X 6.14
+
+  + positive control   ~ IDH2-selective, a near-negative
+
+  2 substances outrank OLUTASIDENIB (0.1% of the library).
+
+  4 substances outrank IVOSIDENIB (0.2% of the library).
+
+written  ./results/tables/screen_ranking.csv
+         ./app/public/data/screen/ranking.json  (1.5 MB)
+         ./app/public/data/manifest.json  (screening stage now selectable)
+
+This is the unfiltered list. Nothing has been excluded for pose plausibility,
+site, or size. Each of those is a separate step and each must be judged by
+what it changes here.
+
+summary
+     2,066  substances ranked
+     5,184  records behind them
+     2,024  substances docked in all three regions
+        42  substances docked in fewer than three
+
+finished in 0.1s
