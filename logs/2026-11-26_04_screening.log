@@ -1,0 +1,524 @@
+
+========================================================================
+04_screening / 03_collect
+started  2026-11-26T16:23:02+00:00
+config   docking.yaml  sha256 d4da240091d02d6b
+========================================================================
+
+ shard    runs    done    left   short   empty    hours
+     0     991       0     991       0       0      0.0
+     1     971       0     971       0       0      0.0
+     2     917       0     917       0       0      0.0
+     3     912       0     912       0       0      0.0
+     4     925       0     925       0       0      0.0
+     5     950       0     950       0       0      0.0
+     6     960       0     960       0       0      0.0
+     7     840       0     840       0       0      0.0
+     8     953       0     953       0       0      0.0
+     9   1,009       0   1,009       0       0      0.0
+    10     975       0     975       0       0      0.0
+    11     966       0     966       0       0      0.0
+    12   1,010       0   1,010       0       0      0.0
+    13     907       0     907       0       0      0.0
+    14     934       0     934       0       0      0.0
+    15     970       0     970       0       0      0.0
+
+         0  runs returned
+    15,190  runs still outstanding
+         0  files with fewer poses than asked for
+         0  files with no poses at all
+
+  0 of 15,190 runs (0.0%)
+
+  shards not finished: 00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15
+  next:  uv run python pipeline/04_screening/02_stage_shard.py 0
+
+written  ./results/tables/screen_progress.csv
+
+summary
+         0  runs returned
+    15,190  runs still outstanding
+         0  files with fewer poses than asked for
+         0  files with no poses at all
+
+finished in 0.2s
+
+========================================================================
+04_screening / 02_stage_shard
+started  2026-11-26T16:23:06+00:00
+config   docking.yaml  sha256 d4da240091d02d6b
+========================================================================
+
+  shard 00 of 16: 991 run(s) over 335 record(s)
+  extracted 335 ligand file(s)
+       991  runs staged
+       335  records staged
+       341  files staged
+
+staged   ./data/interim/colab_upload_screen/shard_00
+         5.1 MB in 341 files
+         about 8.2 GPU-hours at the measured 29.7s per run
+
+WHAT TO DO, in order
+--------------------
+1. Upload the CONTENTS of
+
+       ./data/interim/colab_upload_screen/shard_00
+
+   to Google Drive so they land at
+
+       MyDrive/tfm-idh1-screen/
+
+   keeping the internal layout, so that the notebook finds
+   MyDrive/tfm-idh1-screen/data/interim/docking/screen/jobs.json
+
+   Run several shards at once by using a different Drive folder, or a
+   different account, for each. They share nothing.
+
+2. Open notebooks/colab_screen.ipynb in Colab.
+   Runtime > Change runtime type > GPU. Run every cell in order.
+   It verifies the checksums before docking anything, and it skips any job
+   whose output already exists, so a disconnected session is resumed by
+   simply running it again.
+
+3. It writes ONE archive back to
+
+       MyDrive/tfm-idh1-screen/results/shard_00.tar.gz
+
+   Download it, then here:
+
+       uv run python pipeline/04_screening/03_collect.py \
+           --archive ~/Downloads/shard_00.tar.gz
+
+   which unpacks it, checks every run came back, and reports what is left.
+
+
+summary
+       991  runs staged
+       335  records staged
+       341  files staged
+
+finished in 0.2s
+
+========================================================================
+04_screening / 03_collect
+started  2026-11-26T16:24:43+00:00
+config   docking.yaml  sha256 d4da240091d02d6b
+========================================================================
+  unpacked 7 pose file(s) from shard_00.tar.gz
+  timings: 0 known before, 7 after
+
+ shard    runs    done    left   short   empty    hours
+     0     991       6     985       1       0      0.1
+     1     971       0     971       0       0      0.0
+     2     917       0     917       0       0      0.0
+     3     912       0     912       0       0      0.0
+     4     925       0     925       0       0      0.0
+     5     950       0     950       0       0      0.0
+     6     960       0     960       0       0      0.0
+     7     840       0     840       0       0      0.0
+     8     953       0     953       0       0      0.0
+     9   1,009       0   1,009       0       0      0.0
+    10     975       0     975       0       0      0.0
+    11     966       0     966       0       0      0.0
+    12   1,010       0   1,010       0       0      0.0
+    13     907       0     907       0       0      0.0
+    14     934       0     934       0       0      0.0
+    15     970       0     970       0       0      0.0
+
+         6  runs returned
+    15,184  runs still outstanding
+         1  files with fewer poses than asked for
+         0  files with no poses at all
+
+  6 of 15,190 runs (0.0%)
+  26.1s per run measured so far (0.1 GPU-hours spent, about 110 to go)
+
+  shards not finished: 00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15
+  next:  uv run python pipeline/04_screening/02_stage_shard.py 0
+
+written  ./results/tables/screen_progress.csv
+
+summary
+         6  runs returned
+    15,184  runs still outstanding
+         1  files with fewer poses than asked for
+         0  files with no poses at all
+
+finished in 0.2s
+
+========================================================================
+04_screening / 03_collect
+started  2026-11-26T16:25:15+00:00
+config   docking.yaml  sha256 d4da240091d02d6b
+========================================================================
+
+ shard    runs    done    left   short   empty    hours
+     0     991       6     985       1       1      0.1
+     1     971       0     971       0       0      0.0
+     2     917       0     917       0       0      0.0
+     3     912       0     912       0       0      0.0
+     4     925       0     925       0       0      0.0
+     5     950       0     950       0       0      0.0
+     6     960       0     960       0       0      0.0
+     7     840       0     840       0       0      0.0
+     8     953       0     953       0       0      0.0
+     9   1,009       0   1,009       0       0      0.0
+    10     975       0     975       0       0      0.0
+    11     966       0     966       0       0      0.0
+    12   1,010       0   1,010       0       0      0.0
+    13     907       0     907       0       0      0.0
+    14     934       0     934       0       0      0.0
+    15     970       0     970       0       0      0.0
+
+         6  runs returned
+    15,184  runs still outstanding
+         1  files with fewer poses than asked for
+         1  files with no poses at all
+
+  1 file(s) came back unusable:
+    CHEMBL1006_p2_s0_6io0_A.sdf: came back empty (0 bytes)
+  Delete them before re-staging their shard. Both the notebook and the
+  staging step skip a job whose output exists and is non-empty, so a file
+  with content but no poses would be taken for a finished run.
+
+  6 of 15,190 runs (0.0%)
+  31.0s per run over 7 successful run(s) (0.1 GPU-hours spent, about 131 to go)
+
+  shards not finished: 00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15
+  next:  uv run python pipeline/04_screening/02_stage_shard.py 0
+
+written  ./results/tables/screen_progress.csv
+
+summary
+         6  runs returned
+    15,184  runs still outstanding
+         1  files with fewer poses than asked for
+         1  files with no poses at all
+
+finished in 0.2s
+
+========================================================================
+04_screening / 03_collect
+started  2026-11-26T16:25:22+00:00
+config   docking.yaml  sha256 d4da240091d02d6b
+========================================================================
+
+ shard    runs    done    left   short   empty    hours
+     0     991       0     991       0       0      0.0
+     1     971       0     971       0       0      0.0
+     2     917       0     917       0       0      0.0
+     3     912       0     912       0       0      0.0
+     4     925       0     925       0       0      0.0
+     5     950       0     950       0       0      0.0
+     6     960       0     960       0       0      0.0
+     7     840       0     840       0       0      0.0
+     8     953       0     953       0       0      0.0
+     9   1,009       0   1,009       0       0      0.0
+    10     975       0     975       0       0      0.0
+    11     966       0     966       0       0      0.0
+    12   1,010       0   1,010       0       0      0.0
+    13     907       0     907       0       0      0.0
+    14     934       0     934       0       0      0.0
+    15     970       0     970       0       0      0.0
+
+         0  runs returned
+    15,190  runs still outstanding
+         0  files with fewer poses than asked for
+         0  files with no poses at all
+
+  0 of 15,190 runs (0.0%)
+
+  shards not finished: 00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15
+  next:  uv run python pipeline/04_screening/02_stage_shard.py 0
+
+written  ./results/tables/screen_progress.csv
+
+summary
+         0  runs returned
+    15,190  runs still outstanding
+         0  files with fewer poses than asked for
+         0  files with no poses at all
+
+finished in 0.2s
+
+========================================================================
+04_screening / 01_plan
+started  2026-11-26T16:26:08+00:00
+config   docking.yaml  sha256 2fd4372d499b8d67
+========================================================================
+
+  6io0_A     side 19.18 A    5,036 runs    345 too large
+  6u4j_A     side 18.39 A    4,970 runs    411 too large
+  8t7o_X     side 21.32 A    5,184 runs    197 too large
+
+    15,190  docking runs planned
+       953  runs skipped, compound too large
+     5,184  records in the screen
+
+  29.7s per run measured  ->  125 GPU-hours
+  cut into 16 shards of about 8h each:
+      shard 00    991 runs   335 records  ~8.2h
+      shard 01    971 runs   331 records  ~8.0h
+      shard 02    917 runs   313 records  ~7.6h
+      ... and 13 more
+
+written  ./data/interim/docking/screen/jobs.json
+         ./data/interim/docking/screen/shards/  (16 files)
+         ./results/tables/screen_plan.csv
+
+Next: 02_stage_shard.py <n> writes the upload for one shard.
+Shards are independent: run them in any order, on any number of machines.
+
+summary
+    15,190  docking runs planned
+       953  runs skipped, compound too large
+     5,184  records in the screen
+
+finished in 0.7s
+
+========================================================================
+04_screening / 02_stage_shard
+started  2026-11-26T16:26:23+00:00
+config   docking.yaml  sha256 2fd4372d499b8d67
+========================================================================
+
+  shard 00 of 16: 991 run(s) over 335 record(s)
+  all 335 ligand file(s) already extracted
+       991  runs staged
+       335  records staged
+       341  files staged
+
+staged   ./data/interim/colab_upload_screen/shard_00
+         5.1 MB in 341 files
+         about 8.2 GPU-hours at the measured 29.7s per run
+
+WHAT TO DO, in order
+--------------------
+1. Upload the CONTENTS of
+
+       ./data/interim/colab_upload_screen/shard_00
+
+   to Google Drive so they land at
+
+       MyDrive/tfm-idh1-screen/
+
+   keeping the internal layout, so that the notebook finds
+   MyDrive/tfm-idh1-screen/data/interim/docking/screen/jobs.json
+
+   Run several shards at once by using a different Drive folder, or a
+   different account, for each. They share nothing.
+
+2. Open notebooks/colab_screen.ipynb in Colab.
+   Runtime > Change runtime type > GPU. Run every cell in order.
+   It verifies the checksums before docking anything, and it skips any job
+   whose output already exists, so a disconnected session is resumed by
+   simply running it again.
+
+3. It writes ONE archive back to
+
+       MyDrive/tfm-idh1-screen/results/shard_00.tar.gz
+
+   Download it, then here:
+
+       uv run python pipeline/04_screening/03_collect.py \
+           --archive ~/Downloads/shard_00.tar.gz
+
+   which unpacks it, checks every run came back, and reports what is left.
+
+
+summary
+       991  runs staged
+       335  records staged
+       341  files staged
+
+finished in 0.2s
+
+========================================================================
+04_screening / 01_plan
+started  2026-11-26T16:37:20+00:00
+config   docking.yaml  sha256 2c080da27a99718c
+========================================================================
+
+  6io0_A     side 19.18 A    5,036 runs    345 too large
+  6u4j_A     side 18.39 A    4,970 runs    411 too large
+  8t7o_X     side 21.32 A    5,184 runs    197 too large
+
+    15,190  docking runs planned
+       953  runs skipped, compound too large
+     5,184  records in the screen
+
+  29.7s per run measured  ->  125 GPU-hours
+  cut into 16 shards of about 8h each:
+      shard 00    991 runs   335 records  ~8.2h
+      shard 01    971 runs   331 records  ~8.0h
+      shard 02    917 runs   313 records  ~7.6h
+      ... and 13 more
+
+written  ./data/interim/docking/screen/jobs.json
+         ./data/interim/docking/screen/shards/  (16 files)
+         ./results/tables/screen_plan.csv
+
+Next: 02_stage_shard.py <n> writes the upload for one shard.
+Shards are independent: run them in any order, on any number of machines.
+
+summary
+    15,190  docking runs planned
+       953  runs skipped, compound too large
+     5,184  records in the screen
+
+finished in 0.7s
+
+========================================================================
+04_screening / 03_collect
+started  2026-11-26T16:38:44+00:00
+config   docking.yaml  sha256 2c080da27a99718c
+========================================================================
+
+ shard    runs    done    left   short   empty    hours
+     0     991       0     991       0       0      0.0
+     1     971       0     971       0       0      0.0
+     2     917       0     917       0       0      0.0
+     3     912       0     912       0       0      0.0
+     4     925       0     925       0       0      0.0
+     5     950       0     950       0       0      0.0
+     6     960       0     960       0       0      0.0
+     7     840       0     840       0       0      0.0
+     8     953       0     953       0       0      0.0
+     9   1,009       0   1,009       0       0      0.0
+    10     975       0     975       0       0      0.0
+    11     966       0     966       0       0      0.0
+    12   1,010       0   1,010       0       0      0.0
+    13     907       0     907       0       0      0.0
+    14     934       0     934       0       0      0.0
+    15     970       0     970       0       0      0.0
+
+         0  runs returned
+    15,190  runs still outstanding
+         0  files with fewer poses than asked for
+         0  files with no poses at all
+
+  0 of 15,190 runs (0.0%)
+
+  shards not finished: 00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15
+  next:  uv run python pipeline/04_screening/02_stage_shard.py 0
+
+written  ./results/tables/screen_progress.csv
+
+summary
+         0  runs returned
+    15,190  runs still outstanding
+         0  files with fewer poses than asked for
+         0  files with no poses at all
+
+finished in 0.2s
+
+========================================================================
+04_screening / 02_stage_shard
+started  2026-11-26T16:53:44+00:00
+config   docking.yaml  sha256 2c080da27a99718c
+========================================================================
+
+  shard all: 15,190 run(s) over 5,184 record(s)
+  extracted 4,849 ligand file(s)
+    15,190  runs staged
+     5,184  records staged
+     5,190  files staged
+
+staged   ./data/interim/colab_upload_screen/shard_all
+         34.7 MB in 5,190 files
+         about 125.3 GPU-hours at the measured 29.7s per run
+
+WHAT TO DO: ONE MACHINE, NO SHARDS
+----------------------------------
+The whole screen is staged at
+
+    ./data/interim/colab_upload_screen/shard_all
+
+whose internal layout mirrors the repository, so the relative paths inside
+jobs.json resolve once it is copied to the remote working directory.
+
+1. Copy it, and the runner, to the machine:
+
+       rsync -az --info=progress2 ./data/interim/colab_upload_screen/shard_all/ USER@HOST:~/screen/
+       scp pipeline/04_screening/run_shard.py USER@HOST:~/screen/
+
+2. There, measure before committing to anything:
+
+       cd ~/screen
+       python3 run_shard.py --jobs data/interim/docking/screen/jobs.json \
+           --workers 8 --calibrate 40
+
+   It prints runs per core-hour and the cores a 24-hour finish needs.
+
+3. Then run it out, one worker per core:
+
+       python3 run_shard.py --jobs data/interim/docking/screen/jobs.json \
+           --workers $(nproc)
+
+   Across several machines instead, give each its own stride and nothing
+   else changes: --part 0/3, --part 1/3, --part 2/3.
+
+4. Bring the poses back, hourly rather than only at the end, because a
+   marketplace host can vanish and take its disk with it:
+
+       rsync -az USER@HOST:~/screen/data/interim/docking/screen/poses/ \
+           data/interim/docking/screen/poses/
+       rsync -az USER@HOST:~/screen/timings.jsonl \
+           data/interim/docking/screen/
+
+5. Then here, as often as you like:
+
+       uv run python pipeline/04_screening/03_collect.py
+
+
+summary
+    15,190  runs staged
+     5,184  records staged
+     5,190  files staged
+
+finished in 2.6s
+
+========================================================================
+04_screening / 03_collect
+started  2026-11-26T21:12:54+00:00
+config   docking.yaml  sha256 2c080da27a99718c
+========================================================================
+
+ shard    runs    done    left   short   empty    hours
+     0     991     991       0       0       0     13.4
+     1     971     971       0       0       0     15.3
+     2     917     917       0       0       0     13.6
+     3     912     912       0       0       0     14.0
+     4     925     925       0       0       0     15.9
+     5     950     950       0       0       0     18.8
+     6     960     960       0       0       0     16.2
+     7     840     840       0       0       0     13.6
+     8     953     953       0       0       0     14.8
+     9   1,009   1,009       0       0       0     17.8
+    10     975     975       0       0       0     21.3
+    11     966     966       0       0       0     15.2
+    12   1,010   1,010       0       0       0     14.3
+    13     907     907       0       0       0     14.2
+    14     934     934       0       0       0     20.0
+    15     970     970       0       0       0     15.2
+
+    15,190  runs returned
+         0  runs still outstanding
+         0  files with fewer poses than asked for
+         0  files with no poses at all
+
+  15,190 of 15,190 runs (100.0%)
+  60.1s per run over 15,190 successful run(s) (253.5 GPU-hours spent, about 0 to go)
+
+  The screen is COMPLETE. Nothing has been ranked: that is step 4.
+
+written  ./results/tables/screen_progress.csv
+
+summary
+    15,190  runs returned
+         0  runs still outstanding
+         0  files with fewer poses than asked for
+         0  files with no poses at all
+
+finished in 1.9s

@@ -40,9 +40,34 @@ scoring:
   # which runs on the CPU; only the CNN runs on the GPU, and in `rescore`
   # mode it touches just the final poses. So wall-clock here is set by core
   # count, not by the GPU, which is why GPU utilisation looks near zero
-  # during a run. null means "use every core the machine reports", and the
-  # count actually used is recorded in the run log.
-  cpu: null
+  # during a run.
+  #
+  # ONE THREAD PER RUN, and parallelism taken at the level of whole jobs
+  # instead. Two reasons, and the second is the one that decided it.
+  #
+  # Throughput is unchanged. Eight chains on eight threads finish in about
+  # the time one chain takes; eight chains on one thread take eight times as
+  # long. Run eight jobs side by side and the same cores do the same work
+  # either way, minus the thread synchronisation. Per-job latency is
+  # irrelevant in a screen of 15,190 runs.
+  #
+  # Reproducibility is NOT unchanged. Vina's parallel chains are scheduled
+  # across threads, and a fixed seed does not by itself pin the outcome of
+  # that scheduling: Vina's own FAQ states the thread count limits and
+  # interacts with exhaustiveness, and published work on running Vina across
+  # heterogeneous machines reports the seed to be necessary but not
+  # sufficient. A single thread removes the scheduling from the question
+  # entirely, which is why a screen meant to run on whatever hardware is
+  # available should not take it on trust.
+  #
+  # What this does NOT buy: bit-identical results across different CPU
+  # architectures. Nothing cheap does, and the claim is not made.
+  #
+  # The validation timings were taken with this null, so the machine chose,
+  # and the core count was never recorded. That is why 29.7s per run cannot
+  # be attributed to a machine and must be re-measured before the fleet is
+  # sized. 01_plan.py takes --rate-seconds for exactly that.
+  cpu: 1
 
 receptor:
   # SETTLED, and each of these is a decision rather than a default.
