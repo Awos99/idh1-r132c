@@ -1293,3 +1293,32 @@ summary
          9  substances that lost their best pose but kept a lower one
 
 finished in 503.1s
+
+========================================================================
+04_screening / 07_plausible
+started  2026-11-26T22:32:09+00:00
+config   docking.yaml  sha256 10c1541dcfbd0f22
+========================================================================
+
+checking the top 400 of 2,066 substances, to establish a shortlist of 100
+  29,538 poses available to them (73.8 each on average)
+  round 1: 400 pose(s) across 3 receptor(s)
+
+========================================================================
+04_screening / 08_site_rule
+started  2026-11-26T22:33:24+00:00
+config   receptors.yaml  sha256 75a267a07f0b6dca
+========================================================================
+
+rule: contacts within 4.5 A of Arg119, or of BOTH Trp124 and Trp267, in one chain.
+      residue 132 contact = catalytic; both = flagged.
+
+GATE: the five deposited copies, whose answer is known
+  6IO0 A501   allosteric  allosteric-A               anchors: A119 A124 A267  ok
+  6IO0 B506   allosteric  allosteric-B               anchors: B119 B124 B267  ok
+  6U4J A503   allosteric  allosteric-A               anchors: A119 A124 A267  ok
+  6U4J B504   allosteric  allosteric-B               anchors: B119 B124 B267  ok
+  8T7O A502   allosteric  allosteric-A,allosteric-B  anchors: A124 A267 B124 B267  ok
+  All five allosteric, none flagged. The rule is working.
+
+FAILED after 0.1s: SystemExit: 1

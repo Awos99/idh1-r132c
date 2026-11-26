@@ -307,6 +307,12 @@ def main() -> None:
             if best is None:
                 continue
             kept.append({**c, "valid_score": best["score"],
+                         # The exact record AND pose the row stands on. A
+                         # shortlist entry that cannot be traced back to one
+                         # file is not reproducible, and the form that won
+                         # (protonation state, stereoisomer) is part of the
+                         # claim, not an implementation detail.
+                         "valid_library_id": best["library_id"],
                          "valid_entry": best["entry"],
                          "valid_region": best["region"],
                          "valid_pose_rank": best["rank"],
@@ -386,13 +392,15 @@ def main() -> None:
         with out_csv.open("w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
             w.writerow(["new_rank", "rank_before_filter", "parent_chembl_id",
-                        "pref_name", "n_heavy_atoms", "valid_entry",
+                        "pref_name", "n_heavy_atoms", "valid_library_id",
+                        "valid_entry",
                         "valid_region", "valid_pose_rank", "poses_rejected",
                         "is_known_drug", "control_role"]
                        + [f"valid_{k}" for k in SCORES])
             for r in kept:
                 w.writerow([r["new_rank"], r["rank"], r["parent_chembl_id"],
                             r["pref_name"], r["n_heavy_atoms"],
+                            r["valid_library_id"],
                             r["valid_entry"], r["valid_region"],
                             r["valid_pose_rank"], r["poses_rejected"],
                             r["is_known_drug"], r["control_role"]]
@@ -420,6 +428,7 @@ def main() -> None:
                  "id": r["parent_chembl_id"],
                  "name": r["pref_name"] or r["parent_chembl_id"],
                  "heavy": float(r["n_heavy_atoms"]) if r["n_heavy_atoms"] else None,
+                 "libraryId": r["valid_library_id"],
                  "entry": r["valid_entry"], "region": r["valid_region"],
                  "poseRank": r["valid_pose_rank"],
                  "posesRejected": r["poses_rejected"],
