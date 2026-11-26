@@ -284,11 +284,12 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
       <h2>The ranking</h2>
       <p>
         All {data.count.toLocaleString()} substances, ordered by{' '}
-        <span className="mono">{data.rankedBy}</span>. Sort by any score to see
-        how far the four disagree; search for a drug by name to find where it
-        sits. <b>Regions</b> is how many of the three search regions the
-        compound was small enough to be docked into, so a 1 there means the
-        score rests on a single structure.
+        <span className="mono">{data.rankedBy}</span>, with{' '}
+        <span className="mono">{data.secondary}</span> reported beside it.
+        Sort by any score to see how far the four disagree; search for a drug
+        by name to find where it sits. <b>Regions</b> is how many of the three
+        search regions the compound was small enough to be docked into, so a 1
+        there means the score rests on a single structure.
       </p>
       <input className="search" placeholder="Search a drug by name or ChEMBL id…"
         value={q} onChange={(e) => setQ(e.target.value)} />
@@ -419,59 +420,92 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
             </tbody>
           </table>
           <p className="muted" style={{ fontSize: 12 }}>
-            The library's median is{' '}
+            Counted over runs rather than over substances, so a compound
+            docked into three regions counts three times: the library as
+            docked has a median of{' '}
             {bias.top100?.libraryMedianHeavy?.toFixed(0)} heavy atoms and its
             largest decile starts at {bias.top100?.topDecileThreshold?.toFixed(0)}.
+            Per substance the median is 24, which is the figure the ranking
+            table is judged against.
             A ranking that ignored size would draw 10% of its top 100 from that
             decile.
           </p>
 
-          <Verdict label="Which score survives the question" figures={[
-            { n: '+0.78 to +0.84', k: 'CNNaffinity against heavy atoms' },
-            { n: '85%', k: 'of its top 100 from the largest decile' },
-            { n: '+0.03 to +0.25', k: 'CNN_VS, the least size-driven' },
-          ]}>
+          <Verdict label="Which score the list is ordered by, and why"
+            figures={[
+              { n: '+0.78 to +0.84', k: 'CNNaffinity against heavy atoms' },
+              { n: '85%', k: 'of its top 100 from the largest decile' },
+              { n: '0.1% vs 7.7%', k: 'clean control against near-negative, CNNscore' },
+            ]}>
             <p>
-              <b>CNNaffinity is close to a molecular-size detector.</b> It
-              correlates with heavy-atom count at rho +0.78 to +0.84 in all
-              three structures, its top 100 has a median of 51 heavy atoms
-              against the library's {bias.top100?.libraryMedianHeavy?.toFixed(0)},
-              and 85% of that top 100 comes from the largest tenth of the
-              library. Ranking on it would mostly rank on bulk.
+              <b>CNNaffinity is close to a molecular-size detector</b> and is
+              not usable raw: rho +0.78 to +0.84 against heavy-atom count in
+              all three structures, a top 100 with a median of 51 heavy atoms
+              against the library&rsquo;s{' '}
+              {bias.top100?.libraryMedianHeavy?.toFixed(0)}, and 85% of that
+              top 100 drawn from the largest tenth of the library. Vina is not
+              usable either: it ranks the IDH2-selective near-negative above
+              all three IDH1 drugs.
             </p>
             <p>
-              <span className="mono">CNN_VS</span> is the least size-dependent
-              of the four, which is why the list above is ordered by it.
+              That leaves CNNscore and CNN_VS, and the choice between them was
+              not obvious. <span className="mono">CNN_VS</span> is the more
+              size-neutral of the two. <span className="mono">CNNscore</span>{' '}
+              is the better discriminator, which is the property a screen
+              actually needs, so it orders the list and CNN_VS is reported
+              beside it as the size-balanced cross-check.
+            </p>
+            <p>
+              The deciding measurement excludes every drug docked into its own
+              co-crystal. On what is left, CNNscore puts the one clean positive
+              control at the <b>0.1st percentile</b> against the
+              near-negative&rsquo;s 7.7th; CNN_VS makes the same comparison
+              1.2% against 2.2%, a gap too small to build a shortlist on. And
+              ivosidenib, which stage 01 measured at 7.78 and 8.80 &Aring; from
+              Arg119 and so does <i>not</i> bind the A sub-pocket, is ranked
+              low there by CNNscore and in the top 1% by CNN_VS. The second is
+              a false positive on a compound whose real site is known.
             </p>
           </Verdict>
 
-          <Verdict kind="limit" label="Why that is not the same as unbiased">
+          <Verdict kind="limit" label="What that choice costs">
             <p>
-              CNN_VS is the product of CNNscore and CNNaffinity, and those two
-              are biased in <b>opposite</b> directions: CNNaffinity towards
-              large compounds, CNNscore towards small ones (rho −0.35 to
-              −0.54). Their product looks size-neutral because the two errors
-              cancel, not because either is absent. A compound can still be
-              carried by one of them.
+              <b>CNNscore is biased towards small compounds</b>, rho &minus;0.35
+              to &minus;0.54, which is the one measure CNN_VS wins. It shows in
+              the list: chloroform, four heavy atoms, and dimercaprol, six, sit
+              in the top fifteen. Neither can make the contacts the site rule
+              asks for, so the pose filter is expected to remove them, and
+              until that step runs the list carries them.
             </p>
             <p>
-              Correcting for size explicitly was tried and made things worse.
-              Ligand efficiency, the conventional fix, pulls the top 100 down
-              to a median of 5 heavy atoms and drops the best positive control
-              past rank 600 for every score. It over-corrects, which is its
-              known failure mode.
+              <b>It also saturates.</b> It is a bounded pose-classification
+              probability, and the top 100 spans only 0.9956 to 0.9434, with 33
+              values in the top 200 shared by more than one compound. No weight
+              should be put on one rank against its neighbour near the top.
+            </p>
+            <p>
+              Correcting for size explicitly was tried on all four scores and
+              made things worse. Ligand efficiency, the conventional fix, pulls
+              the top 100 down to a median of 5 heavy atoms and drops the best
+              positive control past rank 600 every time. The bias is therefore
+              reported rather than corrected.
             </p>
           </Verdict>
         </>
       )}
 
       <StepConclusion
-        headline="On the pooled list the two approved IDH1 inhibitors rank third and fifth of 2,066, but both of those scores come from their own co-crystal structures, so the list is not yet evidence that the method finds unknown binders."
+        headline={`On the pooled list the three approved IDH1 inhibitors rank ${
+          [ctl.OLUTASIDENIB, ctl.IVOSIDENIB, ctl.VORASIDENIB]
+            .filter(Boolean).map((c) => c.rank).join(', ')
+        } of ${data.count.toLocaleString()} and the IDH2-selective near-negative is ${
+          ctl.ENASIDENIB?.rank ?? '—'}, but two of those three scores come from the drug's own co-crystal, so the list is not yet evidence that the method finds unknown binders.`}
         figures={[
           { n: data.count.toLocaleString(), k: 'substances ranked' },
           { n: `#${ctl.OLUTASIDENIB?.rank ?? '—'}`, k: 'olutasidenib' },
           { n: `#${ctl.IVOSIDENIB?.rank ?? '—'}`, k: 'ivosidenib' },
           { n: `#${ctl.VORASIDENIB?.rank ?? '—'}`, k: 'vorasidenib, the clean control' },
+          { n: `#${ctl.ENASIDENIB?.rank ?? '—'}`, k: 'enasidenib, the near-negative' },
         ]}
         next={{ step: '06', slug: 'safety', title: 'Safety', ready: ready?.has('safety') }}
         onOpen={onOpen}

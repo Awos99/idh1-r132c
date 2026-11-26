@@ -91,8 +91,12 @@ def update_manifest(entry: dict) -> Path:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--by", default="cnn_vs", choices=list(SCORES),
-                    help="which score orders the list (default cnn_vs)")
+    # The default is read from config/docking.yaml, not written here. The
+    # choice of score is a methods decision with evidence behind it (see the
+    # `ranking` block there); a default in code would let a re-run change the
+    # ranking without changing anything a reader can quote.
+    ap.add_argument("--by", choices=list(SCORES),
+                    help="override the score in config/docking.yaml")
     ap.add_argument("--top", type=int, default=50,
                     help="how many rows to print (default 50)")
     args = ap.parse_args()
@@ -105,7 +109,17 @@ def main() -> None:
         if not runs:
             fail("no runs in best_per_run.csv")
 
-        primary, better = args.by, SCORES[args.by]
+        cfg = (run.config.get("ranking") or {})
+        primary = args.by or cfg.get("primary")
+        if primary not in SCORES:
+            fail("config/docking.yaml has no usable ranking.primary. "
+                 f"Expected one of {', '.join(SCORES)}.")
+        better = SCORES[primary]
+        secondary = cfg.get("secondary")
+        run.say(f"\nordering by {primary}"
+                + (f", reporting {secondary} beside it" if secondary else "")
+                + (" (command-line override)" if args.by else
+                   " (config/docking.yaml)"))
 
         # ---- collapse to one row per substance -------------------------
         subs: dict[str, dict] = {}
@@ -268,6 +282,11 @@ def main() -> None:
             })
         payload = {
             "rankedBy": primary,
+            "secondary": secondary,
+            # Carried from the config so the interface states the grounds and
+            # the costs of the choice, rather than restating them in JSX where
+            # they would drift away from the decision itself.
+            "rankingCaveats": cfg.get("caveats") or {},
             "count": n,
             "records": sum(len(s["forms"]) for s in ranked),
             "runs": len(runs),

@@ -1069,3 +1069,69 @@ summary
         42  substances docked in fewer than three
 
 finished in 0.1s
+
+========================================================================
+04_screening / 06_rank
+started  2026-11-26T21:49:19+00:00
+config   docking.yaml  sha256 aa5156abbe853ed5
+========================================================================
+
+ordering by cnn_score, reporting cnn_vs beside it (config/docking.yaml)
+     2,066  substances ranked
+     5,184  records behind them
+     2,024  substances docked in all three regions
+        42  substances docked in fewer than three
+
+TOP 15 BY CNN_SCORE, pooled over all three structures
+============================================================================================================
+   #  compound                       heavy   cnn_vs  cnn_sc  cnn_aff    vina  best in   regions
+------------------------------------------------------------------------------------------------------------
+   1  OLUTASIDENIB                      25     7.86   0.996     7.89  -11.44  6U4J A          3 <-- known drug
+   2  OXICONAZOLE                       26     7.35   0.987     7.52   -9.72  8T7O X          3
+   3  ECONAZOLE                         24     6.36   0.986     6.75   -9.76  8T7O X          3
+   4  TIOCONAZOLE                       23     6.36   0.985     6.93   -8.97  8T7O X          3
+   5  SERTACONAZOLE                     27     6.98   0.982     7.40  -10.07  8T7O X          3
+   6  VANDETANIB                        30     8.31   0.982     8.47  -11.61  6U4J A          3
+   7  IVOSIDENIB                        41     7.78   0.981     8.45   -9.82  8T7O X          3 <-- known drug
+   8  SULPIRIDE                         23     7.28   0.979     7.50   -8.18  6U4J A          3
+   9  VORASIDENIB                       27     6.54   0.976     7.42   -8.16  8T7O X          3 <-- known drug
+  10  HALOFANTRINE                      33     7.20   0.974     7.52   -8.71  8T7O X          3
+  11  BROMAZEPAM                        19     6.56   0.974     7.00   -9.30  6U4J A          3
+  12  DIMERCAPROL                        6     4.65   0.971     5.03   -3.31  8T7O X          3
+  13  CHLOROFORM                         4     3.27   0.971     3.37   -2.92  8T7O X          3
+  14  FENTICONAZOLE                     30     6.64   0.971     7.44  -10.42  8T7O X          3
+  15  CARBINOXAMINE                     20     5.39   0.970     6.08   -7.86  8T7O X          3
+
+============================================================================================================
+WHERE THE APPROVED IDH1 INHIBITORS LAND IN THIS LIST
+============================================================================================================
+  + IVOSIDENIB     rank     7 of 2,066  (top 0.34%)   cnn_score    0.98   best in 8T7O X   <-- its OWN co-crystal, so this is recall
+                    IDH1 R132, positive; per structure: 6IO0_A 0.74  6U4J_A 0.55  8T7O_X 0.98
+  + OLUTASIDENIB   rank     1 of 2,066  (top 0.05%)   cnn_score    1.00   best in 6U4J A   <-- its OWN co-crystal, so this is recall
+                    IDH1 R132, positive; per structure: 6IO0_A 0.67  6U4J_A 1.00  8T7O_X 0.94
+  + VORASIDENIB    rank     9 of 2,066  (top 0.44%)   cnn_score    0.98   best in 8T7O X
+                    IDH1 and IDH2, positive; per structure: 6IO0_A 0.76  6U4J_A 0.67  8T7O_X 0.98
+  ~ ENASIDENIB     rank   368 of 2,066  (top 17.81%)   cnn_score    0.91   best in 8T7O X
+                    IDH2, near-negative; per structure: 6IO0_A 0.74  6U4J_A 0.71  8T7O_X 0.91
+
+  + positive control   ~ IDH2-selective, a near-negative
+
+  0 substances outrank OLUTASIDENIB (0.0% of the library).
+
+  6 substances outrank IVOSIDENIB (0.3% of the library).
+
+written  ./results/tables/screen_ranking.csv
+         ./app/public/data/screen/ranking.json  (1.5 MB)
+         ./app/public/data/manifest.json  (screening stage now selectable)
+
+This is the unfiltered list. Nothing has been excluded for pose plausibility,
+site, or size. Each of those is a separate step and each must be judged by
+what it changes here.
+
+summary
+     2,066  substances ranked
+     5,184  records behind them
+     2,024  substances docked in all three regions
+        42  substances docked in fewer than three
+
+finished in 0.1s

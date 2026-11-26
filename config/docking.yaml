@@ -300,3 +300,87 @@ posebusters:
   # The RMSD threshold PoseBusters is told to use, kept equal to the
   # redocking threshold so the two tables cannot disagree.
   rmsd_threshold_A: 2.0
+
+# ----------------------------------------------------------------------
+# Which score orders the screen.
+#
+# `scoring` above deliberately refused to settle this: "which one is used for
+# the ranking is a decision the results chapter has to defend, not one to bury
+# here". This block is that decision, taken on the measurements in
+# 04_screening/05_size_bias.py and recorded here rather than left as a default
+# in a script, so that re-running the ranking cannot quietly change it.
+ranking:
+  primary: cnn_score
+  secondary: cnn_vs
+
+  # WHY NOT CNN_VS, which was the first choice.
+  #
+  # CNN_VS was picked on one criterion, the weakest dependence on molecular
+  # size (Spearman +0.03 to +0.25 against heavy atoms, against +0.78 to +0.84
+  # for CNNaffinity). That is a real property and it is why CNN_VS is kept as
+  # the secondary. It is not the criterion that should lead, because a score
+  # can be size-neutral and still fail to tell a binder from a non-binder.
+  #
+  # Tested on what the screen actually has to do, CNNscore wins on three of
+  # four measures and loses on one:
+  #
+  #   controls              CNNscore puts olutasidenib, ivosidenib and
+  #                         vorasidenib at 1, 7 and 9 of 2,066. CNN_VS puts
+  #                         vorasidenib at 117.
+  #   independent cells     Excluding every drug docked into its own
+  #                         co-crystal, the one clean positive control
+  #                         (vorasidenib, which has no structure in this set)
+  #                         sits at the 0.1st percentile by CNNscore against
+  #                         the IDH2-selective near-negative's 7.7th. By
+  #                         CNN_VS the same comparison is 1.2% against 2.2%,
+  #                         a separation too small to build a shortlist on.
+  #   site specificity      Ivosidenib does not bind the Arg119 sub-pocket;
+  #                         stage 01 measured it at 7.78 and 8.80 A from
+  #                         Arg119. CNNscore ranks it 25.9% and 73.7% in the
+  #                         two A regions, which is the correct answer.
+  #                         CNN_VS ranks it at 0.9% in 6IO0 A, a false
+  #                         positive on a compound whose true site is known.
+  #   size                  Counted per SUBSTANCE, which is the unit the
+  #                         ranking is in: CNNscore's top 100 has a median of
+  #                         22 heavy atoms against the library's 24, and draws
+  #                         5% from the largest decile where a size-blind
+  #                         ranking draws 10%. CNN_VS draws 24%. The same
+  #                         figures counted per RUN, which is the unit
+  #                         05_size_bias.py reports in because the
+  #                         correlations are per region, give a library median
+  #                         of 25 and a decile threshold of 40. Two units, not
+  #                         two answers.
+  #
+  # So CNNscore is not size-neutral, it is biased towards SMALL compounds
+  # (rho -0.35 to -0.54), and that is the measure it loses on. The bias is
+  # recorded rather than corrected: ligand efficiency and its size-independent
+  # variant were both tested in 05_size_bias.py and both over-corrected,
+  # pulling the top 100 to a median of 5 heavy atoms and dropping every
+  # positive control past rank 600.
+
+  # WHAT THE CHOICE COSTS, carried into the viewer so the list is never shown
+  # without it.
+  caveats:
+    compression: >
+      CNNscore is a bounded pose-classification probability and it saturates.
+      The top 100 spans 0.9956 to 0.9434, and 33 values in the top 200 are
+      shared by more than one compound. The order inside the top is therefore
+      fragile: a difference of 0.001 moves a compound many places, and no
+      weight should be put on one rank against its neighbour.
+    small_molecule_bias: >
+      The same bias that keeps large compounds out lets very small ones in.
+      Dimercaprol, 6 heavy atoms, is 12th by CNNscore and 1,286th by CNN_VS.
+      A compound that small cannot make the contacts the pose rule asks for,
+      so the site filter is expected to remove it; until that step runs, the
+      list carries it.
+    congeneric_cluster: >
+      Ranks 2 to 5 are four azole antifungals (oxiconazole, econazole,
+      tioconazole, sertaconazole). A congeneric series scoring together is
+      what a self-consistent function does, but azoles are also known
+      promiscuous binders, so this is a cluster to examine rather than a
+      result to report.
+
+  # Reported for every compound, never collapsed into one number: the three
+  # structures disagree, and 6IO0 is both the only R132C entry and the one
+  # where the approved inhibitors rank worst.
+  report_per_structure: true
