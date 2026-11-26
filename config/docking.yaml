@@ -384,3 +384,85 @@ ranking:
   # structures disagree, and 6IO0 is both the only R132C entry and the one
   # where the approved inhibitors rank worst.
   report_per_structure: true
+
+# ----------------------------------------------------------------------
+# What makes the shortlist, in the order the criteria are applied.
+#
+# Agreed after seeing what each criterion does, which is why each one records
+# WHAT IT COST as well as what it removed. No criterion here was chosen to
+# produce a particular answer, and the two that could have been, the flagged
+# handling and the contact floor, are the two with the longest justification.
+shortlist:
+  size: 100
+
+  criteria:
+    # 1. Physically possible. PoseBusters, chemistry + geometry + protein,
+    #    the checks a compound with no crystal pose can be given. Measured
+    #    cost: it removes 1 of 400 and changes the top 100 not at all. Kept
+    #    because a shortlist containing an impossible pose is indefensible,
+    #    not because it does work here.
+    - pose_is_physically_valid
+
+    # 2. In the pocket this work committed to, by the stage 01 rule, whose
+    #    anchors are in config/receptors.yaml and were fixed before any
+    #    library compound was docked.
+    - pose_is_allosteric
+
+    # 3. Makes enough contact to be a binding pose rather than an occupancy.
+    - pose_makes_enough_contacts
+
+  # WHAT HAPPENS TO A FLAGGED POSE, one that is allosteric AND reaches
+  # residue 132.
+  #
+  # The stage 01 rule says "flagged for inspection, never silently assigned".
+  # It does not say removed, and removal is a stricter thing than inspection.
+  # So a flagged pose leaves the shortlist and goes onto its own reported
+  # list, which keeps the pre-registered wording honest in both directions: a
+  # catalytic-site pose is not presented as an allosteric hit, and it is not
+  # made to disappear either.
+  #
+  # This matters for one compound in particular. Ivosidenib's DOCKED pose
+  # contacts residue 132 of chain B and is flagged; its CRYSTAL pose is not,
+  # and the rule's own gate classifies that crystal pose as clean. The
+  # difference is the docked pose, which is the single redocking failure
+  # stage 03 recorded, at 4.15 A. So the rule is behaving correctly on a pose
+  # that is wrong, belonging to a drug that is right, and the inspection list
+  # is where that is visible rather than lost.
+  flagged_handling: inspection_list
+
+  # THE CONTACT FLOOR, and why it is not a size cut in disguise.
+  #
+  # 267 of the 315 allosteric survivors qualify through the Trp124 + Trp267
+  # alternative alone rather than through Arg119. Measured on 8T7O, those two
+  # side chains approach within 5.37 A of each other, so anything occupying
+  # the gap between them contacts both inside the 4.5 A cutoff. The
+  # alternative is load-bearing (ivosidenib reaches no Arg119 at all) and
+  # close to a formality for everything else: the smallest compound passing
+  # it has 3 heavy atoms.
+  #
+  # The floor is set from what is known to touch THIS pocket, not from a
+  # general notion of drug-likeness:
+  #
+  #   olutasidenib 22    ivosidenib 23    vorasidenib 20    enasidenib 16
+  #   chloroform 10   trichloroethane 9   the five inhalational anaesthetics 11
+  #
+  # 12 sits below every one of the four approved inhibitors, including the
+  # IDH2-selective near-negative, and above the entire non-specific class. It
+  # keeps 284 of 315 and costs no control. A floor of 18 would also drop
+  # enasidenib, which is tempting and is exactly the kind of tuning that
+  # would make the near-negative's low rank an artefact of the filter rather
+  # than a result.
+  #
+  # It is a CONTACT criterion, not a size criterion. A large compound making
+  # few contacts fails it too, which is the intended behaviour: the question
+  # is whether the pose is engaging the pocket, and the answer is the same
+  # question for a big molecule as for a small one.
+  min_contact_residues: 12
+  min_contact_residues_basis: >
+    At least as many contacting residues as the weakest compound known to
+    bind this pocket, measured on this pocket, at the project's 4.5 A cutoff.
+
+  # Reported in full for every criterion: what it removed, and which of the
+  # four approved inhibitors it cost. A filter that quietly removes a known
+  # binder is a filter that has not been understood.
+  report_cost_of_each_criterion: true

@@ -38,8 +38,15 @@ is wrong and nothing else runs. Classification is frame independent as long as
 ligand and receptor share a frame, so the self-test uses the deposited frame
 and the screen uses each region's own.
 
-No size filter is applied, by decision: whether small compounds survive the
-site rule is a result, not something to assume.
+**What the rule turned out to need, and why it is in the config and not
+here.** Applied alone, the rule keeps chloroform. Trp124 and Trp267 approach
+within 5.37 A of each other, so anything in the gap between them contacts
+both, and 267 of 315 survivors qualify that way rather than through Arg119.
+``config/docking.yaml`` therefore adds a floor on the number of contacting
+residues, set from what is known to touch this pocket rather than from a
+general notion of drug-likeness, and a flagged pose goes to its own list
+rather than being deleted. Both were decided after seeing what the rule did,
+which is exactly why they are written down with their cost.
 
 Usage::
 
@@ -239,16 +246,57 @@ def main() -> None:
             run.say(f"  {k:<12s} {tally[k]:>5,}  "
                     f"{100 * tally[k] / len(out_rows):5.1f}%")
 
-        passing = [r for r in out_rows if r["_c"]["verdict"] == "allosteric"]
-        run.say(f"\n  {len(passing):,} pose(s) are allosteric and not flagged. "
-                f"That is the shortlist pool.")
+        # ---- the agreed criteria, from config/docking.yaml -------------
+        scfg = (load_config("docking").get("shortlist") or {})
+        floor = int(scfg.get("min_contact_residues", 0))
+        keep_n = int(scfg.get("size", args.keep))
+        flagged_handling = scfg.get("flagged_handling", "inspection_list")
+
+        allosteric = [r for r in out_rows
+                      if r["_c"]["verdict"] == "allosteric"]
+        flagged = [r for r in out_rows if r["_c"]["verdict"] == "flagged"]
+        passing = [r for r in allosteric
+                   if r["_c"]["contactResidues"] >= floor]
+        thin = [r for r in allosteric
+                if r["_c"]["contactResidues"] < floor]
+
+        run.say(f"\n  {len(allosteric):,} allosteric and not flagged.")
+        run.say(f"  {len(thin):,} of those make fewer than {floor} contacting "
+                f"residues and are removed by the floor.")
+        run.say(f"  {len(passing):,} remain. That is the shortlist pool.")
+        run.say(f"  {len(flagged):,} flagged pose(s) go to the inspection "
+                "list, not the shortlist.")
+
+        # What each criterion cost, in controls. A filter that quietly
+        # removes a known binder is a filter nobody has understood.
+        run.say("\n  COST OF EACH CRITERION, in approved inhibitors:")
+        ctrl_names = {r["pref_name"]: r for r in out_rows
+                      if r["is_known_drug"] == "yes"}
+        lost_rule = [n for n, r in ctrl_names.items()
+                     if r["_c"]["verdict"] != "allosteric"]
+        lost_floor = [n for n, r in ctrl_names.items()
+                      if r["_c"]["verdict"] == "allosteric"
+                      and r["_c"]["contactResidues"] < floor]
+        run.say(f"    site rule        removed {len(lost_rule)}: "
+                f"{', '.join(lost_rule) or 'none'}")
+        run.say(f"    contact floor    removed {len(lost_floor)}: "
+                f"{', '.join(lost_floor) or 'none'}")
+        if thin:
+            run.say(f"\n  What the floor removed (all {len(thin)}), smallest "
+                    "contact counts first:")
+            for r in sorted(thin, key=lambda x: x["_c"]["contactResidues"])[:14]:
+                run.say(f"    {(r['pref_name'] or r['parent_chembl_id'])[:26]:<26s}"
+                        f"{float(r['n_heavy_atoms']):>5.0f} heavy"
+                        f"{r['_c']['contactResidues']:>5} residues")
 
         # What it did to the small compounds, which is why we are here.
         small = [r for r in out_rows
                  if r["n_heavy_atoms"] and float(r["n_heavy_atoms"]) <= 12]
-        small_pass = [r for r in small if r["_c"]["verdict"] == "allosteric"]
+        in_pool = {id(r) for r in passing}
+        small_pass = [r for r in small if id(r) in in_pool]
         run.say(f"\n  Of {len(small)} compound(s) with 12 or fewer heavy "
-                f"atoms in the checked set, {len(small_pass)} pass:")
+                f"atoms in the checked set, {len(small_pass)} reach the "
+                "shortlist pool\n  (site rule AND contact floor):")
         for r in sorted(small, key=lambda x: int(x["new_rank"]))[:16]:
             run.say(f"    {int(r['new_rank']):>4}  "
                     f"{(r['pref_name'] or r['parent_chembl_id'])[:24]:<24s} "
@@ -260,8 +308,9 @@ def main() -> None:
         # ---- the shortlist ---------------------------------------------
         for i, r in enumerate(passing, 1):
             r["site_rank"] = i
-        shortlist = passing[:args.keep]
-        run.say(f"\nTOP {min(args.keep, len(shortlist))} AFTER THE SITE RULE")
+        shortlist = passing[:keep_n]
+        run.say(f"\nTHE SHORTLIST: TOP {min(keep_n, len(shortlist))} AFTER "
+                "PLAUSIBILITY, SITE RULE AND CONTACT FLOOR")
         run.say("=" * 96)
         run.say(f"{'#':>4}  {'compound':<30s}{'heavy':>6}{'score':>8}"
                 f"{'site':>13}{'res':>5}  {'where':<9s}{'was':>6}")
@@ -277,6 +326,20 @@ def main() -> None:
                     f"{r['valid_entry'].upper() + ' ' + r['valid_region']:<9s}"
                     f"{int(r['new_rank']):>6}" + mark)
 
+        if flagged:
+            run.say(f"\nTHE INSPECTION LIST: {len(flagged)} flagged pose(s), "
+                    "allosteric AND reaching residue 132")
+            run.say("These are NOT in the shortlist and are NOT discarded. "
+                    "The stage 01 rule\nsays flagged means inspected.")
+            for r in sorted(flagged,
+                            key=lambda x: -float(x["valid_cnn_score"]))[:12]:
+                mark = " <-- known drug" if r["is_known_drug"] == "yes" else ""
+                run.say(f"  rank {int(r['new_rank']):>4}  "
+                        f"{(r['pref_name'] or r['parent_chembl_id'])[:28]:<28s}"
+                        f"{float(r['valid_cnn_score']):>7.3f}  "
+                        f"{r['_c']['contactResidues']:>3} residues  "
+                        f"{' '.join(r['_c']['anchors'])}" + mark)
+
         controls = [r for r in out_rows if r["is_known_drug"] == "yes"]
         run.say("\nTHE CONTROLS UNDER THE RULE")
         for r in sorted(controls, key=lambda x: int(x["new_rank"])):
@@ -285,7 +348,61 @@ def main() -> None:
                     f"{r['_c']['verdict']:<11s} "
                     f"{r['_c']['contactResidues']:>3} residues  "
                     f"anchors {' '.join(r['_c']['anchors']) or 'none':<16s} "
-                    + (f"site rank {sr}" if sr else "REMOVED by the rule"))
+                    + (f"shortlist rank {sr}" if sr
+                       else "INSPECTION LIST (flagged)"
+                       if r["site_verdict"] == "flagged"
+                       else "removed"))
+
+        # ---- the viewer -------------------------------------------------
+        def row_json(r, rank=None):
+            return {"rank": rank, "was": int(r["new_rank"]),
+                    "id": r["parent_chembl_id"],
+                    "name": r["pref_name"] or r["parent_chembl_id"],
+                    "heavy": float(r["n_heavy_atoms"]) if r["n_heavy_atoms"]
+                    else None,
+                    "libraryId": r["valid_library_id"],
+                    "entry": r["valid_entry"], "region": r["valid_region"],
+                    "poseRank": int(r["valid_pose_rank"]),
+                    "site": r["_c"]["verdict"], "labels": r["_c"]["labels"],
+                    "contacts": r["_c"]["contactResidues"],
+                    "anchors": r["_c"]["anchors"],
+                    "scores": {k: float(r[f"valid_{k}"])
+                               for k in ("cnn_score", "cnn_vs",
+                                         "cnn_affinity", "vina_kcal")
+                               if r.get(f"valid_{k}")},
+                    "control": r["control_role"] or None}
+
+        payload = {
+            "checked": len(out_rows), "floor": floor,
+            "flaggedHandling": flagged_handling,
+            "counts": {k: tally[k] for k in
+                       ("allosteric", "flagged", "catalytic", "other")},
+            "removedByFloor": len(thin),
+            "pool": len(passing),
+            "qualifyBy": {
+                "arg119": sum(1 for r in allosteric
+                              if any(a.endswith("119")
+                                     for a in r["_c"]["anchors"])),
+                "tryptophansOnly": sum(
+                    1 for r in allosteric
+                    if not any(a.endswith("119") for a in r["_c"]["anchors"]))},
+            "controls": {r["pref_name"]: {
+                "site": r["_c"]["verdict"],
+                "contacts": r["_c"]["contactResidues"],
+                "anchors": r["_c"]["anchors"],
+                "role": r["control_role"],
+                "inShortlist": any(x is r for x in shortlist)}
+                for r in out_rows if r["is_known_drug"] == "yes"},
+            "rows": [row_json(r, i) for i, r in enumerate(shortlist, 1)],
+            "inspection": [row_json(r) for r in sorted(
+                flagged, key=lambda x: -float(x["valid_cnn_score"]))],
+            "thin": [row_json(r) for r in sorted(
+                thin, key=lambda x: x["_c"]["contactResidues"])],
+        }
+        out_json = paths.APP_DATA / "screen" / "sites.json"
+        paths.ensure(out_json.parent)
+        out_json.write_text(json.dumps(payload, indent=1) + "\n",
+                            encoding="utf-8")
 
         for r in out_rows:
             r.pop("_c", None)
@@ -295,9 +412,14 @@ def main() -> None:
             w.writeheader()
             w.writerows(out_rows)
         run.count("poses classified", len(out_rows))
-        run.count("allosteric and not flagged", len(passing))
-        run.count("removed by the rule", len(out_rows) - len(passing))
+        run.count("allosteric and not flagged", len(allosteric))
+        run.count(f"of those, below the {floor}-contact floor", len(thin))
+        run.count("in the shortlist pool", len(passing))
+        run.count("on the inspection list (flagged)", len(flagged))
+        run.count("neither allosteric nor flagged", tally["catalytic"]
+                  + tally["other"])
         run.say(f"\nwritten  {out_csv}")
+        run.say(f"         {out_json}")
 
 
 if __name__ == "__main__":
