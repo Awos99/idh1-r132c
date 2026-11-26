@@ -522,3 +522,471 @@ summary
          0  files with no poses at all
 
 finished in 1.9s
+
+========================================================================
+04_screening / 04_scores
+started  2026-11-26T21:21:47+00:00
+config   docking.yaml  sha256 2c080da27a99718c
+========================================================================
+
+    15,190  runs expected
+    15,190  runs read
+   136,710  poses read
+         0  runs missing or empty
+         0  runs with other than 9 poses
+         0  score values present but unparseable
+         0  records with no geometry row
+
+Which score the output is sorted by, over 15,190 runs:
+  cnn_score      monotone in  15,190 runs (100.0%)
+  cnn_vs         monotone in   1,516 runs ( 10.0%)
+  cnn_affinity   monotone in       5 runs (  0.0%)
+  vina_kcal      monotone in       2 runs (  0.0%)
+  cnn_variance   monotone in       0 runs (  0.0%)
+  more than one score monotone: 1,518 run(s)
+  A rank is only meaningful if one score is monotone in essentially every run.
+  Where several are, they agree on the order and the rank is not evidence for
+  one of them over another.
+
+written  ./data/interim/docking/screen/scores.csv
+         136,710 poses x 15 columns, 18.2 MB (not tracked)
+
+Nothing is ranked. Step 5 asks whether these scores can be compared across
+compounds at all before step 6 ranks anything on them.
+
+summary
+    15,190  runs expected
+    15,190  runs read
+   136,710  poses read
+         0  runs missing or empty
+         0  runs with other than 9 poses
+         0  score values present but unparseable
+         0  records with no geometry row
+
+finished in 3.3s
+
+========================================================================
+04_screening / 05_size_bias
+started  2026-11-26T21:23:38+00:00
+config   docking.yaml  sha256 2c080da27a99718c
+========================================================================
+    15,190  runs summarised
+     5,184  distinct records
+     2,066  distinct substances
+
+========================================================================
+1. DOES A BIGGER MOLECULE SCORE BETTER?
+========================================================================
+Spearman rho of each score against each size measure, per region.
+Signed so that POSITIVE means bigger scores better, whatever the score's
+own direction.
+
+  6IO0 region A  (5,036 compounds)
+    score                    heavy_atoms      molecular_weight     longest_dimension
+    vina_kcal                      0.330                 0.287                 0.358
+    cnn_score                     -0.538                -0.505                -0.502
+    cnn_affinity                   0.837                 0.844                 0.726
+    cnn_vs                         0.034                 0.064                -0.002
+
+  6U4J region A  (4,970 compounds)
+    score                    heavy_atoms      molecular_weight     longest_dimension
+    vina_kcal                     -0.089                -0.119                 0.114
+    cnn_score                     -0.490                -0.477                -0.355
+    cnn_affinity                   0.817                 0.818                 0.739
+    cnn_vs                         0.078                 0.086                 0.149
+
+  8T7O region X  (5,184 compounds)
+    score                    heavy_atoms      molecular_weight     longest_dimension
+    vina_kcal                      0.765                 0.706                 0.638
+    cnn_score                     -0.349                -0.347                -0.260
+    cnn_affinity                   0.781                 0.776                 0.714
+    cnn_vs                         0.245                 0.237                 0.273
+
+========================================================================
+2. WHAT THAT DOES TO A HIT LIST
+========================================================================
+The library as docked: median 25 heavy atoms, top decile at 40 or more.
+
+Top 100 by each score, pooled over all three regions:
+  score           median heavy   from top decile   largest  smallest
+  vina_kcal                 32               20%        64        21
+  cnn_score                 23                1%        41         4
+  cnn_affinity              51               85%       125        30
+  cnn_vs                    31               19%        64        16
+
+10% is what a size-blind ranking would draw from the top decile. Anything far
+above that is the ranking selecting on size.
+
+========================================================================
+3. WHERE THE APPROVED INHIBITORS LAND
+========================================================================
+The only compounds in this library known to bind this pocket. A ranking that
+cannot find them is not a ranking to trust on anything else.
+
+  by vina_kcal (best over 15,190 runs)
+    + OLUTASIDENIB  rank     50 of 15,190  (top  0.33%)    -11.44  6U4J A  25 heavy
+    + IVOSIDENIB    rank    726 of 15,190  (top  4.78%)     -9.82  8T7O X  41 heavy
+    ~ ENASIDENIB    rank  1,526 of 15,190  (top 10.05%)     -9.19  6IO0 A  33 heavy
+    + VORASIDENIB   rank  3,965 of 15,190  (top 26.10%)     -8.16  6IO0 A  27 heavy
+
+  by cnn_score (best over 15,190 runs)
+    + OLUTASIDENIB  rank      1 of 15,190  (top  0.01%)      1.00  6U4J A  25 heavy
+    + IVOSIDENIB    rank      9 of 15,190  (top  0.06%)      0.98  8T7O X  41 heavy
+    + VORASIDENIB   rank     11 of 15,190  (top  0.07%)      0.98  8T7O X  27 heavy
+    ~ ENASIDENIB    rank    554 of 15,190  (top  3.65%)      0.91  8T7O X  33 heavy
+
+  by cnn_affinity (best over 15,190 runs)
+    + IVOSIDENIB    rank     67 of 15,190  (top  0.44%)      8.45  8T7O X  41 heavy
+    ~ ENASIDENIB    rank    400 of 15,190  (top  2.63%)      7.90  6U4J A  33 heavy
+    + OLUTASIDENIB  rank    412 of 15,190  (top  2.71%)      7.89  6U4J A  25 heavy
+    + VORASIDENIB   rank  1,443 of 15,190  (top  9.50%)      7.42  6U4J A  27 heavy
+
+  by cnn_vs (best over 15,190 runs)
+    + OLUTASIDENIB  rank      6 of 15,190  (top  0.04%)      7.86  6U4J A  25 heavy
+    + IVOSIDENIB    rank      8 of 15,190  (top  0.05%)      7.78  8T7O X  41 heavy
+    + VORASIDENIB   rank    184 of 15,190  (top  1.21%)      6.54  8T7O X  27 heavy
+    ~ ENASIDENIB    rank    417 of 15,190  (top  2.75%)      6.14  8T7O X  33 heavy
+
+  + positive control, ~ IDH2-selective and so a near-negative
+
+========================================================================
+4. THREE WAYS TO TAKE SIZE OUT, COMPARED
+========================================================================
+A correction is only worth applying if it removes the size dependence AND
+keeps the positive controls high. Both are reported; neither alone decides.
+
+  vina_kcal   fit: score = -0.2222 x heavy +11.860
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                          0.305                32                 50
+    ligand_efficiency           -0.864                 7              1,245
+    sile_0.3                    -0.075                22                 18
+    residual_linear              0.678                58                449
+
+  cnn_score   fit: score = -0.0068 x heavy +0.847
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                         -0.432                23                  1
+    ligand_efficiency           -0.902                 5              3,808
+    sile_0.3                    -0.717                 5              1,057
+    residual_linear             -0.022                40                 14
+
+  cnn_affinity   fit: score = +0.0703 x heavy +4.193
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                          0.786                51                 67
+    ligand_efficiency           -0.923                 5              2,524
+    sile_0.3                     0.207                16                 68
+    residual_linear              0.189                24                 35
+
+  cnn_vs   fit: score = +0.0052 x heavy +3.755
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                          0.118                31                  6
+    ligand_efficiency           -0.780                 5                646
+    sile_0.3                    -0.264                20                 16
+    residual_linear              0.075                30                  6
+
+written  ./data/interim/docking/screen/best_per_run.csv  (not tracked)
+         ./results/tables/screen_size_bias.csv
+         ./app/public/data/screen/size_bias.json
+
+summary
+    15,190  runs summarised
+     5,184  distinct records
+     2,066  distinct substances
+
+finished in 0.6s
+
+========================================================================
+04_screening / 05_size_bias
+started  2026-11-26T21:23:43+00:00
+config   docking.yaml  sha256 2c080da27a99718c
+========================================================================
+    15,190  runs summarised
+     5,184  distinct records
+     2,066  distinct substances
+
+========================================================================
+1. DOES A BIGGER MOLECULE SCORE BETTER?
+========================================================================
+Spearman rho of each score against each size measure, per region.
+Signed so that POSITIVE means bigger scores better, whatever the score's
+own direction.
+
+  6IO0 region A  (5,036 compounds)
+    score                    heavy_atoms      molecular_weight     longest_dimension
+    vina_kcal                      0.330                 0.287                 0.358
+    cnn_score                     -0.538                -0.505                -0.502
+    cnn_affinity                   0.837                 0.844                 0.726
+    cnn_vs                         0.034                 0.064                -0.002
+
+  6U4J region A  (4,970 compounds)
+    score                    heavy_atoms      molecular_weight     longest_dimension
+    vina_kcal                     -0.089                -0.119                 0.114
+    cnn_score                     -0.490                -0.477                -0.355
+    cnn_affinity                   0.817                 0.818                 0.739
+    cnn_vs                         0.078                 0.086                 0.149
+
+  8T7O region X  (5,184 compounds)
+    score                    heavy_atoms      molecular_weight     longest_dimension
+    vina_kcal                      0.765                 0.706                 0.638
+    cnn_score                     -0.349                -0.347                -0.260
+    cnn_affinity                   0.781                 0.776                 0.714
+    cnn_vs                         0.245                 0.237                 0.273
+
+========================================================================
+2. WHAT THAT DOES TO A HIT LIST
+========================================================================
+The library as docked: median 25 heavy atoms, top decile at 40 or more.
+
+Top 100 by each score, pooled over all three regions:
+  score           median heavy   from top decile   largest  smallest
+  vina_kcal                 32               20%        64        21
+  cnn_score                 23                1%        41         4
+  cnn_affinity              51               85%       125        30
+  cnn_vs                    31               19%        64        16
+
+10% is what a size-blind ranking would draw from the top decile. Anything far
+above that is the ranking selecting on size.
+
+========================================================================
+3. WHERE THE APPROVED INHIBITORS LAND
+========================================================================
+The only compounds in this library known to bind this pocket. A ranking that
+cannot find them is not a ranking to trust on anything else.
+
+  by vina_kcal (best over 15,190 runs)
+    + OLUTASIDENIB  rank     50 of 15,190  (top  0.33%)    -11.44  6U4J A  25 heavy
+    + IVOSIDENIB    rank    726 of 15,190  (top  4.78%)     -9.82  8T7O X  41 heavy
+    ~ ENASIDENIB    rank  1,526 of 15,190  (top 10.05%)     -9.19  6IO0 A  33 heavy
+    + VORASIDENIB   rank  3,965 of 15,190  (top 26.10%)     -8.16  6IO0 A  27 heavy
+
+  by cnn_score (best over 15,190 runs)
+    + OLUTASIDENIB  rank      1 of 15,190  (top  0.01%)      1.00  6U4J A  25 heavy
+    + IVOSIDENIB    rank      9 of 15,190  (top  0.06%)      0.98  8T7O X  41 heavy
+    + VORASIDENIB   rank     11 of 15,190  (top  0.07%)      0.98  8T7O X  27 heavy
+    ~ ENASIDENIB    rank    554 of 15,190  (top  3.65%)      0.91  8T7O X  33 heavy
+
+  by cnn_affinity (best over 15,190 runs)
+    + IVOSIDENIB    rank     67 of 15,190  (top  0.44%)      8.45  8T7O X  41 heavy
+    ~ ENASIDENIB    rank    400 of 15,190  (top  2.63%)      7.90  6U4J A  33 heavy
+    + OLUTASIDENIB  rank    412 of 15,190  (top  2.71%)      7.89  6U4J A  25 heavy
+    + VORASIDENIB   rank  1,443 of 15,190  (top  9.50%)      7.42  6U4J A  27 heavy
+
+  by cnn_vs (best over 15,190 runs)
+    + OLUTASIDENIB  rank      6 of 15,190  (top  0.04%)      7.86  6U4J A  25 heavy
+    + IVOSIDENIB    rank      8 of 15,190  (top  0.05%)      7.78  8T7O X  41 heavy
+    + VORASIDENIB   rank    184 of 15,190  (top  1.21%)      6.54  8T7O X  27 heavy
+    ~ ENASIDENIB    rank    417 of 15,190  (top  2.75%)      6.14  8T7O X  33 heavy
+
+  + positive control, ~ IDH2-selective and so a near-negative
+
+========================================================================
+4. THREE WAYS TO TAKE SIZE OUT, COMPARED
+========================================================================
+A correction is only worth applying if it removes the size dependence AND
+keeps the positive controls high. Both are reported; neither alone decides.
+
+  vina_kcal   fit: score = -0.2222 x heavy +11.860
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                          0.305                32                 50
+    ligand_efficiency           -0.864                 7              1,245
+    sile_0.3                    -0.075                22                 18
+    residual_linear              0.678                58                449
+
+  cnn_score   fit: score = -0.0068 x heavy +0.847
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                         -0.432                23                  1
+    ligand_efficiency           -0.902                 5              3,808
+    sile_0.3                    -0.717                 5              1,057
+    residual_linear             -0.022                40                 14
+
+  cnn_affinity   fit: score = +0.0703 x heavy +4.193
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                          0.786                51                 67
+    ligand_efficiency           -0.923                 5              2,524
+    sile_0.3                     0.207                16                 68
+    residual_linear              0.189                24                 35
+
+  cnn_vs   fit: score = +0.0052 x heavy +3.755
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                          0.118                31                  6
+    ligand_efficiency           -0.780                 5                646
+    sile_0.3                    -0.264                20                 16
+    residual_linear              0.075                30                  6
+
+written  ./data/interim/docking/screen/best_per_run.csv  (not tracked)
+         ./results/tables/screen_size_bias.csv
+         ./app/public/data/screen/size_bias.json
+
+summary
+    15,190  runs summarised
+     5,184  distinct records
+     2,066  distinct substances
+
+finished in 0.7s
+
+========================================================================
+04_screening / 05_size_bias
+started  2026-11-26T21:24:32+00:00
+config   docking.yaml  sha256 2c080da27a99718c
+========================================================================
+    15,190  runs summarised
+     5,184  distinct records
+     2,066  distinct substances
+
+========================================================================
+1. DOES A BIGGER MOLECULE SCORE BETTER?
+========================================================================
+Spearman rho of each score against each size measure, per region.
+Signed so that POSITIVE means bigger scores better, whatever the score's
+own direction.
+
+  6IO0 region A  (5,036 compounds)
+    score                    heavy_atoms      molecular_weight     longest_dimension
+    vina_kcal                      0.330                 0.287                 0.358
+    cnn_score                     -0.538                -0.505                -0.502
+    cnn_affinity                   0.837                 0.844                 0.726
+    cnn_vs                         0.034                 0.064                -0.002
+
+  6U4J region A  (4,970 compounds)
+    score                    heavy_atoms      molecular_weight     longest_dimension
+    vina_kcal                     -0.089                -0.119                 0.114
+    cnn_score                     -0.490                -0.477                -0.355
+    cnn_affinity                   0.817                 0.818                 0.739
+    cnn_vs                         0.078                 0.086                 0.149
+
+  8T7O region X  (5,184 compounds)
+    score                    heavy_atoms      molecular_weight     longest_dimension
+    vina_kcal                      0.765                 0.706                 0.638
+    cnn_score                     -0.349                -0.347                -0.260
+    cnn_affinity                   0.781                 0.776                 0.714
+    cnn_vs                         0.245                 0.237                 0.273
+
+========================================================================
+2. WHAT THAT DOES TO A HIT LIST
+========================================================================
+The library as docked: median 25 heavy atoms, top decile at 40 or more.
+
+Top 100 by each score, pooled over all three regions:
+  score           median heavy   from top decile   largest  smallest
+  vina_kcal                 32               20%        64        21
+  cnn_score                 23                1%        41         4
+  cnn_affinity              51               85%       125        30
+  cnn_vs                    31               19%        64        16
+
+10% is what a size-blind ranking would draw from the top decile. Anything far
+above that is the ranking selecting on size.
+
+========================================================================
+3. WHERE THE APPROVED INHIBITORS LAND
+========================================================================
+The only compounds in this library known to bind this pocket. A ranking that
+cannot find them is not a ranking to trust on anything else.
+
+  by vina_kcal (best over 15,190 runs)
+    + OLUTASIDENIB  rank     50 of 15,190  (top  0.33%)    -11.44  6U4J A  25 heavy
+    + IVOSIDENIB    rank    726 of 15,190  (top  4.78%)     -9.82  8T7O X  41 heavy
+    ~ ENASIDENIB    rank  1,526 of 15,190  (top 10.05%)     -9.19  6IO0 A  33 heavy
+    + VORASIDENIB   rank  3,965 of 15,190  (top 26.10%)     -8.16  6IO0 A  27 heavy
+
+  by cnn_score (best over 15,190 runs)
+    + OLUTASIDENIB  rank      1 of 15,190  (top  0.01%)      1.00  6U4J A  25 heavy
+    + IVOSIDENIB    rank      9 of 15,190  (top  0.06%)      0.98  8T7O X  41 heavy
+    + VORASIDENIB   rank     11 of 15,190  (top  0.07%)      0.98  8T7O X  27 heavy
+    ~ ENASIDENIB    rank    554 of 15,190  (top  3.65%)      0.91  8T7O X  33 heavy
+
+  by cnn_affinity (best over 15,190 runs)
+    + IVOSIDENIB    rank     67 of 15,190  (top  0.44%)      8.45  8T7O X  41 heavy
+    ~ ENASIDENIB    rank    400 of 15,190  (top  2.63%)      7.90  6U4J A  33 heavy
+    + OLUTASIDENIB  rank    412 of 15,190  (top  2.71%)      7.89  6U4J A  25 heavy
+    + VORASIDENIB   rank  1,443 of 15,190  (top  9.50%)      7.42  6U4J A  27 heavy
+
+  by cnn_vs (best over 15,190 runs)
+    + OLUTASIDENIB  rank      6 of 15,190  (top  0.04%)      7.86  6U4J A  25 heavy
+    + IVOSIDENIB    rank      8 of 15,190  (top  0.05%)      7.78  8T7O X  41 heavy
+    + VORASIDENIB   rank    184 of 15,190  (top  1.21%)      6.54  8T7O X  27 heavy
+    ~ ENASIDENIB    rank    417 of 15,190  (top  2.75%)      6.14  8T7O X  33 heavy
+
+  + positive control, ~ IDH2-selective and so a near-negative
+
+------------------------------------------------------------------------
+3b. PREDICTION OR RECALL? the same ranks, region by region
+------------------------------------------------------------------------
+A drug docked back into its own co-crystal is a redocking test, not a screen:
+the pocket is already shaped around it. Those cells are marked OWN and are
+not evidence that the ranking finds unknown binders. The cells that are NOT
+marked are.
+
+  by vina_kcal
+    drug                    6IO0 A          6U4J A          8T7O X
+    + IVOSIDENIB     2,261 (44.9%)   4,711 (94.8%)  115 (2.2%) OWN
+    + OLUTASIDENIB   1,321 (26.2%)   39 (0.8%) OWN   1,906 (36.8%)
+    + VORASIDENIB    1,205 (23.9%)   1,622 (32.6%)   1,379 (26.6%)
+    ~ ENASIDENIB        375 (7.4%)   1,176 (23.7%)      376 (7.3%)
+
+  by cnn_score
+    drug                    6IO0 A          6U4J A          8T7O X
+    + IVOSIDENIB     1,302 (25.9%)   3,664 (73.7%)    5 (0.1%) OWN
+    + OLUTASIDENIB   2,126 (42.2%)    1 (0.0%) OWN      122 (2.4%)
+    + VORASIDENIB      981 (19.5%)   2,579 (51.9%)        6 (0.1%)
+    ~ ENASIDENIB     1,265 (25.1%)   2,097 (42.2%)      400 (7.7%)
+
+  by cnn_affinity
+    drug                    6IO0 A          6U4J A          8T7O X
+    + IVOSIDENIB         18 (0.4%)      104 (2.1%)   16 (0.3%) OWN
+    + OLUTASIDENIB     980 (19.5%)  255 (5.1%) OWN      417 (8.0%)
+    + VORASIDENIB      812 (16.1%)     851 (17.1%)     768 (14.8%)
+    ~ ENASIDENIB        264 (5.2%)      246 (4.9%)      321 (6.2%)
+
+  by cnn_vs
+    drug                    6IO0 A          6U4J A          8T7O X
+    + IVOSIDENIB         46 (0.9%)   1,766 (35.5%)    1 (0.0%) OWN
+    + OLUTASIDENIB     755 (15.0%)    6 (0.1%) OWN      131 (2.5%)
+    + VORASIDENIB       187 (3.7%)   1,372 (27.6%)       63 (1.2%)
+    ~ ENASIDENIB        111 (2.2%)   1,126 (22.7%)      151 (2.9%)
+
+  VORASIDENIB has no structure in this set, so every cell in its row is an
+  independent prediction. It is the one clean positive control the screen has.
+
+========================================================================
+4. THREE WAYS TO TAKE SIZE OUT, COMPARED
+========================================================================
+A correction is only worth applying if it removes the size dependence AND
+keeps the positive controls high. Both are reported; neither alone decides.
+
+  vina_kcal   fit: score = -0.2222 x heavy +11.860
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                          0.305                32                 50
+    ligand_efficiency           -0.864                 7              1,245
+    sile_0.3                    -0.075                22                 18
+    residual_linear              0.678                58                449
+
+  cnn_score   fit: score = -0.0068 x heavy +0.847
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                         -0.432                23                  1
+    ligand_efficiency           -0.902                 5              3,808
+    sile_0.3                    -0.717                 5              1,057
+    residual_linear             -0.022                40                 14
+
+  cnn_affinity   fit: score = +0.0703 x heavy +4.193
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                          0.786                51                 67
+    ligand_efficiency           -0.923                 5              2,524
+    sile_0.3                     0.207                16                 68
+    residual_linear              0.189                24                 35
+
+  cnn_vs   fit: score = +0.0052 x heavy +3.755
+    correction            rho vs heavy  top100 med heavy  best control rank
+    raw                          0.118                31                  6
+    ligand_efficiency           -0.780                 5                646
+    sile_0.3                    -0.264                20                 16
+    residual_linear              0.075                30                  6
+
+written  ./data/interim/docking/screen/best_per_run.csv  (not tracked)
+         ./results/tables/screen_size_bias.csv
+         ./app/public/data/screen/size_bias.json
+
+summary
+    15,190  runs summarised
+     5,184  distinct records
+     2,066  distinct substances
+
+finished in 0.7s

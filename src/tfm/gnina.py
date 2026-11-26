@@ -32,7 +32,10 @@ SCORE_TAGS = {
     "CNNscore": "cnn_score",
     "CNNaffinity": "cnn_affinity",
     "CNN_VS": "cnn_vs",
-    "CNNvariance": "cnn_variance",
+    # The tag gnina writes is CNNaffinity_variance, not CNNvariance. The
+    # wrong name here meant read_poses silently returned no variance at all:
+    # HasProp was simply false, so there was nothing to notice.
+    "CNNaffinity_variance": "cnn_variance",
 }
 
 
