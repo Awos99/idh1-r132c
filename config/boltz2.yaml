@@ -1,0 +1,126 @@
+# Boltz-2 co-folding and affinity prediction.
+#
+# NOT RUN IN THIS WORK. This file exists so that the claim "it was considered
+# and deferred" has something behind it, and so that anyone picking the work
+# up has the numbers and the obstacles in one place rather than a sentence.
+#
+# WHAT IT IS, AND WHY IT IS NOT A DROP-IN ADDITION.
+#
+# Boltz-2 does not rescore a docked pose. It predicts the structure of the
+# protein-ligand complex from sequence and SMILES, and reads an affinity off
+# that prediction. So it does not sit after the screen the way MM-GBSA would:
+# it is a DIFFERENT SCREEN, and the two cannot simply be added together.
+# Everything stage 01 and stage 03 decided (which deposited structures, which
+# search regions, how big a box) is bypassed unless the prediction is steered
+# with the `templates` and `pocket` entries its input format provides.
+#
+# WHY IT IS DEFERRED RATHER THAN USED. Three reasons, in order of how hard
+# they are to remove:
+#
+#   1. It cannot be validated the way the docking was. The redocking test is
+#      honest because the search has to find the pose. Boltz-2 was trained on
+#      the PDB, and its affinity head on measured affinity data. All three
+#      validation structures are deposited and all three drugs have published
+#      affinities, so a good result on them could be recall rather than
+#      prediction, and nothing in the test would tell the difference. This is
+#      the blocking objection and no amount of compute removes it.
+#   2. Hardware. See `requirements` below.
+#   3. Scope. Its affinity head answers "how tightly", which is a different
+#      question from the one this work asks of the screen.
+
+status: deferred
+license: MIT
+repository: https://github.com/jwohlwend/boltz
+
+# Everything below is quoted from documentation, not measured here. Each
+# block names where it came from and when it was read, because these are
+# someone else's numbers on someone else's hardware.
+sources:
+  - what: runtime benchmark, ligand affinity prediction
+    url: https://docs.nvidia.com/nim/bionemo/boltz2/latest/performance.html
+    read: 2026-11-26
+    note: >
+      Boltz-2 v1.6.0 on H100. The page does not state the sampling settings
+      used for the benchmark, and NVIDIA's own worked example runs reduced
+      settings (100 affinity sampling steps rather than the default 200, 3
+      affinity diffusion samples rather than 5). The quoted seconds are
+      therefore a FLOOR, not an expected cost at defaults.
+  - what: memory and supported hardware
+    url: https://docs.nvidia.com/nim/bionemo/boltz2/latest/support-matrix.html
+    read: 2026-11-26
+  - what: input format, ligand limits, options and defaults
+    url: https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md
+    read: 2026-11-26
+
+runtime:
+  # One row of the published benchmark, chosen because it brackets this
+  # work's receptors: the prepared IDH1 dimers are 799 to 827 residues and
+  # this row is 858. 13_future_methods.py checks that the receptors really do
+  # fall near it rather than taking the claim on trust.
+  benchmark_residues: 858
+  seconds_per_complex_oss: 38.65
+  seconds_per_complex_tensorrt: 19.48
+  gpu: H100
+  scaling: >
+    The page states that runtime scales approximately quadratically with
+    total sequence length. No coefficient is given, so a receptor much larger
+    than 858 residues cannot be costed from this row.
+  msa: >
+    Not included in the quoted seconds, and close to free here in any case: a
+    single protein target means one multiple sequence alignment computed once
+    and reused for every ligand.
+
+requirements:
+  # This is the practical obstacle, and it is not about seconds.
+  min_gpu_memory_gb: 48
+  affinity_memory_multiplier: "2 to 3x structure prediction alone"
+  note: >
+    The docking in this work was timed on a Colab T4, which has 16 GB. A
+    Colab L4 has 22.5 GB and a Colab A100 has 40 GB, all below the stated
+    floor. At this receptor size Boltz-2 affinity prediction is unlikely to
+    run on the hardware available to this project at all, which is why no
+    attempt was made and no timing of our own appears anywhere in this file.
+
+ligand_limits:
+  # From the input-format documentation. The screen's library is measured
+  # against these by 13_future_methods.py.
+  max_atoms: 128
+  recommended_max_atoms: 56
+  counting: >
+    The documented limits count heavy atoms plus the hydrogens RDKit's
+    RemoveHs keeps. The library's measured counts are heavy atoms only, so
+    every count here is a LOWER BOUND on the documented quantity, and the
+    fraction of the library outside the recommended range is a lower bound
+    too.
+  one_ligand_only: >
+    Affinity is computed for exactly one ligand chain per run. Both copies of
+    the pocket in the dimer cannot be scored in a single pass.
+
+defaults:
+  # Quoted so that a future run is comparable to the benchmark above, and so
+  # that reduced settings are a visible choice rather than an accident.
+  recycling_steps: 3
+  sampling_steps: 200
+  diffusion_samples: 1
+  sampling_steps_affinity: 200
+  diffusion_samples_affinity: 5
+
+steering:
+  # What would carry over from this work if it were ever run, which is more
+  # than it first appears.
+  templates: >
+    The input format accepts a CIF or PDB template per protein chain, with an
+    optional force flag and deviation threshold. The prepared receptors from
+    stage 01 would serve directly.
+  pocket_constraint: >
+    A pocket constraint names a binder chain and a list of contact residues,
+    with a maximum distance between 4 and 20 A. The allosteric-site residues
+    this work already uses for its pose rule (Arg119, Trp124, Trp267) map
+    onto that list, so the prediction could be held at the dimer-interface
+    site rather than left to find it.
+
+costing:
+  # The shortlist size the deferred cost is quoted for, matching
+  # config/mmgbsa.yaml so the two deferred methods are costed on the same
+  # basis and can be compared.
+  shortlist_size: 100

@@ -54,11 +54,13 @@ def main() -> None:
         val = json.loads((paths.APP_DATA / "validation" / "validation.json")
                          .read_text(encoding="utf-8"))
         mm: dict[tuple, float] = {}
+        secs: list[float] = []
         p = paths.TABLES / "validation_mmgbsa.csv"
         if p.exists():
             for r in csv.DictReader(p.open(encoding="utf-8")):
                 mm[(r["entry"], r["copy"], int(r["rank"]))] = \
                     float(r["mmgbsa_kcal_per_mol"])
+                secs.append(float(r["seconds"]))
         if not mm:
             fail("no validation_mmgbsa.csv. Run 11_mmgbsa.py first.")
 
@@ -128,19 +130,50 @@ def main() -> None:
                     sum(p["chosenRmsd"] for p in picks) / len(picks), 2),
             }
 
+        # ---- what it would cost to use, measured ---------------------
+        # The viewer states that MM-GBSA is left as a future refinement on a
+        # shortlist rather than added to the screen. That is a cost claim and
+        # a benefit claim, so both are computed here from timings rather than
+        # written into the page. Docking's own rate comes from facts.json,
+        # which takes it from the library-compound runs at the screen's
+        # exhaustiveness; MM-GBSA's comes from the run just completed.
+        facts_path = paths.APP_DATA / "facts.json"
+        facts = json.loads(facts_path.read_text(encoding="utf-8")) \
+            if facts_path.exists() else {}
+        fcost = facts.get("cost") or {}
+        per_pose = sum(secs) / len(secs)
+        poses_per_run = round(sum(c["nPoses"] for c in main) / len(main))
+        per_run = per_pose * poses_per_run
+        shortlist = int((run.config.get("future") or {})
+                        .get("shortlist_size", 100))
+        cost = {
+            "meanSecondsPerPose": round(per_pose, 1),
+            "posesScored": len(secs),
+            "posesPerRun": poses_per_run,
+            "secondsPerRun": round(per_run, 1),
+            "dockSecondsPerRun": fcost.get("meanSeconds"),
+            "shortlistSize": shortlist,
+            "shortlistHours": round(shortlist * per_run / 3600, 1),
+        }
+        if fcost.get("meanSeconds") and fcost.get("runs"):
+            cost["timesDocking"] = round(per_run / fcost["meanSeconds"], 1)
+            cost["wholeScreenHours"] = round(
+                fcost["runs"] * per_run / 3600)
+            cost["screenGpuHours"] = fcost.get("gpuHours")
+
         paths.ensure(OUT.parent)
         OUT.write_text(json.dumps(
             {"threshold": threshold, "copies": copies, "summary": summary,
              "screenedCopies": len(main), "checkCopies": len(extra),
-             "posesScored": sum(c["nPoses"] for c in main)},
+             "posesScored": sum(c["nPoses"] for c in main), "cost": cost},
             indent=2) + "\n", encoding="utf-8")
 
         with (paths.TABLES / "validation_scoring_compare.csv").open(
                 "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
-            w.writerow(["entry", "copy", "drug", "best_available_rmsd_A",
-                        "scorer", "chosen_rmsd_A", "rank_of_best_pose",
-                        "within_threshold"])
+            w.writerow(["entry", "copy", "region", "screened", "drug",
+                        "best_available_rmsd_A", "scorer", "chosen_rmsd_A",
+                        "rank_of_best_pose", "within_threshold"])
             for c in copies:
                 for name, b in c["by"].items():
                     w.writerow([c["entry"], c["copy"], c["region"],
@@ -167,6 +200,16 @@ def main() -> None:
                     f"{s['withinThreshold']}/{s['copies']}   "
                     f"best pose ranked first: {s['firstTry']}/{s['copies']}   "
                     f"mean chosen RMSD {s['meanChosenRmsd']:.2f} A")
+
+        run.say(f"\n  {cost['meanSecondsPerPose']:.0f}s per pose CPU  ->  "
+                f"{cost['secondsPerRun']:.0f}s per docking run "
+                f"({cost['posesPerRun']} poses)")
+        if "timesDocking" in cost:
+            run.say(f"  {cost['timesDocking']:.0f}x the measured docking cost "
+                    f"per run: {cost['wholeScreenHours']:,} h over the whole "
+                    f"screen against {cost['screenGpuHours']} GPU-hours")
+        run.say(f"  on a shortlist of {cost['shortlistSize']}: "
+                f"{cost['shortlistHours']:.0f} h")
 
         run.count("poses rescored in screened regions",
                   sum(c["nPoses"] for c in main))

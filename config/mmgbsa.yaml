@@ -64,3 +64,26 @@ test:
   # The five redocked copies, nine poses each.
   source: validation_redock
   compare_against: [cnn_score, vina, rmsd]
+
+future:
+  # WHERE THIS METHOD IS LEFT, AND ON WHAT GROUNDS.
+  #
+  # Two measurements decide it, both made by 11_mmgbsa.py and
+  # 12_scoring_compare.py rather than assumed here:
+  #
+  #   1. cost. The per-pose CPU time is measured and compared against the
+  #      measured per-run docking time. Applying this to every pose of the
+  #      screen is the comparison that matters, and the ratio is computed,
+  #      not estimated.
+  #   2. benefit. On the validation copies the CNN already selects poses at
+  #      least as well. So the expense buys no measured improvement in the
+  #      one thing the validation set can test.
+  #
+  # Hence: deferred, not rejected. It stays a declared future refinement on a
+  # shortlist, where the cost is small and where the question it is actually
+  # good at (ranking compounds) could be asked properly with actives and
+  # decoys.
+  status: deferred
+  # The shortlist size the deferred cost is quoted for. Not a committed
+  # protocol parameter: it sets the arithmetic in the viewer's cost figure.
+  shortlist_size: 100

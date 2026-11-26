@@ -470,6 +470,385 @@ function PoseBustersPanel({ pb, data }) {
 }
 
 /**
+ * A third opinion on the same nine poses: MM-GBSA.
+ *
+ * Why this panel exists where it does. The previous panel establishes that
+ * the CNN, not Vina's own score, is what discriminates. The obvious next
+ * question is whether a physics-based method does better still, since
+ * MM-GBSA is the standard refinement bolted onto a docking screen. It was
+ * run so that the answer is measured rather than assumed.
+ *
+ * Every number here is read from scoring.json, written by
+ * 12_scoring_compare.py: the per-copy picks, the summary, and the cost
+ * arithmetic that decides where the method is left.
+ *
+ * The scope limit is the same one the script carries, and it is not a
+ * disclaimer, it is the reason the panel asks only about pose selection:
+ * ranking COMPOUNDS needs known non-binders, and there are none here.
+ */
+const SCORERS = ['vina', 'cnn', 'mmgbsa']
+const SCORER_LABEL = { vina: 'Vina alone', cnn: 'Vina + CNN', mmgbsa: 'MM-GBSA' }
+
+function ThirdOpinion({ s }) {
+  const main = (s.copies || []).filter((c) => c.screened)
+  const extra = (s.copies || []).filter((c) => !c.screened)
+  if (!main.length || !s.summary) return null
+  const c = s.cost || {}
+  const t = s.threshold
+  const eps = 0.005
+
+  // Which scorer picks the closer pose, counted over the screened copies.
+  const cnnCloser = main.filter(
+    (x) => x.by.cnn.chosenRmsd < x.by.mmgbsa.chosenRmsd - eps).length
+  const mmCloser = main.filter(
+    (x) => x.by.mmgbsa.chosenRmsd < x.by.cnn.chosenRmsd - eps).length
+
+  // Stability between the two copies of a pocket that step 03 showed to be
+  // equivalent: if a scorer is reading physics rather than noise, it should
+  // rank the same pose in the same place in both. Computed, not asserted.
+  const byDrug = {}
+  ;(s.copies || []).forEach((x) => { (byDrug[x.drug] ||= []).push(x) })
+  const spread = (name) => Math.max(0, ...Object.values(byDrug)
+    .filter((g) => g.length > 1)
+    .map((g) => Math.max(...g.map((x) => x.by[name].rankOfBest))
+              - Math.min(...g.map((x) => x.by[name].rankOfBest))))
+
+  return (
+    <div className="card">
+      <div className="k-head">
+        Would a physics score pick better? MM-GBSA against the CNN
+      </div>
+      <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 10px' }}>
+        The same {s.posesScored} poses, re-scored a third way: minimise the
+        pocket in a force field with implicit solvent, then take
+        &Delta;G = E(complex) &minus; E(receptor) &minus; E(ligand). Each
+        scorer ranks the nine poses its own way; the column shows the RMSD of
+        the pose it puts first, which is what you would actually get by
+        trusting it.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Copy</th><th>Drug</th>
+            <th className="num">Best available</th>
+            {SCORERS.map((n) => (
+              <th className="num" key={n}>{SCORER_LABEL[n]} picks</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {main.map((x) => (
+            <tr key={`${x.entry}${x.copy}`}>
+              <td>{x.entry} · {x.copy}</td>
+              <td>{x.drug}</td>
+              <td className="num muted">{x.bestAvailable.toFixed(2)} Å</td>
+              {SCORERS.map((n) => (
+                <td className="num" key={n} style={{
+                  color: x.by[n].ok ? POSE_OK : POSE_BAD,
+                  fontWeight: n === 'cnn' ? 600 : 400,
+                }}>
+                  {x.by[n].chosenRmsd.toFixed(2)} Å
+                  <span className="muted" style={{ fontSize: 11 }}>
+                    {' '}(#{x.by[n].rankOfBest})
+                  </span>
+                </td>
+              ))}
+            </tr>
+          ))}
+          <tr>
+            <td colSpan={3} className="muted" style={{ fontSize: 12 }}>
+              mean over the {main.length} screened copies
+            </td>
+            {SCORERS.map((n) => (
+              <td className="num" key={n} style={{ fontWeight: 600 }}>
+                {s.summary[n].meanChosenRmsd.toFixed(2)} Å
+                <span className="muted" style={{ fontSize: 11 }}>
+                  {' '}({s.summary[n].withinThreshold}/{s.summary[n].copies}
+                  {' '}under {t} Å)
+                </span>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+      <p className="muted" style={{ fontSize: 11.5, margin: '6px 0 0' }}>
+        (#n) is where that scorer ranked the best pose available. Colour is
+        pass or fail against the {t} Å threshold. Only the three screened
+        regions are counted; the other {extra.length} redocked copies sit in
+        region B, which step 03 showed differs from region A by less than
+        redocking can resolve, so they would be pseudo-replicates.
+      </p>
+
+      <Verdict label="Conclusion · the CNN is good enough, so MM-GBSA stays a future refinement"
+        figures={[
+          { n: `${s.summary.cnn.meanChosenRmsd.toFixed(2)} Å`,
+            k: `CNN mean chosen RMSD, against ${s.summary.mmgbsa.meanChosenRmsd.toFixed(2)} Å for MM-GBSA` },
+          ...(c.timesDocking ? [{ n: `${c.timesDocking}×`,
+            k: 'the cost of the docking run it would rescore' }] : []),
+          ...(c.wholeScreenHours ? [{ n: `${c.wholeScreenHours.toLocaleString()} h`,
+            k: `to apply to the whole screen, against ${c.screenGpuHours} GPU-hours for the screen itself` }] : []),
+          ...(c.shortlistHours ? [{ n: `${c.shortlistHours.toFixed(0)} h`,
+            k: `on a shortlist of ${c.shortlistSize}` }] : []),
+        ]}>
+        <p>
+          <strong>The expensive method does not pick better poses than the
+          neural network here.</strong> It improves on Vina alone
+          ({s.summary.mmgbsa.meanChosenRmsd.toFixed(2)} Å against{' '}
+          {s.summary.vina.meanChosenRmsd.toFixed(2)} Å), but the CNN is
+          closer still at {s.summary.cnn.meanChosenRmsd.toFixed(2)} Å, picks
+          a passing pose on {s.summary.cnn.withinThreshold} of{' '}
+          {s.summary.cnn.copies} copies against{' '}
+          {s.summary.mmgbsa.withinThreshold}, and is the closer of the two on{' '}
+          {cnnCloser} {cnnCloser === 1 ? 'copy' : 'copies'} while MM-GBSA is
+          closer on {mmCloser}.
+        </p>
+        {c.meanSecondsPerPose && (
+          <p>
+            <strong>And it costs a great deal more.</strong>{' '}
+            {c.meanSecondsPerPose.toFixed(0)} s of CPU per pose, so{' '}
+            {(c.secondsPerRun / 60).toFixed(0)} minutes for the{' '}
+            {c.posesPerRun} poses of one docking run, which itself takes{' '}
+            {c.dockSecondsPerRun} s. Rescoring the whole screen that way
+            would cost about {c.wholeScreenHours?.toLocaleString()} hours
+            beside its {c.screenGpuHours} GPU-hours of docking.
+          </p>
+        )}
+        <p>
+          <strong>So the screen ranks with the CNN, and MM-GBSA is recorded
+          as a declared next step rather than dropped.</strong> It is
+          deferred on evidence, not on principle: it buys no measured
+          improvement in the one thing this validation set can test, at a
+          price the screen cannot absorb. On a shortlist it is affordable,
+          about {c.shortlistHours?.toFixed(0)} hours for{' '}
+          {c.shortlistSize} compounds, and that is where it belongs, as a
+          refinement applied after ranking rather than as the ranking itself.
+          The settings it would use are already fixed and recorded in{' '}
+          <code>config/mmgbsa.yaml</code>.
+        </p>
+      </Verdict>
+
+      <Verdict kind="limit" label="What this does not show">
+        <p>
+          <strong>{main.length} copies is a small test.</strong> The
+          difference between the two methods rests on one molecule, so this
+          is evidence that MM-GBSA is <em>not clearly better</em>, not that
+          it is worse.
+        </p>
+        <p>
+          <strong>Nothing here speaks to ranking compounds</strong>, which is
+          what MM-GBSA is usually added for. That needs known non-binders to
+          measure enrichment against, and this set has three known binders
+          and no decoys. Testing that claim properly is part of what is being
+          deferred.
+        </p>
+        {spread('mmgbsa') > spread('cnn') && (
+          <p>
+            One further reading, from the copies excluded above. Between the
+            two equivalent copies of a pocket, MM-GBSA moved the best pose by
+            up to {spread('mmgbsa')} rank
+            {spread('mmgbsa') === 1 ? '' : 's'} while the CNN moved it by{' '}
+            {spread('cnn')}, which suggests the physics score is the less
+            stable of the two on structures already shown to be the same.
+          </p>
+        )}
+        <p>
+          Three simplifications sit behind every &Delta;G above, each with
+          its consequence written in <code>config/mmgbsa.yaml</code>: machine
+          learned charges in place of semi-empirical ones, no cofactor, and
+          no entropy term. The last matters most, because what remains scales
+          with buried surface and therefore favours large ligands.
+        </p>
+      </Verdict>
+    </div>
+  )
+}
+
+/**
+ * What was weighed and left for later.
+ *
+ * A method that is not used is still a decision, and the reader deserves the
+ * reason rather than silence. Two are listed, and the panel's main job is to
+ * keep the difference between them visible: MM-GBSA was RUN here and is
+ * judged on this work's own measurements; Boltz-2 was NOT run, and every
+ * figure beside it is quoted from its documentation on hardware this project
+ * does not have. Nothing here may read as though it was tried.
+ *
+ * Numbers come from future.json, written by 13_future_methods.py, which
+ * costs each method against quantities measured in this work: the size of
+ * the receptors, the size distribution of the library, and the screen's own
+ * measured rate.
+ */
+function NextSteps({ f }) {
+  const b = f.boltz2
+  const m = f.mmgbsa
+  if (!b) return null
+  const mc = m?.cost || {}
+  const h = (x) => x == null ? '…' : `${Math.round(x).toLocaleString()} h`
+
+  return (
+    <div className="card">
+      <div className="k-head">Possible next steps, and what each would cost</div>
+      <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 10px' }}>
+        Two refinements were weighed against this screen. <strong>Neither is
+        part of this work.</strong> One of them was run on the validation
+        poses and is judged on what it did; the other was never run here, and
+        its figures are quoted from published benchmarks on hardware this
+        project does not have. The table keeps that difference in its first
+        column, because the two kinds of number are not equally strong.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Evidence</th>
+            <th className="num">Unit cost</th>
+            <th className="num">Applied to everything</th>
+            <th className="num">On a shortlist of {b.shortlistSize}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {m && (
+            <tr>
+              <td><strong>MM-GBSA</strong><br />
+                <span className="muted" style={{ fontSize: 11.5 }}>
+                  rescores the poses the screen already produced
+                </span>
+              </td>
+              <td style={{ color: POSE_OK, fontSize: 12 }}>
+                run here, on {m.copies * 9} poses
+              </td>
+              <td className="num">
+                {mc.secondsPerRun ? `${Math.round(mc.secondsPerRun)} s` : '…'}
+                <br /><span className="muted" style={{ fontSize: 11 }}>
+                  per docking run ({mc.posesPerRun} poses)
+                </span>
+              </td>
+              <td className="num">{h(mc.wholeScreenHours)}
+                <br /><span className="muted" style={{ fontSize: 11 }}>
+                  over {f.screen?.runs?.toLocaleString()} runs
+                </span>
+              </td>
+              <td className="num">{h(mc.shortlistHours)}</td>
+            </tr>
+          )}
+          <tr>
+            <td><strong>Boltz-2</strong><br />
+              <span className="muted" style={{ fontSize: 11.5 }}>
+                predicts the complex itself, then reads an affinity off it
+              </span>
+            </td>
+            <td style={{ fontSize: 12 }}>
+              <span style={{ color: POSE_BAD }}>not run</span>
+              <br /><span className="muted" style={{ fontSize: 11 }}>
+                published benchmark, {b.gpu}
+              </span>
+            </td>
+            <td className="num">{b.secondsPerComplex} s
+              <br /><span className="muted" style={{ fontSize: 11 }}>
+                per compound, no regions
+              </span>
+            </td>
+            <td className="num">{h(b.wholeLibraryHours)}
+              <br /><span className="muted" style={{ fontSize: 11 }}>
+                over {b.runs.toLocaleString()} compounds
+              </span>
+            </td>
+            <td className="num">{h(b.shortlistHours)}</td>
+          </tr>
+          <tr>
+            <td colSpan={3} className="muted" style={{ fontSize: 12 }}>
+              for comparison, the screen this work does run
+            </td>
+            <td className="num" style={{ fontWeight: 600 }}>
+              {h(f.screen?.gpuHours)}
+              <br /><span className="muted" style={{ fontSize: 11 }}>
+                {f.screen?.runs?.toLocaleString()} runs on a 16 GB T4
+              </span>
+            </td>
+            <td className="num muted">—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <Verdict label="Conclusion · both are future work, for different reasons">
+        <p>
+          <strong>MM-GBSA is deferred on measurement.</strong> It was run, and
+          on the validation copies it picked poses no better than the CNN
+          already does
+          {mc.timesDocking ? ` at ${mc.timesDocking} times the cost per run` : ''}.
+          It stays available as a refinement on a shortlist, where{' '}
+          {h(mc.shortlistHours)} is affordable, and its settings are already
+          fixed in <code>config/mmgbsa.yaml</code>.
+        </p>
+        <p>
+          <strong>Boltz-2 is deferred on three grounds, and the arithmetic is
+          the weakest of them.</strong> It is not a rescoring step at all: it
+          predicts the complex from sequence, so it would <em>replace</em> this
+          screen rather than refine it, and the search regions chosen in step
+          03 would play no part unless the prediction were steered with the
+          template and pocket constraints its input format provides.
+        </p>
+        <p>
+          <strong>It could not be validated the way the docking was.</strong>{' '}
+          The redocking test on this page is honest because the search has to
+          find the pose. Boltz-2 was trained on the Protein Data Bank and its
+          affinity head on measured affinity data; all three structures here
+          are deposited and all three drugs have published affinities, so a
+          good result could be recall rather than prediction and nothing in
+          the test would separate the two. <strong>That is the blocking
+          objection, and no amount of computing time removes it.</strong>
+        </p>
+        <p>
+          <strong>Then the hardware.</strong> Its documentation sets a floor of{' '}
+          {b.minGpuMemoryGb} GB of GPU memory, with affinity prediction needing
+          two to three times what structure prediction alone does. The docking
+          here was timed on a 16 GB T4. The {h(b.wholeLibraryHours)} above is
+          an {b.gpu} figure and is not a number this project could reproduce.
+        </p>
+      </Verdict>
+
+      <Verdict kind="limit" label="What the Boltz-2 figures are, and are not">
+        <p>
+          <strong>Nothing in that row was measured here.</strong> The seconds
+          are a published benchmark at {b.benchmarkResidues} residues, quoted
+          because this work&rsquo;s prepared receptors are{' '}
+          {b.receptorResidues[0]}&ndash;{b.receptorResidues[1]} residues and so
+          sit beside it; runtime is documented to scale roughly quadratically
+          with length, so that closeness is what makes the row usable at all.
+          The benchmark&rsquo;s sampling settings are not published, and the
+          vendor&rsquo;s own example runs reduced ones, so treat the figure as
+          a floor.
+        </p>
+        <p>
+          <strong>The run count is one per compound, not one per region.</strong>{' '}
+          {b.runs.toLocaleString()} rather than{' '}
+          {f.screen?.runs?.toLocaleString()}, because a co-folding model is
+          given no search regions. It is also{' '}
+          {b.withinRecommended.toLocaleString()} of{' '}
+          {b.library.toLocaleString()} library records rather than all of them:
+          the affinity module is documented as not recommended above{' '}
+          {b.recommendedMaxAtoms} atoms, which leaves{' '}
+          {b.overRecommended} records outside it, and that count is a lower
+          bound because the library measures heavy atoms only.
+          {b.overHardLimit === 0 && (
+            <> None exceeds the hard {b.maxAtoms}-atom limit.</>
+          )}
+        </p>
+        <p className="muted" style={{ fontSize: 12 }}>
+          Sources, as read on the dates given, are listed in{' '}
+          <code>config/boltz2.yaml</code>
+          {f.sources?.length
+            ? `: ${f.sources.map((x) => x.read).filter((v, i, a) => a.indexOf(v) === i).join(', ')}`
+            : ''}. It is MIT licensed, so the licence is not the obstacle.
+        </p>
+      </Verdict>
+    </div>
+  )
+}
+
+/**
  * Does the neural network earn its place?
  *
  * The honest way to ask this is not "is the answer better with it", which
@@ -593,11 +972,25 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
   const [variant, setVariant] = useState('base')
   const [open, setOpen] = useState(false)
 
+  const [scoring, setScoring] = useState(null)
+  const [future, setFuture] = useState(null)
+
   useEffect(() => {
     fetch('/data/validation/validation.json')
       .then((r) => r.json())
       .then(setData)
       .catch(() => setData({ results: [] }))
+    // Written by 12_scoring_compare.py. Absent until MM-GBSA has been run,
+    // and the panel simply does not render in that case.
+    fetch('/data/validation/scoring.json')
+      .then((r) => r.json())
+      .then(setScoring)
+      .catch(() => setScoring(null))
+    // Written by 13_future_methods.py: the methods weighed and not used.
+    fetch('/data/validation/future.json')
+      .then((r) => r.json())
+      .then(setFuture)
+      .catch(() => setFuture(null))
   }, [])
 
   if (!data) return <p className="muted">Loading…</p>
@@ -956,6 +1349,8 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
           into two words per line. */}
       <div style={{ display: 'grid', gap: 14, marginTop: 14 }}>
         {anyCnnOff && <ScoringCompared data={data} />}
+        {scoring && <ThirdOpinion s={scoring} />}
+        {future && <NextSteps f={future} />}
         {harder && <MoreSearch r={r} harder={harder} data={data}
           screenTiming={screenTiming} />}
         {pb && <PoseBustersPanel pb={pb} data={data} />}
@@ -988,6 +1383,24 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
           compound is worth looking at, not where exactly it sits. Ranking is
           sound, poses of large flexible compounds are not.
         </p>
+        {scoring?.summary && (
+          <p>
+            <strong>Which scorer the screen uses, and what is left for
+            later.</strong> Three scorers were put to the same nine poses.
+            The CNN picks closest ({scoring.summary.cnn.meanChosenRmsd.toFixed(2)} Å
+            mean, against {scoring.summary.mmgbsa.meanChosenRmsd.toFixed(2)} Å
+            for MM-GBSA and {scoring.summary.vina.meanChosenRmsd.toFixed(2)} Å
+            for Vina alone), so the screen ranks with it.{' '}
+            <strong>MM-GBSA is kept as a future refinement on a
+            shortlist</strong>, not part of the screen: on this evidence it
+            picks no better
+            {scoring.cost?.timesDocking
+              ? ` at ${scoring.cost.timesDocking} times the cost per run`
+              : ''}, and the question it is genuinely good at, ranking
+            compounds against each other, needs known non-binders that this
+            validation set does not have.
+          </p>
+        )}
       </StepConclusion>
       </>
     </>

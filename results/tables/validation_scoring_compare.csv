@@ -1,0 +1,16 @@
+entry,copy,region,screened,drug,best_available_rmsd_A,scorer,chosen_rmsd_A,rank_of_best_pose,within_threshold
+6IO0,A501,A,True,compound A (DS-1001B precursor chemotype),0.94,vina,2.11,3,False
+6IO0,A501,A,True,compound A (DS-1001B precursor chemotype),0.94,cnn,1.05,2,True
+6IO0,A501,A,True,compound A (DS-1001B precursor chemotype),0.94,mmgbsa,2.11,3,False
+6IO0,B506,B,False,compound A (DS-1001B precursor chemotype),0.62,vina,2.11,3,False
+6IO0,B506,B,False,compound A (DS-1001B precursor chemotype),0.62,cnn,0.67,2,True
+6IO0,B506,B,False,compound A (DS-1001B precursor chemotype),0.62,mmgbsa,2.11,5,False
+6U4J,A503,A,True,olutasidenib,0.23,vina,0.23,1,True
+6U4J,A503,A,True,olutasidenib,0.23,cnn,0.23,1,True
+6U4J,A503,A,True,olutasidenib,0.23,mmgbsa,0.23,1,True
+6U4J,B504,B,False,olutasidenib,0.29,vina,0.29,1,True
+6U4J,B504,B,False,olutasidenib,0.29,cnn,0.29,1,True
+6U4J,B504,B,False,olutasidenib,0.29,mmgbsa,0.29,1,True
+8T7O,A502,X,True,ivosidenib,3.49,vina,6.99,6,False
+8T7O,A502,X,True,ivosidenib,3.49,cnn,4.15,5,False
+8T7O,A502,X,True,ivosidenib,3.49,mmgbsa,4.15,6,False
