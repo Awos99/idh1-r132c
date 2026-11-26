@@ -1322,3 +1322,279 @@ GATE: the five deposited copies, whose answer is known
   All five allosteric, none flagged. The rule is working.
 
 FAILED after 0.1s: SystemExit: 1
+  round 2: 10 pose(s) across 3 receptor(s)
+  round 3: 4 pose(s) across 2 receptor(s)
+  round 4: 3 pose(s) across 2 receptor(s)
+  round 5: 2 pose(s) across 2 receptor(s)
+  round 6: 1 pose(s) across 1 receptor(s)
+  round 7: 1 pose(s) across 1 receptor(s)
+  round 8: 1 pose(s) across 1 receptor(s)
+  round 9: 1 pose(s) across 1 receptor(s)
+  round 10: 1 pose(s) across 1 receptor(s)
+  round 11: 1 pose(s) across 1 receptor(s)
+  round 12: 1 pose(s) across 1 receptor(s)
+  round 13: 1 pose(s) across 1 receptor(s)
+  round 14: 1 pose(s) across 1 receptor(s)
+  round 15: 1 pose(s) across 1 receptor(s)
+  round 16: 1 pose(s) across 1 receptor(s)
+  round 17: 1 pose(s) across 1 receptor(s)
+  round 18: 1 pose(s) across 1 receptor(s)
+  round 19: 1 pose(s) across 1 receptor(s)
+  round 20: 1 pose(s) across 1 receptor(s)
+  round 21: 1 pose(s) across 1 receptor(s)
+  round 22: 1 pose(s) across 1 receptor(s)
+  round 23: 1 pose(s) across 1 receptor(s)
+  round 24: 1 pose(s) across 1 receptor(s)
+  round 25: 1 pose(s) across 1 receptor(s)
+  round 26: 1 pose(s) across 1 receptor(s)
+  round 27: 1 pose(s) across 1 receptor(s)
+
+  441 pose(s) checked in 7.0 min (0.95s each)
+  4 pose(s) had their bond orders restored from the library template before checking
+    (gnina writes through OpenBabel, which does not round-trip the tetrazolate anion)
+  1 pose(s) of molecules with no rotatable bond had the internal-energy check
+    excluded from their verdict: with no conformational freedom its ratio is noise
+
+       400  substances checked
+       399  substances with at least one valid pose
+         1  substances with NO valid pose, removed
+         9  substances that lost their best pose but kept a lower one
+
+  399 survivors from the top 400, so the shortlist of 100 has a margin of 299.
+  Everything below rank 400 would have to beat the 100th survivor's score of 0.9434 to enter, and nothing below
+  that rank scores that highly before filtering, so the shortlist is settled.
+
+  Biggest rises into the top 100:
+
+  Removed entirely (no physically valid pose):
+    rank   214  CEPHALORIDINE                27 pose(s): non-aromatic_ring_non-flatness x27, minimum_distance_to_protein x6, internal_steric_clash x1
+
+  Why poses were rejected (every rejection, not every compound):
+       27  non-aromatic_ring_non-flatness
+       12  internal_steric_clash
+       10  minimum_distance_to_protein
+        4  volume_overlap_with_protein
+        4  internal_energy
+
+written  ./results/tables/screen_shortlist.csv
+         ./app/public/data/screen/shortlist.json
+
+summary
+       400  substances checked
+       399  substances with at least one valid pose
+         1  substances with NO valid pose, removed
+         9  substances that lost their best pose but kept a lower one
+
+finished in 420.4s
+
+========================================================================
+04_screening / 08_site_rule
+started  2026-11-26T22:39:19+00:00
+config   receptors.yaml  sha256 75a267a07f0b6dca
+========================================================================
+
+rule: contacts within 4.5 A of Arg119, or of BOTH Trp124 and Trp267, in one chain.
+      residue 132 contact = catalytic; both = flagged.
+
+GATE: the five deposited copies, whose answer is known
+  6IO0 A501   allosteric  allosteric-A               anchors: A119 A124 A267  ok
+  6IO0 B506   allosteric  allosteric-B               anchors: B119 B124 B267  ok
+  6U4J A503   allosteric  allosteric-A               anchors: A119 A124 A267  ok
+  6U4J B504   allosteric  allosteric-B               anchors: B119 B124 B267  ok
+  8T7O A502   allosteric  allosteric-A,allosteric-B  anchors: A124 A267 B124 B267  ok
+  All five allosteric, none flagged. The rule is working.
+
+THE RULE APPLIED TO 399 SURVIVORS (their best valid pose)
+  allosteric     315   78.9%
+  flagged         50   12.5%
+  catalytic        9    2.3%
+  other           25    6.3%
+
+  315 pose(s) are allosteric and not flagged. That is the shortlist pool.
+
+  Of 46 compound(s) with 12 or fewer heavy atoms in the checked set, 27 pass:
+      12  DIMERCAPROL                6 heavy  allosteric   10 residues  A124 A267
+      13  CHLOROFORM                 4 heavy  allosteric   10 residues  A124 A267
+      25  FOMEPIZOLE                 6 heavy  other         6 residues  -
+      28  HALOTHANE                  7 heavy  allosteric   11 residues  A124 A267
+      39  DESFLURANE                10 heavy  allosteric   11 residues  A124 A267
+      55  ISOFLURANE                10 heavy  allosteric   11 residues  A124 A267
+      77  METHOXYFLURANE             8 heavy  allosteric   11 residues  A124 A267
+      82  ENFLURANE                 10 heavy  allosteric   11 residues  A124 A267
+      83  CYSTEAMINE                 4 heavy  catalytic     5 residues  B132
+      86  NOXYTIOLIN                 7 heavy  catalytic     8 residues  B132 B267
+      93  TRICHLOROETHANE            5 heavy  allosteric    9 residues  A124 A267
+     107  DIMETHYL SULFOXIDE         4 heavy  other         6 residues  A267
+     109  PHENYLBUTANOIC ACID       12 heavy  allosteric   10 residues  A124 A267
+     110  UREA                       4 heavy  other         4 residues  -
+     117  GUANIDINE                  4 heavy  other         5 residues  -
+     126  TRIENTINE                 10 heavy  other         7 residues  -
+
+TOP 100 AFTER THE SITE RULE
+================================================================================================
+   #  compound                       heavy   score         site  res  where       was
+------------------------------------------------------------------------------------------------
+   1  OLUTASIDENIB                      25   0.996   allosteric   22  6U4J A        1 <-- known drug
+   2  OXICONAZOLE                       26   0.987   allosteric   19  8T7O X        2
+   3  ECONAZOLE                         24   0.986   allosteric   18  8T7O X        3
+   4  TIOCONAZOLE                       23   0.985   allosteric   16  8T7O X        4
+   5  SERTACONAZOLE                     27   0.982   allosteric   19  8T7O X        5
+   6  VORASIDENIB                       27   0.976   allosteric   20  8T7O X        9 <-- known drug
+   7  HALOFANTRINE                      33   0.974   allosteric   20  8T7O X       10
+   8  BROMAZEPAM                        19   0.974   allosteric   18  6U4J A       11
+   9  DIMERCAPROL                        6   0.971   allosteric   10  8T7O X       12
+  10  CHLOROFORM                         4   0.971   allosteric   10  8T7O X       13
+  11  FENTICONAZOLE                     30   0.971   allosteric   19  8T7O X       14
+  12  CARBINOXAMINE                     20   0.970   allosteric   16  8T7O X       15
+  13  PANTOPRAZOLE                      26   0.970   allosteric   22  6U4J A       16
+  14  ACORAMIDIS                        21   0.970   allosteric   18  6IO0 A       17
+  15  FLUSPIRILENE                      35   0.970   allosteric   19  8T7O X       18
+  16  MICONAZOLE                        25   0.967   allosteric   21  8T7O X       19
+  17  BROMODIPHENHYDRAMINE              20   0.967   allosteric   15  8T7O X       20
+  18  KETANSERIN                        29   0.966   allosteric   17  8T7O X       23
+  19  COBIMETINIB                       30   0.966   allosteric   19  8T7O X       24
+  20  TRIPARANOL                        31   0.965   allosteric   24  8T7O X       26
+  21  BENZBROMARONE                     22   0.965   allosteric   19  6U4J A       27
+  22  HALOTHANE                          7   0.964   allosteric   11  8T7O X       28
+  23  LUMATEPERONE                      29   0.964   allosteric   17  8T7O X       29
+  24  BENZIODARONE                      22   0.961   allosteric   20  6U4J A       31
+  25  HYDROXYZINE                       26   0.961   allosteric   18  8T7O X       32
+  26  NIALAMIDE                         22   0.959   allosteric   21  6U4J A       33
+  27  GLAFENINE                         26   0.959   allosteric   19  8T7O X       34
+  28  SULFASALAZINE                     28   0.958   allosteric   15  8T7O X       35
+  29  CLEMASTINE                        24   0.957   allosteric   17  8T7O X       36
+  30  ENCORAFENIB                       36   0.957   allosteric   21  8T7O X       38
+  31  DESFLURANE                        10   0.957   allosteric   11  8T7O X       39
+  32  CLOFOREX                          17   0.955   allosteric   14  6IO0 A       41
+  33  HALOPERIDOL                       26   0.954   allosteric   17  8T7O X       43
+  34  METABROMSALAN                     18   0.954   allosteric   15  8T7O X       44
+  35  CHLORPHENOXAMINE                  21   0.954   allosteric   18  8T7O X       45
+  36  MEPHENYTOIN                       16   0.954   allosteric   11  8T7O X       46
+  37  NAFTAZONE                         16   0.954   allosteric   16  6U4J A       47
+  38  ISOCARBOXAZID                     17   0.953   allosteric   15  6U4J A       49
+  39  SITAGLIPTIN                       28   0.953   allosteric   19  8T7O X       51
+  40  NEPAFENAC                         19   0.953   allosteric   18  6U4J A       52
+
+THE CONTROLS UNDER THE RULE
+  OLUTASIDENIB   allosteric   22 residues  anchors A119 A124 A267   site rank 1
+  IVOSIDENIB     flagged      23 residues  anchors A124 A267 B124 B132 B267 REMOVED by the rule
+  VORASIDENIB    allosteric   20 residues  anchors A124 A267 B124 B267 site rank 6
+  ENASIDENIB     allosteric   16 residues  anchors A124 A267        site rank 286
+       399  poses classified
+       315  allosteric and not flagged
+        84  removed by the rule
+
+written  ./results/tables/screen_site_rule.csv
+
+summary
+       399  poses classified
+       315  allosteric and not flagged
+        84  removed by the rule
+
+finished in 1.9s
+
+========================================================================
+04_screening / 08_site_rule
+started  2026-11-26T22:39:33+00:00
+config   receptors.yaml  sha256 75a267a07f0b6dca
+========================================================================
+
+rule: contacts within 4.5 A of Arg119, or of BOTH Trp124 and Trp267, in one chain.
+      residue 132 contact = catalytic; both = flagged.
+
+GATE: the five deposited copies, whose answer is known
+  6IO0 A501   allosteric  allosteric-A               anchors: A119 A124 A267  ok
+  6IO0 B506   allosteric  allosteric-B               anchors: B119 B124 B267  ok
+  6U4J A503   allosteric  allosteric-A               anchors: A119 A124 A267  ok
+  6U4J B504   allosteric  allosteric-B               anchors: B119 B124 B267  ok
+  8T7O A502   allosteric  allosteric-A,allosteric-B  anchors: A124 A267 B124 B267  ok
+  All five allosteric, none flagged. The rule is working.
+
+THE RULE APPLIED TO 399 SURVIVORS (their best valid pose)
+  allosteric     315   78.9%
+  flagged         50   12.5%
+  catalytic        9    2.3%
+  other           25    6.3%
+
+  315 pose(s) are allosteric and not flagged. That is the shortlist pool.
+
+  Of 46 compound(s) with 12 or fewer heavy atoms in the checked set, 27 pass:
+      12  DIMERCAPROL                6 heavy  allosteric   10 residues  A124 A267
+      13  CHLOROFORM                 4 heavy  allosteric   10 residues  A124 A267
+      25  FOMEPIZOLE                 6 heavy  other         6 residues  -
+      28  HALOTHANE                  7 heavy  allosteric   11 residues  A124 A267
+      39  DESFLURANE                10 heavy  allosteric   11 residues  A124 A267
+      55  ISOFLURANE                10 heavy  allosteric   11 residues  A124 A267
+      77  METHOXYFLURANE             8 heavy  allosteric   11 residues  A124 A267
+      82  ENFLURANE                 10 heavy  allosteric   11 residues  A124 A267
+      83  CYSTEAMINE                 4 heavy  catalytic     5 residues  B132
+      86  NOXYTIOLIN                 7 heavy  catalytic     8 residues  B132 B267
+      93  TRICHLOROETHANE            5 heavy  allosteric    9 residues  A124 A267
+     107  DIMETHYL SULFOXIDE         4 heavy  other         6 residues  A267
+     109  PHENYLBUTANOIC ACID       12 heavy  allosteric   10 residues  A124 A267
+     110  UREA                       4 heavy  other         4 residues  -
+     117  GUANIDINE                  4 heavy  other         5 residues  -
+     126  TRIENTINE                 10 heavy  other         7 residues  -
+
+TOP 100 AFTER THE SITE RULE
+================================================================================================
+   #  compound                       heavy   score         site  res  where       was
+------------------------------------------------------------------------------------------------
+   1  OLUTASIDENIB                      25   0.996   allosteric   22  6U4J A        1 <-- known drug
+   2  OXICONAZOLE                       26   0.987   allosteric   19  8T7O X        2
+   3  ECONAZOLE                         24   0.986   allosteric   18  8T7O X        3
+   4  TIOCONAZOLE                       23   0.985   allosteric   16  8T7O X        4
+   5  SERTACONAZOLE                     27   0.982   allosteric   19  8T7O X        5
+   6  VORASIDENIB                       27   0.976   allosteric   20  8T7O X        9 <-- known drug
+   7  HALOFANTRINE                      33   0.974   allosteric   20  8T7O X       10
+   8  BROMAZEPAM                        19   0.974   allosteric   18  6U4J A       11
+   9  DIMERCAPROL                        6   0.971   allosteric   10  8T7O X       12
+  10  CHLOROFORM                         4   0.971   allosteric   10  8T7O X       13
+  11  FENTICONAZOLE                     30   0.971   allosteric   19  8T7O X       14
+  12  CARBINOXAMINE                     20   0.970   allosteric   16  8T7O X       15
+  13  PANTOPRAZOLE                      26   0.970   allosteric   22  6U4J A       16
+  14  ACORAMIDIS                        21   0.970   allosteric   18  6IO0 A       17
+  15  FLUSPIRILENE                      35   0.970   allosteric   19  8T7O X       18
+  16  MICONAZOLE                        25   0.967   allosteric   21  8T7O X       19
+  17  BROMODIPHENHYDRAMINE              20   0.967   allosteric   15  8T7O X       20
+  18  KETANSERIN                        29   0.966   allosteric   17  8T7O X       23
+  19  COBIMETINIB                       30   0.966   allosteric   19  8T7O X       24
+  20  TRIPARANOL                        31   0.965   allosteric   24  8T7O X       26
+  21  BENZBROMARONE                     22   0.965   allosteric   19  6U4J A       27
+  22  HALOTHANE                          7   0.964   allosteric   11  8T7O X       28
+  23  LUMATEPERONE                      29   0.964   allosteric   17  8T7O X       29
+  24  BENZIODARONE                      22   0.961   allosteric   20  6U4J A       31
+  25  HYDROXYZINE                       26   0.961   allosteric   18  8T7O X       32
+  26  NIALAMIDE                         22   0.959   allosteric   21  6U4J A       33
+  27  GLAFENINE                         26   0.959   allosteric   19  8T7O X       34
+  28  SULFASALAZINE                     28   0.958   allosteric   15  8T7O X       35
+  29  CLEMASTINE                        24   0.957   allosteric   17  8T7O X       36
+  30  ENCORAFENIB                       36   0.957   allosteric   21  8T7O X       38
+  31  DESFLURANE                        10   0.957   allosteric   11  8T7O X       39
+  32  CLOFOREX                          17   0.955   allosteric   14  6IO0 A       41
+  33  HALOPERIDOL                       26   0.954   allosteric   17  8T7O X       43
+  34  METABROMSALAN                     18   0.954   allosteric   15  8T7O X       44
+  35  CHLORPHENOXAMINE                  21   0.954   allosteric   18  8T7O X       45
+  36  MEPHENYTOIN                       16   0.954   allosteric   11  8T7O X       46
+  37  NAFTAZONE                         16   0.954   allosteric   16  6U4J A       47
+  38  ISOCARBOXAZID                     17   0.953   allosteric   15  6U4J A       49
+  39  SITAGLIPTIN                       28   0.953   allosteric   19  8T7O X       51
+  40  NEPAFENAC                         19   0.953   allosteric   18  6U4J A       52
+
+THE CONTROLS UNDER THE RULE
+  OLUTASIDENIB   allosteric   22 residues  anchors A119 A124 A267   site rank 1
+  IVOSIDENIB     flagged      23 residues  anchors A124 A267 B124 B132 B267 REMOVED by the rule
+  VORASIDENIB    allosteric   20 residues  anchors A124 A267 B124 B267 site rank 6
+  ENASIDENIB     allosteric   16 residues  anchors A124 A267        site rank 286
+       399  poses classified
+       315  allosteric and not flagged
+        84  removed by the rule
+
+written  ./results/tables/screen_site_rule.csv
+
+summary
+       399  poses classified
+       315  allosteric and not flagged
+        84  removed by the rule
+
+finished in 1.9s
