@@ -1135,3 +1135,161 @@ summary
         42  substances docked in fewer than three
 
 finished in 0.1s
+
+========================================================================
+04_screening / 07_plausible
+started  2026-11-26T22:05:10+00:00
+config   docking.yaml  sha256 10c1541dcfbd0f22
+========================================================================
+
+checking the top 400 of 2,066 substances, to establish a shortlist of 100
+  29,538 poses available to them (73.8 each on average)
+  round 1: 400 pose(s) across 3 receptor(s)
+  round 2: 13 pose(s) across 3 receptor(s)
+  round 3: 8 pose(s) across 3 receptor(s)
+  round 4: 7 pose(s) across 3 receptor(s)
+  round 5: 5 pose(s) across 3 receptor(s)
+  round 6: 4 pose(s) across 2 receptor(s)
+  round 7: 4 pose(s) across 3 receptor(s)
+  round 8: 4 pose(s) across 2 receptor(s)
+  round 9: 4 pose(s) across 3 receptor(s)
+  round 10: 4 pose(s) across 2 receptor(s)
+  round 11: 4 pose(s) across 2 receptor(s)
+  round 12: 4 pose(s) across 3 receptor(s)
+  round 13: 4 pose(s) across 2 receptor(s)
+  round 14: 4 pose(s) across 3 receptor(s)
+  round 15: 4 pose(s) across 2 receptor(s)
+  round 16: 4 pose(s) across 2 receptor(s)
+  round 17: 4 pose(s) across 2 receptor(s)
+  round 18: 4 pose(s) across 3 receptor(s)
+  round 19: 4 pose(s) across 3 receptor(s)
+  round 20: 4 pose(s) across 2 receptor(s)
+  round 21: 4 pose(s) across 3 receptor(s)
+  round 22: 4 pose(s) across 2 receptor(s)
+  round 23: 4 pose(s) across 2 receptor(s)
+  round 24: 4 pose(s) across 3 receptor(s)
+  round 25: 4 pose(s) across 3 receptor(s)
+  round 26: 4 pose(s) across 2 receptor(s)
+  round 27: 4 pose(s) across 2 receptor(s)
+  round 28: 1 pose(s) across 1 receptor(s)
+  round 29: 1 pose(s) across 1 receptor(s)
+
+  523 pose(s) checked in 7.7 min (0.88s each)
+
+       400  substances checked
+       396  substances with at least one valid pose
+         4  substances with NO valid pose, removed
+         9  substances that lost their best pose but kept a lower one
+
+  396 survivors from the top 400, so the shortlist of 100 has a margin of 296.
+  Everything below rank 400 would have to beat the 100th survivor's score of 0.9433 to enter, and nothing below
+  that rank scores that highly before filtering, so the shortlist is settled.
+
+  Biggest rises into the top 100:
+    FENTICONAZOLE                     14 -> 13    (+1)
+    CARBINOXAMINE                     15 -> 14    (+1)
+    PANTOPRAZOLE                      16 -> 15    (+1)
+    ACORAMIDIS                        17 -> 16    (+1)
+    FLUSPIRILENE                      18 -> 17    (+1)
+    MICONAZOLE                        19 -> 18    (+1)
+    BROMODIPHENHYDRAMINE              20 -> 19    (+1)
+    PRIMAQUINE                        21 -> 20    (+1)
+
+  Removed entirely (no physically valid pose):
+    rank    13  CHLOROFORM                   27 pose(s): internal_energy x27
+    rank   214  CEPHALORIDINE                27 pose(s): non-aromatic_ring_non-flatness x27, minimum_distance_to_protein x6, internal_steric_clash x1
+    rank   239  CANDESARTAN CILEXETIL        29 pose(s): unreadable_by_rdkit x29
+    rank   375  LOSARTAN                     27 pose(s): unreadable_by_rdkit x27
+
+  Why poses were rejected (every rejection, not every compound):
+       59  unreadable_by_rdkit
+       31  internal_energy
+       27  non-aromatic_ring_non-flatness
+       11  internal_steric_clash
+       10  minimum_distance_to_protein
+        4  volume_overlap_with_protein
+
+written  ./results/tables/screen_shortlist.csv
+         ./app/public/data/screen/shortlist.json
+
+summary
+       400  substances checked
+       396  substances with at least one valid pose
+         4  substances with NO valid pose, removed
+         9  substances that lost their best pose but kept a lower one
+
+finished in 461.0s
+
+========================================================================
+04_screening / 07_plausible
+started  2026-11-26T22:15:31+00:00
+config   docking.yaml  sha256 10c1541dcfbd0f22
+========================================================================
+
+checking the top 400 of 2,066 substances, to establish a shortlist of 100
+  29,538 poses available to them (73.8 each on average)
+  round 1: 400 pose(s) across 3 receptor(s)
+  round 2: 10 pose(s) across 3 receptor(s)
+  round 3: 4 pose(s) across 2 receptor(s)
+  round 4: 3 pose(s) across 2 receptor(s)
+  round 5: 2 pose(s) across 2 receptor(s)
+  round 6: 1 pose(s) across 1 receptor(s)
+  round 7: 1 pose(s) across 1 receptor(s)
+  round 8: 1 pose(s) across 1 receptor(s)
+  round 9: 1 pose(s) across 1 receptor(s)
+  round 10: 1 pose(s) across 1 receptor(s)
+  round 11: 1 pose(s) across 1 receptor(s)
+  round 12: 1 pose(s) across 1 receptor(s)
+  round 13: 1 pose(s) across 1 receptor(s)
+  round 14: 1 pose(s) across 1 receptor(s)
+  round 15: 1 pose(s) across 1 receptor(s)
+  round 16: 1 pose(s) across 1 receptor(s)
+  round 17: 1 pose(s) across 1 receptor(s)
+  round 18: 1 pose(s) across 1 receptor(s)
+  round 19: 1 pose(s) across 1 receptor(s)
+  round 20: 1 pose(s) across 1 receptor(s)
+  round 21: 1 pose(s) across 1 receptor(s)
+  round 22: 1 pose(s) across 1 receptor(s)
+  round 23: 1 pose(s) across 1 receptor(s)
+  round 24: 1 pose(s) across 1 receptor(s)
+  round 25: 1 pose(s) across 1 receptor(s)
+  round 26: 1 pose(s) across 1 receptor(s)
+  round 27: 1 pose(s) across 1 receptor(s)
+
+  441 pose(s) checked in 8.4 min (1.14s each)
+  4 pose(s) had their bond orders restored from the library template before checking
+    (gnina writes through OpenBabel, which does not round-trip the tetrazolate anion)
+  1 pose(s) of molecules with no rotatable bond had the internal-energy check
+    excluded from their verdict: with no conformational freedom its ratio is noise
+
+       400  substances checked
+       399  substances with at least one valid pose
+         1  substances with NO valid pose, removed
+         9  substances that lost their best pose but kept a lower one
+
+  399 survivors from the top 400, so the shortlist of 100 has a margin of 299.
+  Everything below rank 400 would have to beat the 100th survivor's score of 0.9434 to enter, and nothing below
+  that rank scores that highly before filtering, so the shortlist is settled.
+
+  Biggest rises into the top 100:
+
+  Removed entirely (no physically valid pose):
+    rank   214  CEPHALORIDINE                27 pose(s): non-aromatic_ring_non-flatness x27, minimum_distance_to_protein x6, internal_steric_clash x1
+
+  Why poses were rejected (every rejection, not every compound):
+       27  non-aromatic_ring_non-flatness
+       12  internal_steric_clash
+       10  minimum_distance_to_protein
+        4  volume_overlap_with_protein
+        4  internal_energy
+
+written  ./results/tables/screen_shortlist.csv
+         ./app/public/data/screen/shortlist.json
+
+summary
+       400  substances checked
+       399  substances with at least one valid pose
+         1  substances with NO valid pose, removed
+         9  substances that lost their best pose but kept a lower one
+
+finished in 503.1s
