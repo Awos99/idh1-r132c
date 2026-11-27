@@ -99,6 +99,15 @@ def main() -> None:
                     help="override the score in config/docking.yaml")
     ap.add_argument("--top", type=int, default=50,
                     help="how many rows to print (default 50)")
+    # A SENSITIVITY HARNESS, not a second production path. --tag suffixes
+    # every output and suppresses the manifest write, so a variant ranking
+    # can be carried through 07 and 08 without touching the live result. A
+    # run with no tag behaves exactly as before.
+    ap.add_argument("--tag", default="",
+                    help="suffix for the output files, e.g. _predominant")
+    ap.add_argument("--predominant-only", action="store_true",
+                    help="keep only records docked in the substance's "
+                         "reported (predominant) protonation state")
     args = ap.parse_args()
 
     with Run(STAGE, "06_rank", config="docking") as run:
@@ -108,6 +117,30 @@ def main() -> None:
         runs = list(csv.DictReader(src.open(encoding="utf-8")))
         if not runs:
             fail("no runs in best_per_run.csv")
+
+        if args.predominant_only:
+            # §3.2.2 docks every enumerated protonation state and keeps the
+            # best; §3.7.1 reports one predominant form. This restricts the
+            # ranking to that one form, so the difference between the two
+            # rankings measures how much the result rests on states the pKa
+            # rules call minority species. See 09_protonation_sensitivity.py.
+            lib = paths.PROCESSED / "library" / "library_standardised.csv"
+            refc = paths.TABLES / "library_reference_charge.csv"
+            for f in (lib, refc):
+                if not f.exists():
+                    fail(f"--predominant-only needs {f}")
+            charge = {r["library_id"]: int(float(r["formal_charge"]))
+                      for r in csv.DictReader(lib.open(encoding="utf-8"))}
+            want = {r["parent_chembl_id"]: int(r["reference_charge"])
+                    for r in csv.DictReader(refc.open(encoding="utf-8"))}
+            before = len(runs)
+            runs = [r for r in runs
+                    if r["parent_chembl_id"] in want
+                    and charge.get(r["library_id"]) == want[r["parent_chembl_id"]]]
+            run.say(f"\n  --predominant-only: {len(runs):,} of {before:,} "
+                    f"run record(s) kept")
+            if not runs:
+                fail("no run records survive --predominant-only")
 
         cfg = (run.config.get("ranking") or {})
         primary = args.by or cfg.get("primary")
@@ -230,7 +263,7 @@ def main() -> None:
                         f"({100 * (s['rank'] - 1) / n:.1f}% of the library).")
 
         # ---- tracked table ---------------------------------------------
-        out_csv = paths.TABLES / "screen_ranking.csv"
+        out_csv = paths.TABLES / f"screen_ranking{args.tag}.csv"
         with out_csv.open("w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
             w.writerow(["rank", "parent_chembl_id", "pref_name",
@@ -314,11 +347,12 @@ def main() -> None:
                 "the allosteric site.",
             ],
         }
-        out_json = paths.APP_DATA / "screen" / "ranking.json"
+        out_json = paths.APP_DATA / "screen" / f"ranking{args.tag}.json"
         paths.ensure(out_json.parent)
         out_json.write_text(json.dumps(payload, indent=1) + "\n",
                             encoding="utf-8")
-        mpath = update_manifest({
+        # A tagged run is a side experiment and must not claim the stage.
+        mpath = None if args.tag else update_manifest({
             "slug": SLUG, "order": 5, "title": "Screening",
             "subtitle": "15,190 docking runs, ranked",
             "stage": STAGE, "chapter": "3.5", "ready": True,
@@ -327,7 +361,8 @@ def main() -> None:
         run.say(f"\nwritten  {out_csv}")
         run.say(f"         {out_json}  "
                 f"({out_json.stat().st_size / 1e6:.1f} MB)")
-        run.say(f"         {mpath}  (screening stage now selectable)")
+        if mpath:
+            run.say(f"         {mpath}  (screening stage now selectable)")
         run.say("\nThis is the unfiltered list. Nothing has been excluded for "
                 "pose plausibility,\nsite, or size. Each of those is a "
                 "separate step and each must be judged by\nwhat it changes "

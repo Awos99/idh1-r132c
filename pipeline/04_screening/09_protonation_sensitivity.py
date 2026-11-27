@@ -235,6 +235,69 @@ def main() -> None:
         out_json.write_text(json.dumps(payload, indent=1) + "\n",
                             encoding="utf-8")
 
+        # ---- the SHORTLIST comparison, if the variant has been run ------
+        # The comparison above is of RAW rankings. What a reader cares about
+        # is the shortlist, and the two are not the same thing: most of what
+        # enters the restricted raw top 100 is solvent-sized and is removed
+        # again by the contact floor. This reads the tagged outputs of 07 and
+        # 08 if they exist, so the claim "the effect on the shortlist is
+        # smaller" stops being an expectation and becomes a number.
+        live = paths.TABLES / "screen_site_rule.csv"
+        var = paths.TABLES / "screen_site_rule_predominant.csv"
+        if live.exists() and var.exists():
+            def shortlist_of(f: Path) -> list[dict]:
+                rows = list(csv.DictReader(f.open(encoding="utf-8")))
+                keep = [r for r in rows
+                        if r.get("site_rank")
+                        and int(r["site_rank"]) <= keep_n]
+                keep.sort(key=lambda r: int(r["site_rank"]))
+                return keep
+            a, b = shortlist_of(live), shortlist_of(var)
+            ida = {r["parent_chembl_id"]: r for r in a}
+            idb = {r["parent_chembl_id"]: r for r in b}
+            both = set(ida) & set(idb)
+            run.say(f"\nTHE SHORTLIST, not the raw ranking")
+            run.say(f"  as run        {len(a)} compound(s)")
+            run.say(f"  predominant   {len(b)} compound(s)")
+            run.say(f"  in both       {len(both)}  "
+                    f"({100 * len(both) / max(1, len(a)):.0f}% of the live "
+                    "shortlist survives)")
+            flag_a = sum(1 for r in a if r["site_verdict"] == "flagged")
+            flag_b = sum(1 for r in b if r["site_verdict"] == "flagged")
+            run.say(f"  flagged       {flag_a} as run, {flag_b} predominant")
+            gone = [r for r in a if r["parent_chembl_id"] not in idb]
+            new = [r for r in b if r["parent_chembl_id"] not in ida]
+            run.say(f"\n  LEAVES the shortlist: {len(gone)}")
+            for r in gone[:12]:
+                run.say(f"    #{int(r['site_rank']):>3}  "
+                        f"{(r['pref_name'] or r['parent_chembl_id'])[:30]:<30}"
+                        f"{float(r['n_heavy_atoms']):>4.0f} heavy")
+            run.say(f"\n  ARRIVES: {len(new)}")
+            for r in new[:12]:
+                run.say(f"    #{int(r['site_rank']):>3}  "
+                        f"{(r['pref_name'] or r['parent_chembl_id'])[:30]:<30}"
+                        f"{float(r['n_heavy_atoms']):>4.0f} heavy  "
+                        f"{r['site_contactResidues']:>3} contacts")
+            payload["shortlist"] = {
+                "liveSize": len(a), "variantSize": len(b),
+                "inBoth": len(both),
+                "flaggedLive": flag_a, "flaggedVariant": flag_b,
+                "leaves": [{"name": r["pref_name"], "rank": int(r["site_rank"]),
+                            "heavy": float(r["n_heavy_atoms"])} for r in gone],
+                "arrives": [{"name": r["pref_name"], "rank": int(r["site_rank"]),
+                             "heavy": float(r["n_heavy_atoms"]),
+                             "contacts": int(r["site_contactResidues"])}
+                            for r in new],
+            }
+            out_json.write_text(json.dumps(payload, indent=1) + "\n",
+                                encoding="utf-8")
+            run.count("live shortlist entries surviving the restriction",
+                      len(both))
+        else:
+            run.say("\n  (no tagged site-rule table yet; run 06/07/08 with "
+                    "--predominant-only --tag _predominant for the "
+                    "shortlist-level comparison)")
+
         run.count("substances ranked both ways", len(shared))
         run.count(f"top {keep_n} unchanged by the restriction",
                   len(top_all & top_pre))

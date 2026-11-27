@@ -187,12 +187,15 @@ def main() -> None:
                     help="how many ranked substances to check (default 400)")
     ap.add_argument("--keep", type=int, default=100,
                     help="size of the shortlist being established")
+    ap.add_argument("--tag", default="",
+                    help="read screen_ranking<TAG>.csv and write "
+                         "screen_shortlist<TAG>.csv; for sensitivity runs")
     ap.add_argument("--workers", type=int, default=0,
                     help="processes (default: one per core)")
     args = ap.parse_args()
 
     with Run(STAGE, "07_plausible", config="docking") as run:
-        rank_csv = paths.TABLES / "screen_ranking.csv"
+        rank_csv = paths.TABLES / f"screen_ranking{args.tag}.csv"
         if not rank_csv.exists():
             fail(f"no {rank_csv}. Run 06_rank.py first.")
         ranked = list(csv.DictReader(rank_csv.open(encoding="utf-8")))
@@ -388,7 +391,7 @@ def main() -> None:
             run.say(f"    {v:>5}  {k}")
 
         # ---- outputs ---------------------------------------------------
-        out_csv = paths.TABLES / "screen_shortlist.csv"
+        out_csv = paths.TABLES / f"screen_shortlist{args.tag}.csv"
         with out_csv.open("w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
             w.writerow(["new_rank", "rank_before_filter", "parent_chembl_id",
@@ -438,7 +441,7 @@ def main() -> None:
                  "control": r["control_role"] or None}
                 for r in kept[:args.keep]],
         }
-        out_json = paths.APP_DATA / "screen" / "shortlist.json"
+        out_json = paths.APP_DATA / "screen" / f"shortlist{args.tag}.json"
         paths.ensure(out_json.parent)
         out_json.write_text(json.dumps(payload, indent=1) + "\n",
                             encoding="utf-8")

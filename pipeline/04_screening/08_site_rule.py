@@ -202,6 +202,9 @@ def classify(lig: np.ndarray, rxyz: np.ndarray, who: list, cut: float,
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--keep", type=int, default=100)
+    ap.add_argument("--tag", default="",
+                    help="read screen_shortlist<TAG>.csv and write "
+                         "screen_site_rule<TAG>.csv; for sensitivity runs")
     args = ap.parse_args()
 
     with Run(STAGE, "08_site_rule", config="receptors") as run:
@@ -248,7 +251,7 @@ def main() -> None:
         run.say("  All five allosteric, none flagged. The rule is working.")
 
         # ---- apply it to the shortlist ---------------------------------
-        src = paths.TABLES / "screen_shortlist.csv"
+        src = paths.TABLES / f"screen_shortlist{args.tag}.csv"
         if not src.exists():
             fail(f"no {src}. Run 07_plausible.py first.")
         rows = list(csv.DictReader(src.open(encoding="utf-8")))
@@ -540,14 +543,14 @@ def main() -> None:
             "thin": [row_json(r) for r in sorted(
                 thin, key=lambda x: x["_c"]["contactResidues"])],
         }
-        out_json = paths.APP_DATA / "screen" / "sites.json"
+        out_json = paths.APP_DATA / "screen" / f"sites{args.tag}.json"
         paths.ensure(out_json.parent)
         out_json.write_text(json.dumps(payload, indent=1) + "\n",
                             encoding="utf-8")
 
         for r in out_rows:
             r.pop("_c", None)
-        out_csv = paths.TABLES / "screen_site_rule.csv"
+        out_csv = paths.TABLES / f"screen_site_rule{args.tag}.csv"
         with out_csv.open("w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(out_rows[0].keys()))
             w.writeheader()
