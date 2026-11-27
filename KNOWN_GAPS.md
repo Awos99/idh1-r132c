@@ -384,3 +384,87 @@ a flagged pose would be an unvalidated second opinion, not a measurement.
 Scoped and deliberately deferred. Until then the flag is carried, the depth
 behind it is shown per compound in the viewer, and no flagged compound is
 presented as a clean allosteric hit.
+
+---
+
+## G10 — M1's enrichment half was never run, so the go/no-go gate is half-open
+
+**Chapter.** §3.4.4 defines "validated" before any result exists, and it has two
+conditions: redocking RMSD ≤ 2 Å in at least two of the three cases, **and** at
+least two of the three actives ranking in the top 10% of a combined
+active-plus-decoy set. §3.4.3 specifies that set: actives from ChEMBL's
+mutant-IDH1 query (the three approved drugs, the three in development, and
+published medicinal-chemistry series) against decoys generated with DeepCoy,
+property-matched on molecular weight, logP, rotatable bonds, net charge and
+hydrogen-bond counts. M1 (20 November 2026) is the milestone this gates.
+
+**Repository.** The redocking half passed: olutasidenib 0.234 and 0.286 Å, AOU
+1.048 and 0.668 Å, ivosidenib 4.15 Å, so two of three molecules and four of
+five copies. **The enrichment half has never been attempted.** There is no
+decoy set, no extended active set and no enrichment figure anywhere in
+`results/tables/`. The screen was run with the gate half-open.
+
+**Why it matters more than it sounds.** Redocking validates *pose accuracy*.
+Enrichment is the only test that validates *ranking*, and the deliverable of
+stage 04 is a ranking. Nothing currently in the repository tests the thing the
+top 100 actually is. It would also partly cure **G7**, because the active set
+would be larger and different from the four compounds `ranking.primary` was
+selected on, making it genuine validation rather than a restatement.
+
+**The fix** is bounded: roughly 1,000 to 1,800 docking runs through the
+existing pipeline, perhaps 8 to 15 GPU-hours. **Deliberately deferred on 27
+November 2026** in favour of stage 05, which had not been started with M3 due
+on 23 December. **The memoria must therefore state that M1 was partially
+satisfied, and why**, rather than leaving a reader to assume both halves were
+met. That paragraph is not optional.
+
+---
+
+## G11 — Cross-docking was specified and never run
+
+**Chapter.** §3.4.2, reduced by C7 from six runs to two: AOU into 6U4J and
+olutasidenib into 6IO0. Ivosidenib is excluded because its site does not
+coincide with 6IO0's, so pairing them would measure a site mismatch rather
+than the protocol's tolerance of pocket adaptation.
+
+**Repository.** Not run. `results/tables/` holds `validation_redock.csv` and
+its three variants, but no cross-docking table and no script for one.
+
+**Why it is worth the two runs.** Redocking returns each ligand to its own
+structure, which is the easy case: the pocket was moulded around that exact
+molecule. Cross-docking makes each ligand enter a pocket shaped by a different
+one, **which is the situation every library compound faces**. It is the
+cheapest test in the chapter and the one that most closely resembles what the
+screen actually does. §3.1.5 has already measured that this pocket rearranges
+3.22 and 3.50 Å across the pocket-lining Cα atoms between chemotypes, so a
+poor result is partly expected and is a diagnostic rather than a gate.
+
+**The fix** is two docking runs. Not done.
+
+---
+
+## G12 — Run-to-run variance was specified and never measured
+
+**Chapter.** §3.3.3: dock a sample of around 50 compounds three times with
+different seeds and report the standard deviation of the best score per
+compound. "If that variance is comparable to the gap between adjacent ranks in
+the shortlist, the ranking is less precise than it looks, and that should be
+said in the Discussion rather than discovered by a reader."
+
+**Repository.** Not run. The screen used a single fixed seed, recorded, and no
+replicate exists.
+
+**Why this one may be damning.** Vina-family search is stochastic, and the
+chosen score saturates: the top 100 spans **0.9956 to 0.9434**, so adjacent
+ranks differ by roughly 0.0005 and 33 values in the top 200 are shared by more
+than one compound. If seed-to-seed scatter exceeds that, the order inside the
+top 100 is noise. We now have one comparable measurement and it is not
+reassuring: `09_protonation_sensitivity.py` found that restricting to the
+predominant protonation state moves the median top-100 entry 20 places, with
+18 of 100 moving more than 200. Seed noise has never been measured at all.
+
+**The fix** is about 450 runs (50 compounds × 3 regions × 3 seeds), which is
+cheap and needs no new code beyond a seed loop. Not done. Until it is, the
+memoria must treat the top 100 as a **set** rather than an order, except at
+the head, where `09_protonation_sensitivity.py` showed ranks 1 to 28 are
+stable under the one perturbation that has been tested.
