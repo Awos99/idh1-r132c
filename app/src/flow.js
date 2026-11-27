@@ -58,19 +58,23 @@ export function nodes(f = {}) {
        + `${n(f.redock?.drugsOk)} of ${n(f.redock?.drugs)} molecules · limits recorded`,
   },
   {
-    id: 'screen', step: '5', col: 'span', kind: 'todo',
+    id: 'screen', slug: 'screening', step: '5', col: 'span',
     title: 'Screen the library',
-    lines: [`${n(f.cost?.runs)} site-region runs, about ${n(f.cost?.gpuHours)} GPU-hours`],
+    lines: [`${n(f.cost?.runs)} site-region runs, about ${n(f.cost?.gpuHours)} GPU-hours`,
+            'nine poses kept per run, scored four ways'],
+    out: `${n(f.screen?.substances)} substances ranked`,
   },
   {
-    id: 'rank', step: '6', col: 0, kind: 'todo',
-    title: 'Rank',
-    lines: ['pose rule, then score'],
+    id: 'rank', slug: 'screening', step: '6', col: 'span',
+    title: 'Rank, then filter',
+    lines: ['choose the score, measure its size bias',
+            'pose plausibility · the stage 01 site rule · a contact floor'],
+    out: `${n(f.screen?.shortlist)} compounds, ${n(f.screen?.flaggedInTop)} of them flagged`,
   },
   {
-    id: 'safety', step: '7', col: 1, kind: 'todo',
+    id: 'safety', step: '7', col: 'span', kind: 'todo',
     title: 'Paediatric safety',
-    lines: ['regulatory and exposure evidence'],
+    lines: ['regulatory and exposure evidence, for the ranked compounds'],
   },
   {
     id: 'report', step: '8', col: 'span', kind: 'todo',
@@ -87,7 +91,11 @@ export const EDGES = [
   ['answer', 'validation'],
   ['validation', 'screen'],
   ['screen', 'rank'],
-  ['screen', 'safety'],
-  ['rank', 'report'],
+  // Safety follows the RANKING, it does not run beside it. The assessment is
+  // of the compounds the screen produced, so there is nothing for it to act
+  // on until the list exists. An earlier version branched both out of the
+  // screen and rejoined them at the report, which drew the two as
+  // independent arms and misstated the study.
+  ['rank', 'safety'],
   ['safety', 'report'],
 ]

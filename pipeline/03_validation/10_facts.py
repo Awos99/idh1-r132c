@@ -34,7 +34,7 @@ import numpy as np  # noqa: E402
 from rdkit import Chem, RDLogger  # noqa: E402
 
 from tfm import paths  # noqa: E402
-from tfm.run import Run, fail  # noqa: E402
+from tfm.run import Run, fail, load_config  # noqa: E402
 from tfm.structure import read_cif_atoms  # noqa: E402
 
 STAGE = "03_validation"
@@ -193,6 +193,37 @@ def main() -> None:
             "gpuHours": (round(runs * t["meanSeconds"] / 3600)
                          if runs and t else None),
         }
+
+        # ---- what the screen produced --------------------------------
+        # Stage 04's own outputs, read here rather than in the viewer for the
+        # same reason as everything else in this file: the map's prose must
+        # not carry a number that no run computed. Absent until stage 04 has
+        # been run, and the map prints an ellipsis rather than a wrong figure.
+        f["screen"] = None
+        ranking = paths.TABLES / "screen_ranking.csv"
+        site_rule = read("screen_site_rule.csv")
+        if ranking.exists():
+            with ranking.open(encoding="utf-8") as fh:
+                n_sub = sum(1 for _ in csv.DictReader(fh))
+            # site_rank is the rank within the whole POOL that cleared the
+            # site rule and the floor (334 of them), not membership of the
+            # top 100. Taking every row with a rank reported 334 as the
+            # shortlist and all 50 flagged compounds as flagged-in-top, both
+            # wrong. The cut comes from config, not from a constant here.
+            keep = int((load_config("docking").get("shortlist")
+                        or {}).get("size", 100))
+            shortlisted = [r for r in site_rule
+                           if r.get("site_rank")
+                           and int(r["site_rank"]) <= keep]
+            f["screen"] = {
+                "substances": n_sub,
+                "checked": len(site_rule) or None,
+                "shortlist": len(shortlisted) or None,
+                "flaggedInTop": sum(1 for r in shortlisted
+                                    if r.get("site_verdict") == "flagged") or None,
+                "flaggedTotal": sum(1 for r in site_rule
+                                    if r.get("site_verdict") == "flagged") or None,
+            }
 
         # ---- what ivosidenib's wrong pose touches --------------------
         # Quoted in the viewer as the reason a 4.15 A error would still have
