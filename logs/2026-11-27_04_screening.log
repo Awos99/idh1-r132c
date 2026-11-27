@@ -926,3 +926,67 @@ summary
         34  neither allosteric nor flagged
 
 finished in 3.4s
+
+========================================================================
+04_screening / 09_protonation_sensitivity
+started  2026-11-27T10:12:51+00:00
+config   docking.yaml  sha256 96830c16721cf0c8
+========================================================================
+
+reference charges for 2,114 substance(s)
+  136,710 pose record(s) read, 2,066 substance(s)
+  0 substance(s) have no reference charge
+  128 substance(s) were NEVER docked in their reported state
+
+1,938 substance(s) ranked both ways, by cnn_score
+  Spearman between the two rankings: +0.908
+  top 100 overlap: 76 of 100
+
+THE CONTROLS
+  drug               as run   predominant    move   states docked
+  OLUTASIDENIB            1             1      +0   [-1, 0]
+  IVOSIDENIB              7             7      +0   [0]
+  VORASIDENIB             9             8      -1   [0]
+  ENASIDENIB            343           254     -89   [0]
+
+LEAVES THE TOP 100 when the enumeration is switched off: 24
+  was   23  ->    183   KETANSERIN                   reported +1, docked states [-1, 0, 1]
+  was   32  ->    273   HYDROXYZINE                  reported +2, docked states [0, 1, 2]
+  was   34  ->  1,279   SULFASALAZINE                reported -1, docked states [-3, -2, -1]
+  was   37  ->    814   ENCORAFENIB                  reported +0, docked states [-2, -1, 0]
+  was   39  ->    952   IMIDAPRIL                    reported +0, docked states [-1, 0]
+  was   45  ->    161   MEPHENYTOIN                  reported +0, docked states [-1, 0]
+  was   46  ->    286   NAFTAZONE                    reported +0, docked states [-2, -1, 0]
+  was   52  ->    447   FOSAMPRENAVIR                reported -1, docked states [-3, -2, -1]
+  was   55  ->    437   METHYLDOPATE                 reported +1, docked states [-2, -1, 0, 1]
+  was   59  ->    339   FLUVOXAMINE                  reported +1, docked states [0, 1]
+  was   60  ->    280   CAPECITABINE                 reported +0, docked states [-1, 0]
+  was   62  ->    188   REMIFENTANIL                 reported +1, docked states [0, 1]
+  was   63  ->    411   HALOPERIDOL DECANOATE        reported +1, docked states [0, 1]
+  was   64  ->    854   TEGAFUR                      reported +0, docked states [-1, 0]
+  was   68  ->  1,311   PYRILAMINE                   reported +1, docked states [0, 1]
+
+ARRIVES in the top 100: 24
+  was   101  ->    70   DIMETHYL SULFOXIDE
+  was   103  ->    72   PHENYLBUTANOIC ACID
+  was   104  ->    73   UREA
+  was   106  ->    74   FLUMEXADOL
+  was   109  ->    77   ENALAPRILAT
+  was   110  ->    78   ISOCONAZOLE
+  was   111  ->    79   GUANIDINE
+  was   112  ->    80   PHENFORMIN
+  was   113  ->    81   MELPHALAN FLUFENAMIDE
+  was   114  ->    82   SULCONAZOLE
+     1,938  substances ranked both ways
+        76  top 100 unchanged by the restriction
+       128  never docked in their reported state
+
+written  ./results/tables/screen_protonation_sensitivity.csv
+         ./app/public/data/screen/protonation.json
+
+summary
+     1,938  substances ranked both ways
+        76  top 100 unchanged by the restriction
+       128  never docked in their reported state
+
+finished in 0.3s
