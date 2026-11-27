@@ -187,13 +187,17 @@ function Funnel({ steps, width = 660, scaleFrom = 1 }) {
 }
 
 /**
- * One of the three post-filter lists: the shortlist, the inspection list, or
- * the compounds held back by the contact floor.
+ * The top 100, or the compounds the contact floor held back.
  *
- * `was` is kept beside the final rank in every one of them. A compound's
- * movement between the unfiltered order and this one is the only way to see
- * what the filters did to an individual row, and the inspection list has no
- * final rank at all, so `was` is the only place it can be located.
+ * `was` is kept beside the final rank in both, because a compound's movement
+ * between the unfiltered order and this one is the only way to see what the
+ * filters did to an individual row.
+ *
+ * The residue-132 columns are shown for every row rather than only the
+ * flagged ones. A flagged compound now sits in the list beside unflagged
+ * ones, so the reader has to be able to see that the flag is a matter of
+ * degree, two atoms at 3.6 A against none at 5.8 A in the crystal ligands,
+ * and not a different kind of result.
  */
 function PoseTable({ rows, limit, showRank, showDepth }) {
   return (
@@ -271,8 +275,9 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
   const [bias, setBias] = useState(null)
   const [plaus, setPlaus] = useState(null)
   const [sites, setSites] = useState(null)
-  const [list, setList] = useState('shortlist')
+  const [list, setList] = useState('top')
   const [listLimit, setListLimit] = useState(100)
+  const [flaggedOnly, setFlaggedOnly] = useState(false)
   const [q, setQ] = useState('')
   const [sort, setSort] = useState('rank')
   const [limit, setLimit] = useState(100)
@@ -325,13 +330,14 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
   // split of the shortlist. The split is computed here rather than exported
   // because it is the one number the last commit flagged as unanswered, and
   // it has to move if any filter upstream of it changes.
-  // All three lists are shown in the order of the unfiltered ranking. The
-  // shortlist and the inspection list already arrive that way; the
-  // below-the-floor list does not, and an unsorted list of 31 compounds reads
-  // as though the order carried a meaning it does not.
+  // Both lists are shown in the order of the unfiltered ranking. The top 100
+  // already arrives that way; the below-the-floor list does not, and an
+  // unsorted list of 31 compounds reads as though its order meant something.
   const shown = sites
-    ? (list === 'inspection' ? sites.inspection
-      : list === 'thin' ? [...sites.thin].sort((a, b) => a.was - b.was)
+    ? (list === 'thin'
+      ? [...sites.thin].sort((a, b) => a.was - b.was)
+      : flaggedOnly
+        ? sites.rows.filter((r) => r.site === 'flagged')
         : sites.rows)
     : []
   // The size correlation, read from the export in the SAME unit as the table
@@ -382,11 +388,11 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
             : 'not yet run' },
         { q: '5 · Are they in the pocket this work committed to?',
           a: sites
-            ? `The stage 01 site rule: ${sites.counts.allosteric} allosteric, ${sites.counts.flagged} flagged for also touching residue 132, ${sites.counts.catalytic + sites.counts.other} elsewhere. A ${sites.floor}-contact floor then removed ${sites.removedByFloor} more.`
+            ? `The stage 01 site rule: ${sites.qualifyBy.of} are allosteric, of which ${sites.counts.flagged} ALSO touch residue 132 and are flagged rather than removed; ${sites.counts.catalytic + sites.counts.other} are elsewhere. A ${sites.floor}-contact floor then removed ${sites.removedByFloor} more.`
             : 'not yet run' },
         { q: '6 · So what is the shortlist?',
           a: sites
-            ? `${sites.rows.length} compounds, with olutasidenib 1st and vorasidenib 6th; ${sites.inspection.length} more held on an inspection list.`
+            ? `${sites.rows.length} compounds, olutasidenib 1st, ivosidenib 7th and vorasidenib 9th. ${sites.flaggedInTop} of the 100 carry a flag for reaching residue 132.`
             : 'not yet decided' },
         { q: '7 · What does that result rest on?',
           a: sites
@@ -403,13 +409,14 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
                 removed: data.count - (plaus?.depth ?? 400), why: 'below the cut' },
               { label: 'pose is possible', n: sites.checked,
                 removed: (plaus?.depth ?? 400) - sites.checked, why: 'PoseBusters' },
-              { label: 'allosteric, unflagged', n: sites.counts.allosteric,
-                removed: sites.checked - sites.counts.allosteric,
-                why: 'flagged or wrong site' },
+              { label: 'allosteric (incl. flagged)', n: sites.qualifyBy.of,
+                removed: sites.checked - sites.qualifyBy.of,
+                why: 'wrong site' },
               { label: `clears ${sites.floor} contacts`, n: sites.pool,
                 removed: sites.removedByFloor, why: 'too few contacts' },
-              { label: 'the shortlist', n: sites.rows.length, keep: true,
-                removed: sites.pool - sites.rows.length, why: 'below rank 100' },
+              { label: `the top ${sites.rows.length}`, n: sites.rows.length,
+                keep: true, removed: sites.pool - sites.rows.length,
+                why: `below rank ${sites.rows.length}` },
             ]} />
           </div>
           <p className="muted" style={{ fontSize: 12, marginBottom: 18 }}>
@@ -889,9 +896,10 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
           </p>
           <p className="muted" style={{ fontSize: 12 }}>
             This is the third and fourth bar of the funnel at the top of the
-            page: {sites.checked} compounds in, {sites.counts.allosteric}{' '}
-            allosteric and unflagged, {sites.pool} of those clearing the
-            contact floor.
+            page: {sites.checked} compounds in, {sites.qualifyBy.of}{' '}
+            allosteric ({sites.counts.flagged} of them flagged for also
+            reaching residue 132), {sites.pool} of those clearing the contact
+            floor.
           </p>
           <table style={{ marginBottom: 10 }}>
             <thead>
@@ -920,7 +928,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
                   <td style={{ fontSize: 12 }}>
                     {c.inShortlist
                       ? <span style={{ color: KNOWN }}>in the shortlist</span>
-                      : <span style={{ color: NEG }}>inspection list</span>}
+                      : <span style={{ color: NEG }}>below the top 100</span>}
                   </td>
                 </tr>
               ))}
@@ -931,7 +939,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
             { n: '1', k: 'approved inhibitor flagged' },
             { n: '0', k: 'lost to the contact floor' },
             { n: `${sites.removedByFloor}`, k: 'compounds held back by the floor' },
-            { n: `${sites.qualifyBy.tryptophansOnly} / ${sites.counts.allosteric}`,
+            { n: `${sites.qualifyBy.tryptophansOnly} / ${sites.qualifyBy.of}`,
               k: 'qualify on the tryptophan pair alone' },
           ]}>
             <p>
@@ -940,8 +948,10 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
               pose reaches residue 132 of chain B. Its crystal pose does not.
               That docked pose is also stage 03&rsquo;s single redocking
               failure, at 4.15&nbsp;&Aring;, so the rule is flagging a pose
-              already known to be wrong. It goes to the inspection list, which
-              is exactly what the stage 01 rule prescribes, and not to the bin.
+              already known to be wrong. It stays in the list at rank 7
+              carrying its flag, which is what the stage 01 rule prescribes:
+              flagged is never silently assigned, and that is not the same as
+              removed.
             </p>
             <p>
               The contact floor of {sites.floor} residues cost <b>nothing</b>{' '}
@@ -956,7 +966,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
 
           <Verdict kind="limit" label="The rule is more permissive than it sounds">
             <p>
-              Only <b>{sites.qualifyBy.arg119} of {sites.counts.allosteric}</b>{' '}
+              Only <b>{sites.qualifyBy.arg119} of {sites.qualifyBy.of}</b>{' '}
               survivors reach Arg119, the pocket&rsquo;s one charged residue and
               the anchor the deposited inhibitors use.{' '}
               <b>{sites.qualifyBy.tryptophansOnly}</b> qualify on the
@@ -1024,28 +1034,36 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
 
           <h2>6 &middot; The outcome: the top 100</h2>
           <p>
-            Three lists, all drawn from the same {sites.checked} compounds whose
-            best pose survived every check. <b>was</b> is the compound&rsquo;s
+            One list, drawn from the {sites.checked} compounds whose best pose
+            survived every check, with the compounds the contact floor held
+            back shown separately. A pose that is allosteric <i>and</i> reaches
+            residue 132 stays here carrying a <b>flagged</b> mark rather than
+            being moved to a list of its own: the measurement below says those
+            are allosteric poses that reach, not catalytic poses, and a
+            separate list made the flag look like a verdict. <b>was</b> is the compound&rsquo;s
             place in the unfiltered ranking above, so the gap between the two
             columns is what the filters did to it.
           </p>
           <div className="toggles" style={{ marginBottom: 10 }}>
-            {[['shortlist', `shortlist (${sites.rows.length})`],
-              ['inspection', `inspection list (${sites.inspection.length})`],
+            {[['top', `the top ${sites.rows.length}`],
               ['thin', `below the contact floor (${sites.thin.length})`]]
               .map(([k, lbl]) => (
                 <button key={k} className={`tab ${list === k ? 'active' : ''}`}
                   onClick={() => { setList(k); setListLimit(100) }}>{lbl}</button>
               ))}
+            {list === 'top' && (
+              <button className={`tab ${flaggedOnly ? 'active' : ''}`}
+                onClick={() => setFlaggedOnly((v) => !v)}>
+                only the flagged ({sites.flaggedInTop})
+              </button>
+            )}
           </div>
           <p className="hits">
-            {list === 'shortlist' && 'Ranked by CNNscore among compounds that are physically valid, allosteric, unflagged, and make at least ' + sites.floor + ' residue contacts.'}
-            {list === 'inspection' && 'Allosteric AND catalytic: these poses reach residue 132 as well as an allosteric anchor. Stage 01 forbids assigning them to either class, so they are neither shortlisted nor discarded.'}
-            {list === 'thin' && 'Passed the site rule on fewer than ' + sites.floor + ' residue contacts. Held back, listed in full, not deleted.'}
+            {list === 'top' && `Ranked by CNNscore among compounds that are physically valid, allosteric, and make at least ${sites.floor} residue contacts. ${sites.flaggedInTop} of them also reach residue 132 and are marked FLAGGED in place; the other ${sites.flaggedTotal - sites.flaggedInTop} flagged compounds rank below the cut.`}
+            {list === 'thin' && `Passed the site rule on fewer than ${sites.floor} residue contacts. Held back, listed in full, not deleted.`}
           </p>
           <PoseTable rows={shown} limit={listLimit}
-            showRank={list === 'shortlist'}
-            showDepth={list === 'inspection'} />
+            showRank={list === 'top'} showDepth />
           {shown.length > listLimit && (
             <button className="tab" style={{ marginTop: 10 }}
               onClick={() => setListLimit((n) => n + 100)}>show more</button>
@@ -1223,7 +1241,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
 
       <StepConclusion
         headline={sites
-          ? `${data.count.toLocaleString()} substances narrow to a shortlist of ${sites.rows.length} that are physically valid, allosteric, unflagged and in real contact with the pocket, with olutasidenib 1st and vorasidenib ${ctl.VORASIDENIB?.rank ?? '—'}th of the unfiltered list; but the score was chosen by looking at where those same controls landed, and ${byEntry.find(([e]) => e === '8t7o')?.[1] ?? 0} of the ${sites.rows.length} come from a structure carrying the wrong substitution.`
+          ? `${data.count.toLocaleString()} substances narrow to a top ${sites.rows.length} that are physically valid, allosteric and in real contact with the pocket, all three IDH1 inhibitors inside it; but ${sites.flaggedInTop} of those 100 also reach residue 132 and are flagged rather than clean, the score was chosen by looking at where those same controls landed, and ${byEntry.find(([e]) => e === '8t7o')?.[1] ?? 0} of the 100 come from a structure carrying the wrong substitution.`
           : `On the pooled list the approved IDH1 inhibitors rank ${
             [ctl.OLUTASIDENIB, ctl.IVOSIDENIB, ctl.VORASIDENIB]
               .filter(Boolean).map((c) => c.rank).join(', ')
@@ -1231,7 +1249,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
         figures={sites ? [
           { n: data.count.toLocaleString(), k: 'substances ranked' },
           { n: String(sites.rows.length), k: 'shortlisted' },
-          { n: String(sites.inspection.length), k: 'flagged for inspection' },
+          { n: `${sites.flaggedInTop} of ${sites.rows.length}`, k: 'flagged, and kept' },
           { n: '#1', k: 'olutasidenib' },
           { n: `#${ctl.VORASIDENIB?.rank ?? '—'}`, k: 'vorasidenib, the clean control' },
         ] : [
@@ -1248,7 +1266,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
           Three things had to happen before the ranking became a shortlist. Two
           have: the pose plausibility check, which turned out to be almost a
           no-op and removed one compound, and the site rule from step 01, which
-          did the real work by flagging {sites?.inspection.length ?? '—'}{' '}
+          did the real work by flagging {sites?.counts?.flagged ?? '—'}{' '}
           poses that reach residue 132 and, with the contact floor, removing
           the solvents and anaesthetics that a size-biased score had pulled
           into the top. <b>The third has not.</b> No decision has been taken

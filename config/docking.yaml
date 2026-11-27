@@ -458,7 +458,9 @@ shortlist:
 
     # 2. In the pocket this work committed to, by the stage 01 rule, whose
     #    anchors are in config/receptors.yaml and were fixed before any
-    #    library compound was docked.
+    #    library compound was docked. A pose that ALSO reaches residue 132
+    #    satisfies this criterion and is flagged, not excluded: see
+    #    flagged_handling below.
     - pose_is_allosteric
 
     # 3. Makes enough contact to be a binding pose rather than an occupancy.
@@ -469,19 +471,36 @@ shortlist:
   #
   # The stage 01 rule says "flagged for inspection, never silently assigned".
   # It does not say removed, and removal is a stricter thing than inspection.
-  # So a flagged pose leaves the shortlist and goes onto its own reported
-  # list, which keeps the pre-registered wording honest in both directions: a
-  # catalytic-site pose is not presented as an allosteric hit, and it is not
-  # made to disappear either.
   #
-  # This matters for one compound in particular. Ivosidenib's DOCKED pose
-  # contacts residue 132 of chain B and is flagged; its CRYSTAL pose is not,
-  # and the rule's own gate classifies that crystal pose as clean. The
-  # difference is the docked pose, which is the single redocking failure
-  # stage 03 recorded, at 4.15 A. So the rule is behaving correctly on a pose
-  # that is wrong, belonging to a drug that is right, and the inspection list
-  # is where that is visible rather than lost.
-  flagged_handling: inspection_list
+  # CHANGED 27 Nov 2026, from `inspection_list` to `flag_in_place`, on the
+  # user's instruction. A flagged pose now stays in the ranking and carries
+  # its flag as an attribute, instead of being moved to a parallel list.
+  #
+  # Why the first version was worse. Splitting the survivors into two lists
+  # made the flag look like a verdict, when the measurement underneath it
+  # says the opposite: over the 50 flagged poses the median is 2 atoms within
+  # 4.5 A of residue 132 and 9% of the ligand, against 56% of the ligand
+  # against the allosteric anchors, and 20 of the 50 are flagged by a single
+  # atom. These are allosteric poses that reach, not catalytic poses. A
+  # separate list also forced a reader to compare two rankings by eye to see
+  # where a flagged compound stood, and it left the top 100 claiming a purity
+  # the 1.29 A margin does not support.
+  #
+  # What the change costs, stated so it cannot be read as a loosening in
+  # disguise: the top 100 now contains compounds that touch residue 132, so
+  # it is NOT a list of pure allosteric binders and must never be described
+  # as one. Each such row is marked, the per-pose depth is shown beside it,
+  # and the total flagged count is reported whether or not those compounds
+  # reach the top 100.
+  #
+  # What it gains. Ivosidenib's DOCKED pose contacts residue 132 of chain B
+  # and is flagged; its CRYSTAL pose is not, and the rule's own gate
+  # classifies that crystal pose as clean. The difference is the docked pose,
+  # the single redocking failure stage 03 recorded, at 4.15 A. Under the old
+  # handling an approved IDH1 inhibitor was removed from the shortlist by a
+  # pose already known to be wrong. It is now in the list, at its true rank,
+  # with the reason visible.
+  flagged_handling: flag_in_place
 
   # THE CONTACT FLOOR, and why it is not a size cut in disguise.
   #

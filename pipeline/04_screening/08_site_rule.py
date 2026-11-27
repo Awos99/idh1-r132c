@@ -327,37 +327,50 @@ def main() -> None:
         scfg = (load_config("docking").get("shortlist") or {})
         floor = int(scfg.get("min_contact_residues", 0))
         keep_n = int(scfg.get("size", args.keep))
-        flagged_handling = scfg.get("flagged_handling", "inspection_list")
+        flagged_handling = scfg.get("flagged_handling", "flag_in_place")
 
-        allosteric = [r for r in out_rows
-                      if r["_c"]["verdict"] == "allosteric"]
+        # `flag_in_place`: a flagged pose is allosteric AND catalytic, so it
+        # SATISFIES the site criterion and stays in the ranking carrying its
+        # flag. Under the previous `inspection_list` handling it was moved to
+        # a parallel list, which read as a verdict the measurement does not
+        # support (median 2 atoms and 9% of the ligand at residue 132, against
+        # 56% at the anchors). The flag is still computed, still reported and
+        # still attached to every row; only its consequence changed.
+        eligible = [r for r in out_rows if r["_c"]["allosteric"]]
         flagged = [r for r in out_rows if r["_c"]["verdict"] == "flagged"]
-        passing = [r for r in allosteric
+        passing = [r for r in eligible
                    if r["_c"]["contactResidues"] >= floor]
-        thin = [r for r in allosteric
+        thin = [r for r in eligible
                 if r["_c"]["contactResidues"] < floor]
 
-        run.say(f"\n  {len(allosteric):,} allosteric and not flagged.")
-        run.say(f"  {len(thin):,} of those make fewer than {floor} contacting "
+        run.say(f"\n  {len(eligible):,} allosteric, of which {len(flagged):,} "
+                "also reach residue 132 and are FLAGGED.")
+        run.say(f"  {len(thin):,} make fewer than {floor} contacting "
                 f"residues and are removed by the floor.")
         run.say(f"  {len(passing):,} remain. That is the shortlist pool.")
-        run.say(f"  {len(flagged):,} flagged pose(s) go to the inspection "
-                "list, not the shortlist.")
 
         # What each criterion cost, in controls. A filter that quietly
         # removes a known binder is a filter nobody has understood.
         run.say("\n  COST OF EACH CRITERION, in approved inhibitors:")
         ctrl_names = {r["pref_name"]: r for r in out_rows
                       if r["is_known_drug"] == "yes"}
+        # A FLAGGED control is not a removed control under `flag_in_place`:
+        # flagged means allosteric AND catalytic, so it satisfies the site
+        # criterion. Counting it as removed is what the previous handling did
+        # and it is what made the rule look like it cost an approved drug.
         lost_rule = [n for n, r in ctrl_names.items()
-                     if r["_c"]["verdict"] != "allosteric"]
+                     if not r["_c"]["allosteric"]]
         lost_floor = [n for n, r in ctrl_names.items()
-                      if r["_c"]["verdict"] == "allosteric"
+                      if r["_c"]["allosteric"]
                       and r["_c"]["contactResidues"] < floor]
+        flagged_ctrl = [n for n, r in ctrl_names.items()
+                        if r["_c"]["verdict"] == "flagged"]
         run.say(f"    site rule        removed {len(lost_rule)}: "
                 f"{', '.join(lost_rule) or 'none'}")
         run.say(f"    contact floor    removed {len(lost_floor)}: "
                 f"{', '.join(lost_floor) or 'none'}")
+        run.say(f"    flagged, kept    {len(flagged_ctrl)}: "
+                f"{', '.join(flagged_ctrl) or 'none'}")
         if thin:
             run.say(f"\n  What the floor removed (all {len(thin)}), smallest "
                     "contact counts first:")
@@ -373,9 +386,12 @@ def main() -> None:
         small_pass = [r for r in small if id(r) in in_pool]
         run.say(f"\n  Of {len(small)} compound(s) with 12 or fewer heavy "
                 f"atoms in the checked set, {len(small_pass)} reach the "
-                "shortlist pool\n  (site rule AND contact floor):")
+                "shortlist pool\n  (site rule AND contact floor). ALL of them "
+                "are listed below, survivors marked,\n  because the point of "
+                "the floor was to show what it does to this class:")
         for r in sorted(small, key=lambda x: int(x["new_rank"]))[:16]:
-            run.say(f"    {int(r['new_rank']):>4}  "
+            run.say(f"    {'KEPT' if id(r) in in_pool else '    '} "
+                    f"{int(r['new_rank']):>4}  "
                     f"{(r['pref_name'] or r['parent_chembl_id'])[:24]:<24s} "
                     f"{float(r['n_heavy_atoms']):>3.0f} heavy  "
                     f"{r['_c']['verdict']:<11s} "
@@ -383,11 +399,24 @@ def main() -> None:
                     f"{' '.join(r['_c']['anchors']) or '-'}")
 
         # ---- the shortlist ---------------------------------------------
+        # SORT FIRST, THEN NUMBER. `passing` is drawn from out_rows, which is
+        # in the order screen_shortlist.csv was written, so it arrives ranked;
+        # but merging two populations is exactly where an ordering is lost
+        # silently, so the sort is stated rather than assumed. Numbering
+        # before sorting would hand every row the rank of whatever used to sit
+        # in its position.
+        passing = sorted(passing, key=lambda r: int(r["new_rank"]))
         for i, r in enumerate(passing, 1):
             r["site_rank"] = i
         shortlist = passing[:keep_n]
+        flagged_in_top = [r for r in shortlist if r["_c"]["verdict"] == "flagged"]
         run.say(f"\nTHE SHORTLIST: TOP {min(keep_n, len(shortlist))} AFTER "
                 "PLAUSIBILITY, SITE RULE AND CONTACT FLOOR")
+        run.say(f"  {len(flagged_in_top)} of these {len(shortlist)} are "
+                f"FLAGGED: allosteric AND reaching residue 132. They are "
+                f"marked, not removed.\n  The other "
+                f"{len(flagged) - len(flagged_in_top)} flagged compound(s) "
+                "simply rank below the cut.")
         run.say("=" * 96)
         run.say(f"{'#':>4}  {'compound':<30s}{'heavy':>6}{'score':>8}"
                 f"{'site':>13}{'res':>5}  {'where':<9s}{'was':>6}")
@@ -403,12 +432,14 @@ def main() -> None:
                     f"{r['valid_entry'].upper() + ' ' + r['valid_region']:<9s}"
                     f"{int(r['new_rank']):>6}" + mark)
 
-        if flagged:
-            run.say(f"\nTHE INSPECTION LIST: {len(flagged)} flagged pose(s), "
-                    "allosteric AND reaching residue 132")
-            run.say("These are NOT in the shortlist and are NOT discarded. "
-                    "The stage 01 rule\nsays flagged means inspected.")
-            for r in sorted(flagged,
+        if flagged_in_top:
+            run.say(f"\nTHE FLAGGED ROWS INSIDE THE TOP "
+                    f"{len(shortlist)}: {len(flagged_in_top)} pose(s) that "
+                    "are allosteric AND reach residue 132")
+            run.say("They are IN the list, at their true rank, carrying the "
+                    "flag. The stage 01\nrule says flagged is never silently "
+                    "assigned; it does not say removed.")
+            for r in sorted(flagged_in_top,
                             key=lambda x: -float(x["valid_cnn_score"]))[:12]:
                 mark = " <-- known drug" if r["is_known_drug"] == "yes" else ""
                 run.say(f"  rank {int(r['new_rank']):>4}  "
@@ -425,10 +456,16 @@ def main() -> None:
                     f"{r['_c']['verdict']:<11s} "
                     f"{r['_c']['contactResidues']:>3} residues  "
                     f"anchors {' '.join(r['_c']['anchors']) or 'none':<16s} "
-                    + (f"shortlist rank {sr}" if sr
-                       else "INSPECTION LIST (flagged)"
-                       if r["site_verdict"] == "flagged"
-                       else "removed"))
+                    + (f"shortlist rank {sr}"
+                       + (" (FLAGGED)" if r["_c"]["verdict"] == "flagged"
+                          else "")
+                       if sr
+                       else "allosteric but below the top 100"
+                       if r["_c"]["allosteric"]
+                       and r["_c"]["contactResidues"] >= floor
+                       else f"removed: below the {floor}-contact floor"
+                       if r["_c"]["allosteric"]
+                       else f"removed by the site rule ({r['_c']['verdict']})"))
 
         # ---- the viewer -------------------------------------------------
         def row_json(r, rank=None):
@@ -478,12 +515,17 @@ def main() -> None:
                     r["_c"]["atomsNearAnchors"] / r["_c"]["ligandAtoms"]
                     for r in flg)[len(flg) // 2], 3),
             } if flg else None),
+            # Counted over EVERY allosteric pose, flagged included, since the
+            # question is how the site rule was satisfied and a flagged pose
+            # satisfied it too. `of` is exported so the viewer states the
+            # denominator rather than inferring one.
             "qualifyBy": {
-                "arg119": sum(1 for r in allosteric
+                "of": len(eligible),
+                "arg119": sum(1 for r in eligible
                               if any(a.endswith("119")
                                      for a in r["_c"]["anchors"])),
                 "tryptophansOnly": sum(
-                    1 for r in allosteric
+                    1 for r in eligible
                     if not any(a.endswith("119") for a in r["_c"]["anchors"]))},
             "controls": {r["pref_name"]: {
                 "site": r["_c"]["verdict"],
@@ -493,8 +535,8 @@ def main() -> None:
                 "inShortlist": any(x is r for x in shortlist)}
                 for r in out_rows if r["is_known_drug"] == "yes"},
             "rows": [row_json(r, i) for i, r in enumerate(shortlist, 1)],
-            "inspection": [row_json(r) for r in sorted(
-                flagged, key=lambda x: -float(x["valid_cnn_score"]))],
+            "flaggedTotal": len(flagged),
+            "flaggedInTop": len(flagged_in_top),
             "thin": [row_json(r) for r in sorted(
                 thin, key=lambda x: x["_c"]["contactResidues"])],
         }
@@ -511,10 +553,12 @@ def main() -> None:
             w.writeheader()
             w.writerows(out_rows)
         run.count("poses classified", len(out_rows))
-        run.count("allosteric and not flagged", len(allosteric))
+        run.count("allosteric (flagged included)", len(eligible))
         run.count(f"of those, below the {floor}-contact floor", len(thin))
         run.count("in the shortlist pool", len(passing))
-        run.count("on the inspection list (flagged)", len(flagged))
+        run.count(f"in the top {keep_n}", len(shortlist))
+        run.count("flagged: allosteric and reaching residue 132", len(flagged))
+        run.count(f"of those, inside the top {keep_n}", len(flagged_in_top))
         run.count("neither allosteric nor flagged", tally["catalytic"]
                   + tally["other"])
         run.say(f"\nwritten  {out_csv}")

@@ -336,38 +336,51 @@ these same controls).
 
 ---
 
-## G9 — The inspection list has no resolution procedure
+## G9 — A flagged pose still has no resolution procedure
 
 **Chapter.** §3.3.2 and the stage 01 pose rule: a pose that is both allosteric
 and catalytic is "flagged for inspection, never silently assigned".
 
-**Repository.** The flagging works. **The inspection does not exist.** Fifty
-compounds, roughly one in three of everything that otherwise qualifies, sit on
-a list that names a queue rather than a completed step.
+**Repository.** The flagging works and the flag travels with the compound.
+Since 27 November 2026 a flagged pose stays in the ranking carrying its mark
+(`shortlist.flagged_handling: flag_in_place`) instead of being moved to a
+parallel list; **16 of the top 100 are flagged**, and 34 more flagged
+compounds rank below the cut, 50 in all. **What has never happened is the
+inspection.** Nothing decides whether a given flagged pose is an allosteric
+binder that reaches or a catalytic-site binder that happens to touch a
+tryptophan.
 
-What is known about them, measured 27 November 2026: all 50 contact residue
-132 in the *same* chain as their allosteric anchor, none bridges the two
-pockets, and the median pose puts **2 atoms** within 4.5 Å of residue 132
+**What the consequence now is.** Under the previous handling the top 100 could
+be described as purely allosteric and the ambiguity sat off to one side.
+It cannot be described that way any more: **the top 100 contains 16 compounds
+that touch residue 132**, and the memoria must say so wherever the list is
+presented. That is the honest cost of the change, and it was accepted
+deliberately, because the separate list made the flag look like a verdict the
+measurement does not support.
+
+**What is known about them**, from the dated run in `logs/`: all 50 contact
+residue 132 in the *same* chain as their allosteric anchor, none bridges the
+two pockets, and the median pose puts **2 atoms** within 4.5 Å of residue 132
 against a median of **56% of the ligand** against the allosteric anchors.
-Twenty of the fifty are flagged by a **single atom**, and eighteen come no
+Twenty of the fifty are flagged by a **single atom** and eighteen come no
 closer than 4.0 Å. For comparison, **all five deposited ligands have zero
 atoms within 4.5 Å of residue 132**, at 5.79 to 6.41 Å.
 
-**Why it cannot simply be made less strict.** The rule discriminates on
-1.29 Å of margin (5.79 Å for the nearest crystal ligand against a 4.5 Å
-cutoff) while redocking error across the five references runs 0.23, 0.29,
-0.67, 1.05 and **4.15 Å**. Ivosidenib proves the consequence: its crystal pose
-is 6.09 Å from residue 132 with no contact, its docked pose 3.47 Å with three
-atoms, and that docked pose is the 4.15 Å redocking failure. **A pose error of
-the size this method actually makes is enough to manufacture the contact.**
-
-Any relaxed threshold would be chosen after seeing the table above, which is
-the same tuning trap as G7, and there is no measured anchor for a relaxed
-rule: the deposited ligands give zero contacts, which anchors the strict rule
-and nothing else.
+**Why it cannot simply be thresholded.** The rule discriminates on 1.29 Å of
+margin (5.79 Å for the nearest crystal ligand against a 4.5 Å cutoff) while
+redocking error across the five references runs 0.23, 0.29, 0.67, 1.05 and
+**4.15 Å**. Ivosidenib is the proof: its crystal pose is 6.09 Å from residue
+132 with no contact, its docked pose 3.47 Å with three atoms, and that docked
+pose is the 4.15 Å redocking failure. **A pose error of the size this method
+actually makes is enough to manufacture the contact.** Any relaxed threshold
+would be chosen after seeing the numbers above, which is the tuning trap of
+G7, and there is no measured anchor for a relaxed rule: the deposited ligands
+give zero contacts, which anchors the strict rule and nothing else.
 
 **The fix** is to let an independent method arbitrate rather than a threshold
-or an eye: predict the complex with a method that uses no search box, no pose
-rule and no docking score, and compare. Not done; it costs money and is
-awaiting a decision. Until then the list is carried, reported in full in the
-viewer, and excluded from the shortlist.
+or an eye. That is weaker than it sounds, for the reason in G8: a co-folding
+model has memorised every positive control on this target, so its verdict on
+a flagged pose would be an unvalidated second opinion, not a measurement.
+Scoped and deliberately deferred. Until then the flag is carried, the depth
+behind it is shown per compound in the viewer, and no flagged compound is
+presented as a clean allosteric hit.
