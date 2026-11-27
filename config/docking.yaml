@@ -302,6 +302,59 @@ posebusters:
   rmsd_threshold_A: 2.0
 
 # ----------------------------------------------------------------------
+# The control set, and what it can and cannot support.
+#
+# Added 27 Nov 2026, after the role label "near-negative" was challenged and
+# found to be overstated. The label is KEPT as a data value, because it is the
+# key the exports and the viewer index on, but what it means is recorded here
+# rather than inferred from the word.
+controls:
+  positives: [OLUTASIDENIB, IVOSIDENIB, VORASIDENIB]
+  weak: [ENASIDENIB]
+  negatives: []          # there are none. See negative_set_absent below.
+
+  # The one control that is a PREDICTION rather than recall: it is the only
+  # approved mutant-IDH1 inhibitor with no deposited structure in this set, so
+  # it was docked into three receptors that were not shaped around it.
+  independent: [VORASIDENIB]
+
+  enasidenib_status: >
+    NOT a negative control. Enasidenib is IDH2-selective, but it does inhibit
+    mutant IDH1: IC50 48.4 uM (Cayman, and Agios/Yen 2017 at 16 h; 77.6 uM at
+    1 h) and 77.6 uM in the Cancers 2024 compilation, against 0.1 to 0.32 uM
+    for its own target IDH2 R140Q. That is roughly 150 to 500 fold weaker, not
+    inactive. Two further cautions: every one of those figures is measured on
+    R132H, not on the R132C this work targets; and enasidenib is reported as
+    MORE potent against wild-type IDH1 (0.45 to 1.12 uM) than against R132H,
+    so whatever it does to IDH1 is not mutant-selective and "allosteric mutant
+    pocket binder" is the wrong description of it.
+    The defensible expectation is therefore that it ranks clearly BELOW the
+    three IDH1 drugs, not that it ranks last. A score that places it above
+    them is discriminating badly; a score that places it mid-library is
+    behaving as it should.
+
+  negative_set_absent: >
+    There is no negative control set in this screen, and no enrichment
+    statistic computed anywhere in stage 04 is therefore interpretable as
+    enrichment. Three positives and one weak compound out of 2,066 cannot
+    support one. The fix is a property-matched decoy set (matched on
+    heavy-atom count, molecular weight and logP, drawn from the same library),
+    which is unbuilt work and is recorded in KNOWN_GAPS.md rather than
+    pretended away here.
+
+  selection_on_controls: >
+    THE PRIMARY SCORE WAS CHOSEN BY LOOKING AT WHERE THESE CONTROLS RANKED.
+    The comparison that produced `ranking.primary` is set out below, and its
+    deciding measurements are control positions. Those same controls then
+    appear at the top of the shortlist. That is selection on the test set, so
+    the controls' positions in the shortlist are NOT independent evidence that
+    the method works and must never be reported as validation of it. The
+    circularity is recorded instead of removed, because with one clean
+    positive control there is nothing to hold back as a test set. Breaking it
+    requires a method that was not tuned here, which is what the orthogonal
+    co-folding run is for.
+
+# ----------------------------------------------------------------------
 # Which score orders the screen.
 #
 # `scoring` above deliberately refused to settle this: "which one is used for

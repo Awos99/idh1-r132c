@@ -106,9 +106,119 @@ function SizeScatter({ rows, score, rho, region, width = 330, height = 210 }) {
   )
 }
 
+/**
+ * The funnel from the ranked library down to the shortlist.
+ *
+ * Drawn rather than tabulated because the shape is the argument: the two
+ * filters that were argued over longest, the site rule and the contact floor,
+ * are the two shortest drops, and a table of the same six numbers hides that.
+ * Each bar carries what the step REMOVED on its right, so no stage can be
+ * read as a result without its cost.
+ */
+function Funnel({ steps, width = 660 }) {
+  const top = steps[0].n
+  const rowH = 30, lab = 152
+  const barMax = width - lab - 200
+  return (
+    <svg width={width} height={steps.length * rowH + 12} role="img"
+      aria-label={`funnel from ${top} to ${steps[steps.length - 1].n}`}>
+      {steps.map((s, i) => {
+        const w = Math.max(2, (s.n / top) * barMax)
+        const y = i * rowH + 4
+        const last = i === steps.length - 1
+        return (
+          <g key={s.label}>
+            <text x={0} y={y + 14} fontSize="11" fill="#1c1c1a">{s.label}</text>
+            <rect x={lab} y={y + 4} width={w} height={13}
+              fill={s.keep ? KNOWN : PLAIN} fillOpacity={s.keep ? 0.85 : 0.45} />
+            <text x={lab + w + 6} y={y + 15} fontSize="11.5" fill="#1c1c1a"
+              fontWeight={last ? 700 : 400}>{s.n.toLocaleString()}</text>
+            {s.removed != null && (
+              <text x={width} y={y + 15} fontSize="10" fill={NEG} textAnchor="end">
+                &minus;{s.removed.toLocaleString()} {s.why}
+              </text>
+            )}
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+/**
+ * One of the three post-filter lists: the shortlist, the inspection list, or
+ * the compounds held back by the contact floor.
+ *
+ * `was` is kept beside the final rank in every one of them. A compound's
+ * movement between the unfiltered order and this one is the only way to see
+ * what the filters did to an individual row, and the inspection list has no
+ * final rank at all, so `was` is the only place it can be located.
+ */
+function PoseTable({ rows, limit, showRank }) {
+  return (
+    <table>
+      <thead>
+        <tr>
+          {showRank && <th className="num">#</th>}
+          <th className="num">was</th><th>Compound</th>
+          <th className="num">Heavy</th><th className="num">Contacts</th>
+          <th>Anchor residues</th><th>Site</th>
+          <th>Pose from</th><th className="num">CNNscore</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.slice(0, limit).map((r) => {
+          const pos = r.control === 'positive'
+          const neg = r.control === 'near-negative'
+          return (
+            <tr key={r.libraryId + r.entry + r.region} style={{
+              background: r.control ? 'rgba(31,78,121,0.05)' : undefined,
+            }}>
+              {showRank && <td className="num">{r.rank}</td>}
+              <td className="num muted">{r.was}</td>
+              <td style={{
+                fontWeight: r.control ? 600 : 400,
+                color: pos ? KNOWN : neg ? NEG : undefined,
+              }}>
+                {r.name}
+                {pos && <span className="tag" style={{ marginLeft: 6 }}>approved for IDH1</span>}
+                {neg && <span className="tag warn" style={{ marginLeft: 6 }}>IDH2-selective</span>}
+              </td>
+              <td className="num">{r.heavy ?? '\u2014'}</td>
+              <td className="num" style={{ fontWeight: r.contacts < 14 ? 600 : 400 }}>
+                {r.contacts}
+              </td>
+              <td className="mono" style={{ fontSize: 11 }}>
+                {r.anchors.map((a, i) => (
+                  <span key={a} style={{
+                    color: a.endsWith('132') ? NEG : undefined,
+                    fontWeight: a.endsWith('132') ? 700 : 400,
+                  }}>{i ? ' ' : ''}{a}</span>
+                ))}
+              </td>
+              <td>
+                {r.site === 'flagged'
+                  ? <span className="tag warn">flagged</span>
+                  : <span className="muted" style={{ fontSize: 12 }}>{r.site}</span>}
+              </td>
+              <td className="mono">{r.entry.toUpperCase()} {r.region}
+                <span className="muted"> #{r.poseRank}</span></td>
+              <td className="num">{r.scores.cnn_score?.toFixed(4) ?? '\u2014'}</td>
+            </tr>
+          )
+        })}
+      </tbody>
+    </table>
+  )
+}
+
 export default function ScreeningStage({ stage, onOpen, ready, facts }) {
   const [data, setData] = useState(null)
   const [bias, setBias] = useState(null)
+  const [plaus, setPlaus] = useState(null)
+  const [sites, setSites] = useState(null)
+  const [list, setList] = useState('shortlist')
+  const [listLimit, setListLimit] = useState(100)
   const [q, setQ] = useState('')
   const [sort, setSort] = useState('rank')
   const [limit, setLimit] = useState(100)
@@ -119,6 +229,10 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
       .then(setData).catch(() => setData(null))
     fetch('/data/screen/size_bias.json').then((r) => (r.ok ? r.json() : null))
       .then(setBias).catch(() => setBias(null))
+    fetch('/data/screen/shortlist.json').then((r) => (r.ok ? r.json() : null))
+      .then(setPlaus).catch(() => setPlaus(null))
+    fetch('/data/screen/sites.json').then((r) => (r.ok ? r.json() : null))
+      .then(setSites).catch(() => setSites(null))
   }, [])
 
   const rows = useMemo(() => {
@@ -152,6 +266,25 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
   const ctl = data.controls || {}
   const positives = Object.entries(ctl).filter(([, c]) => c.role === 'positive')
   const independent = positives.filter(([, c]) => !c.recall)
+
+  // Which of the three post-filter lists is on screen, and the per-structure
+  // split of the shortlist. The split is computed here rather than exported
+  // because it is the one number the last commit flagged as unanswered, and
+  // it has to move if any filter upstream of it changes.
+  // All three lists are shown in the order of the unfiltered ranking. The
+  // shortlist and the inspection list already arrive that way; the
+  // below-the-floor list does not, and an unsorted list of 31 compounds reads
+  // as though the order carried a meaning it does not.
+  const shown = sites
+    ? (list === 'inspection' ? sites.inspection
+      : list === 'thin' ? [...sites.thin].sort((a, b) => a.was - b.was)
+        : sites.rows)
+    : []
+  const byEntry = sites
+    ? Object.entries(sites.rows.reduce((t, r) => (
+      { ...t, [r.entry]: (t[r.entry] || 0) + 1 }), {}))
+      .sort((a, b) => b[1] - a[1])
+    : []
 
   return (
     <>
@@ -238,8 +371,14 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
       </table>
       <p className="muted" style={{ fontSize: 12 }}>
         * the drug's own co-crystal. Ranked by {data.rankedBy}; higher is
-        better. Enasidenib is IDH2-selective, so it is a near-negative:
-        a method that ranks it above the IDH1 drugs is discriminating badly.
+        better. Enasidenib is IDH2-selective and serves as a <b>weak</b>{' '}
+        control, not a true negative: it does inhibit mutant IDH1, at 48 to
+        78&nbsp;&micro;M against 0.1 to 0.3&nbsp;&micro;M for its own target,
+        so roughly 150 to 500 fold weaker (and those figures are measured on
+        R132H, not R132C). The expectation is that it ranks below the three
+        IDH1 drugs, not that it ranks last. <b>There is no negative control
+        set at all</b>, which is the hard limit on every comparison on this
+        page.
       </p>
 
       <Verdict label="What the controls say" figures={[
@@ -444,8 +583,9 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
               against the library&rsquo;s{' '}
               {bias.top100?.libraryMedianHeavy?.toFixed(0)}, and 85% of that
               top 100 drawn from the largest tenth of the library. Vina is not
-              usable either: it ranks the IDH2-selective near-negative above
-              all three IDH1 drugs.
+              usable either: it puts the one clean positive control below the
+              IDH2-selective weak control, and at the 26th percentile of the
+              library.
             </p>
             <p>
               That leaves CNNscore and CNN_VS, and the choice between them was
@@ -494,31 +634,364 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
         </>
       )}
 
+      {plaus && (
+        <>
+          <h2>Is the pose physically possible?</h2>
+          <p>
+            Every score on this page was computed on a geometry, and nothing in
+            the search guarantees that geometry is chemically possible. A ring
+            can come back buckled, a bond stretched, two atoms left sitting
+            inside one another, or the whole ligand pushed into the protein.
+            Those poses still get scored, and a high score on an impossible
+            pose is the cheapest way for a screen to be wrong.
+          </p>
+          <p>
+            PoseBusters checks each pose against a fixed battery of such tests.
+            It was run to depth <b>{plaus.depth}</b> rather than to the{' '}
+            {plaus.keep} that are kept, so that a compound whose best pose
+            fails has a lower pose to fall back to and the list can still be
+            filled from compounds that were examined.
+          </p>
+          <table style={{ marginBottom: 10 }}>
+            <thead>
+              <tr>
+                <th>Check</th><th className="num">Poses rejected</th>
+                <th>What it catches</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(plaus.rejectionsByCheck)
+                .sort((a, b) => b[1] - a[1])
+                .map(([k, v]) => (
+                  <tr key={k}>
+                    <td className="mono" style={{ fontSize: 12 }}>{k}</td>
+                    <td className="num">{v}</td>
+                    <td className="muted" style={{ fontSize: 12 }}>{({
+                      'non-aromatic_ring_non-flatness': 'a saturated ring returned flat, or an aromatic one buckled',
+                      internal_steric_clash: 'two atoms of the ligand closer than their radii allow',
+                      minimum_distance_to_protein: 'ligand and protein atoms interpenetrating',
+                      volume_overlap_with_protein: 'the ligand occupying space the protein already fills',
+                      internal_energy: 'a strained conformer, measured against the free ligand',
+                    })[k] || ''}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+          <p className="muted" style={{ fontSize: 12 }}>
+            {plaus.posesChecked.toLocaleString()} poses checked at{' '}
+            {plaus.secondsPerPose}&thinsp;s each. Counts are poses, not
+            compounds, and one pose can fail several checks.
+          </p>
+
+          <Verdict label="What the plausibility filter changed" figures={[
+            { n: `${plaus.survivors} / ${plaus.depth}`, k: 'compounds kept' },
+            { n: String(plaus.removed), k: 'removed outright' },
+            { n: String(plaus.lostBestPose), k: 'fell back to a lower pose' },
+            { n: '0', k: 'changes to the top 100' },
+          ]}>
+            <p>
+              <b>It is very nearly a no-op here, and that is the result.</b>{' '}
+              {plaus.survivors} of {plaus.depth} compounds keep at least one
+              valid pose, and the only one removed outright is{' '}
+              {plaus.removedCompounds?.[0]
+                && <b>{plaus.removedCompounds[0].name.toLowerCase()}</b>}
+              {plaus.removedCompounds?.[0] && (
+                <> (rank {plaus.removedCompounds[0].rank}, all{' '}
+                {plaus.removedCompounds[0].poses} of its poses failed, on{' '}
+                {plaus.removedCompounds[0].why.length} different checks).</>
+              )}
+            </p>
+            <p>
+              The filter earns its place anyway, for two reasons. It was fixed
+              and run <i>before</i> the shortlist was defined, so the shortlist
+              cannot be accused afterwards of resting on geometry nobody
+              checked. And {plaus.lostBestPose} compounds did lose their
+              top-ranked pose and now carry a lower one, so their scores on
+              this page are not the scores the raw ranking gave them.
+            </p>
+          </Verdict>
+
+          <Verdict kind="limit" label="What it does not test">
+            <p>
+              PoseBusters was run in its <span className="mono">dock</span>{' '}
+              configuration, which has <b>no RMSD check</b>, because there is
+              no reference pose for a compound that has never been
+              co-crystallised with this enzyme. So these tests ask whether a
+              pose is <i>possible</i>, never whether it is <i>right</i>. A
+              chemically immaculate pose in entirely the wrong place passes
+              every one of them, which is why the site rule below is a separate
+              filter and not a refinement of this one.
+            </p>
+            <p>
+              One artefact had to be handled rather than filtered. gnina writes
+              poses through OpenBabel, which loses bond orders on charged
+              heterocycles: the tetrazole-bearing sartans came back with a
+              nitrogen carrying both a formal charge and a double bond, and so
+              failed as invalid chemistry that the input never had. Bond orders
+              are restored from the library template before any check runs.
+              Separately, the internal-energy ratio is meaningless for a
+              molecule with no rotatable bonds (chloroform scored a ratio of
+              1,112,899 against a reference of 1.8&times;10&#8315;&#8311;), so
+              it is excluded from the verdict for rigid molecules only.
+            </p>
+          </Verdict>
+        </>
+      )}
+
+      {sites && (
+        <>
+          <h2>Is it in the right pocket?</h2>
+          <p>
+            Stage 01 established that no search box can both hold a drug-sized
+            molecule and exclude residue 132, the residue the mutation changes.
+            The consequence was accepted there and written down before anything
+            was docked: <b>residue 132 is kept out of the ranking by a rule on
+            the pose, not by the geometry of the box</b>. This is that rule,
+            applied for the first time.
+          </p>
+          <p>
+            A pose is <b>allosteric</b> if it contacts Arg119 of one chain, or
+            both Trp124 and Trp267 of one chain, within 4.5&nbsp;&Aring;. It is{' '}
+            <b>catalytic</b> if it contacts residue 132 of either chain. A pose
+            that is both is <b>flagged</b>, and the rule from stage 01 says
+            flagged poses are never silently assigned to either class.
+          </p>
+          <div className="card" style={{ padding: 12, margin: '12px 0' }}>
+            <Funnel steps={[
+              { label: 'substances ranked', n: data.count },
+              { label: 'examined in depth', n: plaus?.depth ?? 400,
+                removed: data.count - (plaus?.depth ?? 400), why: 'below the cut' },
+              { label: 'pose is possible', n: sites.checked,
+                removed: (plaus?.depth ?? 400) - sites.checked, why: 'PoseBusters' },
+              { label: 'allosteric, unflagged', n: sites.counts.allosteric,
+                removed: sites.checked - sites.counts.allosteric,
+                why: 'flagged or wrong site' },
+              { label: `clears ${sites.floor} contacts`, n: sites.pool,
+                removed: sites.removedByFloor, why: 'too few contacts' },
+              { label: 'the shortlist', n: sites.rows.length, keep: true,
+                removed: sites.pool - sites.rows.length, why: 'below rank 100' },
+            ]} />
+          </div>
+          <table style={{ marginBottom: 10 }}>
+            <thead>
+              <tr>
+                <th>Drug</th><th>Site</th><th className="num">Contacts</th>
+                <th>Anchor residues</th><th>Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(sites.controls).map(([name, c]) => (
+                <tr key={name}>
+                  <td style={{ fontWeight: 600,
+                    color: c.role === 'positive' ? KNOWN : NEG }}>{name}</td>
+                  <td>{c.site === 'flagged'
+                    ? <span className="tag warn">flagged</span>
+                    : <span className="muted" style={{ fontSize: 12 }}>{c.site}</span>}</td>
+                  <td className="num">{c.contacts}</td>
+                  <td className="mono" style={{ fontSize: 11 }}>
+                    {c.anchors.map((a, i) => (
+                      <span key={a} style={{
+                        color: a.endsWith('132') ? NEG : undefined,
+                        fontWeight: a.endsWith('132') ? 700 : 400,
+                      }}>{i ? ' ' : ''}{a}</span>
+                    ))}
+                  </td>
+                  <td style={{ fontSize: 12 }}>
+                    {c.inShortlist
+                      ? <span style={{ color: KNOWN }}>in the shortlist</span>
+                      : <span style={{ color: NEG }}>inspection list</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <Verdict label="What the rule cost, in known inhibitors" figures={[
+            { n: '1', k: 'approved inhibitor flagged' },
+            { n: '0', k: 'lost to the contact floor' },
+            { n: `${sites.removedByFloor}`, k: 'compounds held back by the floor' },
+            { n: `${sites.qualifyBy.tryptophansOnly} / ${sites.counts.allosteric}`,
+              k: 'qualify on the tryptophan pair alone' },
+          ]}>
+            <p>
+              The rule removes <b>one</b> of the four approved inhibitors from
+              the shortlist, and it is ivosidenib, because its <i>docked</i>{' '}
+              pose reaches residue 132 of chain B. Its crystal pose does not.
+              That docked pose is also stage 03&rsquo;s single redocking
+              failure, at 4.15&nbsp;&Aring;, so the rule is flagging a pose
+              already known to be wrong. It goes to the inspection list, which
+              is exactly what the stage 01 rule prescribes, and not to the bin.
+            </p>
+            <p>
+              The contact floor of {sites.floor} residues cost <b>nothing</b>{' '}
+              in controls, the weakest of the four being enasidenib at 16, and
+              removed {sites.removedByFloor} compounds that were passing the
+              site rule on almost no contact at all: the volatile anaesthetics,
+              chloroform, trichloroethane, phenol, dimercaprol. The floor is
+              set at the contact count of the weakest compound known to bind
+              this pocket, measured on this pocket.
+            </p>
+          </Verdict>
+
+          <Verdict kind="limit" label="The rule is more permissive than it sounds">
+            <p>
+              Only <b>{sites.qualifyBy.arg119} of {sites.counts.allosteric}</b>{' '}
+              survivors reach Arg119, the pocket&rsquo;s one charged residue and
+              the anchor the deposited inhibitors use.{' '}
+              <b>{sites.qualifyBy.tryptophansOnly}</b> qualify on the
+              Trp124/Trp267 pair alone, and those two side chains approach
+              within <b>5.37&nbsp;&Aring;</b> of each other, so a compound of
+              three heavy atoms sitting between them satisfies the test. The
+              tryptophan alternative is not removable: ivosidenib needs it,
+              reaching neither chain&rsquo;s Arg119 at 7.78 and
+              8.80&nbsp;&Aring;. The contact floor exists because of this
+              measurement, not in spite of it.
+            </p>
+            <p>
+              A prediction recorded before the run and <b>wrong</b>: the
+              volatile anaesthetics were expected to fail the site rule. They
+              passed it, and it took the contact floor to remove them.
+            </p>
+          </Verdict>
+
+          <h2>The top 100</h2>
+          <p>
+            Three lists, all drawn from the same {sites.checked} compounds whose
+            best pose survived every check. <b>was</b> is the compound&rsquo;s
+            place in the unfiltered ranking above, so the gap between the two
+            columns is what the filters did to it.
+          </p>
+          <div className="toggles" style={{ marginBottom: 10 }}>
+            {[['shortlist', `shortlist (${sites.rows.length})`],
+              ['inspection', `inspection list (${sites.inspection.length})`],
+              ['thin', `below the contact floor (${sites.thin.length})`]]
+              .map(([k, lbl]) => (
+                <button key={k} className={`tab ${list === k ? 'active' : ''}`}
+                  onClick={() => { setList(k); setListLimit(100) }}>{lbl}</button>
+              ))}
+          </div>
+          <p className="hits">
+            {list === 'shortlist' && 'Ranked by CNNscore among compounds that are physically valid, allosteric, unflagged, and make at least ' + sites.floor + ' residue contacts.'}
+            {list === 'inspection' && 'Allosteric AND catalytic: these poses reach residue 132 as well as an allosteric anchor. Stage 01 forbids assigning them to either class, so they are neither shortlisted nor discarded.'}
+            {list === 'thin' && 'Passed the site rule on fewer than ' + sites.floor + ' residue contacts. Held back, listed in full, not deleted.'}
+          </p>
+          <PoseTable rows={shown} limit={listLimit}
+            showRank={list === 'shortlist'} />
+          {shown.length > listLimit && (
+            <button className="tab" style={{ marginTop: 10 }}
+              onClick={() => setListLimit((n) => n + 100)}>show more</button>
+          )}
+
+          <h2>Which structure the shortlist came from</h2>
+          <p>
+            Each shortlisted compound takes its score from whichever of the
+            three structures scored it best. This is how that choice fell out,
+            and it is the one number on this page that is reported without an
+            answer.
+          </p>
+          <table style={{ marginBottom: 10 }}>
+            <thead>
+              <tr>
+                <th>Structure</th><th>Variant</th>
+                <th className="num">Shortlist entries</th><th>Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {STRUCTURES.map((s) => {
+                const key = s.key.split('_')[0]
+                const n = byEntry.find(([e]) => e === key)?.[1] ?? 0
+                return (
+                  <tr key={s.key}>
+                    <td className="mono">{key.toUpperCase()}</td>
+                    <td style={{ color: s.variant === 'R132C' ? KNOWN : undefined,
+                      fontWeight: s.variant === 'R132C' ? 600 : 400 }}>{s.variant}</td>
+                    <td className="num" style={{
+                      fontWeight: 700,
+                      color: n > 50 ? NEG : undefined,
+                    }}>{n}</td>
+                    <td className="muted" style={{ fontSize: 12 }}>{s.note}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+
+          <Verdict kind="limit" label="The open problem on this page" figures={[
+            { n: `${byEntry.find(([e]) => e === '8t7o')?.[1] ?? 0} / ${sites.rows.length}`,
+              k: 'from 8T7O, an R132H structure' },
+            { n: `${byEntry.find(([e]) => e === '6io0')?.[1] ?? 0} / ${sites.rows.length}`,
+              k: 'from 6IO0, the only R132C entry' },
+          ]}>
+            <p>
+              The shortlist is overwhelmingly a product of <b>8T7O</b>, which
+              carries <b>R132H and not the R132C this work targets</b>. 8T7O
+              also has the largest search region of the three at
+              21.3&nbsp;&Aring;, and stage 05 measured Vina&rsquo;s size
+              dependence as strongest there. So the biggest box in a
+              proxy-variant structure is supplying most of the list, and
+              &ldquo;best of three structures&rdquo; has quietly become
+              &ldquo;whichever box was roomiest&rdquo;.
+            </p>
+            <p>
+              Chapter 2 justifies R132H as a proxy on Deng&rsquo;s published
+              argument that the interface pocket is separated from the
+              substituted residue, so this is not a fault in the structure
+              selection. It is a fault in <i>pooling</i>: the per-structure
+              ranking is reported for every compound for this reason, and the
+              decision about which structure leads is still unmade.
+            </p>
+          </Verdict>
+        </>
+      )}
+
       <StepConclusion
-        headline={`On the pooled list the three approved IDH1 inhibitors rank ${
-          [ctl.OLUTASIDENIB, ctl.IVOSIDENIB, ctl.VORASIDENIB]
-            .filter(Boolean).map((c) => c.rank).join(', ')
-        } of ${data.count.toLocaleString()} and the IDH2-selective near-negative is ${
-          ctl.ENASIDENIB?.rank ?? '—'}, but two of those three scores come from the drug's own co-crystal, so the list is not yet evidence that the method finds unknown binders.`}
-        figures={[
+        headline={sites
+          ? `${data.count.toLocaleString()} substances narrow to a shortlist of ${sites.rows.length} that are physically valid, allosteric, unflagged and in real contact with the pocket, with olutasidenib 1st and vorasidenib ${ctl.VORASIDENIB?.rank ?? '—'}th of the unfiltered list; but the score was chosen by looking at where those same controls landed, and ${byEntry.find(([e]) => e === '8t7o')?.[1] ?? 0} of the ${sites.rows.length} come from a structure carrying the wrong substitution.`
+          : `On the pooled list the approved IDH1 inhibitors rank ${
+            [ctl.OLUTASIDENIB, ctl.IVOSIDENIB, ctl.VORASIDENIB]
+              .filter(Boolean).map((c) => c.rank).join(', ')
+          } of ${data.count.toLocaleString()}, but two of those three scores come from the drug's own co-crystal, so the list is not yet evidence that the method finds unknown binders.`}
+        figures={sites ? [
+          { n: data.count.toLocaleString(), k: 'substances ranked' },
+          { n: String(sites.rows.length), k: 'shortlisted' },
+          { n: String(sites.inspection.length), k: 'flagged for inspection' },
+          { n: '#1', k: 'olutasidenib' },
+          { n: `#${ctl.VORASIDENIB?.rank ?? '—'}`, k: 'vorasidenib, the clean control' },
+        ] : [
           { n: data.count.toLocaleString(), k: 'substances ranked' },
           { n: `#${ctl.OLUTASIDENIB?.rank ?? '—'}`, k: 'olutasidenib' },
           { n: `#${ctl.IVOSIDENIB?.rank ?? '—'}`, k: 'ivosidenib' },
           { n: `#${ctl.VORASIDENIB?.rank ?? '—'}`, k: 'vorasidenib, the clean control' },
-          { n: `#${ctl.ENASIDENIB?.rank ?? '—'}`, k: 'enasidenib, the near-negative' },
+          { n: `#${ctl.ENASIDENIB?.rank ?? '—'}`, k: 'enasidenib, the weak control' },
         ]}
         next={{ step: '06', slug: 'safety', title: 'Safety', ready: ready?.has('safety') }}
         onOpen={onOpen}
       >
         <p>
-          Three things have to happen before this list becomes a shortlist, and
-          each will be judged by what it changes here rather than by argument.
-          A pose plausibility check, because a compound can be held high by a
-          pose no chemistry allows. The site rule from step 01, because a pose
-          that reaches residue 132 is sitting at the catalytic site and is not
-          an allosteric hit. And a decision about which structure leads, because
-          pooling three structures hides that the only R132C entry is the one
-          where the approved drugs do worst.
+          Three things had to happen before the ranking became a shortlist. Two
+          have: the pose plausibility check, which turned out to be almost a
+          no-op and removed one compound, and the site rule from step 01, which
+          did the real work by flagging {sites?.inspection.length ?? '—'}{' '}
+          poses that reach residue 132 and, with the contact floor, removing
+          the solvents and anaesthetics that a size-biased score had pulled
+          into the top. <b>The third has not.</b> No decision has been taken
+          about which structure leads, and the shortlist as it stands is
+          mostly 8T7O, an R132H structure with the largest search box.
+        </p>
+        <p>
+          <b>One thing this page cannot be read as.</b> The primary score was
+          chosen by comparing where the four approved inhibitors ranked under
+          each of the four scores. Those same inhibitors then appear near the
+          top of the shortlist. That is <i>selection on the controls</i>, so
+          their positions here are not independent evidence that the method
+          works, and must never be quoted as validation of it. The choice is
+          recorded in{' '}
+          <span className="mono">config/docking.yaml</span> with the
+          comparison that produced it, so the circularity is on the record
+          rather than hidden; but the decision rests on <b>one</b> clean
+          positive control, vorasidenib, and on no negative control set at all.
+          Breaking that circle needs a method that was not tuned here, which
+          is what the next step exists for.
         </p>
       </StepConclusion>
     </>

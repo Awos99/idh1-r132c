@@ -227,3 +227,66 @@ is built and correct, and this only matters when records are retried.
 Mitigated meanwhile by recording `timeout_s` as its own column in
 `results/tables/library_embedding_failures.csv`, so a run at a short budget
 can no longer be mistaken for a thorough one.
+
+---
+
+## G6 — The screen has no negative control set
+
+**Chapter.** §3.6 asks the ranking to be assessed, and an assessment of a
+virtual screen conventionally rests on enrichment: how far the ranking lifts
+known actives above compounds that are not expected to bind. Enrichment needs
+a population of the latter.
+
+**Repository.** There is none. The whole control set is the four approved
+mutant-IDH1 inhibitors already in the library: three positives
+(olutasidenib, ivosidenib, vorasidenib) and enasidenib, which is **not** a
+negative (see `config/docking.yaml`, `controls.enasidenib_status`: it inhibits
+mutant IDH1 at 48 to 78 µM against 0.1 to 0.32 µM for IDH2 R140Q, roughly 150
+to 500 fold weaker, and those numbers are measured on R132H). Of the three
+positives, only **vorasidenib** is a prediction rather than recall, the other
+two having been docked into their own co-crystals.
+
+So every comparison in stage 04 rests on **one** clean positive and **zero**
+negatives. No enrichment factor, ROC AUC or BEDROC appears anywhere in the
+stage, and none may be added on this control set.
+
+**The fix** is a property-matched decoy set: for each positive, draw compounds
+from the same library matched on heavy-atom count, molecular weight and
+calculated logP, and docked through exactly the same pipeline so the
+comparison is like for like. Property matching is the point, since an
+unmatched decoy set measures the size bias that stage 04 already quantified
+(ρ −0.34 to +0.87 depending on the score) rather than the method's
+discrimination. Not started.
+
+**Mitigated meanwhile** by stating the absence everywhere a control is shown:
+`controls.negative_set_absent` in the config, and in the viewer's screening
+page under the control table.
+
+---
+
+## G7 — The primary score was selected on the controls it is then judged by
+
+**Chapter.** §3.6 requires the ranking's score to be chosen and justified.
+
+**Repository.** It is chosen and justified, in `config/docking.yaml` under
+`ranking:`, and the justification is sound as far as it goes: of the four
+available scores, CNNscore ranks the known inhibitors best, places the one
+clean positive at the 0.1st percentile against the weak control's 7.7th, and
+gets ivosidenib's sub-pocket right where CNN_VS does not.
+
+**But the deciding measurements are control positions, and those same controls
+then appear at the top of the shortlist** (olutasidenib 1st, vorasidenib 6th).
+That is selection on the test set. Their positions are therefore not
+independent evidence that the method finds unknown binders, and the memoria
+must not present them as validation. With one clean positive there is nothing
+to hold back as a test set, so the circularity cannot be removed by splitting
+the controls.
+
+**The fix** is an orthogonal method that was not tuned here, run on the
+shortlist: co-folding, which uses no receptor structure and no docking score,
+and can be given the R132C sequence directly rather than an R132H proxy.
+Awaiting a go-ahead, since it costs money.
+
+**Mitigated meanwhile** by `controls.selection_on_controls` in the config and
+by a named paragraph in the viewer's screening conclusion, so the limitation
+travels with the result instead of being discovered by a reader.
