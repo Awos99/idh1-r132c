@@ -90,6 +90,19 @@ body {
 .main { flex: 1; overflow-y: auto; padding: 28px 32px 48px; min-width: 0; }
 
 h1 { font-size: 19px; font-weight: 600; margin: 0 0 3px; letter-spacing: -0.015em; }
+/* h2 and h3 had NO rule of their own, so they fell back to the browser's
+   defaults: 21px for h2, which is LARGER than the 19px page title, and the
+   section headings therefore outranked the page they sat on. Sized below h1
+   here, with the Band label left as the strong divider it already was.
+   `.modal-head h2` and `.modal-body h3` are more specific and still win. */
+h2 {
+  font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em;
+  margin: 28px 0 8px; color: var(--ink);
+}
+h3 {
+  font-size: 13.5px; font-weight: 600; letter-spacing: -0.005em;
+  margin: 22px 0 6px; color: var(--ink);
+}
 .lede { color: var(--ink-soft); margin: 0 0 22px; }
 
 /* ---- generic pieces -------------------------------------------------- */
@@ -558,3 +571,20 @@ button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
 }
 .sefigs .sefig-open:hover b { color: var(--accent); }
 .sefigs .sefig-open:hover .sefig-more { opacity: 1; }
+
+/* The step roadmap: each pipeline page's analyses in order, question on the
+   left and that analysis's own answer beside it. Numbered by hand in the
+   question text rather than by the list marker, so the numbers match the
+   section headings they point at even if a step is ever added or dropped. */
+.roadmap { list-style: none; margin: 10px 0 0; padding: 0; }
+.roadmap li {
+  display: grid; grid-template-columns: minmax(230px, 0.9fr) 1.6fr;
+  gap: 6px 18px; padding: 9px 0;
+  border-top: 1px solid var(--rule);
+}
+.roadmap li:last-child { border-bottom: 1px solid var(--rule); }
+.roadmap .rq { font-size: 13px; font-weight: 600; color: var(--ink); }
+.roadmap .ra { font-size: 12.5px; color: var(--ink-soft); }
+@media (max-width: 720px) {
+  .roadmap li { grid-template-columns: 1fr; gap: 3px; }
+}

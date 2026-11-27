@@ -290,3 +290,84 @@ Awaiting a go-ahead, since it costs money.
 **Mitigated meanwhile** by `controls.selection_on_controls` in the config and
 by a named paragraph in the viewer's screening conclusion, so the limitation
 travels with the result instead of being discovered by a reader.
+
+---
+
+## G8 — No clean positive control is possible on this target, and ours exists by accident
+
+**Chapter.** §3.6 asks the screening protocol to be validated. Validation of a
+virtual screen normally means showing it recovers known actives that the
+method had no way of knowing about.
+
+**Repository.** The PDB was surveyed on 27 November 2026 (UniProt O75874, 64
+human IDH1 entries, recorded in `config/receptors.yaml` under `pdb_census`).
+**Every approved mutant-IDH1 inhibitor is crystallised in this pocket:**
+
+| Drug | Ligand | IDH1 entries | Released |
+|---|---|---|---|
+| olutasidenib | PWV | 6U4J | 2019 |
+| ivosidenib | IV3 | 8T7O | 2023 |
+| vorasidenib | 9UO | 6ADG (3.00 Å), 6VEI (2.10 Å) | 2018, 2020 |
+
+So **no method trained on the PDB can have a positive control on this target
+that it has not already seen.** That is a property of the target, not a flaw
+in this pipeline, and it must be stated in the methods rather than left for a
+reader to discover. In particular it means an orthogonal co-folding run can
+arbitrate *poses* but cannot *validate* the screen.
+
+**What this screen has, and how nearly it did not.** Vorasidenib's rank is a
+prediction only because 6VEI is not in the receptor set. 6VEI is 2.10 Å,
+better than 6U4J (2.11) and level with 8T7O (2.05), so there was no quality
+reason to exclude it, and **6ADG, 6VEI and 6VG0 appear nowhere in this
+repository before 27 November 2026.** The one clean control in the whole
+screen was an oversight. It is now recorded as a deliberate hold-out in
+`config/receptors.yaml` under `withheld`, with the consequence stated: adding
+6VEI gains a fourth receptor and destroys the only control.
+
+**The one compound that cannot be memorised** is enasidenib, whose sole
+deposited appearance is 5I96, an IDH2 structure. It binds mutant IDH1 only at
+48 to 78 µM, so it tests a low bar, but one no amount of recall can clear.
+
+**The fix** is partly impossible. What can be done, and has not been: state
+the limitation in Chapter 3; keep the hold-out; and use enasidenib as the
+unmemorisable low-bar control for any PDB-trained method applied later. See
+also **G6** (no negative control set) and **G7** (the score was selected on
+these same controls).
+
+---
+
+## G9 — The inspection list has no resolution procedure
+
+**Chapter.** §3.3.2 and the stage 01 pose rule: a pose that is both allosteric
+and catalytic is "flagged for inspection, never silently assigned".
+
+**Repository.** The flagging works. **The inspection does not exist.** Fifty
+compounds, roughly one in three of everything that otherwise qualifies, sit on
+a list that names a queue rather than a completed step.
+
+What is known about them, measured 27 November 2026: all 50 contact residue
+132 in the *same* chain as their allosteric anchor, none bridges the two
+pockets, and the median pose puts **2 atoms** within 4.5 Å of residue 132
+against a median of **56% of the ligand** against the allosteric anchors.
+Twenty of the fifty are flagged by a **single atom**, and eighteen come no
+closer than 4.0 Å. For comparison, **all five deposited ligands have zero
+atoms within 4.5 Å of residue 132**, at 5.79 to 6.41 Å.
+
+**Why it cannot simply be made less strict.** The rule discriminates on
+1.29 Å of margin (5.79 Å for the nearest crystal ligand against a 4.5 Å
+cutoff) while redocking error across the five references runs 0.23, 0.29,
+0.67, 1.05 and **4.15 Å**. Ivosidenib proves the consequence: its crystal pose
+is 6.09 Å from residue 132 with no contact, its docked pose 3.47 Å with three
+atoms, and that docked pose is the 4.15 Å redocking failure. **A pose error of
+the size this method actually makes is enough to manufacture the contact.**
+
+Any relaxed threshold would be chosen after seeing the table above, which is
+the same tuning trap as G7, and there is no measured anchor for a relaxed
+rule: the deposited ligands give zero contacts, which anchors the strict rule
+and nothing else.
+
+**The fix** is to let an independent method arbitrate rather than a threshold
+or an eye: predict the complex with a method that uses no search box, no pose
+rule and no docking score, and compare. Not done; it costs money and is
+awaiting a decision. Until then the list is carried, reported in full in the
+viewer, and excluded from the shortlist.

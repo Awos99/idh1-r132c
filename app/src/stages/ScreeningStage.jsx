@@ -107,6 +107,28 @@ function SizeScatter({ rows, score, rho, region, width = 330, height = 210 }) {
 }
 
 /**
+ * What the step did, in order, each line carrying its own answer.
+ *
+ * This page runs seven analyses and the earlier version simply began with
+ * the first one, so a reader had to get to the bottom before learning that
+ * the 2,066-row table near the top is a baseline rather than the result.
+ * The roadmap exists so the arc is readable in ten seconds and so no section
+ * can be mistaken for the conclusion.
+ */
+function Roadmap({ steps }) {
+  return (
+    <ol className="roadmap">
+      {steps.map((s, i) => (
+        <li key={s.q}>
+          <span className="rq">{s.q}</span>
+          <span className="ra">{s.a}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/**
  * The funnel from the ranked library down to the shortlist.
  *
  * Drawn rather than tabulated because the shape is the argument: the two
@@ -115,22 +137,37 @@ function SizeScatter({ rows, score, rho, region, width = 330, height = 210 }) {
  * Each bar carries what the step REMOVED on its right, so no stage can be
  * read as a result without its cost.
  */
-function Funnel({ steps, width = 660 }) {
-  const top = steps[0].n
+function Funnel({ steps, width = 660, scaleFrom = 1 }) {
   const rowH = 30, lab = 152
   const barMax = width - lab - 200
+  // TWO SCALES, with the break drawn and labelled. On one linear scale the
+  // whole library is five times the next bar and the five filter steps, which
+  // are what this figure is for, come out visually identical. Rows above the
+  // break are the pool and are drawn full width; rows from the break down are
+  // scaled to the first of them, so the drops can actually be compared.
+  const base = steps[scaleFrom].n
   return (
     <svg width={width} height={steps.length * rowH + 12} role="img"
-      aria-label={`funnel from ${top} to ${steps[steps.length - 1].n}`}>
+      aria-label={`funnel from ${steps[0].n} to ${steps[steps.length - 1].n}`}>
       {steps.map((s, i) => {
-        const w = Math.max(2, (s.n / top) * barMax)
+        const scaled = i >= scaleFrom
+        const w = scaled ? Math.max(2, (s.n / base) * barMax) : barMax
         const y = i * rowH + 4
         const last = i === steps.length - 1
         return (
           <g key={s.label}>
             <text x={0} y={y + 14} fontSize="11" fill="#1c1c1a">{s.label}</text>
             <rect x={lab} y={y + 4} width={w} height={13}
-              fill={s.keep ? KNOWN : PLAIN} fillOpacity={s.keep ? 0.85 : 0.45} />
+              fill={s.keep ? KNOWN : PLAIN}
+              fillOpacity={s.keep ? 0.85 : scaled ? 0.45 : 0.2} />
+            {!scaled && (
+              <g>
+                <line x1={lab + barMax - 14} y1={y + 2} x2={lab + barMax - 20}
+                  y2={y + 19} stroke="#fff" strokeWidth="2.5" />
+                <line x1={lab + barMax - 8} y1={y + 2} x2={lab + barMax - 14}
+                  y2={y + 19} stroke="#fff" strokeWidth="2.5" />
+              </g>
+            )}
             <text x={lab + w + 6} y={y + 15} fontSize="11.5" fill="#1c1c1a"
               fontWeight={last ? 700 : 400}>{s.n.toLocaleString()}</text>
             {s.removed != null && (
@@ -141,6 +178,10 @@ function Funnel({ steps, width = 660 }) {
           </g>
         )
       })}
+      <text x={lab} y={scaleFrom * rowH + 1} fontSize="8.5" fill="#8d8b84">
+        scale break: bars below are drawn against {base.toLocaleString()}, not
+        {' '}{steps[0].n.toLocaleString()}
+      </text>
     </svg>
   )
 }
@@ -154,7 +195,7 @@ function Funnel({ steps, width = 660 }) {
  * what the filters did to an individual row, and the inspection list has no
  * final rank at all, so `was` is the only place it can be located.
  */
-function PoseTable({ rows, limit, showRank }) {
+function PoseTable({ rows, limit, showRank, showDepth }) {
   return (
     <table>
       <thead>
@@ -163,6 +204,8 @@ function PoseTable({ rows, limit, showRank }) {
           <th className="num">was</th><th>Compound</th>
           <th className="num">Heavy</th><th className="num">Contacts</th>
           <th>Anchor residues</th><th>Site</th>
+          {showDepth && <><th className="num">Atoms at 132</th>
+            <th className="num">Closest</th></>}
           <th>Pose from</th><th className="num">CNNscore</th>
         </tr>
       </thead>
@@ -201,6 +244,17 @@ function PoseTable({ rows, limit, showRank }) {
                   ? <span className="tag warn">flagged</span>
                   : <span className="muted" style={{ fontSize: 12 }}>{r.site}</span>}
               </td>
+              {showDepth && (
+                <>
+                  <td className="num" style={{
+                    fontWeight: r.atomsNear132 === 1 ? 400 : 600,
+                    color: r.atomsNear132 === 1 ? '#8d8b84' : undefined,
+                  }}>{r.atomsNear132 ?? '\u2014'}</td>
+                  <td className="num" style={{
+                    color: r.minDist132 > 4.0 ? '#8d8b84' : undefined,
+                  }}>{r.minDist132 != null ? `${r.minDist132.toFixed(2)} \u00c5` : '\u2014'}</td>
+                </>
+              )}
               <td className="mono">{r.entry.toUpperCase()} {r.region}
                 <span className="muted"> #{r.poseRank}</span></td>
               <td className="num">{r.scores.cnn_score?.toFixed(4) ?? '\u2014'}</td>
@@ -280,6 +334,21 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
       : list === 'thin' ? [...sites.thin].sort((a, b) => a.was - b.was)
         : sites.rows)
     : []
+  // The size correlation, read from the export in the SAME unit as the table
+  // in section 2 (per region, sign-corrected so positive always means bigger
+  // scores better). Typing a number into the prose is how the two units got
+  // mixed up once already: the pooled per-substance figure is a different
+  // quantity from the per-region one and must not be quoted as if it were.
+  const rhoRange = (score) => {
+    const vs = STRUCTURES
+      .map((s) => bias?.regions?.[s.key]?.[score]?.n_heavy_atoms?.spearman_signed)
+      .filter((v) => v != null)
+    if (!vs.length) return null
+    const f = (v) => (v > 0 ? '+' : '') + v.toFixed(2)
+    const lo = Math.min(...vs), hi = Math.max(...vs)
+    return f(lo) === f(hi) ? f(lo) : `${f(lo)} to ${f(hi)}`
+  }
+
   const byEntry = sites
     ? Object.entries(sites.rows.reduce((t, r) => (
       { ...t, [r.entry]: (t[r.entry] || 0) + 1 }), {}))
@@ -290,6 +359,67 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
     <>
       <h1>{stage.title}</h1>
       <p className="lede">{stage.subtitle}</p>
+
+      <Band hint="the seven questions, in the order they were asked">
+        What this step did
+      </Band>
+      <Roadmap steps={[
+        { q: '1 · Which of the four scores should order the list?',
+          a: bias
+            ? `CNNscore, on four measurements. CNNaffinity is close to a size detector (rho ${rhoRange('cnn_affinity')} against heavy atoms), and Vina puts the one clean positive control at the 26th percentile of the library.`
+            : 'not yet measured' },
+        { q: '2 · Does the winning score just measure molecular size?',
+          a: bias
+            ? `Partly, and in the opposite direction: CNNscore favours SMALL compounds (rho ${rhoRange('cnn_score')}). Recorded rather than corrected, because every correction tried was worse.`
+            : 'not yet measured' },
+        { q: '3 · What does the unfiltered ranking look like?',
+          a: data
+            ? `All ${data.count.toLocaleString()} substances, pooled over three structures. This is the baseline the filters have to improve on, NOT the result.`
+            : '' },
+        { q: '4 · Are the top poses physically possible?',
+          a: plaus
+            ? `PoseBusters on the top ${plaus.depth}: ${plaus.survivors} survive, ${plaus.removed} removed, no change to the top 100. Almost a no-op, and that is the finding.`
+            : 'not yet run' },
+        { q: '5 · Are they in the pocket this work committed to?',
+          a: sites
+            ? `The stage 01 site rule: ${sites.counts.allosteric} allosteric, ${sites.counts.flagged} flagged for also touching residue 132, ${sites.counts.catalytic + sites.counts.other} elsewhere. A ${sites.floor}-contact floor then removed ${sites.removedByFloor} more.`
+            : 'not yet run' },
+        { q: '6 · So what is the shortlist?',
+          a: sites
+            ? `${sites.rows.length} compounds, with olutasidenib 1st and vorasidenib 6th; ${sites.inspection.length} more held on an inspection list.`
+            : 'not yet decided' },
+        { q: '7 · What does that result rest on?',
+          a: sites
+            ? `One R132H structure supplies ${byEntry.find(([e]) => e === '8t7o')?.[1] ?? 0} of the ${sites.rows.length}, and no clean positive control is possible on this target at all.`
+            : '' },
+      ]} />
+
+      {sites && (
+        <>
+          <div className="card" style={{ padding: 12, margin: '14px 0 6px' }}>
+            <Funnel steps={[
+              { label: 'substances ranked', n: data.count },
+              { label: 'examined in depth', n: plaus?.depth ?? 400,
+                removed: data.count - (plaus?.depth ?? 400), why: 'below the cut' },
+              { label: 'pose is possible', n: sites.checked,
+                removed: (plaus?.depth ?? 400) - sites.checked, why: 'PoseBusters' },
+              { label: 'allosteric, unflagged', n: sites.counts.allosteric,
+                removed: sites.checked - sites.counts.allosteric,
+                why: 'flagged or wrong site' },
+              { label: `clears ${sites.floor} contacts`, n: sites.pool,
+                removed: sites.removedByFloor, why: 'too few contacts' },
+              { label: 'the shortlist', n: sites.rows.length, keep: true,
+                removed: sites.pool - sites.rows.length, why: 'below rank 100' },
+            ]} />
+          </div>
+          <p className="muted" style={{ fontSize: 12, marginBottom: 18 }}>
+            Every bar carries what that step removed, so no stage can be read
+            without its cost. Steps 4 and 5 below are the two middle drops;
+            they are the ones that were argued over, and each is reported with
+            what it cost in known inhibitors.
+          </p>
+        </>
+      )}
 
       <Band hint="what this step was given">Input</Band>
       <Inputs items={[
@@ -315,7 +445,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
 
       <Band hint="the measurement, then what it bounds">Analysis</Band>
 
-      <h2>Where the drugs we already know land</h2>
+      <h2>1 &middot; Which score should order the list?</h2>
       <p>
         The library contains all four approved mutant-IDH1 inhibitors. They are
         the only compounds here known to bind this enzyme, so they are the
@@ -420,82 +550,10 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
         </p>
       </Verdict>
 
-      <h2>The ranking</h2>
-      <p>
-        All {data.count.toLocaleString()} substances, ordered by{' '}
-        <span className="mono">{data.rankedBy}</span>, with{' '}
-        <span className="mono">{data.secondary}</span> reported beside it.
-        Sort by any score to see how far the four disagree; search for a drug
-        by name to find where it sits. <b>Regions</b> is how many of the three
-        search regions the compound was small enough to be docked into, so a 1
-        there means the score rests on a single structure.
-      </p>
-      <input className="search" placeholder="Search a drug by name or ChEMBL id…"
-        value={q} onChange={(e) => setQ(e.target.value)} />
-      <div className="toggles" style={{ marginBottom: 10 }}>
-        {Object.entries(SORTS).map(([k, s]) => (
-          <button key={k} className={`tab ${sort === k ? 'active' : ''}`}
-            onClick={() => setSort(k)}>{s.label}</button>
-        ))}
-        <button className={`tab ${onlyKnown ? 'active' : ''}`}
-          onClick={() => setOnlyKnown((v) => !v)}>known drugs only</button>
-      </div>
-      <p className="hits">
-        {rows.length.toLocaleString()} shown
-        {q || onlyKnown ? ` of ${data.count.toLocaleString()}` : ''}
-        {rows.length > limit ? `, first ${limit.toLocaleString()} drawn` : ''}
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th className="num">#</th><th>Compound</th>
-            <th className="num">Heavy</th>
-            <th className="num">CNN_VS</th><th className="num">CNNscore</th>
-            <th className="num">CNNaff</th><th className="num">Vina</th>
-            <th>Best in</th><th className="num">Regions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.slice(0, limit).map((r) => {
-            const pos = r.control?.role === 'positive'
-            const neg = r.control?.role === 'near-negative'
-            return (
-              <tr key={r.id} style={{
-                background: r.control ? 'rgba(31,78,121,0.05)' : undefined,
-              }}>
-                <td className="num">{r.rank}</td>
-                <td style={{
-                  fontWeight: r.control ? 600 : 400,
-                  color: pos ? KNOWN : neg ? NEG : undefined,
-                }}>
-                  {r.name}
-                  {pos && <span className="tag" style={{ marginLeft: 6 }}>approved for IDH1</span>}
-                  {neg && <span className="tag warn" style={{ marginLeft: 6 }}>IDH2 only</span>}
-                </td>
-                <td className="num">{r.heavy ?? '—'}</td>
-                <td className="num">{r.scores.cnn_vs?.toFixed(2) ?? '—'}</td>
-                <td className="num">{r.scores.cnn_score?.toFixed(3) ?? '—'}</td>
-                <td className="num">{r.scores.cnn_affinity?.toFixed(2) ?? '—'}</td>
-                <td className="num">{r.scores.vina_kcal?.toFixed(2) ?? '—'}</td>
-                <td className="mono">{r.bestEntry.toUpperCase()} {r.bestRegion}</td>
-                <td className="num" style={{ color: r.nRegions < 3 ? NEG : undefined }}>
-                  {r.nRegions}
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
-      {rows.length > limit && (
-        <button className="tab" style={{ marginTop: 10 }}
-          onClick={() => setLimit((n) => n + 400)}>
-          show 400 more
-        </button>
-      )}
 
       {bias && (
         <>
-          <h2>Does the score just measure size?</h2>
+          <h2>2 &middot; Does the score just measure size?</h2>
           <p>
             A docking score is a sum over interacting atoms, so a bigger
             molecule has more terms to add and tends to score better whether or
@@ -634,9 +692,82 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
         </>
       )}
 
+      <h2>3 &middot; The unfiltered ranking, which is the baseline</h2>
+      <p>
+        All {data.count.toLocaleString()} substances, ordered by{' '}
+        <span className="mono">{data.rankedBy}</span>, with{' '}
+        <span className="mono">{data.secondary}</span> reported beside it.
+        Sort by any score to see how far the four disagree; search for a drug
+        by name to find where it sits. <b>Regions</b> is how many of the three
+        search regions the compound was small enough to be docked into, so a 1
+        there means the score rests on a single structure.
+      </p>
+      <input className="search" placeholder="Search a drug by name or ChEMBL id…"
+        value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="toggles" style={{ marginBottom: 10 }}>
+        {Object.entries(SORTS).map(([k, s]) => (
+          <button key={k} className={`tab ${sort === k ? 'active' : ''}`}
+            onClick={() => setSort(k)}>{s.label}</button>
+        ))}
+        <button className={`tab ${onlyKnown ? 'active' : ''}`}
+          onClick={() => setOnlyKnown((v) => !v)}>known drugs only</button>
+      </div>
+      <p className="hits">
+        {rows.length.toLocaleString()} shown
+        {q || onlyKnown ? ` of ${data.count.toLocaleString()}` : ''}
+        {rows.length > limit ? `, first ${limit.toLocaleString()} drawn` : ''}
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th className="num">#</th><th>Compound</th>
+            <th className="num">Heavy</th>
+            <th className="num">CNN_VS</th><th className="num">CNNscore</th>
+            <th className="num">CNNaff</th><th className="num">Vina</th>
+            <th>Best in</th><th className="num">Regions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.slice(0, limit).map((r) => {
+            const pos = r.control?.role === 'positive'
+            const neg = r.control?.role === 'near-negative'
+            return (
+              <tr key={r.id} style={{
+                background: r.control ? 'rgba(31,78,121,0.05)' : undefined,
+              }}>
+                <td className="num">{r.rank}</td>
+                <td style={{
+                  fontWeight: r.control ? 600 : 400,
+                  color: pos ? KNOWN : neg ? NEG : undefined,
+                }}>
+                  {r.name}
+                  {pos && <span className="tag" style={{ marginLeft: 6 }}>approved for IDH1</span>}
+                  {neg && <span className="tag warn" style={{ marginLeft: 6 }}>IDH2 only</span>}
+                </td>
+                <td className="num">{r.heavy ?? '—'}</td>
+                <td className="num">{r.scores.cnn_vs?.toFixed(2) ?? '—'}</td>
+                <td className="num">{r.scores.cnn_score?.toFixed(3) ?? '—'}</td>
+                <td className="num">{r.scores.cnn_affinity?.toFixed(2) ?? '—'}</td>
+                <td className="num">{r.scores.vina_kcal?.toFixed(2) ?? '—'}</td>
+                <td className="mono">{r.bestEntry.toUpperCase()} {r.bestRegion}</td>
+                <td className="num" style={{ color: r.nRegions < 3 ? NEG : undefined }}>
+                  {r.nRegions}
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+      {rows.length > limit && (
+        <button className="tab" style={{ marginTop: 10 }}
+          onClick={() => setLimit((n) => n + 400)}>
+          show 400 more
+        </button>
+      )}
+
       {plaus && (
         <>
-          <h2>Is the pose physically possible?</h2>
+          <h2>4 &middot; Is the pose physically possible?</h2>
           <p>
             Every score on this page was computed on a geometry, and nothing in
             the search guarantees that geometry is chemically possible. A ring
@@ -740,7 +871,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
 
       {sites && (
         <>
-          <h2>Is it in the right pocket?</h2>
+          <h2>5 &middot; Is it in the pocket we committed to?</h2>
           <p>
             Stage 01 established that no search box can both hold a drug-sized
             molecule and exclude residue 132, the residue the mutation changes.
@@ -756,22 +887,12 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
             that is both is <b>flagged</b>, and the rule from stage 01 says
             flagged poses are never silently assigned to either class.
           </p>
-          <div className="card" style={{ padding: 12, margin: '12px 0' }}>
-            <Funnel steps={[
-              { label: 'substances ranked', n: data.count },
-              { label: 'examined in depth', n: plaus?.depth ?? 400,
-                removed: data.count - (plaus?.depth ?? 400), why: 'below the cut' },
-              { label: 'pose is possible', n: sites.checked,
-                removed: (plaus?.depth ?? 400) - sites.checked, why: 'PoseBusters' },
-              { label: 'allosteric, unflagged', n: sites.counts.allosteric,
-                removed: sites.checked - sites.counts.allosteric,
-                why: 'flagged or wrong site' },
-              { label: `clears ${sites.floor} contacts`, n: sites.pool,
-                removed: sites.removedByFloor, why: 'too few contacts' },
-              { label: 'the shortlist', n: sites.rows.length, keep: true,
-                removed: sites.pool - sites.rows.length, why: 'below rank 100' },
-            ]} />
-          </div>
+          <p className="muted" style={{ fontSize: 12 }}>
+            This is the third and fourth bar of the funnel at the top of the
+            page: {sites.checked} compounds in, {sites.counts.allosteric}{' '}
+            allosteric and unflagged, {sites.pool} of those clearing the
+            contact floor.
+          </p>
           <table style={{ marginBottom: 10 }}>
             <thead>
               <tr>
@@ -854,7 +975,54 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
             </p>
           </Verdict>
 
-          <h2>The top 100</h2>
+          {sites.flagDepth && sites.depositedDepth?.length > 0 && (
+            <Verdict kind="limit" label="How substantial is each flag?" figures={[
+              { n: '0', k: 'atoms at residue 132, in all five crystal ligands' },
+              { n: String(sites.flagDepth.atomsNear132Median),
+                k: 'median atoms at residue 132, flagged poses' },
+              { n: `${sites.flagDepth.flaggedBySingleAtom} / ${sites.flagDepth.n}`,
+                k: 'flagged by a single atom' },
+              { n: `${(100 * sites.flagDepth.ligandShareNear132Median).toFixed(0)}% vs ${(100 * sites.flagDepth.ligandShareNearAnchorsMedian).toFixed(0)}%`,
+                k: 'of the ligand at 132, against the anchors' },
+            ]}>
+              <p>
+                The rule is a yes/no on one cutoff, so it is worth asking how
+                far past it these poses are. <b>All five deposited ligands
+                have zero atoms within 4.5&nbsp;&Aring; of residue 132</b>,
+                at {Math.min(...sites.depositedDepth.map((d) => d.minDist132)).toFixed(2)} to{' '}
+                {Math.max(...sites.depositedDepth.map((d) => d.minDist132)).toFixed(2)}&nbsp;&Aring;.
+                The flagged poses put a median of{' '}
+                {sites.flagDepth.atomsNear132Median} atoms inside it, closest
+                approach median {sites.flagDepth.minDist132Median.toFixed(2)}&nbsp;&Aring;,
+                nearest {sites.flagDepth.minDist132Nearest.toFixed(2)}&nbsp;&Aring;.
+              </p>
+              <p>
+                So two things are true at once. These are <b>allosteric poses,
+                not catalytic ones</b>: a median of{' '}
+                {(100 * sites.flagDepth.ligandShareNearAnchorsMedian).toFixed(0)}%
+                of each ligand lies against the anchors and only{' '}
+                {(100 * sites.flagDepth.ligandShareNear132Median).toFixed(0)}%
+                against residue 132. But <b>the crystal ligands do not reach
+                at all</b>, so reaching is a real departure from the only
+                binding mode there is evidence for.
+              </p>
+              <p>
+                <b>And the rule cannot be sharpened.</b> It discriminates on
+                1.29&nbsp;&Aring; of margin, while redocking error in stage 03
+                ran 0.23, 0.29, 0.67, 1.05 and <b>4.15&nbsp;&Aring;</b> over
+                the five references. Ivosidenib is the proof: its crystal pose
+                is 6.09&nbsp;&Aring; from residue 132 with no contact, its
+                docked pose 3.47&nbsp;&Aring; with three atoms, and that
+                docked pose is the 4.15&nbsp;&Aring; failure. A pose error of
+                the size this method actually makes is enough to manufacture
+                the contact. These numbers are therefore{' '}
+                <b>reported and not thresholded</b>: any cut-off chosen now
+                would be chosen after seeing them.
+              </p>
+            </Verdict>
+          )}
+
+          <h2>6 &middot; The outcome: the top 100</h2>
           <p>
             Three lists, all drawn from the same {sites.checked} compounds whose
             best pose survived every check. <b>was</b> is the compound&rsquo;s
@@ -876,13 +1044,14 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
             {list === 'thin' && 'Passed the site rule on fewer than ' + sites.floor + ' residue contacts. Held back, listed in full, not deleted.'}
           </p>
           <PoseTable rows={shown} limit={listLimit}
-            showRank={list === 'shortlist'} />
+            showRank={list === 'shortlist'}
+            showDepth={list === 'inspection'} />
           {shown.length > listLimit && (
             <button className="tab" style={{ marginTop: 10 }}
               onClick={() => setListLimit((n) => n + 100)}>show more</button>
           )}
 
-          <h2>Which structure the shortlist came from</h2>
+          <h2>7 &middot; What the result rests on</h2>
           <p>
             Each shortlisted compound takes its score from whichever of the
             three structures scored it best. This is how that choice fell out,
@@ -916,11 +1085,96 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
             </tbody>
           </table>
 
-          <Verdict kind="limit" label="The open problem on this page" figures={[
+          <h3>Why the imbalance cannot be fixed</h3>
+          <p>
+            The obvious repair is to add more R132C structures. There are none
+            to add. Every human IDH1 entry in the PDB was listed on
+            27&nbsp;November&nbsp;2026 (UniProt O75874, 64 entries) and four
+            carry R132C:
+          </p>
+          <table style={{ marginBottom: 10 }}>
+            <thead>
+              <tr>
+                <th>Entry</th><th>Mutation</th><th className="num">Resolution</th>
+                <th>Ligand</th><th>Usable here</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['6IO0', 'R132C', '2.20', 'compound A', true,
+                 'the only R132C entry without the resistance substitution'],
+                ['7PJM', 'R132C, S280F', '2.10', 'none', false,
+                 'ivosidenib-resistant double mutant'],
+                ['7PJN', 'R132C, S280F', '2.45', 'DS-1001', false,
+                 'ivosidenib-resistant double mutant'],
+                ['8BAY', 'R132C, S280F', '2.35', '3-butyl-2-OG', false,
+                 'ivosidenib-resistant double mutant'],
+              ].map(([id, mut, res, lig, ok, why]) => (
+                <tr key={id}>
+                  <td className="mono">{id}</td>
+                  <td style={{ color: ok ? undefined : NEG }}>{mut}</td>
+                  <td className="num">{res} &Aring;</td>
+                  <td className="muted" style={{ fontSize: 12 }}>{lig}</td>
+                  <td style={{ fontSize: 12 }}>
+                    {ok ? <span className="tag">yes</span>
+                      : <span className="tag warn">no</span>}
+                    <span className="muted"> {why}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="muted" style={{ fontSize: 12, marginBottom: 14 }}>
+            S280F is the substitution that confers ivosidenib resistance, so
+            those three are a resistant pocket and the wrong receptor for this
+            question. Nothing has been deposited since the stage 01 survey.
+            <b> 6IO0 is not merely the only R132C structure in this set, it is
+            the only usable one in the world</b>, so 3 of 100 is a hard limit
+            rather than a selection artefact.
+          </p>
+
+          <h3>And why no clean positive control is possible</h3>
+          <p>
+            Checked on the same date. Every approved mutant-IDH1 inhibitor has
+            a deposited IDH1 complex:
+          </p>
+          <table style={{ marginBottom: 10 }}>
+            <thead>
+              <tr>
+                <th>Drug</th><th>Ligand</th><th>IDH1 structures</th>
+                <th>In our receptor set</th><th>Role it can play</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['OLUTASIDENIB', 'PWV', '6U4J', true,
+                 'recall: docked into its own co-crystal'],
+                ['IVOSIDENIB', 'IV3', '8T7O', true,
+                 'recall: docked into its own co-crystal'],
+                ['VORASIDENIB', '9UO', '6ADG (3.00 A), 6VEI (2.10 A)', false,
+                 'PREDICTION here, because 6VEI is deliberately withheld'],
+                ['ENASIDENIB', '\u2014', 'none (5I96 is IDH2)', false,
+                 'the only IDH1-active compound with no IDH1 structure'],
+              ].map(([drug, lig, st, inset, role]) => (
+                <tr key={drug}>
+                  <td style={{ fontWeight: 600,
+                    color: drug === 'ENASIDENIB' ? NEG : KNOWN }}>{drug}</td>
+                  <td className="mono">{lig}</td>
+                  <td className="mono" style={{ fontSize: 11.5 }}>{st}</td>
+                  <td>{inset ? <span className="tag">yes</span>
+                    : <span className="muted" style={{ fontSize: 12 }}>no</span>}</td>
+                  <td className="muted" style={{ fontSize: 12 }}>{role}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <Verdict kind="limit" label="The two things this result rests on" figures={[
             { n: `${byEntry.find(([e]) => e === '8t7o')?.[1] ?? 0} / ${sites.rows.length}`,
               k: 'from 8T7O, an R132H structure' },
             { n: `${byEntry.find(([e]) => e === '6io0')?.[1] ?? 0} / ${sites.rows.length}`,
-              k: 'from 6IO0, the only R132C entry' },
+              k: 'from 6IO0, the only usable R132C entry that exists' },
+            { n: '1', k: 'positive control that is a prediction, not recall' },
           ]}>
             <p>
               The shortlist is overwhelmingly a product of <b>8T7O</b>, which
@@ -939,6 +1193,29 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
               selection. It is a fault in <i>pooling</i>: the per-structure
               ranking is reported for every compound for this reason, and the
               decision about which structure leads is still unmade.
+            </p>
+            <p>
+              <b>And the control set cannot be strengthened.</b> All three
+              approved inhibitors are crystallised in this pocket, released
+              between 2018 and 2020, so for any method trained on the PDB
+              there is no positive control it has not already seen. This
+              screen has one only because <span className="mono">6VEI</span>,
+              a 2.10&nbsp;&Aring; vorasidenib complex as good as either
+              receptor actually used, is <b>deliberately withheld</b>. That
+              withholding is the entire validation available on this target:
+              it is recorded in{' '}
+              <span className="mono">config/receptors.yaml</span> as a
+              hold-out, and adding 6VEI would gain a fourth structure and
+              destroy the only control, which is a bad trade.
+            </p>
+            <p>
+              The one compound no PDB-trained method can have memorised is{' '}
+              <b>enasidenib</b>, whose sole deposited appearance is an IDH2
+              structure. It binds mutant IDH1 only at 48 to 78&nbsp;&micro;M,
+              so it tests a low bar, ranking a weak binder above the bulk of
+              the library and below the potent ones. It is a low bar that
+              cannot be cleared by recall, which is more than can be said for
+              the other three.
             </p>
           </Verdict>
         </>

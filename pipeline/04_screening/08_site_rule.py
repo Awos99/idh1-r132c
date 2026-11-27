@@ -137,11 +137,36 @@ def classify(lig: np.ndarray, rxyz: np.ndarray, who: list, cut: float,
     """Apply the stage 01 pose rule to one pose."""
     arg = int(anchors["arginine"])
     trps = [int(t) for t in anchors["tryptophans"]]
-    # Squared distances, so no square roots are taken for a threshold test.
-    d2 = ((rxyz[:, None, :] - lig[None, :, :]) ** 2).sum(-1).min(axis=1)
+    # The FULL receptor-atom x ligand-atom matrix, kept rather than reduced
+    # straight away, because the rule needs it twice: once per receptor atom
+    # (which residues does this pose touch) and once per LIGAND atom (how much
+    # of the molecule is actually against residue 132).
+    #
+    # Why the second question is asked at all: the rule is a yes/no on one
+    # cutoff, and stage 01 measured its margin as thin, the nearest deposited
+    # ligand sitting 5.79 A from residue 132 against a 4.5 A cutoff. A flag
+    # raised by one atom at 4.4 A and a flag raised by six atoms at 3.1 A are
+    # not the same finding, and reporting only the verdict hides which one a
+    # pose is. The depth is measured and reported; it does NOT change the
+    # classification, because any threshold on it would be chosen after
+    # seeing these numbers.
+    d2full = ((rxyz[:, None, :] - lig[None, :, :]) ** 2).sum(-1)
+    d2 = d2full.min(axis=1)
     near = d2 <= cut * cut
     contacts = {who[i] for i in np.nonzero(near)[0]}
     res = {(c, r) for c, r in contacts}
+
+    def depth(pick) -> tuple[int, float]:
+        """Ligand atoms within the cutoff of a residue set, and how close."""
+        idx = [i for i, (_, r) in enumerate(who) if pick(r)]
+        if not idx:
+            return 0, float("nan")
+        sub = d2full[idx]
+        return (int((sub <= cut * cut).any(axis=0).sum()),
+                round(float(np.sqrt(sub.min())), 2))
+
+    n132, d132 = depth(lambda r: r == 132)
+    nanc, danc = depth(lambda r: r in (arg, *trps))
 
     labels = []
     for ch in ("A", "B"):
@@ -164,6 +189,13 @@ def classify(lig: np.ndarray, rxyz: np.ndarray, who: list, cut: float,
         "contactResidues": len(res),
         "anchors": sorted(f"{c}{r}" for c, r in res
                           if r in (arg, *trps, 132)),
+        # How substantial each half of the verdict is. Reported, never used
+        # to classify.
+        "ligandAtoms": int(lig.shape[0]),
+        "atomsNear132": n132,
+        "minDist132": d132,
+        "atomsNearAnchors": nanc,
+        "minDistAnchors": danc,
     }
 
 
@@ -185,6 +217,7 @@ def main() -> None:
         # ---- the gate ---------------------------------------------------
         run.say("\nGATE: the five deposited copies, whose answer is known")
         rec_cache: dict[str, tuple] = {}
+        deposited_depth: list[dict] = []
         ok = True
         for entry, copy in REFERENCES:
             pdb = RECEPTORS / f"{entry}_deposited.pdb"
@@ -200,9 +233,14 @@ def main() -> None:
             c = classify(lig, rxyz, who, cut, anchors)
             good = c["allosteric"] and not c["flagged"]
             ok = ok and good
+            deposited_depth.append({
+                "copy": f"{entry.upper()} {copy}",
+                "atomsNear132": c["atomsNear132"],
+                "minDist132": c["minDist132"]})
             run.say(f"  {entry.upper()} {copy:<6s} {c['verdict']:<11s} "
                     f"{','.join(c['labels']):<26s} "
-                    f"anchors: {' '.join(c['anchors']) or 'none'}  "
+                    f"residue 132: {c['atomsNear132']} atom(s) within "
+                    f"{cut} A, closest {c['minDist132']} A  "
                     + ("ok" if good else "FAIL"))
         if not ok:
             fail("the pose rule does not reproduce the deposited copies. "
@@ -245,6 +283,45 @@ def main() -> None:
         for k in ("allosteric", "flagged", "catalytic", "other"):
             run.say(f"  {k:<12s} {tally[k]:>5,}  "
                     f"{100 * tally[k] / len(out_rows):5.1f}%")
+
+        # ---- how substantial is each flag? ------------------------------
+        # The deposited copies are the baseline: stage 01 measured the nearest
+        # at 5.79 A from residue 132, which is 1.29 A outside the cutoff, so
+        # the rule's margin is thin. If the flagged poses turn out to be
+        # grazing it with one atom, the flag means something different from a
+        # pose genuinely packed against the residue, and a reader is entitled
+        # to know which.
+        flg = [r for r in out_rows if r["_c"]["flagged"]]
+        if flg:
+            n132 = sorted(r["_c"]["atomsNear132"] for r in flg)
+            d132 = sorted(r["_c"]["minDist132"] for r in flg)
+            mid = lambda xs: xs[len(xs) // 2]  # noqa: E731
+            one = sum(1 for r in flg if r["_c"]["atomsNear132"] == 1)
+            far = sum(1 for r in flg if r["_c"]["minDist132"] > cut - 0.5)
+            fr132 = mid(sorted(r["_c"]["atomsNear132"] / r["_c"]["ligandAtoms"]
+                               for r in flg))
+            franc = mid(sorted(r["_c"]["atomsNearAnchors"] / r["_c"]["ligandAtoms"]
+                               for r in flg))
+            run.say(f"\n  HOW DEEP IS THE RESIDUE-132 CONTACT, "
+                    f"over {len(flg)} flagged pose(s)?")
+            run.say(f"    deposited ligands, for comparison: "
+                    + ", ".join(f"{d['copy']} {d['atomsNear132']} atom(s) at "
+                                f"{d['minDist132']} A"
+                                for d in deposited_depth[:2]) + ", ...")
+            run.say(f"    atoms within {cut} A of residue 132: median "
+                    f"{mid(n132)}, range {n132[0]} to {n132[-1]}")
+            run.say(f"    flagged by a SINGLE atom: {one} of {len(flg)} "
+                    f"({100 * one / len(flg):.0f}%)")
+            run.say(f"    closest approach: median {mid(d132):.2f} A, "
+                    f"nearest {d132[0]:.2f} A")
+            run.say(f"    no closer than {cut - 0.5} A (ie within 0.5 A of "
+                    f"the cutoff): {far} of {len(flg)}")
+            run.say(f"    share of the ligand against residue 132: median "
+                    f"{100 * fr132:.0f}%, against the allosteric anchors "
+                    f"{100 * franc:.0f}%")
+            run.say("    Reported only. No threshold is applied to these "
+                    "numbers, because any\n    threshold would be chosen "
+                    "after seeing them.")
 
         # ---- the agreed criteria, from config/docking.yaml -------------
         scfg = (load_config("docking").get("shortlist") or {})
@@ -366,6 +443,8 @@ def main() -> None:
                     "site": r["_c"]["verdict"], "labels": r["_c"]["labels"],
                     "contacts": r["_c"]["contactResidues"],
                     "anchors": r["_c"]["anchors"],
+                    "atomsNear132": r["_c"]["atomsNear132"],
+                    "minDist132": r["_c"]["minDist132"],
                     "scores": {k: float(r[f"valid_{k}"])
                                for k in ("cnn_score", "cnn_vs",
                                          "cnn_affinity", "vina_kcal")
@@ -379,6 +458,26 @@ def main() -> None:
                        ("allosteric", "flagged", "catalytic", "other")},
             "removedByFloor": len(thin),
             "pool": len(passing),
+            "depositedDepth": deposited_depth,
+            "flagDepth": ({
+                "n": len(flg),
+                "atomsNear132Median": sorted(
+                    r["_c"]["atomsNear132"] for r in flg)[len(flg) // 2],
+                "atomsNear132Max": max(r["_c"]["atomsNear132"] for r in flg),
+                "flaggedBySingleAtom": sum(
+                    1 for r in flg if r["_c"]["atomsNear132"] == 1),
+                "minDist132Median": sorted(
+                    r["_c"]["minDist132"] for r in flg)[len(flg) // 2],
+                "minDist132Nearest": min(r["_c"]["minDist132"] for r in flg),
+                "withinHalfAngstromOfCutoff": sum(
+                    1 for r in flg if r["_c"]["minDist132"] > cut - 0.5),
+                "ligandShareNear132Median": round(sorted(
+                    r["_c"]["atomsNear132"] / r["_c"]["ligandAtoms"]
+                    for r in flg)[len(flg) // 2], 3),
+                "ligandShareNearAnchorsMedian": round(sorted(
+                    r["_c"]["atomsNearAnchors"] / r["_c"]["ligandAtoms"]
+                    for r in flg)[len(flg) // 2], 3),
+            } if flg else None),
             "qualifyBy": {
                 "arg119": sum(1 for r in allosteric
                               if any(a.endswith("119")

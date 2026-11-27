@@ -17,10 +17,72 @@ entries:
     variant: R132H
     resolution_A: 2.05
     role: secondary
+    # Ivosidenib (IV3). Chosen as an approved-inhibitor complex at high
+    # resolution. Reason added 27 Nov 2026: the original entry gave none,
+    # which only became visible when a third approved-inhibitor complex was
+    # found that had never been evaluated (see `withheld` below).
   - id: 6u4j
     variant: R132H
     resolution_A: 2.11
     role: secondary
+    # Olutasidenib (PWV). Same grounds as 8T7O.
+
+# ----------------------------------------------------------------------
+# A structure that EXISTS, is good enough to use, and is deliberately not
+# used. Recorded 27 Nov 2026.
+withheld:
+  - id: 6vei
+    variant: R132H
+    resolution_A: 2.10
+    ligand: 9UO          # vorasidenib, confirmed via the PDB chemical
+                         # dictionary's DrugBank synonym
+    also: [6adg]         # the same complex at 3.00 A, released 2018-09-05
+    reason: >
+      HOLD-OUT CONTROL. 6VEI is a 2.10 A vorasidenib/IDH1 R132H complex,
+      better than 6U4J (2.11) and level with 8T7O (2.05), so there is no
+      quality argument for leaving it out. It is left out on purpose.
+
+      All three approved mutant-IDH1 inhibitors are crystallised in this
+      pocket (olutasidenib 6U4J, ivosidenib 8T7O, vorasidenib 6ADG/6VEI), all
+      released between 2018 and 2020. Olutasidenib and ivosidenib were docked
+      into their own co-crystals, so their ranks are RECALL. Withholding 6VEI
+      is what makes vorasidenib's rank a PREDICTION, and it is therefore the
+      only positive control in this screen that is not recall.
+
+      This was discovered, not designed: 6ADG, 6VEI and 6VG0 appear nowhere in
+      the repository before this date, so the hold-out was an accident until
+      it was written down here. It is now a decision, and adding 6VEI later
+      would gain a fourth receptor and destroy the only control, which is a
+      bad trade. If it is ever added, vorasidenib must be reclassified as
+      recall everywhere it is reported.
+
+# ----------------------------------------------------------------------
+# The search behind the selection above, so a reader can tell what was
+# considered from what was overlooked. Run 27 Nov 2026 against the RCSB
+# search and data APIs: every human IDH1 entry, UniProt O75874, 64 entries.
+pdb_census:
+  date: "2026-11-27"    # quoted: unquoted YAML dates parse as datetime.date and break json.dumps
+  uniprot: O75874
+  entries_total: 64
+  r132c_entries:
+    - {id: 6io0, mutation: R132C, resolution_A: 2.20, ligand: AOU, usable: true}
+    - {id: 7pjm, mutation: "R132C, S280F", resolution_A: 2.10, ligand: null, usable: false}
+    - {id: 7pjn, mutation: "R132C, S280F", resolution_A: 2.45, ligand: 7SU, usable: false}
+    - {id: 8bay, mutation: "R132C, S280F", resolution_A: 2.35, ligand: QDC, usable: false}
+  r132c_finding: >
+    Four entries carry R132C and three of them also carry S280F, the
+    substitution that confers ivosidenib resistance, so those three are a
+    resistant pocket and the wrong receptor for this question. 6IO0 is
+    therefore not merely the only R132C entry in this set, it is the only
+    usable one that exists. The shortlist's structure imbalance (79 of 100
+    scored best in 8T7O against 3 in 6IO0) cannot be repaired by adding
+    structures, and must be reported rather than fixed.
+  enasidenib: >
+    Enasidenib has no IDH1 structure: its only deposited appearance is 5I96,
+    an IDH2 complex. It is therefore the one compound with measured mutant
+    IDH1 activity that no PDB-trained method can have memorised. It is a weak
+    binder (see controls.enasidenib_status in docking.yaml), so it tests only
+    a low bar, but it is a bar that cannot be cleared by recall.
 
 # Verified against the file, never assumed. 02_ligands.py stops on a mismatch.
 expected_ligands:
