@@ -9566,3 +9566,896 @@ summary
         26  cross-tab cells, of which non-empty
 
 finished in 0.0s
+
+========================================================================
+05_safety / 01_candidates
+started  2026-11-28T17:11:39+00:00
+config   safety.yaml  sha256 ae831b78bc8cfe38
+========================================================================
+exclusions   none, by decision of 28 November 2026
+
+candidates   screen_site_rule.csv, site_rank 1 to 100
+       100  candidates carried into stage 05
+chembl       molecule_max_phase_4_combined.json, 4,225 molecules
+             sha256 b63e73d02bb296f6
+
+what the library already knows about these 100
+------------------------------------------------------------------------
+        13  withdrawn in at least one ChEMBL jurisdiction
+        26  carries a black box warning
+         9  prodrug
+        65  route flag: oral
+        19  route flag: parenteral
+        14  route flag: topical
+        16  no route flag at all
+
+the withdrawn 13, which will have no current FDA label
+------------------------------------------------------------------------
+  rank  13  CARBINOXAMINE                       first approval 1982  
+  rank  23  TRIPARANOL                          first approval ?     
+  rank  24  BENZBROMARONE                       first approval ?     
+  rank  27  BENZIODARONE                        first approval ?     
+  rank  29  NIALAMIDE                           first approval ?     
+  rank  35  CLOFOREX                            first approval ?     
+  rank  38  METABROMSALAN                       first approval ?     
+  rank  40  NAFTAZONE                           first approval ?     
+  rank  42  ISOCARBOXAZID                       first approval 1959    black box
+  rank  59  LUMIRACOXIB                         first approval 2005  
+  rank  79  VERALIPRIDE                         first approval 1979  
+  rank  92  RIMONABANT                          first approval 2006  
+  rank 100  VALDECOXIB                          first approval 2001    black box
+
+the black box 26, which no filter here removes
+------------------------------------------------------------------------
+  two of them are approved for this target:
+    rank   1  OLUTASIDENIB  (positive control)
+    rank   7  IVOSIDENIB  (positive control)
+
+controls carried through, for the filter test downstream
+------------------------------------------------------------------------
+  rank   1  OLUTASIDENIB              positive   routes oral
+  rank   7  IVOSIDENIB                positive   routes oral
+  rank   9  VORASIDENIB               positive   routes oral
+
+site verdicts in the set: {'allosteric': 93, 'flagged': 7}
+written      ./results/tables/safety_candidates.csv
+
+summary
+       100  candidates carried into stage 05
+        13  withdrawn in at least one ChEMBL jurisdiction
+        26  carries a black box warning
+         9  prodrug
+        65  route flag: oral
+        19  route flag: parenteral
+        14  route flag: topical
+        16  no route flag at all
+
+finished in 0.0s
+
+========================================================================
+05_safety / 02_fetch_labels
+started  2026-11-28T17:11:39+00:00
+config   safety.yaml  sha256 ae831b78bc8cfe38
+========================================================================
+raw tier     ./data/raw/openfda
+provenance   108 files already recorded
+candidates   100
+tiers        ['nda_bla', 'prescription', 'any']
+cap          25 labels per compound
+
+    1  OLUTASIDENIB                    nda_bla        1 of 1    
+    2  OXICONAZOLE                     nda_bla        2 of 2    
+    3  ECONAZOLE                       nda_bla        2 of 2    
+    4  TIOCONAZOLE                     any           18 of 18   
+    5  SERTACONAZOLE                   nda_bla        2 of 2    
+    6  VANDETANIB                      nda_bla        1 of 1    
+    7  IVOSIDENIB                      nda_bla        1 of 1    
+    8  SULPIRIDE                       none           0 of 0       NO LABEL
+    9  VORASIDENIB                     nda_bla        1 of 1    
+   10  HALOFANTRINE                    none           0 of 0       NO LABEL
+   11  BROMAZEPAM                      none           0 of 0       NO LABEL
+   12  FENTICONAZOLE                   none           0 of 0       NO LABEL
+   13  CARBINOXAMINE                   nda_bla        2 of 2    
+   14  PANTOPRAZOLE                    nda_bla       10 of 10   
+   15  ACORAMIDIS                      nda_bla        1 of 1    
+   16  FLUSPIRILENE                    none           0 of 0       NO LABEL
+   17  MICONAZOLE                      nda_bla       16 of 16   
+   18  BROMODIPHENHYDRAMINE            none           0 of 0       NO LABEL
+   19  PRIMAQUINE                      nda_bla        1 of 1    
+   20  TIZANIDINE                      nda_bla        4 of 4    
+   21  KETANSERIN                      none           0 of 0       NO LABEL
+   22  COBIMETINIB                     nda_bla        1 of 1    
+   23  TRIPARANOL                      none           0 of 0       NO LABEL
+   24  BENZBROMARONE                   none           0 of 0       NO LABEL
+   25  LUMATEPERONE                    nda_bla        1 of 1    
+   26  BOSUTINIB                       nda_bla        2 of 2    
+   27  BENZIODARONE                    none           0 of 0       NO LABEL
+   28  HYDROXYZINE                     prescription  25 of 222  
+   29  NIALAMIDE                       none           0 of 0       NO LABEL
+   30  SULFASALAZINE                   nda_bla        8 of 8    
+   31  CLEMASTINE                      prescription   4 of 4    
+   32  ENOXIMONE                       none           0 of 0       NO LABEL
+   33  ENCORAFENIB                     nda_bla        1 of 1    
+   34  IMIDAPRIL                       none           0 of 0       NO LABEL
+   35  CLOFOREX                        none           0 of 0       NO LABEL
+   36  ERTUGLIFLOZIN                   nda_bla        3 of 3    
+   37  HALOPERIDOL                     nda_bla+prescription  26 of 109  
+   38  METABROMSALAN                   none           0 of 0       NO LABEL
+   39  CHLORPHENOXAMINE                none           0 of 0       NO LABEL
+   40  NAFTAZONE                       none           0 of 0       NO LABEL
+   41  BUPROPION                       nda_bla        9 of 9    
+   42  ISOCARBOXAZID                   nda_bla        1 of 1    
+   43  TIPIRACIL                       nda_bla+prescription   1 of 1    
+   44  SITAGLIPTIN                     nda_bla       25 of 28   
+   45  NEPAFENAC                       nda_bla        3 of 3    
+   46  FLECAINIDE                      prescription  25 of 35   
+   47  FOSAMPRENAVIR                   prescription   2 of 2    
+   48  AMBRISENTAN                     nda_bla        1 of 1    
+   49  METHYLDOPATE                    none           0 of 0       NO LABEL
+   50  AMLODIPINE                      nda_bla       17 of 17   
+   51  FLUOXETINE                      nda_bla        1 of 1    
+   52  BUSULFAN                        nda_bla        1 of 1    
+   53  FLUVOXAMINE                     nda_bla        5 of 5    
+   54  CAPECITABINE                    nda_bla        1 of 1    
+   55  FELODIPINE                      prescription  25 of 30   
+   56  REMIFENTANIL                    nda_bla        2 of 2    
+   57  HALOPERIDOL DECANOATE           nda_bla        1 of 1    
+   58  BUTOCONAZOLE                    prescription   1 of 1    
+   59  LUMIRACOXIB                     none           0 of 0       NO LABEL
+   60  PYRILAMINE                      any           25 of 85   
+   61  TENOFOVIR ALAFENAMIDE           nda_bla        7 of 7    
+   62  HALOPROGIN                      none           0 of 0       NO LABEL
+   63  GLICLAZIDE                      none           0 of 0       NO LABEL
+   64  SULFABENZAMIDE                  none           0 of 0       NO LABEL
+   65  BENZYL BENZOATE                 any            1 of 1    
+   66  FUROSEMIDE                      nda_bla       25 of 29   
+   67  FOSAPREPITANT                   nda_bla        5 of 5    
+   68  MECLIZINE                       nda_bla       17 of 17   
+   69  CHLORPHENIRAMINE                nda_bla+prescription   8 of 5    
+   70  BEXAGLIFLOZIN                   nda_bla        3 of 3    
+   71  NICARDIPINE                     nda_bla        8 of 8    
+   72  RITONAVIR                       nda_bla        3 of 3    
+   73  DOXYLAMINE                      nda_bla+prescription   8 of 8    
+   74  LORAZEPAM                       nda_bla        8 of 8    
+   75  EPALRESTAT                      none           0 of 0       NO LABEL
+   76  TRANDOLAPRIL                    prescription   7 of 7    
+   77  APROCITENTAN                    nda_bla        1 of 1    
+   78  GLYCOPYRRONIUM                  nda_bla        1 of 1    
+   79  VERALIPRIDE                     none           0 of 0       NO LABEL
+   80  LORMETAZEPAM                    none           0 of 0       NO LABEL
+   81  PIOGLITAZONE                    nda_bla        6 of 6    
+   82  TOFOGLIFLOZIN                   none           0 of 0       NO LABEL
+   83  EZETIMIBE                       nda_bla        3 of 3    
+   84  MAVORIXAFOR                     nda_bla        1 of 1    
+   85  CELECOXIB                       nda_bla        3 of 3    
+   86  DICHLORPHENAMIDE                nda_bla        1 of 1    
+   87  LEVAMLODIPINE                   nda_bla        1 of 1    
+   88  AMPRENAVIR                      none           0 of 0       NO LABEL
+   89  PALONOSETRON                    nda_bla        4 of 4    
+   90  ENALAPRILAT                     prescription   3 of 3    
+   91  ISOCONAZOLE                     none           0 of 0       NO LABEL
+   92  RIMONABANT                      none           0 of 0       NO LABEL
+   93  MELPHALAN FLUFENAMIDE           none           0 of 0       NO LABEL
+   94  SULCONAZOLE                     nda_bla        4 of 4    
+   95  CYCLOPENTOLATE                  prescription   4 of 4    
+   96  BRIVARACETAM                    nda_bla        1 of 1    
+   97  DICUMAROL                       none           0 of 0       NO LABEL
+   98  SULFAPHENAZOLE                  none           0 of 0       NO LABEL
+   99  ARTICAINE                       nda_bla+prescription  20 of 20   
+  100  VALDECOXIB                      none           0 of 0       NO LABEL
+
+         0  compounds fetched this run
+       100  compounds verified against provenance
+        67  compounds with at least one label
+        33  compounds with no FDA label at all
+         3  resolved at tier: any
+        50  resolved at tier: nda_bla
+         5  resolved at tier: nda_bla+prescription
+        33  resolved at tier: none
+         9  resolved at tier: prescription
+         7  sampled, more labels available than retrieved
+
+no FDA label, with ChEMBL withdrawn status beside it
+------------------------------------------------------------------------
+  rank   8  SULPIRIDE                           approved elsewhere?
+  rank  10  HALOFANTRINE                        approved elsewhere?
+  rank  11  BROMAZEPAM                          approved elsewhere?
+  rank  12  FENTICONAZOLE                       approved elsewhere?
+  rank  16  FLUSPIRILENE                        approved elsewhere?
+  rank  18  BROMODIPHENHYDRAMINE                approved elsewhere?
+  rank  21  KETANSERIN                          approved elsewhere?
+  rank  23  TRIPARANOL                          withdrawn
+  rank  24  BENZBROMARONE                       withdrawn
+  rank  27  BENZIODARONE                        withdrawn
+  rank  29  NIALAMIDE                           withdrawn
+  rank  32  ENOXIMONE                           approved elsewhere?
+  rank  34  IMIDAPRIL                           approved elsewhere?
+  rank  35  CLOFOREX                            withdrawn
+  rank  38  METABROMSALAN                       withdrawn
+  rank  39  CHLORPHENOXAMINE                    approved elsewhere?
+  rank  40  NAFTAZONE                           withdrawn
+  rank  49  METHYLDOPATE                        approved elsewhere?
+  rank  59  LUMIRACOXIB                         withdrawn
+  rank  62  HALOPROGIN                          approved elsewhere?
+  rank  63  GLICLAZIDE                          approved elsewhere?
+  rank  64  SULFABENZAMIDE                      approved elsewhere?
+  rank  75  EPALRESTAT                          approved elsewhere?
+  rank  79  VERALIPRIDE                         withdrawn
+  rank  80  LORMETAZEPAM                        approved elsewhere?
+  rank  82  TOFOGLIFLOZIN                       approved elsewhere?
+  rank  88  AMPRENAVIR                          approved elsewhere?
+  rank  91  ISOCONAZOLE                         approved elsewhere?
+  rank  92  RIMONABANT                          withdrawn
+  rank  93  MELPHALAN FLUFENAMIDE               approved elsewhere?
+  rank  97  DICUMAROL                           approved elsewhere?
+  rank  98  SULFAPHENAZOLE                      approved elsewhere?
+  rank 100  VALDECOXIB                          withdrawn
+
+written      ./results/tables/safety_label_fetch.csv
+
+summary
+         0  compounds fetched this run
+       100  compounds verified against provenance
+        67  compounds with at least one label
+        33  compounds with no FDA label at all
+         3  resolved at tier: any
+        50  resolved at tier: nda_bla
+         5  resolved at tier: nda_bla+prescription
+        33  resolved at tier: none
+         9  resolved at tier: prescription
+         7  sampled, more labels available than retrieved
+
+finished in 0.1s
+
+========================================================================
+05_safety / 03_label_status
+started  2026-11-28T17:11:39+00:00
+config   safety.yaml  sha256 ae831b78bc8cfe38
+========================================================================
+labels from  ./data/raw/openfda
+sections     ['pediatric_use', 'use_in_specific_populations', 'indications_and_usage', 'contraindications', 'boxed_warning']
+ladder       ['established', 'not_established', 'contraindicated', 'mentioned_only', 'silent', 'no_label']
+polarity     before age
+
+calibration  4 cases hold, including the oxiconazole trap
+
+       100  compounds classified
+       424  labels classified
+
+regulatory paediatric status of the top 100
+------------------------------------------------------------------------
+        14  established
+        11  mixed_establishing
+         2  mentioned_only
+         7  mixed_not_establishing
+        28  not_established
+         4  silent
+        33  no_label
+         1  mixed_contraindicated
+
+labels that establish paediatric use, with the age they establish it from
+------------------------------------------------------------------------
+  rank  56  REMIFENTANIL                from  0.00 y  (from birth)
+  rank  72  RITONAVIR                   from  0.04 y  (14 days and older)
+  rank  17  MICONAZOLE                  from  0.08 y  (4 weeks and older)
+  rank  89  PALONOSETRON                from  0.08 y  (1 month to less than 17 years)
+  rank  96  BRIVARACETAM                from  0.08 y  (1 month to less than 16 years)
+  rank  14  PANTOPRAZOLE                from  0.25 y  (3 months of age and older)
+  rank  67  FOSAPREPITANT               from  0.50 y  (6 months to 17 years)
+  rank  26  BOSUTINIB                   from  1.00 y  (1 year of age and older)
+  rank  13  CARBINOXAMINE               from  2.00 y  (2 years of age and older)
+  rank  85  CELECOXIB                   from  2.00 y  (2 years and older)
+  rank  99  ARTICAINE                   from  4.00 y  (ages 4 to 16 years)
+  rank  31  CLEMASTINE                  from  6.00 y  (6 years through 12)
+  rank  50  AMLODIPINE                  from  6.00 y  (6 years of age and older)
+  rank  61  TENOFOVIR ALAFENAMIDE       from  6.00 y  (6 years of age and older)
+  rank  87  LEVAMLODIPINE               from  6.00 y  (6 years and older)
+  rank  51  FLUOXETINE                  from  7.00 y  (ages 7 to <18)
+  rank  53  FLUVOXAMINE                 from  8.00 y  (ages 8-17)
+  rank  78  GLYCOPYRRONIUM              from  9.00 y  (9 years and older)
+  rank  83  EZETIMIBE                   from 10.00 y  (10 years of age and older)
+  rank   3  ECONAZOLE                   from 12.00 y  (12 years of age and older)
+  rank   5  SERTACONAZOLE               from 12.00 y  (12 years of age and older)
+  rank   9  VORASIDENIB                 from 12.00 y  (12 years and older)
+  rank  84  MAVORIXAFOR                 from 12.00 y  (12 years and older)
+        23  compounds with an establishing age on the label
+        19  of those, established below age 12
+
+molecules whose own labels disagree, split by whether any establishes
+------------------------------------------------------------------------
+  rank   2  OXICONAZOLE             establishes NOTHING  mentioned_only=1;not_established=1
+  rank  14  PANTOPRAZOLE            establishes          established=5;not_established=5
+  rank  17  MICONAZOLE              establishes          established=2;not_established=1;silent=13
+  rank  31  CLEMASTINE              establishes          established=2;silent=2
+  rank  44  SITAGLIPTIN             establishes NOTHING  not_established=23;silent=2
+  rank  46  FLECAINIDE              establishes NOTHING  not_established=23;silent=2
+  rank  50  AMLODIPINE              establishes          established=7;mentioned_only=4;not_established=6
+  rank  55  FELODIPINE              establishes NOTHING  not_established=24;silent=1
+  rank  61  TENOFOVIR ALAFENAMIDE   establishes          established=4;not_established=3
+  rank  66  FUROSEMIDE              establishes          established=23;not_established=1;silent=1
+  rank  67  FOSAPREPITANT           establishes          established=4;mentioned_only=1
+  rank  69  CHLORPHENIRAMINE        establishes NOTHING  contraindicated=4;silent=4
+  rank  72  RITONAVIR               establishes          established=2;not_established=1
+  rank  74  LORAZEPAM               establishes NOTHING  not_established=7;silent=1
+  rank  76  TRANDOLAPRIL            establishes NOTHING  not_established=4;silent=3
+  rank  83  EZETIMIBE               establishes          established=2;not_established=1
+  rank  85  CELECOXIB               establishes          established=2;not_established=1
+  rank  89  PALONOSETRON            establishes          established=2;not_established=2
+  rank  90  ENALAPRILAT             establishes NOTHING  not_established=2;silent=1
+        19  compounds with disagreeing labels
+        11  of those, at least one label establishes paediatric use
+         7  of those, no label establishes anything
+
+ages read off a combination label, which may belong to the other ingredient
+------------------------------------------------------------------------
+  rank  17  MICONAZOLE              0.08 y from NDA021026  (MICONAZOLE NITRATE+ZINC OXIDE+PETROLATUM)
+  rank  72  RITONAVIR               0.04 y from NDA021906  (LOPINAVIR+RITONAVIR)
+  rank  99  ARTICAINE               4.0 y from NDA022466  (ARTICAINE HYDROCHLORIDE+EPINEPHRINE BITARTRATE)
+         3  compounds whose age came only from a combination label
+        18  compounds with at least one combination label among theirs
+        23  compounds with at least one label flagged for reading
+
+the three controls, whose wording chapter 1 quotes
+------------------------------------------------------------------------
+  OLUTASIDENIB   not_established  8.4 Pediatric Use The safety and effectiveness of REZLIDHIA have not been established in pediatric patients.
+  IVOSIDENIB     not_established  8.4 Pediatric Use The safety and effectiveness of TIBSOVO in pediatric patients have not been established.
+  VORASIDENIB    established      8.4 Pediatric Use The safety and effectiveness of VORANIGO have been established in pediatric patients aged 12 years and older for the treatment of Gr
+
+written      ./results/tables/safety_label_statements.csv
+written      ./results/tables/safety_regulatory_status.csv
+
+summary
+       100  compounds classified
+       424  labels classified
+        14  established
+        11  mixed_establishing
+         2  mentioned_only
+         7  mixed_not_establishing
+        28  not_established
+         4  silent
+        33  no_label
+         1  mixed_contraindicated
+        23  compounds with an establishing age on the label
+        19  of those, established below age 12
+        19  compounds with disagreeing labels
+        11  of those, at least one label establishes paediatric use
+         7  of those, no label establishes anything
+         3  compounds whose age came only from a combination label
+        18  compounds with at least one combination label among theirs
+        23  compounds with at least one label flagged for reading
+
+finished in 0.6s
+
+========================================================================
+05_safety / 04_fetch_names
+started  2026-11-28T17:11:40+00:00
+config   safety.yaml  sha256 ae831b78bc8cfe38
+========================================================================
+raw tier     ./data/raw/chembl_synonyms
+syn types    ['ATC', 'BAN', 'BNF', 'FDA', 'INN', 'OTHER', 'TRADE_NAME', 'USAN', 'USP']
+min chars    5
+openfda      reused
+
+    1  OLUTASIDENIB                   3 names
+    2  OXICONAZOLE                    4 names
+    3  ECONAZOLE                      3 names
+    4  TIOCONAZOLE                   16 names  (1 too short)
+    5  SERTACONAZOLE                  7 names
+    6  VANDETANIB                     3 names
+    7  IVOSIDENIB                     2 names
+    8  SULPIRIDE                     22 names
+    9  VORASIDENIB                    3 names
+   10  HALOFANTRINE                   1 names
+   11  BROMAZEPAM                     6 names
+   12  FENTICONAZOLE                  1 names
+   13  CARBINOXAMINE                  5 names
+   14  PANTOPRAZOLE                  12 names
+   15  ACORAMIDIS                     3 names
+   16  FLUSPIRILENE                   2 names  (1 too short)
+   17  MICONAZOLE                    23 names  (2 multi-substance labels skipped)
+   18  BROMODIPHENHYDRAMINE           7 names
+   19  PRIMAQUINE                     6 names
+   20  TIZANIDINE                     4 names
+   21  KETANSERIN                     5 names
+   22  COBIMETINIB                    8 names
+   23  TRIPARANOL                     1 names
+   24  BENZBROMARONE                  6 names
+   25  LUMATEPERONE                   2 names
+   26  BOSUTINIB                      3 names
+   27  BENZIODARONE                   2 names
+   28  HYDROXYZINE                   10 names
+   29  NIALAMIDE                      2 names
+   30  SULFASALAZINE                 14 names
+   31  CLEMASTINE                     4 names
+   32  ENOXIMONE                      2 names
+   33  ENCORAFENIB                    4 names
+   34  IMIDAPRIL                      6 names
+   35  CLOFOREX                       1 names
+   36  ERTUGLIFLOZIN                  4 names  (2 multi-substance labels skipped)
+   37  HALOPERIDOL                   12 names  (8 multi-substance labels skipped)
+   38  METABROMSALAN                  1 names
+   39  CHLORPHENOXAMINE               6 names
+   40  NAFTAZONE                      5 names
+   41  BUPROPION                     12 names  (2 multi-substance labels skipped)
+   42  ISOCARBOXAZID                  3 names
+   43  TIPIRACIL                      5 names  (1 multi-substance labels skipped)
+   44  SITAGLIPTIN                    7 names  (13 multi-substance labels skipped)
+   45  NEPAFENAC                      3 names
+   46  FLECAINIDE                     4 names
+   47  FOSAMPRENAVIR                  2 names
+   48  AMBRISENTAN                    4 names
+   49  METHYLDOPATE                   4 names
+   50  AMLODIPINE                    10 names  (9 multi-substance labels skipped)
+   51  FLUOXETINE                     6 names
+   52  BUSULFAN                      10 names
+   53  FLUVOXAMINE                    2 names
+   54  CAPECITABINE                  14 names
+   55  FELODIPINE                    16 names
+   56  REMIFENTANIL                   6 names
+   57  HALOPERIDOL DECANOATE          4 names
+   58  BUTOCONAZOLE                   4 names
+   59  LUMIRACOXIB                    2 names
+   60  PYRILAMINE                     2 names  (25 multi-substance labels skipped)
+   61  TENOFOVIR ALAFENAMIDE          4 names  (6 multi-substance labels skipped)
+   62  HALOPROGIN                     3 names
+   63  GLICLAZIDE                    15 names
+   64  SULFABENZAMIDE                 8 names
+   65  BENZYL BENZOATE                9 names  (1 multi-substance labels skipped)
+   66  FUROSEMIDE                    26 names
+   67  FOSAPREPITANT                  6 names
+   68  MECLIZINE                      3 names
+   69  CHLORPHENIRAMINE               3 names  (8 multi-substance labels skipped)
+   70  BEXAGLIFLOZIN                  2 names
+   71  NICARDIPINE                    5 names
+   72  RITONAVIR                     15 names  (2 multi-substance labels skipped)
+   73  DOXYLAMINE                     1 names  (8 multi-substance labels skipped)
+   74  LORAZEPAM                      9 names
+   75  EPALRESTAT                     5 names
+   76  TRANDOLAPRIL                   7 names  (1 multi-substance labels skipped)
+   77  APROCITENTAN                   5 names
+   78  GLYCOPYRRONIUM                33 names
+   79  VERALIPRIDE                    3 names
+   80  LORMETAZEPAM                   4 names
+   81  PIOGLITAZONE                   5 names  (5 multi-substance labels skipped)
+   82  TOFOGLIFLOZIN                  2 names
+   83  EZETIMIBE                      8 names  (2 multi-substance labels skipped)
+   84  MAVORIXAFOR                    5 names
+   85  CELECOXIB                      9 names
+   86  DICHLORPHENAMIDE               5 names
+   87  LEVAMLODIPINE                  6 names
+   88  AMPRENAVIR                     2 names
+   89  PALONOSETRON                  10 names  (2 multi-substance labels skipped)
+   90  ENALAPRILAT                    3 names
+   91  ISOCONAZOLE                    4 names
+   92  RIMONABANT                     3 names
+   93  MELPHALAN FLUFENAMIDE          6 names
+   94  SULCONAZOLE                    3 names
+   95  CYCLOPENTOLATE                12 names  (1 multi-substance labels skipped)
+   96  BRIVARACETAM                   3 names
+   97  DICUMAROL                      4 names
+   98  SULFAPHENAZOLE                 4 names
+   99  ARTICAINE                      2 names  (20 multi-substance labels skipped)
+  100  VALDECOXIB                     4 names
+
+         0  molecules fetched this run
+       100  molecules verified against provenance
+       617  search names in total
+         6  compounds with only their pref_name
+  median names per compound: 4
+  most names: ('GLYCOPYRRONIUM', 33)
+
+where the search names came from
+------------------------------------------------------------------------
+       237  chembl:TRADE_NAME
+       149  chembl:OTHER
+       100  chembl:pref_name
+        63  openfda:brand_name
+        31  openfda:generic_name
+        12  openfda:substance_name
+         7  chembl:ATC
+         6  chembl:FDA
+         6  chembl:BNF
+         4  chembl:USP
+         1  chembl:INN
+         1  chembl:BAN
+       118  multi-substance labels skipped as name sources
+        10  compounds for which every label was multi-substance
+
+the case that motivated the single-substance rule: BENZYL BENZOATE -> ['BENZYL BENZOATE', 'ASCABIOL', 'BENZOIC ACID, BENZYL ESTER', 'BENZYLIS BENZOAS', 'MANGE TREATMENT', 'SCABANCA', 'SCABIOZON', 'VANZOATE', 'VENZONATE']
+
+the case that motivated this step: METHYLDOPATE -> ['METHYLDOPATE', 'ALDOMET', 'METHYLDOPATE HCL', 'METHYLDOPATE HYDROCHLORIDE']
+
+written      ./results/tables/safety_search_names.csv
+
+summary
+         0  molecules fetched this run
+       100  molecules verified against provenance
+       617  search names in total
+         6  compounds with only their pref_name
+       237  chembl:TRADE_NAME
+       149  chembl:OTHER
+       100  chembl:pref_name
+        63  openfda:brand_name
+        31  openfda:generic_name
+        12  openfda:substance_name
+         7  chembl:ATC
+         6  chembl:FDA
+         6  chembl:BNF
+         4  chembl:USP
+         1  chembl:INN
+         1  chembl:BAN
+       118  multi-substance labels skipped as name sources
+        10  compounds for which every label was multi-substance
+
+finished in 0.1s
+
+========================================================================
+05_safety / 05_fetch_trials
+started  2026-11-28T17:11:40+00:00
+config   safety.yaml  sha256 ae831b78bc8cfe38
+========================================================================
+raw tier     ./data/raw/clinicaltrials
+query        EXPANSION[Term] over AREA[InterventionSearch], generous and case insensitive
+confirmation on, against each study's own intervention names
+paediatric   stdAges contains CHILD, applied to the confirmed set
+
+    1  OLUTASIDENIB              query    20  confirmed   19  paediatric   1  posted  0
+    2  OXICONAZOLE               query     4  confirmed    4  paediatric   2  posted  0
+    3  ECONAZOLE                 query     9  confirmed    9  paediatric   4  posted  1
+    4  TIOCONAZOLE               query     4  confirmed    1  paediatric   0  posted  0   adults only
+    5  SERTACONAZOLE             query     3  confirmed    3  paediatric   0  posted  0   adults only
+    6  VANDETANIB                query   114  confirmed   94  paediatric  10  posted  4
+    7  IVOSIDENIB                query    72  confirmed   48  paediatric   6  posted  2
+    8  SULPIRIDE                 query    17  confirmed   10  paediatric   2  posted  0
+    9  VORASIDENIB               query    31  confirmed   24  paediatric   8  posted  1
+   10  HALOFANTRINE              query    59  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   11  BROMAZEPAM                query     5  confirmed    1  paediatric   0  posted  0   adults only
+   12  FENTICONAZOLE             query     2  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   13  CARBINOXAMINE             query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   14  PANTOPRAZOLE              query   261  confirmed  189  paediatric  26  posted 16
+   15  ACORAMIDIS                query    17  confirmed   13  paediatric   0  posted  0   adults only
+   16  FLUSPIRILENE              query     4  confirmed    2  paediatric   0  posted  0   adults only
+   17  MICONAZOLE                query    39  confirmed   24  paediatric   6  posted  4
+   18  BROMODIPHENHYDRAMINE      query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   19  PRIMAQUINE                query   142  confirmed  110  paediatric  76  posted  8
+   20  TIZANIDINE                query    50  confirmed   39  paediatric   2  posted  1
+   21  KETANSERIN                query    12  confirmed   10  paediatric   0  posted  0   adults only
+   22  COBIMETINIB               query   123  confirmed  112  paediatric   8  posted  3
+   23  TRIPARANOL                query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   24  BENZBROMARONE             query    12  confirmed   10  paediatric   1  posted  0
+   25  LUMATEPERONE              query    39  confirmed   31  paediatric   6  posted  1
+   26  BOSUTINIB                 query    82  confirmed   62  paediatric   4  posted  1
+   27  BENZIODARONE              query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   28  HYDROXYZINE               query   130  confirmed   24  paediatric   7  posted  2
+   29  NIALAMIDE                 query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   30  SULFASALAZINE             query   121  confirmed   64  paediatric   3  posted  1
+   31  CLEMASTINE                query    26  confirmed   21  paediatric   3  posted  0
+   32  ENOXIMONE                 query     8  confirmed    6  paediatric   0  posted  0   adults only
+   33  ENCORAFENIB               query   105  confirmed   88  paediatric   4  posted  1
+   34  IMIDAPRIL                 query     5  confirmed    3  paediatric   0  posted  0   adults only
+   35  CLOFOREX                  query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   36  ERTUGLIFLOZIN             query    50  confirmed   37  paediatric   1  posted  1
+   37  HALOPERIDOL               query   198  confirmed  142  paediatric   7  posted  0
+   38  METABROMSALAN             query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   39  CHLORPHENOXAMINE          query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   40  NAFTAZONE                 query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   41  BUPROPION                 query   505  confirmed  357  paediatric  24  posted  7
+   42  ISOCARBOXAZID             query     2  confirmed    1  paediatric   0  posted  0   adults only
+   43  TIPIRACIL                 query   204  confirmed  110  paediatric   2  posted  0
+   44  SITAGLIPTIN               query   574  confirmed  491  paediatric  27  posted 12
+   45  NEPAFENAC                 query    61  confirmed   59  paediatric   9  posted  0
+   46  FLECAINIDE                query    75  confirmed   44  paediatric   5  posted  1
+   47  FOSAMPRENAVIR             query    66  confirmed   30  paediatric   5  posted  3
+   48  AMBRISENTAN               query    78  confirmed   59  paediatric   8  posted  5
+   49  METHYLDOPATE              query     9  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   50  AMLODIPINE                query   733  confirmed  543  paediatric  20  posted  9
+   51  FLUOXETINE                query   383  confirmed  233  paediatric  65  posted 26
+   52  BUSULFAN                  query   779  confirmed  537  paediatric 347  posted 114
+   53  FLUVOXAMINE               query   104  confirmed   66  paediatric  11  posted  1
+   54  CAPECITABINE              query  2818  confirmed 1961  paediatric  46  posted 11
+   55  FELODIPINE                query    28  confirmed   18  paediatric   0  posted  0   adults only
+   56  REMIFENTANIL              query  1182  confirmed  529  paediatric  67  posted  9
+   57  HALOPERIDOL DECANOATE     query    60  confirmed   13  paediatric   0  posted  0   adults only
+   58  BUTOCONAZOLE              query     4  confirmed    4  paediatric   2  posted  0
+   59  LUMIRACOXIB               query    17  confirmed   17  paediatric   1  posted  0
+   60  PYRILAMINE                query     3  confirmed    2  paediatric   0  posted  0   adults only
+   61  TENOFOVIR ALAFENAMIDE     query   400  confirmed  147  paediatric  11  posted  2
+   62  HALOPROGIN                query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   63  GLICLAZIDE                query    86  confirmed   45  paediatric   2  posted  0
+   64  SULFABENZAMIDE            query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   65  BENZYL BENZOATE           query    10  confirmed    1  paediatric   1  posted  1
+   66  FUROSEMIDE                query   440  confirmed  283  paediatric  27  posted  5
+   67  FOSAPREPITANT             query   148  confirmed   56  paediatric  10  posted  5
+   68  MECLIZINE                 query    11  confirmed   10  paediatric   0  posted  0   adults only
+   69  CHLORPHENIRAMINE          query    57  confirmed   17  paediatric   3  posted  1
+   70  BEXAGLIFLOZIN             query    21  confirmed   18  paediatric   0  posted  0   adults only
+   71  NICARDIPINE               query    67  confirmed   39  paediatric   1  posted  0
+   72  RITONAVIR                 query  1182  confirmed  775  paediatric 152  posted 40
+   73  DOXYLAMINE                query    18  confirmed    8  paediatric   1  posted  1
+   74  LORAZEPAM                 query   184  confirmed  113  paediatric  18  posted  6
+   75  EPALRESTAT                query     7  confirmed    6  paediatric   3  posted  0
+   76  TRANDOLAPRIL              query    29  confirmed   16  paediatric   1  posted  0
+   77  APROCITENTAN              query    14  confirmed   14  paediatric   0  posted  0   adults only
+   78  GLYCOPYRRONIUM            query   376  confirmed  165  paediatric  19  posted 11
+   79  VERALIPRIDE               query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   80  LORMETAZEPAM              query     6  confirmed    5  paediatric   0  posted  0   adults only
+   81  PIOGLITAZONE              query   564  confirmed  483  paediatric  25  posted 10
+   82  TOFOGLIFLOZIN             query     6  confirmed    4  paediatric   0  posted  0   adults only
+   83  EZETIMIBE                 query   494  confirmed  373  paediatric  22  posted  9
+   84  MAVORIXAFOR               query    16  confirmed    7  paediatric   4  posted  0
+   85  CELECOXIB                 query   697  confirmed  550  paediatric  55  posted 13
+   86  DICHLORPHENAMIDE          query     2  confirmed    2  paediatric   1  posted  0
+   87  LEVAMLODIPINE             query    43  confirmed   22  paediatric   0  posted  0   adults only
+   88  AMPRENAVIR                query    59  confirmed   43  paediatric  21  posted  1
+   89  PALONOSETRON              query   166  confirmed  125  paediatric  10  posted  4
+   90  ENALAPRILAT               query    25  confirmed    7  paediatric   1  posted  1
+   91  ISOCONAZOLE               query     1  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   92  RIMONABANT                query    52  confirmed   50  paediatric   0  posted  0   adults only
+   93  MELPHALAN FLUFENAMIDE     query    11  confirmed    9  paediatric   0  posted  0   adults only
+   94  SULCONAZOLE               query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   95  CYCLOPENTOLATE            query    23  confirmed   16  paediatric  10  posted  0
+   96  BRIVARACETAM              query    59  confirmed   53  paediatric  32  posted 22
+   97  DICUMAROL                 query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   98  SULFAPHENAZOLE            query     0  confirmed    0  paediatric   0  posted  0   NO CONFIRMED RECORD
+   99  ARTICAINE                 query   252  confirmed   83  paediatric  26  posted  1
+  100  VALDECOXIB                query    31  confirmed   27  paediatric   3  posted  0
+
+         0  compounds fetched this run
+       100  compounds verified against provenance
+    15,006  studies returned by the queries
+     9,846  studies confirmed by their own intervention names
+     5,160  studies rejected as a different drug
+        19  compounds in no confirmed study at all
+        20  compounds with studies but none paediatric
+        61  compounds with at least one paediatric study
+        43  compounds with posted paediatric baseline data
+
+written      ./results/tables/safety_trial_fetch.csv
+
+summary
+         0  compounds fetched this run
+       100  compounds verified against provenance
+    15,006  studies returned by the queries
+     9,846  studies confirmed by their own intervention names
+     5,160  studies rejected as a different drug
+        19  compounds in no confirmed study at all
+        20  compounds with studies but none paediatric
+        61  compounds with at least one paediatric study
+        43  compounds with posted paediatric baseline data
+
+finished in 0.1s
+
+========================================================================
+05_safety / 06_trial_exposure
+started  2026-11-28T17:11:40+00:00
+config   safety.yaml  sha256 ae831b78bc8cfe38
+========================================================================
+records      ./data/raw/clinicaltrials
+tiers        ['enrolled_children', 'paediatric_results', 'paediatric_study', 'adults_only', 'no_registry_record']
+under-18     exact category '<=18 years', an upper bound
+absent value 'not reported'
+
+       100  compounds classified
+     1,285  paediatric study records
+
+documented paediatric exposure of the top 100
+------------------------------------------------------------------------
+        22  enrolled_children
+        21  paediatric_results
+        18  paediatric_study
+        20  adults_only
+        19  no_registry_record
+
+the strongest end: compounds with posted paediatric baseline data
+------------------------------------------------------------------------
+  ceiling counts anyone under 18 in a study that included the drug;
+  floor counts only studies where the drug is the sole intervention
+
+  rank  96  BRIVARACETAM             32 paed  ceiling    422  floor    370  from age 0.003
+  rank  78  GLYCOPYRRONIUM           19 paed  ceiling    292  floor    197  from age 0.003
+  rank  73  DOXYLAMINE                1 paed  ceiling     41  floor     41  from age 2.0
+  rank   6  VANDETANIB               10 paed  ceiling     38  floor     19  from age 1.5
+  rank  51  FLUOXETINE               65 paed  ceiling    219  floor     18  from age 2.5
+  rank  44  SITAGLIPTIN              27 paed  ceiling     13  floor     12  from age 3.0
+  rank  56  REMIFENTANIL             67 paed  ceiling     12  floor     12  from age 0.0
+  rank  90  ENALAPRILAT               1 paed  ceiling     12  floor     12  from age 0.167
+  rank   7  IVOSIDENIB                6 paed  ceiling   1213  floor      2  from age 1.0
+  rank   3  ECONAZOLE                 4 paed  ceiling      7  floor      0  from age 4.0
+  rank  14  PANTOPRAZOLE             26 paed  ceiling     85  floor      0  from age 0.0
+  rank  17  MICONAZOLE                6 paed  ceiling     22  floor      0  from age 2.083
+  rank  19  PRIMAQUINE               76 paed  ceiling     33  floor      0  from age 0.25
+  rank  28  HYDROXYZINE               7 paed  ceiling     82  floor      0  from age 1.0
+  rank  41  BUPROPION                24 paed  ceiling     88  floor      0  from age 6.0
+  rank  46  FLECAINIDE                5 paed  ceiling     10  floor      0  from age 0.083
+  rank  52  BUSULFAN                347 paed  ceiling   1258  floor      0  from age 0.0
+  rank  66  FUROSEMIDE               27 paed  ceiling     46  floor      0  from age 0.0
+  rank  72  RITONAVIR               152 paed  ceiling     23  floor      0  from age 0.0
+  rank  74  LORAZEPAM                18 paed  ceiling      6  floor      0  from age 0.003
+  rank  83  EZETIMIBE                22 paed  ceiling      9  floor      0  from age 6.0
+  rank  85  CELECOXIB                55 paed  ceiling    107  floor      0  from age 1.0
+
+        22  compounds with an under-18 enrolment figure at all
+         9  compounds with a sole-intervention under-18 figure (the floor)
+        21  compounds whose paediatric studies posted no sex breakdown
+
+sex disaggregation, summed over posted paediatric baselines
+------------------------------------------------------------------------
+  counted over sole-intervention studies only, for the same reason
+     3,581  female participants recorded
+     3,958  male participants recorded
+  female share 47.5%
+
+written      ./results/tables/safety_trial_studies.csv
+written      ./results/tables/safety_exposure.csv
+
+summary
+       100  compounds classified
+     1,285  paediatric study records
+        22  enrolled_children
+        21  paediatric_results
+        18  paediatric_study
+        20  adults_only
+        19  no_registry_record
+        22  compounds with an under-18 enrolment figure at all
+         9  compounds with a sole-intervention under-18 figure (the floor)
+        21  compounds whose paediatric studies posted no sex breakdown
+     3,581  female participants recorded
+     3,958  male participants recorded
+
+finished in 0.0s
+
+========================================================================
+05_safety / 07_safety_axis
+started  2026-11-28T17:11:40+00:00
+config   safety.yaml  sha256 ae831b78bc8cfe38
+========================================================================
+       100  compounds on both axes
+
+THE TWO AXES, CROSS-TABULATED. No weights, no combined score.
+------------------------------------------------------------------------
+  label \ registry    enrolled_ch  paediatric_  paediatric_  adults_only  no_registry
+  established                   5            4            2            2            1
+  mixed_establishing            6            4            1            .            .
+  mentioned_only                1            .            1            .            .
+  mixed_not_establishing            4            .            2            1            .
+  not_established               5           10            6            6            1
+  silent                        1            1            .            2            .
+  no_label                      .            1            6            9           17
+  mixed_contraindicated            .            1            .            .            .
+  total                        22           21           18           20           19
+
+WHERE THE EVIDENCE IS STRONGEST: a label establishing use below age 12,
+and at least one paediatric study that posted its baseline characteristics.
+The floor column is the under-18 count from sole-intervention studies only,
+so a floor of 0 means no such study counted children, not that none did.
+------------------------------------------------------------------------
+  rank  56  REMIFENTANIL            label from  0.00 y   67 paed studies  floor    12  parenteral
+  rank  72  RITONAVIR               label from  0.04 y  152 paed studies  floor     0  oral
+  rank  17  MICONAZOLE              label from  0.08 y    6 paed studies  floor     0  parenteral+topical
+  rank  96  BRIVARACETAM            label from  0.08 y   32 paed studies  floor   370  oral+parenteral
+  rank  14  PANTOPRAZOLE            label from  0.25 y   26 paed studies  floor     0  oral+parenteral
+  rank  85  CELECOXIB               label from  2.00 y   55 paed studies  floor     0  oral
+  rank  51  FLUOXETINE              label from  7.00 y   65 paed studies  floor    18  oral
+  rank  78  GLYCOPYRRONIUM          label from  9.00 y   19 paed studies  floor   197  oral+parenteral+topical
+  rank  83  EZETIMIBE               label from 10.00 y   22 paed studies  floor     0  oral
+         9  compounds with a sub-12 label AND documented enrolment
+
+WHERE THERE IS NOTHING: neither source says anything about children
+------------------------------------------------------------------------
+  rank  10  HALOFANTRINE                no US label, never studied
+  rank  11  BROMAZEPAM                  no US label, adults only
+  rank  12  FENTICONAZOLE               no US label, never studied
+  rank  16  FLUSPIRILENE                no US label, adults only
+  rank  18  BROMODIPHENHYDRAMINE        no US label, never studied
+  rank  21  KETANSERIN                  no US label, adults only
+  rank  23  TRIPARANOL                  no US label, never studied, withdrawn
+  rank  27  BENZIODARONE                no US label, never studied, withdrawn
+  rank  29  NIALAMIDE                   no US label, never studied, withdrawn
+  rank  32  ENOXIMONE                   no US label, adults only
+  rank  34  IMIDAPRIL                   no US label, adults only
+  rank  35  CLOFOREX                    no US label, never studied, withdrawn
+  rank  38  METABROMSALAN               no US label, never studied, withdrawn
+  rank  39  CHLORPHENOXAMINE            no US label, never studied
+  rank  40  NAFTAZONE                   no US label, never studied, withdrawn
+  rank  49  METHYLDOPATE                no US label, never studied
+  rank  62  HALOPROGIN                  no US label, never studied
+  rank  64  SULFABENZAMIDE              no US label, never studied
+  rank  79  VERALIPRIDE                 no US label, never studied, withdrawn
+  rank  80  LORMETAZEPAM                no US label, adults only
+  rank  82  TOFOGLIFLOZIN               no US label, adults only
+  rank  91  ISOCONAZOLE                 no US label, never studied
+  rank  92  RIMONABANT                  no US label, adults only, withdrawn
+  rank  93  MELPHALAN FLUFENAMIDE       no US label, adults only
+  rank  97  DICUMAROL                   no US label, never studied
+  rank  98  SULFAPHENAZOLE              no US label, never studied
+        26  compounds with no paediatric evidence from either source
+
+THE CONTROLS, as the filter test
+------------------------------------------------------------------------
+  rank   1  OLUTASIDENIB    not_established  paediatric_study    not_dominated=0
+  rank   7  IVOSIDENIB      not_established  enrolled_children   not_dominated=0
+  rank   9  VORASIDENIB     established      paediatric_results  not_dominated=0
+
+NOT DOMINATED ON THE SAFETY AXIS, with the binding rank beside it
+------------------------------------------------------------------------
+  rank  56  REMIFENTANIL            established     enrolled_children   age   0.0  parenteral
+         1  compounds not dominated on the safety axis
+
+IF THE SHORTLIST IS DRAWN FROM THE STRONGEST CELLS, how many it holds.
+Cells taken in order of evidence strength; where to stop is a decision
+for the memoria to make and justify, not for this script.
+------------------------------------------------------------------------
+  +   5  established      x enrolled_children   cumulative   5
+  +   4  established      x paediatric_results  cumulative   9
+  +   2  established      x paediatric_study    cumulative  11
+  +   2  established      x adults_only         cumulative  13
+  +   1  established      x no_registry_record  cumulative  14
+  +   6  mixed_establishing x enrolled_children   cumulative  20
+  +   4  mixed_establishing x paediatric_results  cumulative  24
+  +   1  mixed_establishing x paediatric_study    cumulative  25
+  +   1  mentioned_only   x enrolled_children   cumulative  26
+  +   1  mentioned_only   x paediatric_study    cumulative  27
+  +   4  mixed_not_establishing x enrolled_children   cumulative  31
+  +   2  mixed_not_establishing x paediatric_study    cumulative  33
+  +   1  mixed_not_establishing x adults_only         cumulative  34
+  +   5  not_established  x enrolled_children   cumulative  39
+  +  10  not_established  x paediatric_results  cumulative  49
+  +   6  not_established  x paediatric_study    cumulative  55
+  +   6  not_established  x adults_only         cumulative  61
+  +   1  not_established  x no_registry_record  cumulative  62
+  +   1  silent           x enrolled_children   cumulative  63
+  +   1  silent           x paediatric_results  cumulative  64
+  +   2  silent           x adults_only         cumulative  66
+  +   1  no_label         x paediatric_results  cumulative  67
+  +   6  no_label         x paediatric_study    cumulative  73
+  +   9  no_label         x adults_only         cumulative  82
+  +  17  no_label         x no_registry_record  cumulative  99
+  +   1  mixed_contraindicated x paediatric_results  cumulative 100
+
+sex disaggregation, as chapter 1 section 1.8 requires it be stated
+------------------------------------------------------------------------
+        40  compounds whose paediatric studies report a sex breakdown
+        21  compounds with paediatric studies but no sex breakdown posted
+        39  compounds with no paediatric study to disaggregate
+
+NOT BUILT, and the memoria must say so:
+  SO2.4, the properties bearing on reaching the target tissue, is a third
+  characterisation this table does not carry. Gap G13 records that the
+  regulatory axis is US-only and reaches 67 of 100.
+
+written      ./results/tables/safety_axis.csv
+
+summary
+       100  compounds on both axes
+         9  compounds with a sub-12 label AND documented enrolment
+        26  compounds with no paediatric evidence from either source
+         1  compounds not dominated on the safety axis
+        40  compounds whose paediatric studies report a sex breakdown
+        21  compounds with paediatric studies but no sex breakdown posted
+        39  compounds with no paediatric study to disaggregate
+
+finished in 0.0s
+
+========================================================================
+05_safety / 08_export_app
+started  2026-11-28T17:11:40+00:00
+config   safety.yaml  sha256 ae831b78bc8cfe38
+========================================================================
+       100  compounds exported
+       424  label statements exported, each with its sentence
+     1,285  paediatric study records exported
+        26  cross-tab cells, of which non-empty
+
+written      ./app/public/data/safety/axis.json  (92 KiB)
+written      ./app/public/data/safety/ladder.json  (205 KiB)
+written      ./app/public/data/safety/studies.json  (767 KiB)
+merged       ./app/public/data/facts.json  key 'safety'
+registered   ./app/public/data/manifest.json  slug 'safety', order 6
+
+summary
+       100  compounds exported
+       424  label statements exported, each with its sentence
+     1,285  paediatric study records exported
+        26  cross-tab cells, of which non-empty
+
+finished in 0.0s
