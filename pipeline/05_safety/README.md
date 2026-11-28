@@ -76,15 +76,21 @@ second being a regression guard described below.
 
 | Position | n | Position | n |
 |---|---|---|---|
-| established | 7 | not_established | 30 |
-| mixed_establishing | 8 | silent | 4 |
-| mentioned_only | 3 | no_label | 32 |
-| mixed_not_establishing | 15 | contraindicated | 1 |
+| established | 14 | not_established | 28 |
+| mixed_establishing | 11 | silent | 4 |
+| mentioned_only | 2 | no_label | 33 |
+| mixed_not_establishing | 7 | mixed_contraindicated | 1 |
 
-**12 compounds carry an establishing age, 9 of them below 12**: fosaprepitant
-0.5, pantoprazole 1, bosutinib 1, celecoxib 2, amlodipine 6, azelastine 6,
-levamlodipine 6, glycopyrronium 9, ezetimibe 10, then econazole, vorasidenib
-and mavorixafor at 12.
+**23 compounds carry an establishing age, 19 of them below 12**: remifentanil
+from birth (0.00 y), ritonavir 0.04 y (14 days, combination label), miconazole
+0.08 y (4 weeks, combination label), palonosetron 0.08 y (1 month),
+brivaracetam 0.08 y (1 month), pantoprazole 0.25 y (3 months), fosaprepitant
+0.50 y (6 months), bosutinib 1, carbinoxamine 2, celecoxib 2, articaine 4
+(combination label), clemastine 6, amlodipine 6, tenofovir alafenamide 6,
+levamlodipine 6, fluoxetine 7, fluvoxamine 8, glycopyrronium 9, ezetimibe 10,
+then econazole, sertaconazole, vorasidenib and mavorixafor at 12. Two further
+compounds (haloperidol and furosemide) establish paediatric use without stating
+a lower age bound.
 
 That last figure is the stage's headline and the thesis's argument in one
 number. The age-12 line is **not written down anywhere in the code**: it is
@@ -100,11 +106,11 @@ anyone under 18 joined. Five tiers, three of them kinds of silence:
 
 | Tier | n | Meaning |
 |---|---|---|
-| `enrolled_children` | 27 | a posted baseline carrying an under-18 count |
-| `paediatric_results` | 17 | a posted baseline, but no under-18 band in it |
-| `paediatric_study` | 17 | admits children, nothing posted |
-| `adults_only` | 21 | confirmed studies exist, none admitting children |
-| `no_registry_record` | 18 | no confirmed study names this molecule |
+| `enrolled_children` | 22 | a posted baseline carrying a positive under-18 count |
+| `paediatric_results` | 21 | a posted baseline, but no positive under-18 band in it |
+| `paediatric_study` | 18 | admits children, nothing posted |
+| `adults_only` | 20 | confirmed studies exist, none admitting children |
+| `no_registry_record` | 19 | no confirmed study names this molecule |
 
 **The registry's own search is unusable raw, and this is the methodological
 finding of the step.** `EXPANSION[None]` is **case-sensitive**: "ivosidenib"
@@ -115,31 +121,29 @@ expansion is not a near miss: a diagnostic probe on methyldopa found that of
 trials.
 
 So the query is deliberately generous and **our own matching against each
-study's listed intervention names decides**, which rejected **5,017 of
-14,862** studies, 34% of everything the registry returned. The worst cases in
-the final run are tenofovir alafenamide (63% of 400 rejected), glycopyrronium
-(56% of 376) and remifentanil (55% of 1,182); four compounds, among them
-halofantrine at 59 studies and methyldopate at 9, had **every** returned study
-rejected and are reported as being in no confirmed study at all. Confirmation is a
-word-boundary match, not a substring: five pairs in this set have one drug's
-name inside another's, and a bare substring let amprenavir claim two
-fosamprenavir studies.
+study's listed intervention names decides**, which rejected **5,160 of
+15,006** studies, 34% of everything the registry returned (9,846 confirmed).
+Confirmation is a word-boundary match, not a substring: five pairs in this set
+have one drug's name inside another's, and a bare substring let amprenavir
+claim fosamprenavir studies.
 
 **Enrolment is reported twice and never once.** Posted baseline counts are per
 **study**, never per intervention. NCT03155620 is the NCI-COG Pediatric MATCH
 basket trial: 1,377 participants, 1,211 in the under-18 band, and ivosidenib
 is one of its many arms. So a **ceiling** counts participants in studies that
 included the compound, and a **floor** counts only studies where the compound
-is the sole registered intervention. Ivosidenib's ceiling is 1,213 and its
-floor is 2. Only 11 compounds have a floor at all. The memoria may quote
-either, named as such, and must never sum ceilings.
+is the sole registered intervention (requiring at most one active drug/biological
+intervention). Ivosidenib's ceiling is 1,213 and its floor is 2. Only **9**
+compounds have a positive sole-intervention floor. The memoria may quote either,
+named as such, and must never sum ceilings.
 
 Still an upper bound even then: the registry's band is `<=18 years`, which
 includes 18-year-olds, who are adults. That cannot be tightened.
 
 **Sex disaggregation is a recorded value, never a blank**, as chapter 1 §1.8
-requires: 42 compounds report a breakdown, 19 have paediatric studies that
-posted none, 39 have no paediatric study to disaggregate.
+requires: **40** compounds report a breakdown, **21** have paediatric studies
+that posted none, and **39** have no paediatric study to disaggregate. Both
+all-study and sole-intervention sex totals are recorded.
 
 ## SO3.3, the two axes together
 
@@ -152,30 +156,34 @@ the ladder a reader finds there is the ladder the step reports.
 
 ```
 label \ registry        enrolled_ch  paed_results  paed_study  adults_only  no_registry
-established                       3             2           1            1            .
-mixed_establishing                4             4           .            .            .
-mentioned_only                    1             .           1            1            .
-mixed_not_establishing            8             2           3            2            .
-not_established                  10             7           7            6            .
+established                       5             4           2            2            1
+mixed_establishing                6             4           1            .            .
+mentioned_only                    1             .           1            .            .
+mixed_not_establishing            3             .           3            1            .
+not_established                   6             9           5            7            1
 silent                            1             1           .            2            .
-no_label                          .             1           5            9           17
-contraindicated                   .             .           .            .            1
-total                            27            17          17           21           18
+no_label                          .             1           6            9           17
+mixed_contraindicated             .             1           .            .            .
+total                            22            21          18           20           19
 ```
 
-**Strict dominance leaves 4 compounds**: pantoprazole and glycopyrronium with
-counted under-18 enrolment, bosutinib establishing from age 1, fosaprepitant
-from 6 months. Note what it does to the comparator: **bosutinib dominates
-vorasidenib**, establishing from age 1 where the approved inhibitor establishes
-from 12. That is the comparison this thesis exists to make.
-
-Four is too narrow to be the shortlist, so the shortlist is drawn from the
-cross-tab. The step prints the **cumulative** count as cells are taken in
-order of evidence strength and **draws no line**: the break at "every compound
-where at least one label establishes paediatric use" holds 15, extending into
-`mentioned_only` gives 18, and the first `mixed_not_establishing` cell gives
-26. Where to stop is an authorial decision that belongs in the memoria with
-its justification, not in a script.
+**Strict dominance on the safety axis alone leaves 1 compound**: remifentanil
+(`established`, `enrolled_children`, establishing age from birth at `0.0 y`).
+That is mathematically exact (remifentanil is the unique best across all three
+safety-evidence dimensions), and it demonstrates why strict dominance is
+unhelpful as a candidate-selection reading here: remifentanil is an
+ultra-short-acting parenteral opioid anaesthetic with a black-box warning whose
+paediatric establishment is for maintaining general anaesthesia. It sits at the
+top of an *evidence-of-review* axis, not a clinical suitability axis for chronic
+paediatric enchondromatosis. Consequently, the cross-tabulation does all the
+real narrowing work. The step prints the **cumulative** count as cells are taken
+in order of evidence strength and **draws no line**: the break at "every
+compound where at least one label establishes paediatric use" holds **25** (14
+`established` + 11 `mixed_establishing`), of which **9** establish use below age
+12 AND have counted under-18 trial enrolment (pantoprazole, miconazole,
+fluoxetine, remifentanil, ritonavir, glycopyrronium, ezetimibe, celecoxib,
+brivaracetam). Where to stop is an authorial decision that belongs in the
+memoria with its justification, not in a script.
 
 **26 compounds have no paediatric evidence from either source**: no US label
 and either never studied or studied only in adults.
@@ -225,11 +233,11 @@ two steps that need it cannot drift, following the `tfm.siterule` precedent.
 
 ## What is not here
 
-- **G13**: the regulatory axis is US-only and reaches **68 of 100**. The
-  registry does not rescue the other 32: 17 appear in no confirmed study and 9
+- **G13**: the regulatory axis is US-only and reaches **67 of 100**. The
+  registry does not rescue the other 33: 17 appear in no confirmed study and 9
   only in adult ones. The EMA medicine tables would close it and were not
   built.
-- **G14**: 17 compounds post paediatric results in a form this pipeline cannot
+- **G14**: 21 compounds post paediatric results in a form this pipeline cannot
   count, reporting age as a continuous mean or in custom bands. Children were
   almost certainly enrolled and are not counted.
 - **SO2.4**, the properties bearing on reaching the target tissue, is a third

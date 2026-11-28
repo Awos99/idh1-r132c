@@ -45,7 +45,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from tfm import paths  # noqa: E402
-from tfm.labels import is_single_substance  # noqa: E402
+from tfm.labels import is_single_substance, is_wrong_depot_ester  # noqa: E402
 from tfm.run import Run, fail  # noqa: E402
 
 STAGE = "05_safety"
@@ -98,6 +98,9 @@ def openfda_names(chembl_id: str, pref_name: str, single_only: bool) -> tuple[li
     skipped = 0
     for label in payload.get("results") or []:
         if single_only and not is_single_substance(label):
+            skipped += 1
+            continue
+        if is_wrong_depot_ester(label, pref_name):
             skipped += 1
             continue
         openfda = label.get("openfda", {})
@@ -215,6 +218,9 @@ def main() -> None:
             skipped_total[pref_name] = skipped_labels
 
         if new_files:
+            updated = dict(known)
+            for filename, digest in new_files:
+                updated[filename] = digest
             header = (
                 "# data/raw/chembl_synonyms\n\n"
                 "**What.** ChEMBL's full molecule record for each of the stage 04 top 100,\n"
@@ -231,12 +237,9 @@ def main() -> None:
                 "source with their own provenance rather than an edit to an old one.\n\n"
                 "| file | sha256 |\n|---|---|\n"
             )
-            if not PROVENANCE.exists():
-                PROVENANCE.write_text(header, encoding="utf-8")
-            with PROVENANCE.open("a", encoding="utf-8") as fh:
-                for filename, digest in new_files:
-                    fh.write(f"| `{filename}` | {digest} |\n")
-            run.say(f"\nprovenance   {len(new_files)} hashes appended")
+            lines = [header] + [f"| `{fn}` | {dg} |\n" for fn, dg in sorted(updated.items())]
+            PROVENANCE.write_text("".join(lines), encoding="utf-8")
+            run.say(f"\nprovenance   {len(new_files)} hash(es) updated ({len(updated)} total)")
 
         paths.ensure(OUT_TABLE.parent)
         with OUT_TABLE.open("w", newline="", encoding="utf-8") as fh:

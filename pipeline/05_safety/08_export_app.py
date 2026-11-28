@@ -66,6 +66,7 @@ REG_MEANING = {
     "not_established": "the label states it is not established",
     "silent": "no paediatric section on any label",
     "no_label": "no FDA label at all",
+    "mixed_contraindicated": "labels disagree; none establishes and at least one contraindicates",
     "contraindicated": "the label forbids use in children",
 }
 EXP_MEANING = {
@@ -101,8 +102,8 @@ def update_manifest(entry: dict) -> None:
     if p.exists():
         try:
             manifest = json.loads(p.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            pass
+        except json.JSONDecodeError as exc:
+            fail(f"malformed {p}: {exc}")
     stages = [s for s in manifest.get("stages", []) if s.get("slug") != SLUG]
     stages.append(entry)
     stages.sort(key=lambda s: s.get("order", 99))
@@ -120,10 +121,10 @@ def merge_facts(key: str, value: dict) -> None:
     if FACTS.exists():
         try:
             facts = json.loads(FACTS.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            facts = {}
+        except json.JSONDecodeError as exc:
+            fail(f"malformed {FACTS}: {exc}")
     if not isinstance(facts, dict):
-        facts = {}
+        fail(f"unexpected non-object JSON in {FACTS}")
     facts[key] = value
     FACTS.write_text(json.dumps(facts, indent=2) + "\n", encoding="utf-8")
 
@@ -182,9 +183,13 @@ def main() -> None:
                     "soleStudies": int(exp["sole_intervention_studies"] or 0),
                     "female": num(row["female"], int),
                     "male": num(row["male"], int),
+                    "femaleSole": num(row.get("female_sole_intervention", ""), int),
+                    "maleSole": num(row.get("male_sole_intervention", ""), int),
                     "sexStudies": int(row["sex_reported_in_n_studies"] or 0),
+                    "sexSoleStudies": int(row.get("sex_sole_reported_in_n_studies") or 0),
                     "sexSilentStudies": int(exp["sex_silent_in_n_studies"] or 0),
                     "notDominated": row["not_dominated"] == "1",
+                    "labelsRetrievedOn": row.get("labels_retrieved_on") or reg["retrieved_on"],
                     "retrievedOn": row["retrieved_on"],
                 }
             )

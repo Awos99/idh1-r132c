@@ -112,13 +112,34 @@ def total_group(baseline: dict) -> str | None:
     """The baseline group id that already totals the arms, if the study has one.
 
     Baseline measures are reported per arm and sometimes with a Total column as
-    well. Summing every group would then count each participant twice, so the
-    Total column is used alone where it exists.
+    well (including titles like "Total Title" in NCT03510884). Summing every
+    group would then count each participant twice, so the Total column is used
+    alone where it exists.
     """
     for group in baseline.get("groups") or []:
-        if (group.get("title") or "").strip().lower() in ("total", "all participants"):
+        title = (group.get("title") or "").strip().lower()
+        if title == "all participants" or title == "overall" or title.startswith("total"):
             return group.get("id")
     return None
+
+
+#: Multi-drug string inside a single registered intervention entry (e.g.
+#: "Busulfan; Fludarabine; cyclosporine A and MMF" or "lopinavir/ritonavir").
+_MULTI_DRUG_IV = re.compile(
+    r";|\+|/(?!\s*(?:ml|mg|kg|m2|day|hr|min|wk)\b)|\b(?:and|with|plus|vs\.?|versus|combination)\b",
+    re.I,
+)
+
+#: Biological/vaccine intervention filter for small-molecule exposure counts.
+_VACCINE_IV = re.compile(r"\b(?:vaccin\w*|influenza|immuniz\w*|immunis\w*)\b", re.I)
+
+
+def is_sole_monotherapy(interventions: list[dict]) -> bool:
+    """True when the study registers one intervention naming a single drug."""
+    if len(interventions) != 1:
+        return False
+    name = str(interventions[0].get("name", ""))
+    return not _MULTI_DRUG_IV.search(name)
 
 
 #: A measure can count somebody other than the participants. NCT02793544
@@ -215,15 +236,28 @@ def main() -> None:
             under18_upper = 0
             under18_studies = 0
             under18_sole = 0
+            under18_sole_studies = 0
             sole_studies = 0
             posted_total = 0
             female = male = 0
             female_sole = male_sole = 0
             sex_studies = 0
+            sex_sole_studies = 0
+            valid_paed_studies = 0
+            valid_posted_ncts: set[str] = set()
             phases: Counter = Counter()
 
             for study in studies:
                 protocol = study["protocolSection"]
+                interventions = protocol.get("armsInterventionsModule", {}).get("interventions") or []
+                # Guard against vaccine/biological collisions in cached raw files.
+                if interventions and all(
+                    (i.get("type") or "").upper() == "BIOLOGICAL"
+                    or _VACCINE_IV.search(str(i.get("name", "")))
+                    for i in interventions
+                ):
+                    continue
+                valid_paed_studies += 1
                 nct = protocol["identificationModule"]["nctId"]
                 eligibility = protocol.get("eligibilityModule", {})
                 design = protocol.get("designModule", {})
@@ -238,21 +272,24 @@ def main() -> None:
                     .get("resultsSection", {})
                     .get("baselineCharacteristicsModule", {})
                 )
+                if baseline:
+                    valid_posted_ncts.add(nct)
                 under18 = measure_counts(baseline, AGE_CAT_TITLE, UNDER_18_LABEL) if baseline else {}
                 sexes = measure_counts(baseline, SEX_TITLE, None) if baseline else {}
                 f = sum(v for k, v in sexes.items() if k.lower().startswith("female"))
                 m = sum(v for k, v in sexes.items() if k.lower().startswith("male"))
 
-                interventions = protocol.get("armsInterventionsModule", {}).get("interventions") or []
                 n_interventions = len(interventions)
-                sole = n_interventions == 1
+                sole = is_sole_monotherapy(interventions)
                 if sole:
                     sole_studies += 1
-                if under18:
-                    under18_upper += under18.get(UNDER_18_LABEL, 0)
+                u18_val = under18.get(UNDER_18_LABEL, 0) if under18 else 0
+                if u18_val > 0:
+                    under18_upper += u18_val
                     under18_studies += 1
                     if sole:
-                        under18_sole += under18.get(UNDER_18_LABEL, 0)
+                        under18_sole += u18_val
+                        under18_sole_studies += 1
                 if f or m:
                     female += f
                     male += m
@@ -260,6 +297,7 @@ def main() -> None:
                     if sole:
                         female_sole += f
                         male_sole += m
+                        sex_sole_studies += 1
                 enrol = (design.get("enrollmentInfo") or {}).get("count")
                 if baseline and isinstance(enrol, int):
                     posted_total += enrol
@@ -280,35 +318,36 @@ def main() -> None:
                         "sex_eligible": eligibility.get("sex", ""),
                         "has_results": int(bool(study.get("hasResults"))),
                         "n_interventions": n_interventions,
-                        "under18_upper": under18.get(UNDER_18_LABEL, "") if under18 else "",
+                        "sole_monotherapy": int(sole),
+                        "under18_upper": u18_val if under18 else "",
                         "female": f if (f or m) else "",
                         "male": m if (f or m) else "",
                         "interventions": "; ".join(
                             str(i.get("name", ""))
-                            for i in (protocol.get("armsInterventionsModule", {}).get("interventions") or [])
+                            for i in interventions
                         )[:200],
                         "conditions": "; ".join(protocol.get("conditionsModule", {}).get("conditions") or [])[:150],
                     }
                 )
 
             confirmed = int(row["confirmed"])
-            n_paed = int(row["paediatric"])
+            n_paed = valid_paed_studies
             if not confirmed:
                 tier = "no_registry_record"
             elif not n_paed:
                 tier = "adults_only"
-            elif under18_studies:
+            elif under18_upper > 0:
                 tier = "enrolled_children"
-            elif baseline_by_nct:
-                # Results were posted, but none of them counts anyone under 18.
-                # Those studies do report age, as a continuous mean or in their
-                # own custom bands, so this is real evidence that is weaker than
-                # a counted under-18 band and must not be filed beside it.
+            elif valid_posted_ncts:
+                # Results were posted, but none of them counts anyone > 0 under 18.
                 tier = "paediatric_results"
             else:
                 tier = "paediatric_study"
             if tier not in tiers:
                 fail(f"tier {tier!r} is not one of config classification_exposure.tiers")
+            # Bidirectional invariant: enrolled_children <-> under18_upper > 0.
+            if (tier == "enrolled_children") != (under18_upper > 0):
+                fail(f"invariant violated for {row['pref_name']}: tier={tier}, under18={under18_upper}")
 
             per_compound.append(
                 {
@@ -320,18 +359,19 @@ def main() -> None:
                     "studies_confirmed": confirmed,
                     "studies_rejected_other_drug": int(row["rejected"]),
                     "paediatric_studies": n_paed,
-                    "paediatric_with_posted_results": len(baseline_by_nct),
+                    "paediatric_with_posted_results": len(valid_posted_ncts),
                     "youngest_minimum_age_years": "" if youngest is None else round(youngest, 3),
-                    "under18_ceiling_any_study": under18_upper if under18_studies else "",
-                    "under18_floor_sole_intervention": under18_sole if under18_studies else "",
+                    "under18_ceiling_any_study": under18_upper if under18_upper > 0 else "",
+                    "under18_floor_sole_intervention": under18_sole if under18_sole_studies > 0 else "",
                     "under18_from_n_studies": under18_studies,
                     "sole_intervention_studies": sole_studies,
                     "posted_enrolment_total": posted_total if posted_total else "",
                     "female": female if sex_studies else absent,
                     "male": male if sex_studies else absent,
-                    "female_sole_intervention": female_sole if sex_studies else absent,
-                    "male_sole_intervention": male_sole if sex_studies else absent,
+                    "female_sole_intervention": female_sole if sex_sole_studies else absent,
+                    "male_sole_intervention": male_sole if sex_sole_studies else absent,
                     "sex_reported_in_n_studies": sex_studies,
+                    "sex_sole_reported_in_n_studies": sex_sole_studies,
                     "sex_silent_in_n_studies": n_paed - sex_studies,
                     "phases": ";".join(f"{k}={v}" for k, v in sorted(phases.items())),
                     "retrieved_on": row["retrieved_on"],

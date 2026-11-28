@@ -55,6 +55,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from tfm import paths  # noqa: E402
+from tfm.labels import is_single_substance, is_wrong_depot_ester  # noqa: E402
 from tfm.run import Run, fail, load_config  # noqa: E402
 
 STAGE = "05_safety"
@@ -117,20 +118,83 @@ def request_labels(cfg: dict, name: str, tier: dict, limit: int) -> tuple[dict |
 
 
 def fetch_one(cfg: dict, run: Run, name: str) -> dict:
-    """Try each tier in order. Returns a record of what was found."""
+    """Try each tier in order, falling through to prescription if NDA/BLA only
+    returned combination products or depot esters of another formulation.
+    """
     reg = cfg["regulatory"]
     limit = cfg["regulatory"]["max_labels_per_compound"]
+    collected: list[dict] = []
+    seen_ids: set[str] = set()
+    used_tiers: list[str] = []
+    total_avail = 0
+    meta = None
+
     for tier in reg["label_tiers"]:
         payload, total = request_labels(cfg, name, tier, limit)
         time.sleep(reg["request_pause_s"])
-        if payload and payload.get("results"):
-            return {
-                "tier": tier["name"],
-                "total_available": total,
-                "payload": payload,
-                "n_retrieved": len(payload["results"]),
-            }
-    return {"tier": "none", "total_available": 0, "payload": None, "n_retrieved": 0}
+        if not payload or not payload.get("results"):
+            continue
+        if meta is None:
+            meta = payload.get("meta")
+        used_tiers.append(tier["name"])
+        total_avail = max(total_avail, total)
+        for lab in payload["results"]:
+            sid = lab.get("set_id") or lab.get("id") or ""
+            if sid and sid in seen_ids:
+                continue
+            if sid:
+                seen_ids.add(sid)
+            collected.append(lab)
+        total_avail = max(total_avail, total, len(collected))
+        # Stop once we have at least one single-substance label for this exact
+        # moiety (not only combination products or a wrong depot ester).
+        has_clean_single = any(
+            is_single_substance(lab) and not is_wrong_depot_ester(lab, name)
+            for lab in collected
+        )
+        if has_clean_single or tier["name"] != "nda_bla":
+            break
+
+    if not collected:
+        return {"tier": "none", "total_available": 0, "payload": None, "n_retrieved": 0}
+    return {
+        "tier": "+".join(used_tiers),
+        "total_available": total_avail,
+        "payload": {"meta": meta or {}, "results": collected},
+        "n_retrieved": len(collected),
+    }
+
+
+def write_provenance(entries: dict[str, str]) -> None:
+    """Write a deduplicated PROVENANCE.md table, preserving any re-retrieval notes."""
+    history = ""
+    if PROVENANCE.exists():
+        existing = PROVENANCE.read_text(encoding="utf-8")
+        m = re.search(r"(## Re-retrieval record.*?)(?=\n\| file \| sha256 \|)", existing, re.S)
+        if m:
+            history = m.group(1).strip() + "\n\n"
+    header = (
+        "# data/raw/openfda\n\n"
+        "**What.** FDA prescribing information for the stage 04 top 100, one JSON\n"
+        "per compound as returned by the openFDA Drug Product Labeling API.\n"
+        "Each file carries a `_tfm` block recording the compound, the tier of the\n"
+        "query that found it, how many labels the API reported available, and the\n"
+        "retrieval date.\n\n"
+        "**Whence.** https://api.fda.gov/drug/label.json\n\n"
+        "**Under what terms.** https://open.fda.gov/terms/ . openFDA's own\n"
+        "disclaimer travels inside every file in `meta.disclaimer` and is not to be\n"
+        "stripped: the data is explicitly unvalidated and not for clinical use.\n\n"
+        "**By which script.** `pipeline/05_safety/02_fetch_labels.py`, parameters in\n"
+        "`config/safety.yaml`.\n\n"
+        "**Why these files are never refreshed in place.** Prescribing information is\n"
+        "revised without notice and the memoria states what was true on the\n"
+        "retrieval date. The script verifies these hashes and re-fetches only what\n"
+        "is absent.\n\n"
+        + history
+        + "| file | sha256 |\n|---|---|\n"
+    )
+    lines = [header] + [f"| `{fn}` | {dg} |\n" for fn, dg in sorted(entries.items())]
+    PROVENANCE.write_text("".join(lines), encoding="utf-8")
 
 
 def main() -> None:
@@ -172,7 +236,12 @@ def main() -> None:
 
             if target.exists() and not args.force:
                 digest = paths.sha256(target)
-                if stem + ".json" in known and known[stem + ".json"] != digest:
+                if target.name not in known:
+                    fail(
+                        f"{target.name} exists in {RAW} but is absent from PROVENANCE.md; "
+                        "re-run with --force or restore provenance"
+                    )
+                if known[target.name] != digest:
                     fail(
                         f"{target.name} does not match the hash in PROVENANCE.md; "
                         "data/raw is immutable and has been altered"
@@ -230,44 +299,34 @@ def main() -> None:
             )
 
         if new_files:
-            header = (
-                "# data/raw/openfda\n\n"
-                "**What.** FDA prescribing information for the stage 04 top 100, one JSON\n"
-                "per compound as returned by the openFDA Drug Product Labeling API.\n"
-                "Each file carries a `_tfm` block recording the compound, the tier of the\n"
-                "query that found it, how many labels the API reported available, and the\n"
-                "retrieval date.\n\n"
-                "**Whence.** https://api.fda.gov/drug/label.json\n\n"
-                "**Under what terms.** https://open.fda.gov/terms/ . openFDA's own\n"
-                "disclaimer travels inside every file in `meta.disclaimer` and is not to be\n"
-                "stripped: the data is explicitly unvalidated and not for clinical use.\n\n"
-                "**By which script.** `pipeline/05_safety/02_fetch_labels.py`, parameters in\n"
-                "`config/safety.yaml`.\n\n"
-                "**Why these files are never refreshed in place.** Prescribing information is\n"
-                "revised without notice and the memoria states what was true on the\n"
-                "retrieval date. The script verifies these hashes and re-fetches only what\n"
-                "is absent.\n\n"
-                "| file | sha256 |\n|---|---|\n"
-            )
-            if not PROVENANCE.exists():
-                PROVENANCE.write_text(header, encoding="utf-8")
-            with PROVENANCE.open("a", encoding="utf-8") as fh:
-                for filename, digest in new_files:
-                    fh.write(f"| `{filename}` | {digest} |\n")
-            run.say(f"\nprovenance   {len(new_files)} hashes appended to {PROVENANCE.name}")
+            updated = dict(known)
+            for filename, digest in new_files:
+                updated[filename] = digest
+            write_provenance(updated)
+            run.say(f"\nprovenance   {len(new_files)} hash(es) updated in {PROVENANCE.name} "
+                    f"({len(updated)} total)")
 
         paths.ensure(OUT_TABLE.parent)
+        out_rows = rows
+        if args.only and OUT_TABLE.exists():
+            by_id = {
+                r["parent_chembl_id"]: r
+                for r in csv.DictReader(OUT_TABLE.open(newline="", encoding="utf-8"))
+            }
+            for r in rows:
+                by_id[r["parent_chembl_id"]] = r
+            out_rows = sorted(by_id.values(), key=lambda r: int(r["rank"]))
         with OUT_TABLE.open("w", newline="", encoding="utf-8") as fh:
             writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
             writer.writeheader()
-            writer.writerows(rows)
+            writer.writerows(out_rows)
 
         run.say("")
         run.count("compounds fetched this run", fetched)
         run.count("compounds verified against provenance", verified)
         run.count("compounds with at least one label", sum(1 for r in rows if r["labels_retrieved"]))
         run.count("compounds with no FDA label at all", sum(1 for r in rows if not r["labels_retrieved"]))
-        for tier in [t["name"] for t in cfg["regulatory"]["label_tiers"]] + ["none"]:
+        for tier in sorted({r["label_tier"] for r in rows}):
             n = sum(1 for r in rows if r["label_tier"] == tier)
             if n:
                 run.count(f"resolved at tier: {tier}", n)

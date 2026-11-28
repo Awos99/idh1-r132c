@@ -65,7 +65,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from tfm import paths  # noqa: E402
-from tfm.labels import substances  # noqa: E402
+from tfm.labels import is_wrong_depot_ester, substances  # noqa: E402
 from tfm.run import Run, fail, load_config  # noqa: E402
 
 STAGE = "05_safety"
@@ -92,35 +92,117 @@ CALIBRATION = {
 CALIBRATION_AGE = {"VORASIDENIB": 12.0, "AMLODIPINE": 6.0}
 
 
+#: Sentence boundary that does NOT split inside decimals (0.1%) or I.V./U.S.
+_SENT_BREAK = re.compile(r"(?<!\bI)(?<!\bV)(?<!\bU)(?<!\bS)(?<!\d)\.\s+|\n+")
+
+#: Unit conversions to years, keyed by singular/plural lowercase token.
+_UNIT_YEARS = {
+    "day": 1.0 / 365.25, "days": 1.0 / 365.25,
+    "week": 1.0 / 52.18, "weeks": 1.0 / 52.18,
+    "month": 1.0 / 12.0, "months": 1.0 / 12.0,
+    "year": 1.0, "years": 1.0,
+}
+
+#: Guard so an adult-only indication ("patients 18 years and older") is never
+#: misread as establishing paediatric use.
+_PAED_WORD = re.compile(
+    r"\b(?:pediatric|paediatric|children|child|adolescent|infant|neonate|birth)\b",
+    re.I,
+)
+
+
 def sentence_around(text: str, start: int, end: int, cap: int) -> str:
-    """The sentence containing a match, so a verdict can be read against it."""
-    left = max(text.rfind(". ", 0, start), text.rfind("\n", 0, start))
-    left = 0 if left < 0 else left + 1
-    right = text.find(". ", end)
-    right = len(text) if right < 0 else right + 1
+    """The sentence containing a match, without splitting decimals or I.V."""
+    left = 0
+    for m in _SENT_BREAK.finditer(text, 0, start):
+        left = m.end()
+    m_right = _SENT_BREAK.search(text, end)
+    right = m_right.start() + 1 if m_right else len(text)
     out = " ".join(text[left:right].split())
     return out[:cap].strip()
 
 
-def first_match(patterns: list[str], text: str) -> re.Match | None:
+def all_matches(patterns: list[str], text: str) -> list[re.Match]:
+    out: list[re.Match] = []
     for pattern in patterns:
-        match = re.search(pattern, text, re.I)
-        if match:
-            return match
-    return None
+        out.extend(re.finditer(pattern, text, re.I))
+    out.sort(key=lambda m: m.start())
+    return out
+
+
+def first_match(patterns: list[str], text: str) -> re.Match | None:
+    hits = all_matches(patterns, text)
+    return hits[0] if hits else None
 
 
 def age_from(clause: str, patterns: list[str]) -> tuple[float | None, str]:
-    """Minimum age in years, read only from inside an establishing clause."""
+    """Minimum paediatric age (<18 y) in years from inside an establishing clause."""
     best: float | None = None
     raw = ""
     for pattern in patterns:
         for match in re.finditer(pattern, clause, re.I):
-            value = float(match.group(1))
-            years = value / 12.0 if re.search(r"months?", match.group(0), re.I) else value
+            g1 = match.group(1)
+            if g1.lower() == "birth":
+                years = 0.0
+            else:
+                value = float(g1)
+                unit = None
+                for gi in range(2, match.lastindex + 1 if match.lastindex else 2):
+                    g = match.group(gi)
+                    if g and g.lower() in _UNIT_YEARS:
+                        unit = g.lower()
+                        break
+                if unit is None:
+                    # "ages 8-17" or "ages 7 to <18" omits "years" because FDA
+                    # prose uses bare numbers after "age(s)" exclusively for years.
+                    if match.group(0).lower().startswith("age"):
+                        unit = "years"
+                    else:
+                        continue
+                years = value * _UNIT_YEARS[unit]
+            if years >= 18.0:
+                continue
             if best is None or years < best:
                 best, raw = years, " ".join(match.group(0).split())
     return best, raw
+
+
+_NEG_BEFORE = re.compile(r"\b(?:not|never|neither|no)\s+(?:yet\s+)?(?:been\s+)?$", re.I)
+_NEG_INSIDE = re.compile(
+    r"\b(?:not|never)\s+(?:yet\s+)?(?:been\s+)?(?:established|confirmed|approved|indicated|recommended|studied|supported)\b",
+    re.I,
+)
+_SUBCLAUSE_SPLIT = re.compile(r";|\b(?:however|whereas|although|but)\b", re.I)
+
+
+def _valid_positive_matches(text: str, cls: dict, cap: int) -> list[tuple[re.Match, str, float | None, str]]:
+    """Every positive match in text that genuinely establishes paediatric (<18 y) use."""
+    valid = []
+    for m in all_matches(cls["positive_patterns"], text):
+        prefix = text[max(0, m.start() - 25):m.start()]
+        if _NEG_BEFORE.search(prefix) or _NEG_INSIDE.search(m.group(0)):
+            continue
+        clause = sentence_around(text, *m.span(), cap)
+        # If the sentence contains both a positive and negative sub-clause
+        # (e.g. "established in 6-17 years; not established under 6 years"),
+        # extract the age from the positive sub-clause containing the match so
+        # an age from the negative half is never adopted.
+        m_text = " ".join(m.group(0).split())
+        parts = [p.strip() for p in _SUBCLAUSE_SPLIT.split(clause) if p.strip()]
+        age_scope = clause
+        if len(parts) > 1:
+            matching_parts = [p for p in parts if m_text.lower() in p.lower() and not _NEG_INSIDE.search(p)]
+            if matching_parts:
+                age_scope = matching_parts[0]
+        age, age_text = age_from(age_scope, cls["age_patterns"])
+        if age is None and age_scope != clause and not first_match(cls["negative_patterns"], clause):
+            age, age_text = age_from(clause, cls["age_patterns"])
+        # Require either an explicit paediatric keyword or an extracted age < 18
+        # so "indicated for patients 18 years and older" never counts as paediatric.
+        if age is None and not _PAED_WORD.search(clause):
+            continue
+        valid.append((m, clause, age, age_text))
+    return valid
 
 
 def classify_label(label: dict, cls: dict, sections: list[str]) -> dict:
@@ -142,54 +224,86 @@ def classify_label(label: dict, cls: dict, sections: list[str]) -> dict:
         }
 
     cap = cls["verbatim_chars"]
-    # Sections are consulted in the configured order, so the dedicated
-    # paediatric section decides when it exists and the broader sections are
-    # only reached when it does not.
-    for name, text in text_by_section.items():
-        contra = first_match(cls["contraindicated_patterns"], text)
-        positive = first_match(cls["positive_patterns"], text)
-        negative = first_match(cls["negative_patterns"], text)
+    # Scan every section for establishing clauses, contraindications, and
+    # negative statements. An age-bounded contraindication (e.g. under 2 years)
+    # or age-bounded negative (e.g. under 12 years) MUST NOT hide an
+    # establishing clause for older children on the same label; instead the
+    # label is classified established and flagged ambiguous with the caveat.
+    pos_hits: list[tuple[str, str, float | None, str]] = []
+    contra_hit: tuple[str, re.Match] | None = None
+    neg_hit: tuple[str, re.Match] | None = None
 
-        if contra:
-            return {
-                "rung": "contraindicated",
-                "section": name,
-                "age_years": "",
-                "age_text": "",
-                "evidence": sentence_around(text, *contra.span(), cap),
-                "ambiguous": 0,
-                "ambiguous_why": "",
-            }
-        if positive:
-            clause = sentence_around(text, *positive.span(), cap)
-            age, age_text = age_from(clause, cls["age_patterns"])
-            return {
-                "rung": "established",
-                "section": name,
-                "age_years": "" if age is None else round(age, 2),
-                "age_text": age_text,
-                "evidence": clause,
-                "ambiguous": 1 if negative else 0,
-                # A negative alongside a positive is usually a scope limit on an
-                # established use ("not studied beyond six months"), not a
-                # contradiction, but it is never assumed to be.
-                "ambiguous_why": (
-                    "also matches a not-established pattern: "
-                    + sentence_around(text, *negative.span(), cap)
-                )
-                if negative
-                else "",
-            }
-        if negative:
-            return {
-                "rung": "not_established",
-                "section": name,
-                "age_years": "",
-                "age_text": "",
-                "evidence": sentence_around(text, *negative.span(), cap),
-                "ambiguous": 0,
-                "ambiguous_why": "",
-            }
+    for name, text in text_by_section.items():
+        for _m, clause, age, age_text in _valid_positive_matches(text, cls, cap):
+            pos_hits.append((name, clause, age, age_text))
+        if contra_hit is None:
+            cm = first_match(cls["contraindicated_patterns"], text)
+            if cm:
+                contra_hit = (name, cm)
+        if neg_hit is None:
+            nm = first_match(cls["negative_patterns"], text)
+            if nm:
+                neg_hit = (name, nm)
+
+    if pos_hits:
+        # Prefer establishing clauses with an extracted age (picking the
+        # lowest paediatric age, with paediatric sections preferred on ties).
+        aged_hits = [h for h in pos_hits if h[2] is not None]
+        if aged_hits:
+            best = min(
+                aged_hits,
+                key=lambda h: (h[2], 0 if h[0] in cls["paediatric_sections"] else 1),
+            )
+        else:
+            best = min(
+                pos_hits,
+                key=lambda h: (0 if h[0] in cls["paediatric_sections"] else 1),
+            )
+        sec_name, clause, age, age_text = best
+        notes = []
+        if contra_hit:
+            notes.append(
+                "also matches a contraindication: "
+                + sentence_around(text_by_section[contra_hit[0]], *contra_hit[1].span(), cap)
+            )
+        if neg_hit:
+            notes.append(
+                "also matches a not-established pattern: "
+                + sentence_around(text_by_section[neg_hit[0]], *neg_hit[1].span(), cap)
+            )
+        return {
+            "rung": "established",
+            "section": sec_name,
+            "age_years": "" if age is None else round(age, 2),
+            "age_text": age_text,
+            "evidence": clause,
+            "ambiguous": 1 if notes else 0,
+            "ambiguous_why": "; ".join(notes),
+        }
+
+    if contra_hit:
+        sec_name, cm = contra_hit
+        return {
+            "rung": "contraindicated",
+            "section": sec_name,
+            "age_years": "",
+            "age_text": "",
+            "evidence": sentence_around(text_by_section[sec_name], *cm.span(), cap),
+            "ambiguous": 0,
+            "ambiguous_why": "",
+        }
+
+    if neg_hit:
+        sec_name, nm = neg_hit
+        return {
+            "rung": "not_established",
+            "section": sec_name,
+            "age_years": "",
+            "age_text": "",
+            "evidence": sentence_around(text_by_section[sec_name], *nm.span(), cap),
+            "ambiguous": 0,
+            "ambiguous_why": "",
+        }
 
     # Nothing matched anywhere. Whether that is silence or paediatric prose this
     # rule failed to recognise depends on whether the label HAS a paediatric
@@ -253,13 +367,16 @@ def aggregate(label_rows: list[dict]) -> dict:
         status = next(iter(distinct))
     elif established:
         status = "mixed_establishing"
+    elif "contraindicated" in distinct:
+        status = "mixed_contraindicated"
     else:
         status = "mixed_not_establishing"
 
     aged = [r for r in established if r["age_years"] != ""]
-    # A single-substance label is preferred for the age, because a combination
-    # product's paediatric section may be establishing the other ingredient.
-    single = [r for r in aged if r["n_substances"] <= 1]
+    # A single-substance label (exactly 1 active substance) is preferred for
+    # the age, because a combination product's paediatric section may establish
+    # the other ingredient.
+    single = [r for r in aged if r["n_substances"] == 1]
     age_from_combination = 0
     if single:
         decisive = min(single, key=lambda r: float(r["age_years"]))
@@ -319,6 +436,11 @@ def main() -> None:
                 fail(f"{row['file']} is missing; data/raw/openfda has been altered")
             payload = json.loads(path.read_text(encoding="utf-8"))
             labels = payload.get("results") or []
+            # Drop wrong depot-ester labels (e.g. haloperidol decanoate when
+            # classifying haloperidol) whenever non-ester labels are available.
+            non_ester = [lab for lab in labels if not is_wrong_depot_ester(lab, row["pref_name"])]
+            if non_ester:
+                labels = non_ester
 
             rows_here = []
             for label in labels:

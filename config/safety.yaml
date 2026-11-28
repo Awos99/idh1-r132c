@@ -141,10 +141,11 @@ classification:
     - established              # every label that speaks establishes paediatric use
     - mixed_establishing       # labels disagree, at least one establishes
     - mentioned_only           # paediatric text present, establishing nothing
-    - mixed_not_establishing   # labels disagree, none of them establishes
+    - mixed_not_establishing   # labels disagree, none of them establishes (no contraindication)
     - not_established          # the standard negative statement
     - silent                   # no paediatric section on any label
     - no_label                 # no FDA label at all
+    - mixed_contraindicated    # labels disagree, none establishes, at least one contraindicates
     - contraindicated          # positively forbidden in children
 
   # POLARITY BEFORE AGE, and this order is load-bearing.
@@ -157,34 +158,36 @@ classification:
   # has already been found to establish use.
   polarity_first: true
 
-  # Matched case-insensitively against the sections above, in this order.
+  # Matched case-insensitively against the sections above. Decimal points
+  # (e.g. "0.1%", "0.3%") and abbreviations ("I.V.", "U.S.") are permitted
+  # inside clauses so formulations do not sever a sentence before its verb.
   negative_patterns:
-    - 'safety and (effectiveness|efficacy)[^.]{0,80}have not been established'
-    - '(safety|effectiveness|efficacy)[^.]{0,60}in pediatric patients[^.]{0,40}(not|have not) been established'
-    - 'not been (established|studied) in (pediatric|paediatric) patients'
-    - 'not (recommended|indicated) (for use )?in (pediatric|paediatric) patients'
+    - '(?:safety and (?:effectiveness|efficacy)|efficacy and safety)(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,120}(?:have|has) not been (?:established|demonstrated)'
+    - '(?:safety|effectiveness|efficacy)(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,80}in (?:pediatric|paediatric) (?:patients?|populations?)(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,60}(?:not|have not|has not) been (?:established|demonstrated)'
+    - 'not been (?:established|studied|demonstrated) in (?:the )?(?:pediatric|paediatric) (?:patients?|populations?)'
+    - 'not (?:recommended|indicated) (?:for use )?in (?:pediatric|paediatric) (?:patients?|populations?)'
   positive_patterns:
-    - '(safety and (effectiveness|efficacy)|use)[^.]{0,120}(have|has) been established in (pediatric|paediatric) patients'
-    - 'is (approved|indicated) for[^.]{0,200}(pediatric|paediatric) patients'
-    - 'is (approved|indicated) for[^.]{0,200}patients \d+ (years|months)'
+    - '(?:safety and (?:effectiveness|efficacy)|efficacy and safety|use)(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,180}(?:(?:have|has) been (?:established|confirmed)|(?:is|are|was|were) (?:established|confirmed))(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,60}in (?:the )?(?:pediatric|paediatric) (?:patients?|populations?)'
+    - '(?:is|are) (?:approved|indicated) (?:for|in)(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,220}(?:(?:pediatric|paediatric) (?:patients?|populations?)|\bchildren\b)'
+    - '(?:is|are) (?:approved|indicated) (?:for|in)(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,220}patients(?: aged?)? (?:from birth|\d+\s*(?:days?|weeks?|months?|years?))'
+    - '(?:use|safety and (?:effectiveness|efficacy)|efficacy and safety)(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,160}supported by evidence from (?:adequate and well-controlled|clinical) studies(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,160}(?:pediatric|paediatric)'
+    - '(?:efficacy|effectiveness|safety and (?:effectiveness|efficacy))(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,160}(?:was|were|has been|have been) demonstrated in(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,120}(?:pediatric|paediatric|children|outpatients?\s+ages?\s+\d+)'
+    - '(?:(?:have|has) been|(?:is|are|was|were)) (?:established|confirmed)(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,60}in (?:the )?(?:pediatric|paediatric) (?:patients?|populations?)'
   contraindicated_patterns:
-    - 'contraindicated in (pediatric|paediatric|children|infants|neonates)'
-    - 'contraindicated[^.]{0,60}(under|below|less than) the age of \d+'
+    - 'contraindicated in (?:pediatric|paediatric|children|infants|neonates)'
+    - 'contraindicated(?:[^.]|\.(?=\d)|I\.V\.|U\.S\.){0,80}(?:under|below|less than) (?:the age of )?\d+\s*(?:days?|weeks?|months?|years?)'
 
-  # Extracted from within the matched positive clause only.
-  #
-  # Ranges come first. An establishing clause often bounds the age at both ends,
-  # "established in pediatric patients 1 year through 16 years of age", and the
-  # lower bound is the one SO3.1 asks for. Patterns that only match "and older"
-  # returned no age at all for those labels, which read as "established, age
-  # unknown" when the label states the age plainly.
+  # Extracted from within matched establishing clauses only. Each pattern
+  # captures (lower_bound_number, unit_of_lower_bound[, fallback_unit]) so
+  # mixed-unit ranges ("6 months to 17 years") never misread the unit.
   age_patterns:
-    - '(\d+)\s*(?:years?|months?)\s*(?:of age\s*)?(?:through|to)\s*\d+\s*(?:years?|months?)'
-    - 'aged?\s*(\d+)\s*(?:years?|months?)?\s*(?:through|to)\s*\d+\s*(?:years?|months?)'
-    - '(\d+)\s*(?:years|year)\s*(?:of age\s*)?(?:and older|or older|and above)'
-    - 'aged?\s*(\d+)\s*(?:years|year)\s*(?:and older|or older)'
-    - '(\d+)\s*(?:months|month)\s*(?:of age\s*)?(?:and older|or older)'
-    - 'patients\s*(\d+)\s*(?:years|year)'
+    - 'from\s+(birth)'
+    - 'between\s+(?:the\s+ages?\s+of\s+)?(\d+(?:\.\d+)?)\s*(days?|weeks?|months?|years?)?\s+and\s+\d+(?:\.\d+)?(?:\s*(days?|weeks?|months?|years?))?'
+    - '(\d+(?:\.\d+)?)\s*(days?|weeks?|months?|years?)\s*(?:of\s+age\s*)?(?:through|to)\s*(?:less\s+than\s+|[<≤]\s*)?\d+(?:\.\d+)?(?:\s*(days?|weeks?|months?|years?))?'
+    - 'ages?d?\s*(\d+(?:\.\d+)?)\s*(days?|weeks?|months?|years?)?\s*(?:through|to|-)\s*(?:less\s+than\s+|[<≤]\s*)?\d+(?:\.\d+)?(?:\s*(days?|weeks?|months?|years?))?'
+    - '(\d+(?:\.\d+)?)\s*(days?|weeks?|months?|years?)\s*(?:of\s+age\s*)?(?:and\s+older|or\s+older|and\s+above|or\s+above)'
+    - 'ages?d?\s*(\d+(?:\.\d+)?)\s*(days?|weeks?|months?|years?)\s*(?:of\s+age\s*)?(?:and\s+older|or\s+older|and\s+above|or\s+above)'
+    - '(?:patients?|children|infants|neonates|adolescents)\s+(?:aged?\s+)?(\d+(?:\.\d+)?)\s*(days?|weeks?|months?|years?)'
 
   # COMBINATION PRODUCTS, and this one was found by auditing rather than by
   # reasoning, which is why it is written down with the case that found it.
@@ -317,6 +320,7 @@ exposure:
     - Sex
     - Condition
     - InterventionName
+    - InterventionType
     - HasResults
 
   # PASS 2, only for confirmed paediatric studies that posted results, fetched

@@ -166,9 +166,23 @@ def boundary_patterns(names: set[str]) -> list[re.Pattern]:
     ]
 
 
+_VACCINE_TEXT = re.compile(r"\b(?:vaccin\w*|influenza|immuniz\w*|immunis\w*)\b", re.I)
+
+
 def confirmed(study: dict, patterns: list[re.Pattern]) -> bool:
-    """Does the study's own intervention list name this molecule?"""
-    blob = " | ".join(intervention_names(study)).upper()
+    """Does the study's own non-biological intervention list name this small molecule?"""
+    arms = study.get("protocolSection", {}).get("armsInterventionsModule", {})
+    kept_names = []
+    for iv in arms.get("interventions") or []:
+        iv_type = (iv.get("type") or "").upper()
+        iv_name = str(iv.get("name", ""))
+        # Exclude vaccines and biologicals so trade-name collisions (e.g.
+        # "Fluval", a Hungarian influenza vaccine colliding with a fluoxetine
+        # synonym) never enter a small-molecule candidate's exposure count.
+        if iv_type == "BIOLOGICAL" or _VACCINE_TEXT.search(iv_name):
+            continue
+        kept_names.append(iv_name)
+    blob = " | ".join(kept_names).upper()
     return any(p.search(blob) for p in patterns)
 
 
@@ -297,6 +311,15 @@ def main() -> None:
             )
 
         if new_files:
+            updated = dict(known)
+            for filename, digest in new_files:
+                updated[filename] = digest
+            history = ""
+            if PROVENANCE.exists():
+                existing = PROVENANCE.read_text(encoding="utf-8")
+                m = re.search(r"(## Re-retrieval record.*?)(?=\n\| file \| sha256 \|)", existing, re.S)
+                if m:
+                    history = m.group(1).strip() + "\n\n"
             header = (
                 "# data/raw/clinicaltrials\n\n"
                 "**What.** ClinicalTrials.gov records for the stage 04 top 100, one JSON per\n"
@@ -318,20 +341,27 @@ def main() -> None:
                 "**Why these files are never refreshed in place.** The registry grows\n"
                 "continuously, so a count of paediatric studies is true only on its\n"
                 "retrieval date.\n\n"
-                "| file | sha256 |\n|---|---|\n"
+                + history
+                + "| file | sha256 |\n|---|---|\n"
             )
-            if not PROVENANCE.exists():
-                PROVENANCE.write_text(header, encoding="utf-8")
-            with PROVENANCE.open("a", encoding="utf-8") as fh:
-                for filename, digest in new_files:
-                    fh.write(f"| `{filename}` | {digest} |\n")
-            run.say(f"\nprovenance   {len(new_files)} hashes appended")
+            lines = [header] + [f"| `{fn}` | {dg} |\n" for fn, dg in sorted(updated.items())]
+            PROVENANCE.write_text("".join(lines), encoding="utf-8")
+            run.say(f"\nprovenance   {len(new_files)} hash(es) updated ({len(updated)} total)")
 
         paths.ensure(OUT_TABLE.parent)
+        out_rows = rows
+        if args.only and OUT_TABLE.exists():
+            by_id = {
+                r["parent_chembl_id"]: r
+                for r in csv.DictReader(OUT_TABLE.open(newline="", encoding="utf-8"))
+            }
+            for r in rows:
+                by_id[r["parent_chembl_id"]] = r
+            out_rows = sorted(by_id.values(), key=lambda r: int(r["rank"]))
         with OUT_TABLE.open("w", newline="", encoding="utf-8") as fh:
             writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
             writer.writeheader()
-            writer.writerows(rows)
+            writer.writerows(out_rows)
 
         run.say("")
         run.count("compounds fetched this run", fetched)

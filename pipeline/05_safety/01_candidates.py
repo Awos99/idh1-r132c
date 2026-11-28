@@ -187,8 +187,9 @@ def main() -> None:
             sum(1 for r in rows if r["routes"] == "none recorded"),
         )
 
+        n_withdrawn = sum(1 for r in rows if r["withdrawn_flag"] == 1)
         run.say("")
-        run.say("the withdrawn 16, which will have no current FDA label")
+        run.say(f"the withdrawn {n_withdrawn}, which will have no current FDA label")
         run.say("-" * 72)
         for r in rows:
             if r["withdrawn_flag"] == 1:
@@ -198,8 +199,9 @@ def main() -> None:
                     f"  first approval {r['first_approval'] or '?':<6}{bbw}"
                 )
 
+        n_bbw = sum(1 for r in rows if r["black_box_warning"] == 1)
         run.say("")
-        run.say("the black box 27, which no filter here removes")
+        run.say(f"the black box {n_bbw}, which no filter here removes")
         run.say("-" * 72)
         run.say("  two of them are approved for this target:")
         for r in rows:

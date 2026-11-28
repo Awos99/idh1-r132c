@@ -152,7 +152,11 @@ def main() -> None:
                     "youngest_trial_age_years": exp["youngest_minimum_age_years"],
                     "female": exp["female"],
                     "male": exp["male"],
+                    "female_sole_intervention": exp.get("female_sole_intervention", ""),
+                    "male_sole_intervention": exp.get("male_sole_intervention", ""),
                     "sex_reported_in_n_studies": int(exp["sex_reported_in_n_studies"]),
+                    "sex_sole_reported_in_n_studies": int(exp.get("sex_sole_reported_in_n_studies") or 0),
+                    "labels_retrieved_on": reg["retrieved_on"],
                     "retrieved_on": exp["retrieved_on"],
                 }
             )
@@ -290,11 +294,12 @@ def main() -> None:
             sum(1 for r in rows if not r["paediatric_studies"]),
         )
 
+        n_labelled = sum(1 for r in rows if r["regulatory_status"] != "no_label")
         run.say("")
         run.say("NOT BUILT, and the memoria must say so:")
         run.say("  SO2.4, the properties bearing on reaching the target tissue, is a third")
         run.say("  characterisation this table does not carry. Gap G13 records that the")
-        run.say("  regulatory axis is US-only and reaches 68 of 100.")
+        run.say(f"  regulatory axis is US-only and reaches {n_labelled} of {len(rows)}.")
         run.say("")
         run.say(f"written      {OUT_TABLE}")
 
