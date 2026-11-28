@@ -72,9 +72,11 @@ export function nodes(f = {}) {
     out: `${n(f.screen?.shortlist)} compounds, ${n(f.screen?.flaggedInTop)} of them flagged`,
   },
   {
-    id: 'safety', step: '7', col: 'span', kind: 'todo',
+    id: 'safety', slug: 'safety', step: '7', col: 'span',
     title: 'Paediatric safety',
-    lines: ['regulatory and exposure evidence, for the ranked compounds'],
+    lines: [`${n(f.safety?.labelStatements)} FDA label sections, ${n(f.safety?.paediatricStudies)} paediatric study records`,
+            'two sources, crossed and never merged into a score'],
+    out: `${n(f.safety?.withAgeUnder12)} establish use below age ${n(f.safety?.gateAge)}`,
   },
   {
     id: 'report', step: '8', col: 'span', kind: 'todo',

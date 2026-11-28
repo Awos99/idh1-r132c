@@ -1,0 +1,383 @@
+# Stage 05, the paediatric safety assessment. Chapter 3 §3.8.
+#
+# GO3 decomposes into three specific objectives and this file carries the
+# parameters of the first two:
+#
+#   SO3.1  regulatory paediatric status, from the FDA prescribing information
+#   SO3.2  documented paediatric exposure, from clinical trial registries
+#   SO3.3  report the candidates across the binding and safety axes SEPARATELY
+#
+# SO3.3 is a reporting rule, not a parameter, and it is the one constraint this
+# stage must not quietly break: chapter 1 commits the work to keeping the axes
+# apart "rather than merged into a single weighted score, since arbitrary
+# weights are the standard failure mode of multi-criteria screening". Nothing
+# in this file produces a combined score, and nothing downstream may invent one.
+
+candidates:
+  # The input is the docking top 100, unchanged and in its existing order. The
+  # decision not to pre-narrow to ~20 was taken on 28 November 2026: the Boltz-2
+  # run could not order this library (its affinity controls span ranks 1 to 100,
+  # see config/boltz2.yaml), so the binding axis has no second opinion to narrow
+  # on, and the narrowing is this stage's output rather than its input.
+  source_table: screen_site_rule.csv
+  rank_column: site_rank
+  top_n: 100
+
+  # Nothing is excluded. Withdrawn status, black box warnings and route are
+  # reported as columns, not applied as filters.
+  #
+  # The reason is a test this project has now failed twice when it was ignored:
+  # a filter must not remove the controls. 27 of the top 100 carry a black box
+  # warning and two of those are olutasidenib and ivosidenib, approved drugs for
+  # this exact target. A black-box filter would discard them. The same logic
+  # retains the 16 compounds ChEMBL flags withdrawn, whose absence from the FDA
+  # label set is itself the finding to report.
+  exclude: []
+
+regulatory:
+  # SO3.1. Chapter 1 §1.1 already uses this source for the three approved
+  # inhibitors and states the consequence: label statements "refer to the
+  # versions in effect on the retrieval date, since prescribing information is
+  # revised without notice". Every retrieval therefore records effective_time
+  # and version per label, and the date of retrieval.
+  source: openFDA Drug Product Labeling API
+  base_url: "https://api.fda.gov/drug/label.json"
+  terms: "https://open.fda.gov/terms/"
+  # No API key. The anonymous quota (240 requests/minute, 1000/day) is ample
+  # for 100 compounds, and a key would tie the retrieval to an individual.
+  api_key: null
+  request_pause_s: 0.3
+  timeout_s: 120
+
+  # Compounds are looked up by name, since the library carries ChEMBL
+  # identifiers and openFDA does not. Both fields are searched because ChEMBL's
+  # pref_name is sometimes the salt-free active moiety and sometimes a brand.
+  search_fields:
+    - openfda.generic_name
+    - openfda.substance_name
+
+  # WHICH LABEL. A generic molecule has many labels: miconazole returned 286 and
+  # fluoxetine 170 on 28 November 2026. They are not independent documents;
+  # an ANDA generic's label copies the innovator's. The reference label is
+  # therefore the application holder's, and the tiers are tried in order until
+  # one returns anything.
+  label_tiers:
+    - name: nda_bla
+      filter: 'openfda.application_number:(NDA* OR BLA*)'
+      why: >
+        The innovator label. Paediatric establishment is a regulatory finding
+        made on an application, so this is the document that carries it.
+    - name: prescription
+      filter: 'openfda.product_type:"HUMAN PRESCRIPTION DRUG"'
+      why: >
+        For molecules marketed only under an abbreviated application or an
+        older approval with no NDA recorded in openFDA.
+    - name: any
+      filter: null
+      why: >
+        Last resort, which in practice means an OTC monograph product. Recorded
+        as such, because an OTC monograph carries no paediatric finding.
+
+  # More than one innovator label per molecule is normal and is NOT collapsed.
+  # Celecoxib returned three NDAs on 28 November 2026, two establishing use from
+  # age 2 for juvenile rheumatoid arthritis and one (ELYXYB, migraine) stating
+  # that use in children is not established. The difference is real: paediatric
+  # establishment attaches to an indication, not to a molecule. Every label
+  # retrieved is classified separately and disagreement is reported.
+  max_labels_per_compound: 25
+
+  # The section that carries the finding, in the order consulted.
+  sections:
+    - pediatric_use
+    - use_in_specific_populations
+    - indications_and_usage
+    - contraindications
+    - boxed_warning
+
+classification:
+  # A LADDER, not a score. Each label lands on exactly one rung.
+  #
+  #   established       paediatric use established, minimum age recorded if stated
+  #   not_established   the standard "safety and effectiveness have not been
+  #                     established in pediatric patients"
+  #   contraindicated   positively contraindicated in children or below an age
+  #   mentioned_only    a paediatric-specific statement that establishes nothing
+  #   silent            the label has no paediatric section at all
+  #   no_label          the molecule has no FDA label in openFDA
+  rungs:
+    - established
+    - not_established
+    - contraindicated
+    - mentioned_only
+    - silent
+    - no_label
+
+  # WHICH SECTIONS COUNT AS PAEDIATRIC. A label with none of these has no
+  # paediatric statement, and that is `silent`, not `mentioned_only`. The
+  # distinction was wrong until 28 November 2026: the fallback quoted whichever
+  # section came first, so 108 of 146 `mentioned_only` rows carried an
+  # indications sentence that says nothing about children, which cannot be
+  # checked against the verdict beside it. The broader sections below are still
+  # consulted for a verdict, because Ecoza's indications ("in patients 12 years
+  # of age and older") and Tuxarin's ("contraindicated in pediatric patients
+  # under 12") are real findings, but they cannot make a label "mentioned_only".
+  paediatric_sections:
+    - pediatric_use
+    - use_in_specific_populations
+
+  # A MOLECULE CAN DISAGREE WITH ITSELF, and the disagreement is split by
+  # whether anything actually establishes paediatric use. Until 28 November 2026
+  # both cases were one status, `mixed`, ranked second-best of seven: sitagliptin
+  # (not_established=23;silent=2) and chlorpheniramine (whose mix contains a
+  # CONTRAINDICATION) sat one rung below the approved paediatric indications.
+  # 14 of the 22 mixed compounds established nothing.
+  #
+  # Ordered from the most to the least favourable paediatric regulatory position.
+  # A REPORTING order only: it is never summed, and nothing is multiplied by it.
+  # `contraindicated` is last deliberately. It is strong evidence and the worst
+  # position, and an order that confused the two would rank a drug forbidden in
+  # children above one whose label merely says nothing.
+  compound_statuses:
+    - established              # every label that speaks establishes paediatric use
+    - mixed_establishing       # labels disagree, at least one establishes
+    - mentioned_only           # paediatric text present, establishing nothing
+    - mixed_not_establishing   # labels disagree, none of them establishes
+    - not_established          # the standard negative statement
+    - silent                   # no paediatric section on any label
+    - no_label                 # no FDA label at all
+    - contraindicated          # positively forbidden in children
+
+  # POLARITY BEFORE AGE, and this order is load-bearing.
+  #
+  # Oxiconazole's NDA019828 label reads: "these indications for which
+  # oxiconazole nitrate cream has been shown to be effective rarely occur in
+  # children below the age of 12". A pattern that hunts for an age first reads
+  # that as "established from age 12", which is the opposite of what the
+  # sentence says. The age is therefore extracted only from inside a clause that
+  # has already been found to establish use.
+  polarity_first: true
+
+  # Matched case-insensitively against the sections above, in this order.
+  negative_patterns:
+    - 'safety and (effectiveness|efficacy)[^.]{0,80}have not been established'
+    - '(safety|effectiveness|efficacy)[^.]{0,60}in pediatric patients[^.]{0,40}(not|have not) been established'
+    - 'not been (established|studied) in (pediatric|paediatric) patients'
+    - 'not (recommended|indicated) (for use )?in (pediatric|paediatric) patients'
+  positive_patterns:
+    - '(safety and (effectiveness|efficacy)|use)[^.]{0,120}(have|has) been established in (pediatric|paediatric) patients'
+    - 'is (approved|indicated) for[^.]{0,200}(pediatric|paediatric) patients'
+    - 'is (approved|indicated) for[^.]{0,200}patients \d+ (years|months)'
+  contraindicated_patterns:
+    - 'contraindicated in (pediatric|paediatric|children|infants|neonates)'
+    - 'contraindicated[^.]{0,60}(under|below|less than) the age of \d+'
+
+  # Extracted from within the matched positive clause only.
+  #
+  # Ranges come first. An establishing clause often bounds the age at both ends,
+  # "established in pediatric patients 1 year through 16 years of age", and the
+  # lower bound is the one SO3.1 asks for. Patterns that only match "and older"
+  # returned no age at all for those labels, which read as "established, age
+  # unknown" when the label states the age plainly.
+  age_patterns:
+    - '(\d+)\s*(?:years?|months?)\s*(?:of age\s*)?(?:through|to)\s*\d+\s*(?:years?|months?)'
+    - 'aged?\s*(\d+)\s*(?:years?|months?)?\s*(?:through|to)\s*\d+\s*(?:years?|months?)'
+    - '(\d+)\s*(?:years|year)\s*(?:of age\s*)?(?:and older|or older|and above)'
+    - 'aged?\s*(\d+)\s*(?:years|year)\s*(?:and older|or older)'
+    - '(\d+)\s*(?:months|month)\s*(?:of age\s*)?(?:and older|or older)'
+    - 'patients\s*(\d+)\s*(?:years|year)'
+
+  # COMBINATION PRODUCTS, and this one was found by auditing rather than by
+  # reasoning, which is why it is written down with the case that found it.
+  #
+  # A search for amlodipine returns Caduet, which is amlodipine WITH
+  # atorvastatin, and that label's paediatric section reads "Atorvastatin The
+  # safety and effectiveness of atorvastatin ... have been established in
+  # pediatric patients 10 years of age and older with HeFH". Read as a statement
+  # about amlodipine it is simply false: it belongs to the other ingredient, and
+  # it gave amlodipine an establishing age of 10 when its own single-ingredient
+  # labels say 6 to 17. The same shape appears in Exforge, Azor and Tribenzor.
+  #
+  # So a label listing more than one active substance is marked, and an age is
+  # taken from a single-substance label wherever one establishes use. Where only
+  # a combination label establishes an age, the age is still reported but the
+  # row is flagged, because the statement may belong to the co-formulated drug.
+  combination_labels: mark_and_deprioritise
+
+  # The project's own convention: verify anything load-bearing a second,
+  # independent way. A regex over prose is not trustworthy on its own, so every
+  # classification carries the verbatim sentence it was made from into the
+  # output table, and any label whose sections match both a positive and a
+  # negative pattern, or neither, is flagged for reading rather than guessed at.
+  carry_verbatim: true
+  flag_ambiguous: true
+  verbatim_chars: 400
+
+names:
+  # The registry does not know compounds by ChEMBL's pref_name. METHYLDOPATE
+  # returns nothing under exact matching because ClinicalTrials.gov records the
+  # drug as methyldopa; ChEMBL's own synonym list for that exact molecule gives
+  # the trade name Aldomet, which does resolve. So names are taken from recorded
+  # sources for that molecule, never guessed: no equivalence between two drug
+  # names is asserted by this pipeline unless ChEMBL or openFDA asserts it first.
+  chembl_molecule_url: "https://www.ebi.ac.uk/chembl/api/data/molecule/{chembl_id}.json"
+  # ChEMBL's syn_type values that name the substance. RESEARCH_CODE is excluded:
+  # codes such as NSC-760088 are not how a registry records an intervention, and
+  # MERCK_INDEX entries are descriptive chemistry ("Methyldopa l-form ethyl
+  # ester hydrochloride") rather than names.
+  chembl_syn_types:
+    - INN
+    - USAN
+    - USP
+    - BAN
+    - FDA
+    - ATC
+    - BNF
+    - TRADE_NAME
+    - OTHER
+  # The openFDA labels already retrieved in step 2 carry the molecule's own
+  # brand and generic names, which cost nothing to reuse, BUT ONLY FROM LABELS
+  # COVERING A SINGLE ACTIVE SUBSTANCE.
+  #
+  # Measured 28 November 2026, and found by auditing output rather than by
+  # reasoning. `openfda.substance_name` lists every substance on the document,
+  # excipients included. Benzyl benzoate's label is a topical product, so its
+  # list gave WATER, GLYCERIN, ALCOHOL, RIBOFLAVIN, COUMARIN and FD&C YELLOW
+  # NO. 5 among 48 "names" for the compound. Searching the registry under WATER
+  # returned 502 studies, the first being a positron emission study of
+  # oxygen-15 water, and every one of them was counted as paediatric exposure
+  # to benzyl benzoate. Brand names from such a label are no better: the same
+  # label supplied "ANUBIS BARCELONA REGUL OIL".
+  #
+  # This is the same rule `classification.combination_labels` applies in step 3,
+  # and both are implemented by `tfm.labels.substances` so they cannot drift.
+  use_openfda_names: true
+  openfda_single_substance_only: true
+  # A short name matches too much even under exact phrase matching.
+  min_name_chars: 5
+  request_pause_s: 0.2
+
+exposure:
+  # SO3.2, documented paediatric exposure.
+  source: ClinicalTrials.gov API v2
+  base_url: "https://clinicaltrials.gov/api/v2/studies"
+  request_pause_s: 0.25
+  timeout_s: 120
+
+  # THE REGISTRY SEARCH GENERATES CANDIDATES; OUR OWN MATCHING DECIDES.
+  #
+  # Measured 28 November 2026, and every option was tried before this one was
+  # settled on.
+  #
+  # 1. EXPANSION[None] is a literal match and is CASE SENSITIVE. "ivosidenib"
+  #    returns 64 studies and "IVOSIDENIB" returns 0; celecoxib gives 422
+  #    lowercase, 632 in title case and 12 in upper case. Whether a compound is
+  #    found would depend on how each sponsor happened to type an intervention
+  #    name, so it cannot be the criterion.
+  # 2. EXPANSION[Term] is case insensitive, returning 684 for celecoxib in all
+  #    three casings, and the COVERAGE operators behave the same way.
+  # 3. But none of them is specific. A search for methyldopa returns 92 studies
+  #    under Term, under COVERAGE[Contains], and under the trade name Aldomet
+  #    alike. Of those 92, only 17 name methyldopa or Aldomet in their own
+  #    intervention list; the other 75 are levodopa and carbidopa trials reached
+  #    by concept expansion. 17 is also what the case-sensitive literal search
+  #    returned, so the literal search was right about the content and only
+  #    fragile about the casing.
+  #
+  # So the query is deliberately generous and case insensitive, and membership
+  # is then decided by matching the study's OWN listed intervention names
+  # against the names recorded for that molecule in step 4. The registry
+  # proposes, this pipeline disposes, and both counts are reported so the
+  # difference between them is visible rather than buried.
+  expansion: Term
+  search_area: InterventionSearch
+  confirm_against_intervention_names: true
+
+  # The registry's own age classification, not a parsed age string. StdAge takes
+  # CHILD (under 18), ADULT and OLDER_ADULT, and a study spanning the boundary
+  # carries both. Celecoxib returns 43 studies under AREA[StdAge]CHILD against
+  # 26 under a minimum-age range, because the range test misses studies whose
+  # minimum age is recorded in months or left unstated. Applied locally, on the
+  # retrieved records, so it is applied to the confirmed set rather than to the
+  # contaminated one.
+  paediatric_std_age: CHILD
+
+  # PASS 1, over every study the generous query returns. Kept small because
+  # this runs over thousands of studies: 367 bytes each at this field list, and
+  # a single request of pageSize 1000 covered celecoxib's 684 in one call.
+  fields_screen:
+    - NCTId
+    - BriefTitle
+    - OverallStatus
+    - Phase
+    - EnrollmentCount
+    - EnrollmentType
+    - MinimumAge
+    - MaximumAge
+    - StdAge
+    - Sex
+    - Condition
+    - InterventionName
+    - HasResults
+
+  # PASS 2, only for confirmed paediatric studies that posted results, fetched
+  # by NCT id. Posted baseline characteristics are the only place the registry
+  # states who was actually enrolled, as opposed to who the protocol admitted,
+  # and the only source of the sex breakdown chapter 1 §1.8 asks for. About
+  # 3 kB per study, which is why it is not in pass 1.
+  fields_results:
+    - NCTId
+    - EnrollmentCount
+    - BaselineCharacteristicsModule
+
+  page_size: 1000
+  ids_per_request: 50
+  # A guard rather than a setting. If a compound's query returns more studies
+  # than this the name list is probably matching something generic, and the run
+  # says so instead of quietly screening 50,000 records.
+  warn_above_studies: 5000
+
+classification_exposure:
+  # THREE KINDS OF SILENCE, kept apart. Collapsing them to a blank would lose
+  # the distinction the memoria has to draw, since a drug never studied in
+  # anyone is not in the same position as one studied only in adults.
+  tiers:
+    - enrolled_children        # posted baseline carrying an under-18 count
+    - paediatric_results       # posted baseline, but no under-18 band in it
+    - paediatric_study         # a study admitting children, nothing posted
+    - adults_only              # studies exist, none admitting children
+    - no_registry_record       # the substance appears in no registered study
+  # `enrolled_children` MEANS AN UNDER-18 COUNT, not merely posted results.
+  # Until 28 November 2026 the tier only tested whether any paediatric study had
+  # posted a baseline of any kind, and 17 of its 44 compounds had no under-18
+  # count at all, bosutinib among them. Those studies do post age, as a
+  # continuous mean or in their own custom bands, so the evidence is real and
+  # weaker than the tier name claimed; it is now its own tier.
+  # A protocol's minimum age proves what it admitted, never who joined it. The
+  # two are reported in separate columns and the stronger claim is only made
+  # where posted baseline data supports it.
+  require_posted_results_for_enrolment: true
+
+  # BASKET AND MULTI-ARM TRIALS, and this one also came from auditing output.
+  #
+  # Posted baseline counts are per STUDY, never per intervention. NCT03155620
+  # is the NCI-COG Pediatric MATCH trial: 1,377 participants, 1,211 of them in
+  # the "<=18 years" band, and ivosidenib is one of its many targeted-therapy
+  # arms. Attributed to ivosidenib the figure is wrong by orders of magnitude,
+  # and ivosidenib is a drug whose own label says paediatric use is not
+  # established, so the error is not harmless.
+  #
+  # Two figures are therefore reported and never conflated. The wide one counts
+  # participants in studies that INCLUDED the compound, which is a ceiling. The
+  # narrow one counts only studies where the compound is the sole registered
+  # intervention, which is a floor. The memoria may quote either, named.
+  sole_intervention_figure: true
+  # Still an upper bound even then: the registry's band is "<=18 years", which
+  # includes 18-year-olds, who are adults. It cannot be tightened.
+  under_18_band_includes_18: true
+
+reporting:
+  # SO3.3, and the diversity commitment in chapter 1 §1.8: "where sources
+  # report exposure without disaggregation that absence is stated rather than
+  # passed over". A missing sex breakdown is a recorded value, never a blank.
+  sex_disaggregation: report_absence_explicitly
+  absent_value: "not reported"

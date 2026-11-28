@@ -1,0 +1,101 @@
+rank,parent_chembl_id,pref_name,n_heavy_atoms,control_role,site_verdict,cnn_score,vina_kcal,withdrawn_flag,black_box_warning,oral,parenteral,topical,prodrug,first_approval,molecule_type,natural_product,routes
+1,CHEMBL4297610,OLUTASIDENIB,25.0,positive,allosteric,0.9956,-11.3645,0,1,1,0,0,0,2022,Small molecule,0,oral
+2,CHEMBL1262,OXICONAZOLE,26.0,,allosteric,0.987,-6.8643,0,0,0,0,1,0,1988,Small molecule,1,topical
+3,CHEMBL808,ECONAZOLE,24.0,,allosteric,0.9857,-6.7092,0,0,0,0,1,0,1982,Small molecule,1,topical
+4,CHEMBL1200438,TIOCONAZOLE,23.0,,allosteric,0.9851,-5.7658,0,0,0,0,1,0,1983,Small molecule,1,topical
+5,CHEMBL1200725,SERTACONAZOLE,27.0,,allosteric,0.9824,-7.9042,0,0,0,0,1,0,2003,Small molecule,0,topical
+6,CHEMBL24828,VANDETANIB,30.0,,flagged,0.9819,-11.6086,0,1,1,0,0,0,2011,Small molecule,0,oral
+7,CHEMBL3989958,IVOSIDENIB,41.0,positive,flagged,0.9813,-9.8206,0,1,1,0,0,0,2018,Small molecule,0,oral
+8,CHEMBL26,SULPIRIDE,23.0,,flagged,0.9788,-8.1768,0,0,1,0,0,0,,Small molecule,1,oral
+9,CHEMBL4279047,VORASIDENIB,27.0,positive,allosteric,0.9764,-7.4163,0,0,1,0,0,0,2024,Small molecule,0,oral
+10,CHEMBL1107,HALOFANTRINE,33.0,,allosteric,0.9742,-7.2112,0,0,1,0,0,0,1992,Small molecule,0,oral
+11,CHEMBL277062,BROMAZEPAM,19.0,,allosteric,0.9735,-9.3024,0,0,0,0,0,0,,Small molecule,1,none recorded
+12,CHEMBL1651990,FENTICONAZOLE,30.0,,allosteric,0.9706,-7.1685,0,0,0,0,0,0,,Small molecule,0,none recorded
+13,CHEMBL864,CARBINOXAMINE,20.0,,allosteric,0.9703,-5.2458,1,0,1,0,0,0,1982,Small molecule,1,oral
+14,CHEMBL1502,PANTOPRAZOLE,26.0,,allosteric,0.9702,-8.9008,0,0,1,1,0,0,2000,Small molecule,0,oral+parenteral
+15,CHEMBL3940890,ACORAMIDIS,21.0,,allosteric,0.9699,-8.1705,0,0,1,0,0,0,2024,Small molecule,0,oral
+16,CHEMBL46516,FLUSPIRILENE,35.0,,allosteric,0.9696,-8.795,0,0,0,0,0,0,,Small molecule,0,none recorded
+17,CHEMBL91,MICONAZOLE,25.0,,allosteric,0.9672,-6.716,0,0,0,1,1,0,1974,Small molecule,1,parenteral+topical
+18,CHEMBL1200967,BROMODIPHENHYDRAMINE,20.0,,allosteric,0.9671,-5.2021,0,0,1,0,0,0,1954,Small molecule,0,oral
+19,CHEMBL506,PRIMAQUINE,19.0,,flagged,0.967,-7.348,0,1,1,0,0,0,1952,Small molecule,1,oral
+20,CHEMBL1079,TIZANIDINE,16.0,,flagged,0.9667,-7.1105,0,0,1,0,0,0,1996,Small molecule,1,oral
+21,CHEMBL51,KETANSERIN,29.0,,allosteric,0.9664,-8.1296,0,0,0,0,0,0,,Small molecule,0,none recorded
+22,CHEMBL2146883,COBIMETINIB,30.0,,allosteric,0.9662,-7.3928,0,0,1,0,0,0,2015,Small molecule,0,oral
+23,CHEMBL187709,TRIPARANOL,31.0,,allosteric,0.9652,-7.7978,1,0,0,0,0,0,,Small molecule,1,none recorded
+24,CHEMBL388590,BENZBROMARONE,22.0,,allosteric,0.9647,-10.1231,1,0,1,0,0,0,,Small molecule,1,oral
+25,CHEMBL3306803,LUMATEPERONE,29.0,,allosteric,0.9636,-8.4167,0,1,1,0,0,0,2019,Small molecule,0,oral
+26,CHEMBL288441,BOSUTINIB,36.0,,flagged,0.963,-10.5987,0,0,1,0,0,0,2012,Small molecule,0,oral
+27,CHEMBL232201,BENZIODARONE,22.0,,allosteric,0.9612,-9.068,1,0,0,0,0,0,,Small molecule,0,none recorded
+28,CHEMBL896,HYDROXYZINE,26.0,,allosteric,0.9606,-6.8886,0,0,1,1,0,0,1956,Small molecule,1,oral+parenteral
+29,CHEMBL1256841,NIALAMIDE,22.0,,allosteric,0.9589,-9.1336,1,0,0,0,0,0,,Small molecule,1,none recorded
+30,CHEMBL146095,GLAFENINE,26.0,,allosteric,0.9585,-6.9851,1,0,0,0,0,0,,Small molecule,1,none recorded
+31,CHEMBL421,SULFASALAZINE,28.0,,allosteric,0.9577,-8.2923,0,0,1,0,0,0,1950,Small molecule,1,oral
+32,CHEMBL1626,CLEMASTINE,24.0,,allosteric,0.9573,-6.3323,0,0,1,0,0,0,1977,Small molecule,1,oral
+33,CHEMBL249856,ENOXIMONE,17.0,,flagged,0.9566,-7.2383,0,0,0,0,0,0,,Small molecule,1,none recorded
+34,CHEMBL3301612,ENCORAFENIB,36.0,,allosteric,0.9566,-7.1234,0,0,1,0,0,0,2018,Small molecule,0,oral
+35,CHEMBL317094,IMIDAPRIL,29.0,,flagged,0.9557,-7.6677,0,0,1,0,0,1,1993,Small molecule,1,oral
+36,CHEMBL1697686,CLOFOREX,17.0,,allosteric,0.9551,-5.8545,1,0,0,0,0,0,,Small molecule,0,none recorded
+37,CHEMBL1770248,ERTUGLIFLOZIN,30.0,,flagged,0.9549,-10.7518,0,0,1,0,0,0,2017,Small molecule,1,oral
+38,CHEMBL54,HALOPERIDOL,26.0,,allosteric,0.9544,-6.6544,0,1,1,1,0,0,1967,Small molecule,0,oral+parenteral
+39,CHEMBL1801800,METABROMSALAN,18.0,,allosteric,0.9543,-7.2825,1,0,0,0,0,0,,Small molecule,1,none recorded
+40,CHEMBL2105980,CHLORPHENOXAMINE,21.0,,allosteric,0.9542,-5.5724,0,0,0,0,0,0,,Small molecule,0,none recorded
+41,CHEMBL2106794,NAFTAZONE,16.0,,allosteric,0.9541,-9.5348,1,0,0,0,0,0,,Small molecule,0,none recorded
+42,CHEMBL894,BUPROPION,16.0,,flagged,0.9536,-6.5768,0,1,1,0,0,0,1985,Small molecule,1,oral
+43,CHEMBL1201168,ISOCARBOXAZID,17.0,,allosteric,0.9533,-8.1744,1,1,1,0,0,0,1959,Small molecule,1,oral
+44,CHEMBL65375,TIPIRACIL,16.0,,flagged,0.9532,-6.9402,0,0,1,0,0,0,2015,Small molecule,0,oral
+45,CHEMBL1422,SITAGLIPTIN,28.0,,allosteric,0.953,-8.4864,0,0,1,0,0,0,2006,Small molecule,0,oral
+46,CHEMBL1021,NEPAFENAC,19.0,,allosteric,0.9527,-8.8523,0,0,0,0,1,1,2005,Small molecule,1,topical
+47,CHEMBL652,FLECAINIDE,28.0,,allosteric,0.9519,-6.7532,0,1,1,0,0,0,1985,Small molecule,0,oral
+48,CHEMBL1664,FOSAMPRENAVIR,39.0,,allosteric,0.9517,-7.1895,0,0,1,0,0,1,2003,Small molecule,1,oral
+49,CHEMBL1111,AMBRISENTAN,28.0,,allosteric,0.9512,-8.1376,0,1,1,0,0,0,2007,Small molecule,1,oral
+50,CHEMBL1200432,METHYLDOPATE,17.0,,allosteric,0.9509,-8.1548,0,0,0,1,0,0,1962,Small molecule,0,parenteral
+51,CHEMBL1491,AMLODIPINE,28.0,,allosteric,0.9508,-5.7672,0,0,1,0,0,0,1992,Small molecule,1,oral
+52,CHEMBL41,FLUOXETINE,22.0,,allosteric,0.9507,-7.4985,0,1,1,0,0,0,1987,Small molecule,0,oral
+53,CHEMBL1377,PROGUANIL,17.0,,allosteric,0.9505,-4.806,0,0,1,0,0,1,2000,Small molecule,1,oral
+54,CHEMBL820,BUSULFAN,14.0,,allosteric,0.9505,-4.6264,0,1,1,1,0,0,1954,Small molecule,1,oral+parenteral
+55,CHEMBL814,FLUVOXAMINE,22.0,,allosteric,0.9503,-5.4001,0,1,1,0,0,0,1994,Small molecule,0,oral
+56,CHEMBL1773,CAPECITABINE,25.0,,flagged,0.9502,-7.925,0,1,1,0,0,1,1998,Small molecule,0,oral
+57,CHEMBL1480,FELODIPINE,25.0,,allosteric,0.9501,-6.8932,0,0,1,0,0,0,1991,Small molecule,1,oral
+58,CHEMBL1005,REMIFENTANIL,27.0,,allosteric,0.9501,-6.9127,0,1,0,1,0,0,1996,Small molecule,1,parenteral
+59,CHEMBL1200986,HALOPERIDOL DECANOATE,37.0,,allosteric,0.9501,-7.8127,0,1,0,1,0,1,1986,Small molecule,0,parenteral
+60,CHEMBL1295,BUTOCONAZOLE,25.0,,allosteric,0.9492,-6.6593,0,0,0,0,1,0,1985,Small molecule,1,topical
+61,CHEMBL1172,DESLORATADINE,22.0,,allosteric,0.9491,-7.4567,0,0,1,0,0,0,2001,Small molecule,1,oral
+62,CHEMBL404108,LUMIRACOXIB,20.0,,allosteric,0.9488,-9.7888,1,0,1,0,0,0,2005,Small molecule,0,oral
+63,CHEMBL511,PYRILAMINE,21.0,,allosteric,0.9488,-5.67,0,0,1,0,1,0,1973,Small molecule,1,oral+topical
+64,CHEMBL2107825,TENOFOVIR ALAFENAMIDE,33.0,,allosteric,0.9487,-7.0619,0,1,1,0,0,1,2015,Small molecule,1,oral
+65,CHEMBL1289,HALOPROGIN,14.0,,allosteric,0.9486,-5.432,0,0,0,0,1,0,1982,Small molecule,1,topical
+66,CHEMBL427216,GLICLAZIDE,22.0,,allosteric,0.9486,-7.289,0,0,0,0,0,0,,Small molecule,1,none recorded
+67,CHEMBL1243,SULFABENZAMIDE,19.0,,allosteric,0.9485,-7.5779,0,0,0,0,1,0,1945,Small molecule,1,topical
+68,CHEMBL1239,BENZYL BENZOATE,16.0,,allosteric,0.9485,-6.9369,0,0,0,0,1,0,1976,Small molecule,1,topical
+69,CHEMBL35,FUROSEMIDE,21.0,,allosteric,0.948,-8.7796,0,1,1,1,0,0,1966,Small molecule,1,oral+parenteral
+70,CHEMBL1199324,FOSAPREPITANT,41.0,,allosteric,0.9479,-10.2318,0,0,0,1,0,1,2008,Small molecule,0,parenteral
+71,CHEMBL1623,MECLIZINE,28.0,,allosteric,0.9478,-8.1717,0,0,1,0,0,0,1957,Small molecule,1,oral
+72,CHEMBL505,CHLORPHENIRAMINE,19.0,,allosteric,0.9478,-5.3273,0,0,1,1,0,0,1950,Small molecule,1,oral+parenteral
+73,CHEMBL1808388,BEXAGLIFLOZIN,32.0,,allosteric,0.9468,-10.5217,0,0,1,0,0,0,2023,Small molecule,1,oral
+74,CHEMBL1484,NICARDIPINE,35.0,,allosteric,0.9468,-8.7286,0,0,1,1,0,0,1988,Small molecule,1,oral+parenteral
+75,CHEMBL163,RITONAVIR,50.0,,allosteric,0.9462,-8.5761,0,1,1,0,0,0,1996,Small molecule,1,oral
+76,CHEMBL1004,DOXYLAMINE,20.0,,allosteric,0.946,-5.2514,0,0,1,0,0,0,1948,Small molecule,1,oral
+77,CHEMBL580,LORAZEPAM,21.0,,allosteric,0.9457,-7.2381,0,1,1,1,0,0,1977,Small molecule,1,oral+parenteral
+78,CHEMBL56337,EPALRESTAT,21.0,,flagged,0.9455,-6.4973,0,0,1,0,0,0,1992,Small molecule,1,oral
+79,CHEMBL1519,TRANDOLAPRIL,31.0,,allosteric,0.9445,-6.5381,0,1,1,0,0,1,1996,Small molecule,1,oral
+80,CHEMBL2165326,APROCITENTAN,29.0,,allosteric,0.9442,-7.9255,0,1,1,0,0,0,2024,Small molecule,0,oral
+81,CHEMBL1201027,GLYCOPYRRONIUM,23.0,,allosteric,0.9441,-6.1286,0,0,1,1,1,0,1961,Small molecule,0,oral+parenteral+topical
+82,CHEMBL898,DIFLUNISAL,18.0,,allosteric,0.9439,-6.5454,0,1,1,0,0,0,1982,Small molecule,0,oral
+83,CHEMBL2105581,VERALIPRIDE,26.0,,allosteric,0.9438,-5.7473,1,0,0,0,0,0,1979,Small molecule,0,none recorded
+84,CHEMBL22097,LORMETAZEPAM,22.0,,allosteric,0.9436,-6.9398,0,0,0,0,0,0,,Small molecule,1,none recorded
+85,CHEMBL595,PIOGLITAZONE,25.0,,allosteric,0.9434,-9.4114,0,1,1,0,0,0,1999,Small molecule,1,oral
+86,CHEMBL2105711,TOFOGLIFLOZIN,28.0,,allosteric,0.9433,-10.2813,0,0,1,0,0,0,,Small molecule,0,oral
+87,CHEMBL1138,EZETIMIBE,30.0,,allosteric,0.9432,-9.1836,0,0,1,0,0,0,2002,Small molecule,0,oral
+88,CHEMBL518924,MAVORIXAFOR,26.0,,allosteric,0.9429,-6.6623,0,0,1,0,0,0,2024,Small molecule,1,oral
+89,CHEMBL646,TRIAZOLAM,23.0,,allosteric,0.9428,-6.4697,1,1,1,0,0,0,1978,Small molecule,1,oral
+90,CHEMBL118,CELECOXIB,26.0,,allosteric,0.9427,-7.5425,0,1,1,0,0,0,1998,Small molecule,0,oral
+91,CHEMBL17,DICHLORPHENAMIDE,16.0,,flagged,0.9427,-7.089,0,0,1,0,0,0,1958,Small molecule,1,oral
+92,CHEMBL639,AZELASTINE,27.0,,allosteric,0.9426,-7.2262,0,0,0,0,1,0,1996,Small molecule,1,topical
+93,CHEMBL2111097,LEVAMLODIPINE,28.0,,allosteric,0.9422,-7.53,0,0,1,0,0,0,2019,Small molecule,1,oral
+94,CHEMBL578767,FLUMEXADOL,16.0,,allosteric,0.9421,-6.0096,1,0,0,0,0,0,,Small molecule,0,none recorded
+95,CHEMBL116,AMPRENAVIR,35.0,,allosteric,0.9421,-7.9401,0,0,1,0,0,0,1999,Small molecule,1,oral
+96,CHEMBL1720,PALONOSETRON,22.0,,flagged,0.942,-8.3923,0,0,1,1,0,0,2003,Small molecule,0,oral+parenteral
+97,CHEMBL577,ENALAPRILAT,25.0,,flagged,0.9416,-6.9746,0,1,0,1,0,0,1988,Small molecule,1,parenteral
+98,CHEMBL1571863,ISOCONAZOLE,25.0,,allosteric,0.941,-6.5524,0,0,0,0,0,0,,Small molecule,1,none recorded
+99,CHEMBL111,RIMONABANT,30.0,,allosteric,0.9409,-8.3494,1,0,1,0,0,0,2006,Small molecule,1,oral
+100,CHEMBL170988,PHENFORMIN,15.0,,allosteric,0.9409,-6.0819,1,0,0,0,0,0,,Small molecule,1,none recorded

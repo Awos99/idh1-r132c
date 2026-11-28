@@ -500,3 +500,89 @@ cheap and needs no new code beyond a seed loop. Not done. Until it is, the
 memoria must treat the top 100 as a **set** rather than an order, except at
 the head, where `09_protonation_sensitivity.py` showed ranks 1 to 28 are
 stable under the one perturbation that has been tested.
+
+## G13 — A third of the shortlist has no FDA label, so SO3.1 cannot reach it
+
+**Measured** 28 November 2026 by `pipeline/05_safety/02_fetch_labels.py`, the
+openFDA Drug Product Labeling API, retrieval date recorded per file in
+`data/raw/openfda/PROVENANCE.md`.
+
+**Chapter.** SO3.1 is to "extract the regulatory paediatric status of each
+shortlisted candidate", and §3.8 makes the FDA prescribing information the
+source, following chapter 1 §1.1, which already uses it for the three approved
+inhibitors.
+
+**Repository.** 68 of the top 100 returned at least one label. **32 returned
+none**, in two kinds:
+
+- **13 are withdrawn** (triparanol, benzbromarone, benziodarone, nialamide,
+  glafenine, cloforex, metabromsalan, naftazone, lumiracoxib, veralipride,
+  flumexadol, rimonabant, phenformin). For these the absence *is* the
+  regulatory status and nothing is missing.
+- **19 are approved only outside the United States** (sulpiride, halofantrine,
+  bromazepam, fenticonazole, fluspirilene, bromodiphenhydramine, ketanserin,
+  enoximone, imidapril, chlorphenoxamine, methyldopate, haloprogin,
+  gliclazide, sulfabenzamide, epalrestat, lormetazepam, tofogliflozin,
+  amprenavir, isoconazole). For these SO3.1 is **not answered**, only
+  unanswerable from this source.
+
+§3.2.1 anticipated the second case exactly, writing that such a compound is
+"reported as 'approved elsewhere, no US label' rather than dropped", so the
+handling is as specified. What was not anticipated is the **size**: 19% of the
+shortlist, and they are not at the bottom of it. Sulpiride is rank 8,
+halofantrine 10, bromazepam 11 and fenticonazole 12, so four of the top twelve
+have no US regulatory status at all.
+
+**Why it bites.** Four of the nine non-control compounds in the top 12 are in
+this set, and the azole cluster that dominates the head of the ranking loses
+fenticonazole and isoconazole to it. Any statement of the form "n of the top
+100 have paediatric authorisation" therefore has a denominator of 68, not 100,
+and the memoria must say so.
+
+**The fix, not done.** A second regulatory source for the 19, the obvious
+candidate being the EMA's published medicine tables, which carry a paediatric
+indication field. This was considered and not built: it is a second source with
+its own retrieval, its own provenance and its own vocabulary to reconcile
+against the FDA ladder, and T5 runs to 11 December. Until it exists, the
+regulatory axis is a US-only axis and is reported as one.
+
+SO3.2 does not rescue them, and an earlier version of this entry said it did.
+The registry half was *searched* for all 100, which is not the same as reaching
+them: of the 32 compounds with no US label, **17 appear in no confirmed study
+at all and 9 only in adult studies**, so just **6 have any paediatric registry
+evidence** (sulpiride, benzbromarone, lumiracoxib, gliclazide and epalrestat at
+`paediatric_study`, amprenavir at `paediatric_results`), and **none of the 32
+has a counted under-18 enrolment**. For 26 of the 100 both axes are silent, and
+that is the finding, not a coverage note.
+
+## G14 — 17 compounds post paediatric results in a form the pipeline cannot count
+
+Found 28 November 2026 by reviewing stage 05 rather than by running it, and
+recorded here rather than fixed because fixing it is a parser, not a patch.
+
+The exposure tier `enrolled_children` requires the registry's standard
+`<=18 years` baseline category. 17 compounds have posted paediatric baseline
+data that carries **no such band**, and they are now their own tier,
+`paediatric_results`, instead of being filed with the counted ones. Bosutinib
+and vorasidenib are both in it, and both matter: bosutinib is on the
+four-compound dominance frontier and vorasidenib is a positive control.
+
+Those studies do report age. They report it as a continuous mean, or in their
+own custom bands ("Children (1-11 years)", "6 to 11 years"), neither of which
+this pipeline parses, because a custom band has no controlled vocabulary and
+each one would have to be read and mapped by hand. So for these 17 the
+statement "children were enrolled" is almost certainly true and is not
+*counted*, and the memoria must not quote them in any sum of under-18
+participants.
+
+**The fix, not done.** Parse `Age, Continuous` means and hand-map the custom
+category titles for these 17, which is perhaps 40 baselines to read. It would
+move some of them up a tier and change no verdict on the regulatory axis.
+
+**The narrower residue.** Confirmation against intervention names is now a
+word-boundary match, which separates amprenavir from fosamprenavir, amlodipine
+from levamlodipine and lorazepam from methyllorazepam. It still cannot separate
+a name that is a whole word inside a longer phrase: a study naming its
+intervention "miconazole 2,6-isomer" (which is isoconazole) would confirm as
+miconazole. No study in this set does, so the residue is theoretical, but it is
+the limit of the method rather than an oversight.

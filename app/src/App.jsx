@@ -5,6 +5,7 @@ import ValidationStage from './stages/ValidationStage.jsx'
 import ReceptorsStage from './stages/ReceptorsStage.jsx'
 import RegionsStage from './stages/RegionsStage.jsx'
 import ScreeningStage from './stages/ScreeningStage.jsx'
+import SafetyStage from './stages/SafetyStage.jsx'
 import Overview from './stages/Overview.jsx'
 
 // One section component per stage. A stage with no entry here is listed in the
@@ -15,6 +16,7 @@ const SECTIONS = {
   regions: RegionsStage,
   validation: ValidationStage,
   screening: ScreeningStage,
+  safety: SafetyStage,
 }
 
 // Which exported dataset each stage needs before it can be opened. Most

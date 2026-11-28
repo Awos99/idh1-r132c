@@ -284,7 +284,21 @@ def main() -> None:
             })
 
         paths.ensure(OUT.parent)
-        OUT.write_text(json.dumps(f, indent=2) + "\n", encoding="utf-8")
+        # MERGE, never clobber. This step owns the keys it computes and no
+        # others. Stage 05's export writes its own `safety` key into the same
+        # file, because the figure a stage asserts should be computed by that
+        # stage; a wholesale rewrite here would delete it on the next run of
+        # this one, silently and only for whoever reloaded the viewer next.
+        existing: dict = {}
+        if OUT.exists():
+            try:
+                existing = json.loads(OUT.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                existing = {}
+        if not isinstance(existing, dict):
+            existing = {}
+        existing.update(f)
+        OUT.write_text(json.dumps(existing, indent=2) + "\n", encoding="utf-8")
 
         run.count("regions built", f["regions"]["built"])
         run.count("regions screened", f["regions"]["screened"])
