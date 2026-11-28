@@ -150,14 +150,29 @@ def main() -> None:
 
             waters = [a for a in atoms if a.resname == "HOH"]
             buffers = [a for a in atoms if a.resname in drop_buffers]
-            # The ligand itself is NOT part of the receptor: it is what the
-            # docking has to find. Removed here and redocked in step 3.
-            ligand_codes = {r.get("ligand_code") for r in regions
-                            if r["entry"].lower() == entry} - {None}
+            # Keep the highest-occupancy conformer per atom position so
+            # disordered side chains and cofactors are not duplicated with
+            # blank altloc and occupancy 1.00.
+            def dedup_altlocs(atom_list: list) -> list:
+                best: dict[tuple, object] = {}
+                order: list[tuple] = []
+                for a in atom_list:
+                    key = (a.group, a.chain, a.resseq, a.icode, a.name)
+                    if key not in best:
+                        best[key] = a
+                        order.append(key)
+                    else:
+                        prev = best[key]
+                        if (a.occupancy, prev.altloc not in ("", ".", "A")) > (
+                            prev.occupancy, a.altloc not in ("", ".", "A")
+                        ):
+                            best[key] = a
+                return [best[k] for k in order]
 
-            kept = [a for a in atoms
-                    if a.group == "ATOM"
-                    or (a.resname in keep_cofactor)]
+            kept = dedup_altlocs([
+                a for a in atoms
+                if a.group == "ATOM" or (a.resname in keep_cofactor)
+            ])
             dropped_ligand = [a for a in atoms
                               if a.group == "HETATM"
                               and a.resname not in keep_cofactor
@@ -197,7 +212,7 @@ def main() -> None:
                 centre = np.array(reg["centre"], float)
                 q = np.array(reg["quaternion"], float)
                 R = quaternion_to_matrix(q)
-                sides = np.array(reg.get("sides") or [reg["side_A"]] * 3, float)
+                sides = np.array(reg.get("sides") or [reg["side"]] * 3, float)
 
                 if label == "M" and not np.allclose(R, np.eye(3), atol=1e-9):
                     fail("M is expected to be axis-aligned, but its rotation "

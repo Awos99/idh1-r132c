@@ -72,3 +72,908 @@ summary
          0  over the hard 128-atom limit
 
 finished in 0.0s
+
+========================================================================
+03_validation / 06_split_check
+started  2026-11-28T16:03:44+00:00
+config   docking.yaml  sha256 96830c16721cf0c8
+========================================================================
+--- 6io0_A501 (9 one-pass, 9 split) ---
+   one-pass # 1 <-> split # 2 (RMSD 0.000 A)  one pass cnn 0.9511  split 0.9511  delta 0.00000  [ok]
+   one-pass # 2 <-> split # 3 (RMSD 0.000 A)  one pass cnn 0.9436  split 0.9436  delta 0.00000  [ok]
+   one-pass # 3 <-> split # 1 (RMSD 0.000 A)  one pass cnn 0.9250  split 0.9250  delta 0.00000  [ok]
+   one-pass # 4 <-> split # 4 (RMSD 0.000 A)  one pass cnn 0.8157  split 0.8157  delta 0.00001  [ok]
+   one-pass # 5 <-> split # 5 (RMSD 0.000 A)  one pass cnn 0.7959  split 0.7958  delta 0.00001  [ok]
+   one-pass rank  6  unmatched in Vina top-9 (nearest 5.02 A)
+   one-pass rank  7  unmatched in Vina top-9 (nearest 3.17 A)
+   one-pass rank  8  unmatched in Vina top-9 (nearest 1.99 A)
+   one-pass rank  9  unmatched in Vina top-9 (nearest 3.79 A)
+   matched 5/9 poses across the num_modes=9 Vina-vs-CNN truncation boundary
+--- 6io0_B506 (9 one-pass, 9 split) ---
+   one-pass # 1 <-> split # 4 (RMSD 0.000 A)  one pass cnn 0.9724  split 0.9724  delta 0.00000  [ok]
+   one-pass # 2 <-> split # 3 (RMSD 0.000 A)  one pass cnn 0.9709  split 0.9709  delta 0.00000  [ok]
+   one-pass # 3 <-> split # 1 (RMSD 0.000 A)  one pass cnn 0.9683  split 0.9683  delta 0.00000  [ok]
+   one-pass # 4 <-> split # 2 (RMSD 0.000 A)  one pass cnn 0.9678  split 0.9678  delta 0.00000  [ok]
+   one-pass rank  5  unmatched in Vina top-9 (nearest 4.00 A)
+   one-pass rank  6  unmatched in Vina top-9 (nearest 1.68 A)
+   one-pass rank  7  unmatched in Vina top-9 (nearest 2.22 A)
+   one-pass rank  8  unmatched in Vina top-9 (nearest 3.77 A)
+   one-pass rank  9  unmatched in Vina top-9 (nearest 2.24 A)
+   matched 4/9 poses across the num_modes=9 Vina-vs-CNN truncation boundary
+--- 6u4j_A503 (9 one-pass, 9 split) ---
+   one-pass # 1 <-> split # 1 (RMSD 0.000 A)  one pass cnn 0.9940  split 0.9940  delta 0.00000  [ok]
+   one-pass rank  2  unmatched in Vina top-9 (nearest 1.56 A)
+   one-pass # 3 <-> split # 4 (RMSD 0.000 A)  one pass cnn 0.6540  split 0.6539  delta 0.00002  [ok]
+   one-pass # 4 <-> split # 6 (RMSD 0.000 A)  one pass cnn 0.6092  split 0.6092  delta 0.00002  [ok]
+   one-pass # 5 <-> split # 3 (RMSD 0.000 A)  one pass cnn 0.5879  split 0.5880  delta 0.00003  [ok]
+   one-pass rank  6  unmatched in Vina top-9 (nearest 0.87 A)
+   one-pass # 7 <-> split # 7 (RMSD 0.000 A)  one pass cnn 0.3430  split 0.3430  delta 0.00000  [ok]
+   one-pass rank  8  unmatched in Vina top-9 (nearest 5.61 A)
+   one-pass rank  9  unmatched in Vina top-9 (nearest 2.13 A)
+   matched 5/9 poses across the num_modes=9 Vina-vs-CNN truncation boundary
+--- 6u4j_B504 (9 one-pass, 9 split) ---
+   one-pass # 1 <-> split # 1 (RMSD 0.000 A)  one pass cnn 0.9781  split 0.9781  delta 0.00001  [ok]
+   one-pass # 2 <-> split # 4 (RMSD 0.000 A)  one pass cnn 0.8328  split 0.8329  delta 0.00006  [ok]
+   one-pass # 3 <-> split # 2 (RMSD 0.000 A)  one pass cnn 0.7492  split 0.7492  delta 0.00000  [ok]
+   one-pass # 4 <-> split # 7 (RMSD 0.000 A)  one pass cnn 0.6471  split 0.6471  delta 0.00003  [ok]
+   one-pass # 5 <-> split # 3 (RMSD 0.000 A)  one pass cnn 0.6310  split 0.6310  delta 0.00001  [ok]
+   one-pass rank  6  unmatched in Vina top-9 (nearest 2.74 A)
+   one-pass rank  7  unmatched in Vina top-9 (nearest 2.25 A)
+   one-pass # 8 <-> split # 8 (RMSD 0.000 A)  one pass cnn 0.4652  split 0.4653  delta 0.00003  [ok]
+   one-pass rank  9  unmatched in Vina top-9 (nearest 2.58 A)
+   matched 6/9 poses across the num_modes=9 Vina-vs-CNN truncation boundary
+--- 8t7o_A502 (9 one-pass, 9 split) ---
+   one-pass # 1 <-> split # 4 (RMSD 0.000 A)  one pass cnn 0.9878  split 0.9878  delta 0.00000  [ok]
+   one-pass # 2 <-> split # 2 (RMSD 0.000 A)  one pass cnn 0.9714  split 0.9714  delta 0.00000  [ok]
+   one-pass # 3 <-> split # 3 (RMSD 0.000 A)  one pass cnn 0.9516  split 0.9516  delta 0.00000  [ok]
+   one-pass rank  4  unmatched in Vina top-9 (nearest 2.19 A)
+   one-pass # 5 <-> split # 8 (RMSD 0.000 A)  one pass cnn 0.9024  split 0.9024  delta 0.00001  [ok]
+   one-pass rank  6  unmatched in Vina top-9 (nearest 1.58 A)
+   one-pass # 7 <-> split # 7 (RMSD 0.000 A)  one pass cnn 0.8945  split 0.8945  delta 0.00000  [ok]
+   one-pass rank  8  unmatched in Vina top-9 (nearest 1.36 A)
+   one-pass # 9 <-> split # 1 (RMSD 0.000 A)  one pass cnn 0.8819  split 0.8819  delta 0.00000  [ok]
+   matched 6/9 poses across the num_modes=9 Vina-vs-CNN truncation boundary
+        45  one-pass poses total
+        26  geometry-matched poses compared
+        26  matched poses within tolerance
+
+written  ./results/tables/validation_split_check.csv
+
+On all 26/45 shared poses, --score_only reproduces one-pass CNN scores to within 0.01 (max delta 0.00006).
+The remaining 19 poses differ only because --cnn_scoring none truncates output to the top num_modes=9 by Vina affinity before rescoring; splitting therefore requires raising num_modes (or keeping one-pass rescore, as the screen does).
+
+summary
+        45  one-pass poses total
+        26  geometry-matched poses compared
+        26  matched poses within tolerance
+
+finished in 0.1s
+
+========================================================================
+03_validation / 07_region_comparison
+started  2026-11-28T16:03:45+00:00
+config   docking.yaml  sha256 96830c16721cf0c8
+========================================================================
+
+compound                            heavy  len A  top-pose RMSD   d Vina
+  ACETOHYDROXAMIC ACID                  5   3.47          25.38    0.496 DIFFERENT
+  LEVONORDEFRIN                        13   5.86          11.42    0.531 DIFFERENT
+  PHENACEMIDE                          13   7.08           8.56    0.418 DIFFERENT
+  CHLORPROPAMIDE                       17   9.27          10.96    0.185 DIFFERENT
+  PITOLISANT                           20  15.53          10.62    0.643 DIFFERENT
+  LORAZEPAM                            21   8.32          13.45    0.522 DIFFERENT
+  AZATADINE                            22   8.55           4.21    9.131 DIFFERENT
+  FLUOXYMESTERONE                      24  10.97          11.64     5.89 DIFFERENT
+  BENFLUOREX                           25  13.98           0.96    0.071 same
+  TRELAGLIPTIN                         26   8.49          12.69     2.53 DIFFERENT
+  PIRENZEPINE                          26  10.54          14.66    0.065 DIFFERENT
+  NEDOCROMIL                           27  12.07           1.14    0.476 same
+  DEOXYCHOLIC ACID                     28  12.51          14.96    4.691 DIFFERENT
+  DILTIAZEM                            29  13.47          11.79     5.82 DIFFERENT
+  PREDNISOLONE PHOSPHORIC ACID         30  11.89          19.39    0.074 DIFFERENT
+  RANOLAZINE                           31  15.06           0.34    0.063 same
+  IDELALISIB                           31  10.12          12.92    1.261 DIFFERENT
+  ENSARTINIB                           38  19.49          15.83    1.726 DIFFERENT [>side A]
+  MONENSIN SODIUM                      47  16.07          16.58    7.861 DIFFERENT
+  PLITIDEPSIN                          79  19.44          21.89   61.117 DIFFERENT [>side A]
+
+  same top pose                     0.150   threshold  0.800   [FAILS]
+  median |d Vina| (kcal/mol)        0.587   threshold  0.500   [FAILS]
+  rank correlation (Spearman)       0.177   threshold  0.800   [FAILS]
+
+  placeable-in-A subset (18/20, longest <= 19.18 A): same 0.167, median |d Vina| 0.526 kcal/mol, Spearman 0.024
+        20  compounds compared
+
+written  ./results/tables/validation_region_comparison.csv
+
+Region M does NOT reproduce region A on this sample. The small boxes
+are doing work the merged region does not. Which compounds disagree, and at
+what size, is in the table.
+
+summary
+        20  compounds compared
+
+finished in 0.0s
+
+========================================================================
+03_validation / 08_region_evidence
+started  2026-11-28T16:03:45+00:00
+config   docking.yaml  sha256 96830c16721cf0c8
+========================================================================
+A vs B, within one structure
+   6IO0 A vs B            pocket  1.07 A (57 res)
+   8T7O A vs B            pocket  0.91 A (46 res)
+   6U4J A vs B            pocket  0.77 A (57 res)
+
+same region, across structures
+   6IO0 A vs 6U4J A       pocket  2.12 A (57 res)
+   6IO0 A vs 8T7O A       pocket  2.53 A (57 res)
+   8T7O A vs 6U4J A       pocket  2.66 A (57 res)
+   6IO0 B vs 6U4J B       pocket  2.10 A (57 res)
+   6IO0 B vs 8T7O B       pocket  1.16 A (46 res)
+   8T7O B vs 6U4J B       pocket  1.31 A (46 res)
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+written  ./app/public/data/validation/regions.json
+
+summary
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+finished in 0.1s
+
+========================================================================
+03_validation / 09_posebusters
+started  2026-11-28T16:03:45+00:00
+config   docking.yaml  sha256 96830c16721cf0c8
+========================================================================
+--- 6IO0 A501 · base (9 poses) ---
+   rank  1  rmsd  1.048 A  valid
+   rank  2  rmsd  0.942 A  valid
+   rank  3  rmsd  2.106 A  valid
+   rank  4  rmsd  4.566 A  INVALID   internal_steric_clash
+   rank  5  rmsd  4.612 A  INVALID   internal_steric_clash
+   rank  6  rmsd  4.051 A  valid
+   rank  7  rmsd  2.059 A  valid
+   rank  8  rmsd  2.529 A  valid
+   rank  9  rmsd  2.661 A  valid
+--- 6IO0 A501 · cnnnone (9 poses) ---
+
+========================================================================
+03_validation / 11_mmgbsa
+started  2026-11-28T16:04:08+00:00
+config   mmgbsa.yaml  sha256 6f5655faf6dd8bab
+========================================================================
+scoring 45 poses (6 worker(s), 1 OpenMM CPU thread(s)/worker)
+   rank  1  rmsd  2.106 A  valid
+   rank  2  rmsd  1.048 A  valid
+   rank  3  rmsd  0.942 A  valid
+   rank  4  rmsd  4.566 A  INVALID   internal_steric_clash
+   rank  5  rmsd  4.612 A  INVALID   internal_steric_clash
+   rank  6  rmsd   2.97 A  valid
+   rank  7  rmsd  5.253 A  valid
+   rank  8  rmsd  7.803 A  valid
+   rank  9  rmsd  5.029 A  valid
+--- 6IO0 A501 · regionM (9 poses) ---
+   rank  1  rmsd 13.881 A  valid
+   rank  2  rmsd 14.149 A  valid
+   rank  3  rmsd  14.26 A  valid
+   rank  4  rmsd 14.078 A  valid
+   rank  5  rmsd  12.87 A  valid
+   rank  6  rmsd 12.996 A  valid
+   rank  7  rmsd 14.054 A  INVALID   internal_steric_clash
+   rank  8  rmsd 13.255 A  valid
+   rank  9  rmsd 13.228 A  valid
+--- 6IO0 B506 · base (9 poses) ---
+   rank  1  rmsd  0.668 A  valid
+   rank  2  rmsd  0.621 A  valid
+   rank  3  rmsd  2.108 A  valid
+   rank  4  rmsd  2.115 A  valid
+   rank  5  rmsd  2.608 A  valid
+   rank  6  rmsd  4.234 A  INVALID   internal_steric_clash
+   rank  7  rmsd  4.507 A  valid
+   rank  8  rmsd  3.096 A  valid
+   rank  9  rmsd   4.87 A  valid
+--- 6IO0 B506 · cnnnone (9 poses) ---
+   rank  1  rmsd  2.108 A  valid
+   rank  2  rmsd  2.115 A  valid
+   rank  3  rmsd  0.621 A  valid
+   rank  4  rmsd  0.668 A  valid
+   rank  5  rmsd  4.308 A  valid
+   rank  6  rmsd  4.302 A  valid
+   rank  7  rmsd  4.607 A  valid
+   rank  8  rmsd  4.615 A  valid
+   rank  9  rmsd  4.759 A  valid
+--- 6IO0 B506 · regionM (9 poses) ---
+   rank  1  rmsd  0.596 A  valid
+   rank  2  rmsd   0.97 A  valid
+   rank  3  rmsd  2.229 A  valid
+   rank  4  rmsd  2.241 A  valid
+   rank  5  rmsd  3.174 A  valid
+   rank  6  rmsd  2.611 A  valid
+   rank  7  rmsd  2.284 A  valid
+   rank  8  rmsd  2.196 A  valid
+   rank  9  rmsd  4.528 A  valid
+--- 6U4J A503 · base (9 poses) ---
+   rank  1  rmsd  0.234 A  valid
+   rank  2  rmsd  2.296 A  valid
+   rank  3  rmsd  1.601 A  valid
+   rank  4  rmsd  2.016 A  valid
+   rank  5  rmsd  6.685 A  valid
+   rank  6  rmsd  6.766 A  valid
+   rank  7  rmsd   6.52 A  valid
+   rank  8  rmsd  5.829 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd  6.852 A  valid
+--- 6U4J A503 · cnnnone (9 poses) ---
+   rank  1  rmsd  0.234 A  valid
+   rank  2  rmsd  6.746 A  valid
+   rank  3  rmsd  6.685 A  valid
+   rank  4  rmsd  1.601 A  valid
+   rank  5  rmsd  3.047 A  valid
+   rank  6  rmsd  2.016 A  valid
+   rank  7  rmsd   6.52 A  valid
+   rank  8  rmsd  6.718 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd    9.6 A  valid
+--- 6U4J A503 · regionM (9 poses) ---
+   6IO0 A501  rank  1  dG    -46.83 kcal/mol  E_rec  -10403.9  [222s]
+   6IO0 A501  rank  2  dG    -46.17 kcal/mol  E_rec  -10392.5  [159s]
+   6IO0 A501  rank  3  dG    -45.65 kcal/mol  E_rec  -10429.3  [186s]
+   6IO0 A501  rank  4  dG    -41.75 kcal/mol  E_rec  -10566.7  [190s]
+   6IO0 A501  rank  5  dG    -43.54 kcal/mol  E_rec  -10375.9  [154s]
+   6IO0 A501  rank  6  dG    -37.14 kcal/mol  E_rec  -10325.2  [156s]
+   rank  1  rmsd   0.26 A  valid
+   rank  2  rmsd 16.603 A  valid
+   rank  3  rmsd  1.652 A  valid
+   rank  4  rmsd   6.64 A  valid
+   rank  5  rmsd  2.027 A  valid
+   rank  6  rmsd  6.737 A  valid
+   rank  7  rmsd   6.54 A  valid
+   rank  8  rmsd  9.699 A  valid
+   rank  9  rmsd   6.72 A  INVALID   minimum_distance_to_protein
+--- 6U4J B504 · base (9 poses) ---
+   rank  1  rmsd  0.286 A  valid
+   rank  2  rmsd  1.906 A  valid
+   rank  3  rmsd  6.532 A  valid
+   rank  4  rmsd   2.04 A  valid
+   rank  5  rmsd  6.815 A  valid
+   rank  6  rmsd  7.757 A  INVALID   minimum_distance_to_protein
+   rank  7  rmsd   8.09 A  valid
+   rank  8  rmsd  6.544 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd  5.501 A  valid
+--- 6U4J B504 · cnnnone (9 poses) ---
+   rank  1  rmsd  0.286 A  valid
+   rank  2  rmsd  6.532 A  valid
+   rank  3  rmsd  6.815 A  valid
+   rank  4  rmsd  1.906 A  valid
+   rank  5  rmsd  6.346 A  valid
+   rank  6  rmsd  8.577 A  valid
+   rank  7  rmsd   2.04 A  valid
+   rank  8  rmsd  6.544 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd  2.903 A  valid
+--- 6U4J B504 · regionM (9 poses) ---
+   rank  1  rmsd 16.616 A  valid
+   rank  2  rmsd 17.221 A  valid
+   rank  3  rmsd 16.431 A  valid
+   rank  4  rmsd 12.893 A  valid
+   rank  5  rmsd  6.521 A  valid
+   rank  6  rmsd  6.537 A  INVALID   minimum_distance_to_protein
+   rank  7  rmsd 14.595 A  valid
+   rank  8  rmsd 17.257 A  valid
+   rank  9  rmsd  14.47 A  valid
+--- 8T7O A502 · base (9 poses) ---
+   rank  1  rmsd   4.15 A  valid
+   rank  2  rmsd  4.831 A  valid
+   rank  3  rmsd  4.822 A  valid
+   rank  4  rmsd  5.849 A  valid
+   rank  5  rmsd  3.492 A  valid
+   rank  6  rmsd  4.552 A  valid
+   rank  7  rmsd  6.143 A  valid
+   rank  8  rmsd  5.085 A  valid
+   rank  9  rmsd  6.995 A  valid
+--- 8T7O A502 · cnnnone (9 poses) ---
+   6IO0 A501  rank  7  dG    -41.48 kcal/mol  E_rec  -10353.4  [369s]
+   rank  1  rmsd  6.995 A  valid
+   rank  2  rmsd  4.831 A  valid
+   rank  3  rmsd  4.822 A  valid
+   rank  4  rmsd   4.15 A  valid
+   rank  5  rmsd  6.667 A  valid
+   rank  6  rmsd  4.842 A  valid
+   rank  7  rmsd  6.143 A  valid
+   rank  8  rmsd  3.492 A  valid
+   rank  9  rmsd  5.746 A  valid
+--- 8T7O A502 · exh64 (9 poses) ---
+   6IO0 A501  rank  8  dG    -44.54 kcal/mol  E_rec  -10362.6  [399s]
+   6IO0 A501  rank  9  dG    -44.89 kcal/mol  E_rec  -10922.0  [341s]
+   6IO0 B506  rank  1  dG    -50.01 kcal/mol  E_rec  -10571.8  [328s]
+   6IO0 B506  rank  2  dG    -50.30 kcal/mol  E_rec  -10551.2  [332s]
+   rank  1  rmsd   4.15 A  valid
+   rank  2  rmsd  5.168 A  valid
+   rank  3  rmsd  2.432 A  valid
+   rank  4  rmsd  5.954 A  valid
+   rank  5  rmsd  1.866 A  valid
+   rank  6  rmsd  4.811 A  valid
+   rank  7  rmsd  6.144 A  valid
+   rank  8  rmsd  5.068 A  valid
+   rank  9  rmsd  3.967 A  valid
+--- 8T7O A502 · regionM (9 poses) ---
+   6IO0 B506  rank  3  dG    -50.65 kcal/mol  E_rec  -10579.1  [366s]
+   rank  1  rmsd  4.216 A  valid
+   rank  2  rmsd  1.634 A  valid
+   rank  3  rmsd  4.846 A  valid
+   rank  4  rmsd  5.366 A  valid
+   rank  5  rmsd  3.081 A  valid
+   rank  6  rmsd  4.461 A  valid
+   rank  7  rmsd   4.99 A  valid
+   rank  8  rmsd  5.623 A  valid
+   rank  9  rmsd  6.189 A  INVALID   internal_energy
+
+       144  poses checked
+       130  physically valid
+         5  top-ranked poses at the screen's settings
+         5  of those, physically valid
+
+  6IO0 A501  compound A (DS-1001B precurs rmsd near-native   physically valid
+  6IO0 B506  compound A (DS-1001B precurs rmsd near-native   physically valid
+  6U4J A503  olutasidenib                 rmsd near-native   physically valid
+  6U4J B504  olutasidenib                 rmsd near-native   physically valid
+  8T7O A502  ivosidenib                   rmsd WRONG         physically valid
+
+1 top-ranked pose(s) are wrong by RMSD and physically valid. A plausibility
+filter would NOT have caught them: the screen's ranking is as blind as the
+RMSD table says, and PoseBusters does not rescue it.
+
+written  ./results/tables/validation_posebusters.csv
+
+summary
+       144  poses checked
+       130  physically valid
+         5  top-ranked poses at the screen's settings
+         5  of those, physically valid
+
+finished in 705.0s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-28T16:15:31+00:00
+config   docking.yaml  sha256 96830c16721cf0c8
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.1s
+
+========================================================================
+03_validation / 10_facts
+started  2026-11-28T16:15:31+00:00
+config   docking.yaml  sha256 96830c16721cf0c8
+========================================================================
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+  pocket, within a dimer   0.77 to 1.07 A
+  pocket, across structures 1.16 to 2.66 A
+  ivosidenib's wrong pose: centroid 1.68 A, 18 of 21 contacts kept
+
+  6IO0 A  side 19.18 A  5,036 placeable,  345 too long (6.4%)
+  6U4J A  side 18.39 A  4,970 placeable,  411 too long (7.6%)
+  8T7O X  side 21.32 A  5,184 placeable,  197 too long (3.7%)
+
+  docking runs in the screen       15,190
+  if every record went everywhere  16,143   (953 avoided)
+  records placeable in all three    4,970
+  records placeable in none           197
+
+  axis region 6IO0 X  side 16.23 A  excludes 15.0% of the library
+  axis region 8T7O X  side 21.32 A  excludes 3.7% of the library  (native)
+  axis region 6U4J X  side 13.53 A  excludes 31.7% of the library
+
+written  ./app/public/data/facts.json
+
+summary
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+finished in 0.2s
+   6IO0 B506  rank  4  dG    -49.04 kcal/mol  E_rec  -10558.8  [187s]
+   6IO0 B506  rank  5  dG    -44.88 kcal/mol  E_rec  -10459.4  [191s]
+   6IO0 B506  rank  6  dG    -45.82 kcal/mol  E_rec  -10550.0  [195s]
+   6IO0 B506  rank  7  dG    -50.41 kcal/mol  E_rec  -10531.4  [203s]
+   6IO0 B506  rank  8  dG    -46.32 kcal/mol  E_rec  -10468.1  [146s]
+   6IO0 B506  rank  9  dG    -44.50 kcal/mol  E_rec  -10608.2  [201s]
+   6U4J A503  rank  1  dG    -58.57 kcal/mol  E_rec  -14469.5  [160s]
+   6U4J A503  rank  2  dG    -38.43 kcal/mol  E_rec  -14459.0  [183s]
+   6U4J A503  rank  3  dG    -48.05 kcal/mol  E_rec  -14469.1  [155s]
+   6U4J A503  rank  4  dG    -39.68 kcal/mol  E_rec  -14494.0  [180s]
+   6U4J A503  rank  5  dG    -31.96 kcal/mol  E_rec  -14424.4  [169s]
+   6U4J A503  rank  6  dG    -35.79 kcal/mol  E_rec  -14427.7  [159s]
+   6U4J A503  rank  7  dG    -25.71 kcal/mol  E_rec  -14750.5  [137s]
+   6U4J A503  rank  8  dG    -29.96 kcal/mol  E_rec  -14287.0  [171s]
+   6U4J A503  rank  9  dG    -36.62 kcal/mol  E_rec  -14509.1  [132s]
+   6U4J B504  rank  1  dG    -59.02 kcal/mol  E_rec  -14415.4  [110s]
+   6U4J B504  rank  2  dG    -40.12 kcal/mol  E_rec  -14391.4  [135s]
+   6U4J B504  rank  3  dG    -35.13 kcal/mol  E_rec  -14392.4  [144s]
+   6U4J B504  rank  4  dG    -35.37 kcal/mol  E_rec  -14464.9  [143s]
+   6U4J B504  rank  5  dG    -29.38 kcal/mol  E_rec  -14408.5  [119s]
+   6U4J B504  rank  6  dG    -31.58 kcal/mol  E_rec  -14436.7  [180s]
+   6U4J B504  rank  7  dG    -32.42 kcal/mol  E_rec  -14680.1  [132s]
+   6U4J B504  rank  8  dG    -43.57 kcal/mol  E_rec  -14412.9  [116s]
+   6U4J B504  rank  9  dG    -25.23 kcal/mol  E_rec  -14738.1  [140s]
+   8T7O A502  rank  1  dG    -50.23 kcal/mol  E_rec  -11771.9  [185s]
+   8T7O A502  rank  2  dG    -47.21 kcal/mol  E_rec  -11822.8  [161s]
+   8T7O A502  rank  3  dG    -46.70 kcal/mol  E_rec  -11843.9  [168s]
+   8T7O A502  rank  4  dG    -47.38 kcal/mol  E_rec  -11953.6  [176s]
+   8T7O A502  rank  5  dG    -50.60 kcal/mol  E_rec  -11898.4  [172s]
+   8T7O A502  rank  6  dG    -36.76 kcal/mol  E_rec  -11855.6  [166s]
+   8T7O A502  rank  7  dG    -51.42 kcal/mol  E_rec  -12039.7  [134s]
+   8T7O A502  rank  8  dG    -40.55 kcal/mol  E_rec  -11778.8  [123s]
+   8T7O A502  rank  9  dG    -41.88 kcal/mol  E_rec  -11992.4  [111s]
+        45  poses rescored
+       186  mean seconds per pose
+
+written  ./results/tables/validation_mmgbsa.csv
+
+Next: 12_scoring_compare.py ranks the poses by each scorer and
+reports which one puts the near-native pose first.
+
+summary
+        45  poses rescored
+       186  mean seconds per pose
+
+finished in 1585.2s
+
+========================================================================
+03_validation / 12_scoring_compare
+started  2026-11-28T16:30:50+00:00
+config   mmgbsa.yaml  sha256 6f5655faf6dd8bab
+========================================================================
+
+copy        drug                    best              vina               cnn           mm-gbsa
+6IO0 A501   compound A (DS-1001B    0.94      2.11 (#3)      1.05 (#2)      1.05 (#2)
+6U4J A503   olutasidenib            0.23      0.23 (#1)      0.23 (#1)      0.23 (#1)
+8T7O A502   ivosidenib              3.49      6.99 (#6)      4.15 (#5)      6.14 (#2)
+
+  not screened, shown as a consistency check only:
+6IO0 B506   compound A (DS-1001B    0.62      2.11 (#3)      0.67 (#2)      2.11 (#3)
+6U4J B504   olutasidenib            0.29      0.29 (#1)      0.29 (#1)      0.29 (#1)
+
+  vina     within 2.0 A: 1/3   best pose ranked first: 1/3   mean chosen RMSD 3.11 A
+  cnn      within 2.0 A: 2/3   best pose ranked first: 1/3   mean chosen RMSD 1.81 A
+  mmgbsa   within 2.0 A: 2/3   best pose ranked first: 1/3   mean chosen RMSD 2.47 A
+
+  186s per pose CPU  ->  1677s per docking run (9 poses)
+  56x the measured docking cost per run: 7,075 h over the whole screen against 125 GPU-hours
+  on a shortlist of 100: 47 h
+        27  poses rescored in screened regions
+         3  copies in screened regions
+         2  copies shown only as a check
+
+written  ./app/public/data/validation/scoring.json
+         ./results/tables/validation_scoring_compare.csv
+
+summary
+        27  poses rescored in screened regions
+         3  copies in screened regions
+         2  copies shown only as a check
+
+finished in 0.0s
+
+========================================================================
+03_validation / 13_future_methods
+started  2026-11-28T16:30:50+00:00
+config   boltz2.yaml  sha256 3a0b7509369f0c5f
+========================================================================
+
+  6IO0   800 residues  A=400 B=400
+  6U4J   827 residues  A=415 B=412
+  8T7O   799 residues  A=407 B=392
+
+  benchmark row is 858 residues; ours are 799-827: usable
+     2,111  library records measured
+     2,057  within the recommended 56 atoms
+        54  over it (lower bound, heavy atoms only)
+         0  over the hard 128-atom limit
+
+  Boltz-2 would be 2,057 runs, one per compound, not 15,190
+  38.6s each on an H100  ->  22 GPU-hours (11 with TensorRT), against 125 for the docking screen
+  on a shortlist of 100: 1 h
+
+  BUT: 48 GB of GPU memory is the documented floor, and the docking here was timed on a 16 GB T4,
+  so none of the figures above was measured on this project's own hardware.
+
+  SINCE MEASURED on a rented RTX A6000 (2026-11-28): 100 compounds of the top 100, 8.3 h, about $5.
+  170 s per structure against the 38.65 s benchmark above, on a slower card at default settings;
+  peak 48,508 MiB, which confirms the 48 GB floor rather than contradicting it.
+  The projection above is therefore a FLOOR by a factor of about 4 on this receptor.
+  What the run found: see config/boltz2.yaml `result` and results/tables/boltz_results.csv.
+
+written  ./app/public/data/validation/future.json
+         ./results/tables/future_methods.csv
+
+summary
+     2,111  library records measured
+     2,057  within the recommended 56 atoms
+        54  over it (lower bound, heavy atoms only)
+         0  over the hard 128-atom limit
+
+finished in 0.0s
+
+========================================================================
+03_validation / 10_facts
+started  2026-11-28T16:30:50+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+  pocket, within a dimer   0.77 to 1.07 A
+  pocket, across structures 1.16 to 2.66 A
+  ivosidenib's wrong pose: centroid 1.68 A, 18 of 21 contacts kept
+
+  6IO0 A  side 19.18 A  5,036 placeable,  345 too long (6.4%)
+  6U4J A  side 18.39 A  4,970 placeable,  411 too long (7.6%)
+  8T7O X  side 21.32 A  5,184 placeable,  197 too long (3.7%)
+
+  docking runs in the screen       15,190
+  if every record went everywhere  16,143   (953 avoided)
+  records placeable in all three    4,970
+  records placeable in none           197
+
+  axis region 6IO0 X  side 16.23 A  excludes 15.0% of the library
+  axis region 8T7O X  side 21.32 A  excludes 3.7% of the library  (native)
+  axis region 6U4J X  side 13.53 A  excludes 31.7% of the library
+
+written  ./app/public/data/facts.json
+
+summary
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+finished in 0.1s
+
+========================================================================
+03_validation / 08_region_evidence
+started  2026-11-28T16:40:37+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+A vs B, within one structure
+   6IO0 A vs B            pocket  1.07 A (57 res)
+   8T7O A vs B            pocket  0.91 A (46 res)
+   6U4J A vs B            pocket  0.77 A (57 res)
+
+same region, across structures
+   6IO0 A vs 6U4J A       pocket  2.12 A (57 res)
+   6IO0 A vs 8T7O A       pocket  2.53 A (57 res)
+   8T7O A vs 6U4J A       pocket  2.66 A (57 res)
+   6IO0 B vs 6U4J B       pocket  2.10 A (57 res)
+   6IO0 B vs 8T7O B       pocket  1.16 A (46 res)
+   8T7O B vs 6U4J B       pocket  1.31 A (46 res)
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+written  ./app/public/data/validation/regions.json
+
+summary
+        20  compounds in the A vs M comparison
+        20  paired timings
+
+finished in 0.1s
+
+========================================================================
+03_validation / 09_posebusters
+started  2026-11-28T16:40:38+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+--- 6IO0 A501 · base (9 poses) ---
+   rank  1  rmsd  1.048 A  valid
+   rank  2  rmsd  0.942 A  valid
+   rank  3  rmsd  2.106 A  valid
+   rank  4  rmsd  4.566 A  INVALID   internal_steric_clash
+   rank  5  rmsd  4.612 A  INVALID   internal_steric_clash
+   rank  6  rmsd  4.051 A  valid
+   rank  7  rmsd  2.059 A  valid
+   rank  8  rmsd  2.529 A  valid
+   rank  9  rmsd  2.661 A  valid
+--- 6IO0 A501 · cnnnone (9 poses) ---
+   rank  1  rmsd  2.106 A  valid
+   rank  2  rmsd  1.048 A  valid
+   rank  3  rmsd  0.942 A  valid
+   rank  4  rmsd  4.566 A  INVALID   internal_steric_clash
+   rank  5  rmsd  4.612 A  INVALID   internal_steric_clash
+   rank  6  rmsd   2.97 A  valid
+   rank  7  rmsd  5.253 A  valid
+   rank  8  rmsd  7.803 A  valid
+   rank  9  rmsd  5.029 A  valid
+--- 6IO0 A501 · regionM (9 poses) ---
+   rank  1  rmsd 13.881 A  valid
+   rank  2  rmsd 14.149 A  valid
+   rank  3  rmsd  14.26 A  valid
+   rank  4  rmsd 14.078 A  valid
+   rank  5  rmsd  12.87 A  valid
+   rank  6  rmsd 12.996 A  valid
+   rank  7  rmsd 14.054 A  INVALID   internal_steric_clash
+   rank  8  rmsd 13.255 A  valid
+   rank  9  rmsd 13.228 A  valid
+--- 6IO0 B506 · base (9 poses) ---
+   rank  1  rmsd  0.668 A  valid
+   rank  2  rmsd  0.621 A  valid
+   rank  3  rmsd  2.108 A  valid
+   rank  4  rmsd  2.115 A  valid
+   rank  5  rmsd  2.608 A  valid
+   rank  6  rmsd  4.234 A  INVALID   internal_steric_clash
+   rank  7  rmsd  4.507 A  valid
+   rank  8  rmsd  3.096 A  valid
+   rank  9  rmsd   4.87 A  valid
+--- 6IO0 B506 · cnnnone (9 poses) ---
+   rank  1  rmsd  2.108 A  valid
+   rank  2  rmsd  2.115 A  valid
+   rank  3  rmsd  0.621 A  valid
+   rank  4  rmsd  0.668 A  valid
+   rank  5  rmsd  4.308 A  valid
+   rank  6  rmsd  4.302 A  valid
+   rank  7  rmsd  4.607 A  valid
+   rank  8  rmsd  4.615 A  valid
+   rank  9  rmsd  4.759 A  valid
+--- 6IO0 B506 · regionM (9 poses) ---
+   rank  1  rmsd  0.596 A  valid
+   rank  2  rmsd   0.97 A  valid
+   rank  3  rmsd  2.229 A  valid
+   rank  4  rmsd  2.241 A  valid
+   rank  5  rmsd  3.174 A  valid
+   rank  6  rmsd  2.611 A  valid
+   rank  7  rmsd  2.284 A  valid
+   rank  8  rmsd  2.196 A  valid
+   rank  9  rmsd  4.528 A  valid
+--- 6U4J A503 · base (9 poses) ---
+   rank  1  rmsd  0.234 A  valid
+   rank  2  rmsd  2.296 A  valid
+   rank  3  rmsd  1.601 A  valid
+   rank  4  rmsd  2.016 A  valid
+   rank  5  rmsd  6.685 A  valid
+   rank  6  rmsd  6.766 A  valid
+   rank  7  rmsd   6.52 A  valid
+   rank  8  rmsd  5.829 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd  6.852 A  valid
+--- 6U4J A503 · cnnnone (9 poses) ---
+   rank  1  rmsd  0.234 A  valid
+   rank  2  rmsd  6.746 A  valid
+   rank  3  rmsd  6.685 A  valid
+   rank  4  rmsd  1.601 A  valid
+   rank  5  rmsd  3.047 A  valid
+   rank  6  rmsd  2.016 A  valid
+   rank  7  rmsd   6.52 A  valid
+   rank  8  rmsd  6.718 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd    9.6 A  valid
+--- 6U4J A503 · regionM (9 poses) ---
+   rank  1  rmsd   0.26 A  valid
+   rank  2  rmsd 16.603 A  valid
+   rank  3  rmsd  1.652 A  valid
+   rank  4  rmsd   6.64 A  valid
+   rank  5  rmsd  2.027 A  valid
+   rank  6  rmsd  6.737 A  valid
+   rank  7  rmsd   6.54 A  valid
+   rank  8  rmsd  9.699 A  valid
+   rank  9  rmsd   6.72 A  INVALID   minimum_distance_to_protein
+--- 6U4J B504 · base (9 poses) ---
+   rank  1  rmsd  0.286 A  valid
+   rank  2  rmsd  1.906 A  valid
+   rank  3  rmsd  6.532 A  valid
+   rank  4  rmsd   2.04 A  valid
+   rank  5  rmsd  6.815 A  valid
+   rank  6  rmsd  7.757 A  INVALID   minimum_distance_to_protein
+   rank  7  rmsd   8.09 A  valid
+   rank  8  rmsd  6.544 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd  5.501 A  valid
+--- 6U4J B504 · cnnnone (9 poses) ---
+   rank  1  rmsd  0.286 A  valid
+   rank  2  rmsd  6.532 A  valid
+   rank  3  rmsd  6.815 A  valid
+   rank  4  rmsd  1.906 A  valid
+   rank  5  rmsd  6.346 A  valid
+   rank  6  rmsd  8.577 A  valid
+   rank  7  rmsd   2.04 A  valid
+   rank  8  rmsd  6.544 A  INVALID   minimum_distance_to_protein
+   rank  9  rmsd  2.903 A  valid
+--- 6U4J B504 · regionM (9 poses) ---
+   rank  1  rmsd 16.616 A  valid
+   rank  2  rmsd 17.221 A  valid
+   rank  3  rmsd 16.431 A  valid
+   rank  4  rmsd 12.893 A  valid
+   rank  5  rmsd  6.521 A  valid
+   rank  6  rmsd  6.537 A  INVALID   minimum_distance_to_protein
+   rank  7  rmsd 14.595 A  valid
+   rank  8  rmsd 17.257 A  valid
+   rank  9  rmsd  14.47 A  valid
+--- 8T7O A502 · base (9 poses) ---
+   rank  1  rmsd   4.15 A  valid
+   rank  2  rmsd  4.831 A  valid
+   rank  3  rmsd  4.822 A  valid
+   rank  4  rmsd  5.849 A  valid
+   rank  5  rmsd  3.492 A  valid
+   rank  6  rmsd  4.552 A  valid
+   rank  7  rmsd  6.143 A  valid
+   rank  8  rmsd  5.085 A  valid
+   rank  9  rmsd  6.995 A  valid
+--- 8T7O A502 · cnnnone (9 poses) ---
+   rank  1  rmsd  6.995 A  valid
+   rank  2  rmsd  4.831 A  valid
+   rank  3  rmsd  4.822 A  valid
+   rank  4  rmsd   4.15 A  valid
+   rank  5  rmsd  6.667 A  valid
+   rank  6  rmsd  4.842 A  valid
+   rank  7  rmsd  6.143 A  valid
+   rank  8  rmsd  3.492 A  valid
+   rank  9  rmsd  5.746 A  valid
+--- 8T7O A502 · exh64 (9 poses) ---
+   rank  1  rmsd   4.15 A  valid
+   rank  2  rmsd  5.168 A  valid
+   rank  3  rmsd  2.432 A  valid
+   rank  4  rmsd  5.954 A  valid
+   rank  5  rmsd  1.866 A  valid
+   rank  6  rmsd  4.811 A  valid
+   rank  7  rmsd  6.144 A  valid
+   rank  8  rmsd  5.068 A  valid
+   rank  9  rmsd  3.967 A  valid
+--- 8T7O A502 · regionM (9 poses) ---
+   rank  1  rmsd  4.216 A  valid
+   rank  2  rmsd  1.634 A  valid
+   rank  3  rmsd  4.846 A  valid
+   rank  4  rmsd  5.366 A  valid
+   rank  5  rmsd  3.081 A  valid
+   rank  6  rmsd  4.461 A  valid
+   rank  7  rmsd   4.99 A  valid
+   rank  8  rmsd  5.623 A  valid
+   rank  9  rmsd  6.189 A  INVALID   internal_energy
+
+       144  poses checked
+       130  physically valid
+         5  top-ranked poses at the screen's settings
+         5  of those, physically valid
+
+  6IO0 A501  compound A (DS-1001B precurs rmsd near-native   physically valid
+  6IO0 B506  compound A (DS-1001B precurs rmsd near-native   physically valid
+  6U4J A503  olutasidenib                 rmsd near-native   physically valid
+  6U4J B504  olutasidenib                 rmsd near-native   physically valid
+  8T7O A502  ivosidenib                   rmsd WRONG         physically valid
+
+1 top-ranked pose(s) are wrong by RMSD and physically valid. A plausibility
+filter would NOT have caught them: the screen's ranking is as blind as the
+RMSD table says, and PoseBusters does not rescue it.
+
+written  ./results/tables/validation_posebusters.csv
+
+summary
+       144  poses checked
+       130  physically valid
+         5  top-ranked poses at the screen's settings
+         5  of those, physically valid
+
+finished in 195.5s
+
+========================================================================
+03_validation / 12_scoring_compare
+started  2026-11-28T16:43:53+00:00
+config   mmgbsa.yaml  sha256 6f5655faf6dd8bab
+========================================================================
+
+copy        drug                    best              vina               cnn           mm-gbsa
+6IO0 A501   compound A (DS-1001B    0.94      2.11 (#3)      1.05 (#2)      1.05 (#2)
+6U4J A503   olutasidenib            0.23      0.23 (#1)      0.23 (#1)      0.23 (#1)
+8T7O A502   ivosidenib              3.49      6.99 (#6)      4.15 (#5)      6.14 (#2)
+
+  not screened, shown as a consistency check only:
+6IO0 B506   compound A (DS-1001B    0.62      2.11 (#3)      0.67 (#2)      2.11 (#3)
+6U4J B504   olutasidenib            0.29      0.29 (#1)      0.29 (#1)      0.29 (#1)
+
+  vina     within 2.0 A: 1/3   best pose ranked first: 1/3   mean chosen RMSD 3.11 A
+  cnn      within 2.0 A: 2/3   best pose ranked first: 1/3   mean chosen RMSD 1.81 A
+  mmgbsa   within 2.0 A: 2/3   best pose ranked first: 1/3   mean chosen RMSD 2.47 A
+
+  186s per pose CPU  ->  1677s per docking run (9 poses)
+  56x the measured docking cost per run: 7,075 h over the whole screen against 125 GPU-hours
+  on a shortlist of 100: 47 h
+        27  poses rescored in screened regions
+         3  copies in screened regions
+         2  copies shown only as a check
+
+written  ./app/public/data/validation/scoring.json
+         ./results/tables/validation_scoring_compare.csv
+
+summary
+        27  poses rescored in screened regions
+         3  copies in screened regions
+         2  copies shown only as a check
+
+finished in 0.0s
+
+========================================================================
+03_validation / 13_future_methods
+started  2026-11-28T16:43:53+00:00
+config   boltz2.yaml  sha256 3a0b7509369f0c5f
+========================================================================
+
+  6IO0   800 residues  A=400 B=400
+  6U4J   827 residues  A=415 B=412
+  8T7O   799 residues  A=407 B=392
+
+  benchmark row is 858 residues; ours are 799-827: usable
+     2,111  library records measured
+     2,057  within the recommended 56 atoms
+        54  over it (lower bound, heavy atoms only)
+         0  over the hard 128-atom limit
+
+  Boltz-2 would be 2,057 runs, one per compound, not 15,190
+  38.6s each on an H100  ->  22 GPU-hours (11 with TensorRT), against 125 for the docking screen
+  on a shortlist of 100: 1 h
+
+  BUT: 48 GB of GPU memory is the documented floor, and the docking here was timed on a 16 GB T4,
+  so none of the figures above was measured on this project's own hardware.
+
+  SINCE MEASURED on a rented RTX A6000 (2026-11-28): 100 compounds of the top 100, 8.3 h, about $5.
+  170 s per structure against the 38.65 s benchmark above, on a slower card at default settings;
+  peak 48,508 MiB, which confirms the 48 GB floor rather than contradicting it.
+  The projection above is therefore a FLOOR by a factor of about 4 on this receptor.
+  What the run found: see config/boltz2.yaml `result` and results/tables/boltz_results.csv.
+
+written  ./app/public/data/validation/future.json
+         ./results/tables/future_methods.csv
+
+summary
+     2,111  library records measured
+     2,057  within the recommended 56 atoms
+        54  over it (lower bound, heavy atoms only)
+         0  over the hard 128-atom limit
+
+finished in 0.0s
+
+========================================================================
+03_validation / 10_facts
+started  2026-11-28T16:44:29+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+  pocket, within a dimer   0.77 to 1.07 A
+  pocket, across structures 1.16 to 2.66 A
+  ivosidenib's wrong pose: centroid 1.68 A, 18 of 21 contacts kept
+
+  6IO0 A  side 19.18 A  5,036 placeable,  345 too long (6.4%)
+  6U4J A  side 18.39 A  4,970 placeable,  411 too long (7.6%)
+  8T7O X  side 21.32 A  5,184 placeable,  197 too long (3.7%)
+
+  docking runs in the screen       15,190
+  if every record went everywhere  16,143   (953 avoided)
+  records placeable in all three    4,970
+  records placeable in none           197
+
+  axis region 6IO0 X  side 16.23 A  excludes 15.0% of the library
+  axis region 8T7O X  side 21.32 A  excludes 3.7% of the library  (native)
+  axis region 6U4J X  side 13.53 A  excludes 31.7% of the library
+
+written  ./app/public/data/facts.json
+
+summary
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+finished in 0.1s

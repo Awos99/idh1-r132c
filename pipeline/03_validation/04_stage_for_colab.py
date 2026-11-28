@@ -65,10 +65,16 @@ def main() -> None:
                 t = json.loads(timings.read_text(encoding="utf-8"))
                 if t:
                     mean = sum(x["seconds"] for x in t) / len(t)
+                    facts_p = paths.APP_DATA / "facts.json"
+                    n_screen_runs = None
+                    if facts_p.exists():
+                        n_screen_runs = (json.loads(facts_p.read_text(encoding="utf-8"))
+                                         .get("placement") or {}).get("runs")
                     run.say(f"\n  mean {mean:.1f}s per run on the Colab GPU")
-                    run.say(f"  the full screen is 48,429 site-region runs: "
-                            f"about {48429 * mean / 3600:,.0f} GPU-hours at "
-                            "this rate,")
+                    if n_screen_runs:
+                        run.say(f"  the full screen is {n_screen_runs:,} site-region runs: "
+                                f"about {n_screen_runs * mean / 3600:,.0f} GPU-hours at "
+                                "this rate,")
                     run.say("  though these five are reference ligands and "
                             "not typical of the library")
             else:

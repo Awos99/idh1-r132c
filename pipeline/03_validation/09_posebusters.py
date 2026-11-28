@@ -51,6 +51,9 @@ from posebusters import PoseBusters  # noqa: E402
 from rdkit import Chem, RDLogger  # noqa: E402
 
 from tfm import paths  # noqa: E402
+from tfm.plausibility import (  # noqa: E402
+    GROUPS, IDENTITY, SCREENABLE, failed_checks, group_result, verdict,
+)
 from tfm.run import Run, fail  # noqa: E402
 
 STAGE = "03_validation"
@@ -65,41 +68,6 @@ VARIANT_FILE = {
     "exh64": "{stem}_exh64_poses_deposited.sdf",
     "regionM": "{stem}_regionM_poses_deposited.sdf",
 }
-
-#: The checks, grouped the way the table reports them, using PoseBusters' own
-#: column names. The grouping is not cosmetic: it separates **what the screen
-#: can be given** from **what only a redocking test can be given**.
-#:
-#: ``chemistry``, ``geometry`` and ``protein`` need the pose and the receptor
-#: and nothing else, so a library compound with no crystal structure can be
-#: judged on them. ``identity`` compares the docked molecule with the
-#: deposited one and RMSD measures the distance to it; both need the answer,
-#: so neither is available in the screen. Only the first three go into the
-#: headline verdict.
-GROUPS = {
-    "chemistry": ["mol_pred_loaded", "sanitization", "inchi_convertible",
-                  "all_atoms_connected", "no_radicals"],
-    "geometry": ["bond_lengths", "bond_angles", "internal_steric_clash",
-                 "aromatic_ring_flatness", "non-aromatic_ring_non-flatness",
-                 "double_bond_flatness", "internal_energy"],
-    "protein": ["protein-ligand_maximum_distance",
-                "minimum_distance_to_protein",
-                "minimum_distance_to_organic_cofactors",
-                "minimum_distance_to_inorganic_cofactors",
-                "minimum_distance_to_waters",
-                "volume_overlap_with_protein",
-                "volume_overlap_with_organic_cofactors",
-                "volume_overlap_with_inorganic_cofactors",
-                "volume_overlap_with_waters"],
-}
-
-#: Checks that need the deposited ligand, reported but kept out of the verdict.
-IDENTITY = ["molecular_formula", "molecular_bonds",
-            "double_bond_stereochemistry", "tetrahedral_chirality"]
-
-#: The groups a library compound could be judged on, and so the ones the
-#: headline verdict is built from.
-SCREENABLE = ("chemistry", "geometry", "protein")
 
 
 def rmsd_column(res: dict) -> str | None:
@@ -147,7 +115,7 @@ def main() -> None:
         for r in redock_rows:
             entry, copy = r["entry"].lower(), r["copy"]
             stem = f"{entry}_{copy}"
-            cond = RECEPTORS / f"{entry}_deposited.pdb"
+            cond = RECEPTORS / f"{entry}_protonated.pdb"
             true = WORK / f"{stem}_crystal.sdf"
             if not cond.exists() or not true.exists():
                 run.say(f"  {stem}: no receptor or crystal pose, skipped")
@@ -185,13 +153,7 @@ def main() -> None:
                 for rank, (_idx, series) in enumerate(df.iterrows(), 1):
                     res = series.to_dict()
                     rcol = rmsd_column(res)
-                    grouped = {}
-                    for name, keys in {**GROUPS,
-                                       "identity": IDENTITY}.items():
-                        got = [bool(res[k]) for k in keys
-                               if k in res and res[k] is not None
-                               and not pd.isna(res[k])]
-                        grouped[name] = all(got) if got else None
+                    grouped = group_result(res)
 
                     row = {
                         "entry": r["entry"], "copy": copy, "variant": variant,
@@ -205,8 +167,7 @@ def main() -> None:
                         # The headline PoseBusters verdict: everything except
                         # the RMSD check, which is the part a library compound
                         # can never be given.
-                        "pb_valid": all(grouped[g] for g in SCREENABLE
-                                        if grouped.get(g) is not None),
+                        "pb_valid": verdict(res),
                         "identity_ok": grouped.get("identity"),
                         "rmsd_within_threshold": (
                             bool(res[rcol])
@@ -221,9 +182,7 @@ def main() -> None:
                                           else bool(res[k]))
                     rows.append(row)
 
-                    flags = [k for g in SCREENABLE for k in GROUPS[g]
-                             if k in res and res[k] is not None
-                             and not pd.isna(res[k]) and not bool(res[k])]
+                    flags = failed_checks(res)
                     mark = "valid" if row["pb_valid"] else "INVALID"
                     rmsd = f"{row['rmsd_A']:>6}" if row["rmsd_A"] != "" else "     -"
                     run.say(f"   rank {rank:>2}  rmsd {rmsd} A  {mark}"

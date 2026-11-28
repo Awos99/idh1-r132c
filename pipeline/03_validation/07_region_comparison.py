@@ -39,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 import numpy as np  # noqa: E402
 from rdkit import Chem  # noqa: E402
 from rdkit.Chem import rdMolAlign  # noqa: E402
+from scipy.stats import spearmanr  # noqa: E402
 
 from tfm import paths  # noqa: E402
 from tfm.frames import box_for_gnina, from_region  # noqa: E402
@@ -167,7 +168,29 @@ def main() -> None:
             return
 
         # ---- compare ----------------------------------------------------
+        # Recover compound names and longest dimensions from library tables
+        # (gnina does not carry custom SD tags into output pose files).
+        meta: dict[str, dict] = {}
+        geom_p = paths.TABLES / "library_geometry.csv"
+        if geom_p.exists():
+            with geom_p.open(encoding="utf-8") as fh:
+                for g in csv.DictReader(fh):
+                    meta[g["library_id"]] = {
+                        "name": g.get("pref_name", ""),
+                        "longest_A": (float(g["longest_dimension_A"])
+                                      if g.get("longest_dimension_A") else None),
+                    }
+        std_p = paths.PROCESSED / "library" / "library_standardised.csv"
+        if std_p.exists():
+            with std_p.open(encoding="utf-8") as fh:
+                for s in csv.DictReader(fh):
+                    entry_m = meta.setdefault(s["library_id"], {})
+                    if not entry_m.get("name"):
+                        entry_m["name"] = s.get("pref_name", "")
+
         a_label, m_label = cfg["regions"]
+        side_a = float(regions[a_label].get("side")
+                       or min(regions[a_label]["sides"]))
         rows = []
         for a_path in sorted(WORK.glob(f"*_{a_label}_poses.sdf")):
             lid = a_path.name[: -len(f"_{a_label}_poses.sdf")]
@@ -198,13 +221,19 @@ def main() -> None:
                 if mm.HasProp("minimizedAffinity") else None
             ca = float(ma.GetProp("CNNscore")) if ma.HasProp("CNNscore") else None
             cm = float(mm.GetProp("CNNscore")) if mm.HasProp("CNNscore") else None
+            m_info = meta.get(lid, {})
+            name = (ma.GetProp("pref_name") if ma.HasProp("pref_name") else "") or m_info.get("name", "")
+            longest_a = m_info.get("longest_A")
+            placeable_a = (longest_a <= side_a) if longest_a is not None else True
             rows.append({
                 "library_id": lid,
-                "name": ma.GetProp("pref_name") if ma.HasProp("pref_name") else "",
+                "name": name,
                 "heavy_atoms": Chem.RemoveHs(ma).GetNumAtoms(),
+                "longest_dimension_A": round(longest_a, 2) if longest_a is not None else "",
+                f"placeable_in_{a_label}": placeable_a,
                 "top_pose_rmsd_A": round(rms, 3),
                 f"vina_{a_label}": va, f"vina_{m_label}": vm,
-                "delta_vina": round(abs(va - vm), 3) if va and vm else "",
+                "delta_vina": round(abs(va - vm), 3) if (va is not None and vm is not None) else "",
                 f"cnn_{a_label}": ca, f"cnn_{m_label}": cm,
                 "same_pose": rms <= cfg["accept"]["pose_rmsd_A"],
             })
@@ -219,34 +248,50 @@ def main() -> None:
             w.writeheader()
             w.writerows(rows)
 
-        same = [r for r in rows if r["same_pose"]]
-        frac = len(same) / len(rows)
-        dv = [r["delta_vina"] for r in rows if r["delta_vina"] != ""]
-        med = float(np.median(dv)) if dv else float("nan")
-        va = [r[f"vina_{a_label}"] for r in rows if r[f"vina_{a_label}"]]
-        vm = [r[f"vina_{m_label}"] for r in rows if r[f"vina_{m_label}"]]
-        corr = (float(np.corrcoef(np.argsort(np.argsort(va)),
-                                  np.argsort(np.argsort(vm)))[0, 1])
-                if len(va) == len(vm) and len(va) > 2 else float("nan"))
+        def summarise(subset: list[dict]) -> tuple[float, float, float]:
+            same_s = [r for r in subset if r["same_pose"]]
+            frac_s = len(same_s) / len(subset)
+            dv_s = [r["delta_vina"] for r in subset if r["delta_vina"] != ""]
+            med_s = float(np.median(dv_s)) if dv_s else float("nan")
+            paired = [(r[f"vina_{a_label}"], r[f"vina_{m_label}"])
+                      for r in subset
+                      if r[f"vina_{a_label}"] is not None
+                      and r[f"vina_{m_label}"] is not None]
+            if len(paired) > 2:
+                rho = float(spearmanr([p[0] for p in paired],
+                                      [p[1] for p in paired]).statistic)
+            else:
+                rho = float("nan")
+            return frac_s, med_s, rho
 
-        run.say(f"\n{'compound':<34s} {'heavy':>6s} {'top-pose RMSD':>14s} "
+        frac, med, corr = summarise(rows)
+        placeable_rows = [r for r in rows if r[f"placeable_in_{a_label}"]]
+        p_frac, p_med, p_corr = summarise(placeable_rows)
+
+        run.say(f"\n{'compound':<34s} {'heavy':>6s} {'len A':>6s} {'top-pose RMSD':>14s} "
                 f"{'d Vina':>8s}")
         for r in sorted(rows, key=lambda x: x["heavy_atoms"]):
+            flag = "" if r[f"placeable_in_{a_label}"] else " [>side A]"
             run.say(f"  {str(r['name'])[:32]:<32s} {r['heavy_atoms']:>6d} "
+                    f"{str(r['longest_dimension_A']):>6s} "
                     f"{r['top_pose_rmsd_A']:>14.2f} "
                     f"{r['delta_vina'] if r['delta_vina'] != '' else 0:>8} "
-                    f"{'same' if r['same_pose'] else 'DIFFERENT'}")
+                    f"{'same' if r['same_pose'] else 'DIFFERENT'}{flag}")
 
         acc = cfg["accept"]
         checks = [
             ("same top pose", frac, acc["fraction_within_pose_rmsd"], frac >= acc["fraction_within_pose_rmsd"]),
             ("median |d Vina| (kcal/mol)", med, acc["median_abs_delta_vina_kcal"], med <= acc["median_abs_delta_vina_kcal"]),
-            ("rank correlation", corr, acc["min_rank_correlation"], corr >= acc["min_rank_correlation"]),
+            ("rank correlation (Spearman)", corr, acc["min_rank_correlation"], corr >= acc["min_rank_correlation"]),
         ]
         run.say("")
         for name, got, want, ok in checks:
             run.say(f"  {name:<30s} {got:8.3f}   threshold {want:6.3f}   "
                     f"[{'ok' if ok else 'FAILS'}]")
+        if len(placeable_rows) < len(rows):
+            run.say(f"\n  placeable-in-{a_label} subset ({len(placeable_rows)}/{len(rows)}, "
+                    f"longest <= {side_a:.2f} A): same {p_frac:.3f}, "
+                    f"median |d Vina| {p_med:.3f} kcal/mol, Spearman {p_corr:.3f}")
 
         run.count("compounds compared", len(rows))
         run.say(f"\nwritten  {paths.TABLES / 'validation_region_comparison.csv'}")

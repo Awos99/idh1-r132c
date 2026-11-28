@@ -78,6 +78,7 @@ def main() -> None:
                          .read_text(encoding="utf-8")) \
             if (paths.APP_DATA / "library" / "summary.json").exists() else {}
         attrition = read("library_attrition.csv")
+        lib_std_cfg = load_config("library")["standardisation"]
         f["library"] = {
             "records": lib.get("records"),
             "with3d": lib.get("with3d"),
@@ -85,14 +86,13 @@ def main() -> None:
             "raw": int(attrition[0]["remaining"]) if attrition else None,
             "excludedSubstances": len(lib.get("excludedSubstances") or []),
             "stereoCapped": len(lib.get("stereoCapped") or []),
-            "stereoCap": cfg.get("stereochemistry", {}).get("max_isomers"),
+            "stereoCap": lib_std_cfg.get("stereochemistry", {}).get("max_isomers"),
         }
 
         # ---- protonation, with its source ----------------------------
         # The viewer states a pH and names a paper. Both come from here, so
         # the citation in the interface is the citation the run used.
-        from tfm.run import load_config  # noqa: PLC0415
-        lcfg = load_config("library")["standardisation"]["protonation"]
+        lcfg = lib_std_cfg["protonation"]
         f["protonation"] = {
             "ph": lcfg["ph"],
             "window": lcfg["ph_window"],
@@ -148,12 +148,13 @@ def main() -> None:
         dims = [float(g["longest_dimension_A"]) for g in geom
                 if g.get("longest_dimension_A")]
         reg_by = {(r["entry"].lower(), r["region"]): r for r in regions}
-        placement, runs = [], 0
+        placement, exact_sides, runs = [], [], 0
         for sc in screen:
             reg = reg_by.get((sc["entry"].lower(), sc["region"]))
             if not reg or not dims:
                 continue
             side = float(reg["side"]) if reg.get("side") else min(reg["sides"])
+            exact_sides.append(side)
             fits = sum(1 for d in dims if d <= side)
             runs += fits
             placement.append({
@@ -164,15 +165,15 @@ def main() -> None:
             })
         # A compound placed in no region at all is not screened by this
         # design, and that is a coverage statement the memoria has to make.
-        smallest = min((p["side"] for p in placement), default=None)
-        largest = max((p["side"] for p in placement), default=None)
+        smallest = min(exact_sides, default=None)
+        largest = max(exact_sides, default=None)
         f["placement"] = {
             "regions": placement,
             "records": len(dims),
             "runs": runs,
             "runsIfUnfiltered": len(dims) * len(screen),
-            "inEveryRegion": sum(1 for d in dims if smallest and d <= smallest),
-            "inNoRegion": sum(1 for d in dims if largest and d > largest),
+            "inEveryRegion": sum(1 for d in dims if smallest is not None and d <= smallest),
+            "inNoRegion": sum(1 for d in dims if largest is not None and d > largest),
         }
 
         # ---- cost ----------------------------------------------------
@@ -184,14 +185,22 @@ def main() -> None:
         # regions x records, so the GPU-hours quoted are for the screen that
         # is actually run.
         runs = f["placement"]["runs"] or val.get("siteRegionRuns")
+        progress_rows = read("screen_progress.csv")
+        measured_hours = (
+            round(sum(float(r["hours_measured"]) for r in progress_rows
+                      if r.get("hours_measured")), 2)
+            if progress_rows else None
+        )
         f["cost"] = {
             "runs": runs,
             "runsIfAllRegions": (f["placement"]["runsIfUnfiltered"]
                                  // len(screen) * len(regions)
                                  if screen else None),
             "meanSeconds": t["meanSeconds"] if t else None,
+            "meanSecondsPlaceableA": t.get("meanSecondsPlaceableA") if t else None,
             "gpuHours": (round(runs * t["meanSeconds"] / 3600)
                          if runs and t else None),
+            "measuredGpuHours": measured_hours,
         }
 
         # ---- what the screen produced --------------------------------
@@ -235,24 +244,33 @@ def main() -> None:
             r = next(x for x in rows if x["drug"] == bad[0])
             stem = f'{r["entry"].lower()}_{r["copy"]}'
             cry = Chem.MolFromMolFile(str(sdf / f"{stem}_crystal.sdf"),
-                                      removeHs=True, sanitize=False)
+                                      removeHs=False, sanitize=False)
             poses = [m for m in Chem.SDMolSupplier(
                 str(sdf / f"{stem}_poses_deposited.sdf"),
-                removeHs=True, sanitize=False) if m]
+                removeHs=False, sanitize=False) if m]
             if cry is not None and poses:
-                c = cry.GetConformer().GetPositions()
-                p = poses[0].GetConformer().GetPositions()
+                def heavy_xyz(mol):
+                    conf = mol.GetConformer()
+                    return np.array([
+                        list(conf.GetAtomPosition(a.GetIdx()))
+                        for a in mol.GetAtoms() if a.GetAtomicNum() > 1
+                    ], float)
+
+                c = heavy_xyz(cry)
+                p = heavy_xyz(poses[0])
                 atoms = [a for a in read_cif_atoms(
                     paths.RAW / "pdb" / f'{r["entry"].lower()}.cif')
                     if a.group == "ATOM" and a.element != "H"]
                 xyz = np.array([[a.x, a.y, a.z] for a in atoms])
-                cut = cfg["receptor"].get("contact_cutoff_A", 4.5)
+                rcfg = load_config("receptors")
+                cut = float((rcfg.get("allosteric_site") or {}).get(
+                    "contact_cutoff_A", 4.5))
 
                 def shell(pos):
                     d = np.linalg.norm(xyz[:, None, :] - pos[None, :, :],
                                        axis=2).min(1)
                     return {(atoms[i].chain, atoms[i].resseq, atoms[i].resname)
-                            for i in np.where(d < cut)[0]}
+                            for i in np.where(d <= cut)[0]}
 
                 sc, sp = shell(c), shell(p)
                 f["wrongPose"] = {

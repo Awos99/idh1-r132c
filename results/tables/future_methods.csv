@@ -1,3 +1,3 @@
 method,run_in_this_work,status,unit_cost_seconds,unit,runs_if_applied,hours_if_applied,hours_on_100
-mmgbsa,yes,deferred,809.0,docking run (9 poses),15190,3414,22.5
-boltz2,no,run,38.65,"compound (co-folded, no regions)",5146,55.2,1.1
+mmgbsa,yes,deferred,1676.9,docking run (9 poses),15190,7075,46.6
+boltz2,yes,run,170,"substance (co-folded, no regions)",2057,22.1,8.3

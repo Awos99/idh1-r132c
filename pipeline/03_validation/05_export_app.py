@@ -29,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from tfm import paths  # noqa: E402
+from tfm.plausibility import GROUPS, SCREENABLE  # noqa: E402
 from tfm.run import Run, fail  # noqa: E402
 
 STAGE = "03_validation"
@@ -112,15 +113,14 @@ def main() -> None:
         pb = {(x["entry"].lower(), x["copy"], x["variant"], int(x["rank"])): x
               for x in pb_rows}
 
+        screenable_keys = {k for g in SCREENABLE for k in GROUPS[g]}
+
         def pb_for(entry, copy, variant, rank):
             x = pb.get((entry, copy, variant, rank))
             if not x:
                 return None
-            fails = [k for k, v in x.items()
-                     if v == "False" and k not in
-                     ("pb_valid", "chemistry_ok", "geometry_ok", "protein_ok",
-                      "identity_ok", "rmsd_within_threshold")]
-            return {"valid": x["pb_valid"] == "True", "failed": fails}
+            fails = [k for k in screenable_keys if x.get(k) == "False"]
+            return {"valid": x["pb_valid"] == "True", "failed": sorted(fails)}
 
         # Measured seconds per job, so the cost of a setting is read from the
         # run that produced it rather than inferred from the setting's name.
@@ -162,12 +162,19 @@ def main() -> None:
                              None)
                 exh_m = re.search(r"exh(\d+)", tag)
                 cnn_m = re.search(r"cnn(\w+)", tag)
+                reg_m = re.search(r"region([A-Za-z0-9]+)", tag)
+                parts = []
+                if reg_m:
+                    parts.append(f"region {reg_m.group(1)}")
+                if exh_m or not (reg_m or cnn_m):
+                    parts.append(
+                        f"exh {exh_m.group(1) if exh_m else cfg['scoring']['exhaustiveness']}"
+                    )
+                if cnn_m:
+                    parts.append(f"cnn {cnn_m.group(1)}")
                 reruns.append({
                     "tag": tag,
-                    "label": " · ".join(
-                        ([f"exh {exh_m.group(1)}"] if exh_m else
-                         [f"exh {cfg['scoring']['exhaustiveness']}"])
-                        + ([f"cnn {cnn_m.group(1)}"] if cnn_m else [])),
+                    "label": " · ".join(parts),
                     "exhaustiveness": int(exh_m.group(1)) if exh_m
                         else cfg["scoring"]["exhaustiveness"],
                     "cnn": cnn_m.group(1) if cnn_m else cfg["scoring"]["cnn"],
@@ -243,6 +250,67 @@ def main() -> None:
                 else:
                     timings_by_exh.setdefault(exh, []).append(t)
 
+        # Placement-filtered run count for the screen, computed directly from
+        # library_geometry.csv and regions.json so it matches Stage 04.
+        screen_regions = run.config.get("screen", {}).get("regions", [])
+        reg_path = paths.INTERIM / "receptors" / "regions.json"
+        placement_runs = len(screen_regions) * n_records
+        if geom.exists() and reg_path.exists():
+            dims = [float(g["longest_dimension_A"])
+                    for g in read_csv(geom) if g.get("longest_dimension_A")]
+            reg_map = {(r["entry"].lower(), r["region"]): r
+                       for r in json.loads(reg_path.read_text(encoding="utf-8"))["regions"]}
+            if dims and reg_map:
+                placement_runs = sum(
+                    sum(1 for d in dims
+                        if d <= float(reg_map[(sc["entry"].lower(), sc["region"])].get("side")
+                                      or min(reg_map[(sc["entry"].lower(), sc["region"])]["sides"])))
+                    for sc in screen_regions
+                    if (sc["entry"].lower(), sc["region"]) in reg_map
+                )
+
+        # In regionM, 6IO0 B506 and 6U4J B504 reproduce the symmetric A copy
+        # within 0.63 A; their >13 A RMSD is only against their own B label.
+        # Exclude symmetric-copy regionM hits when counting genuinely wrong
+        # top-ranked poses that passed PoseBusters.
+        sym_regionM_ok = {
+            (r["entry"].lower(), r["copy"])
+            for r in read_csv(paths.TABLES / "validation_redock_regionM.csv")
+            if float(r["top_pose_rmsd_A"]) > threshold
+            and r["entry"].lower() in ("6io0", "6u4j")
+        }
+
+        def is_wrong_top_valid(x: dict) -> bool:
+            if not (int(x["rank"]) == 1 and x["pb_valid"] == "True"
+                    and x["rmsd_within_threshold"] == "False"):
+                return False
+            if (x["variant"] == "regionM"
+                    and (x["entry"].lower(), x["copy"]) in sym_regionM_ok):
+                return False
+            return True
+
+        # Separate placeable region-A timings from M and non-placeable runs.
+        comp_rows = read_csv(paths.TABLES / "validation_region_comparison.csv")
+        placeable_ids = {r["library_id"] for r in comp_rows
+                         if r.get("placeable_in_A", "True") == "True"}
+
+        def summarise_timings(v: list[dict]) -> dict:
+            placeable_a = [
+                x["seconds"] for x in v
+                if x.get("job", "").endswith("_A_poses.sdf")
+                and x["job"][:-len("_A_poses.sdf")] in placeable_ids
+            ]
+            return {
+                "runs": len(v),
+                "meanSeconds": round(sum(x["seconds"] for x in v) / len(v), 1),
+                "meanSecondsPlaceableA": (
+                    round(sum(placeable_a) / len(placeable_a), 1)
+                    if placeable_a else None
+                ),
+                "placeableARuns": len(placeable_a),
+                "jobs": v,
+            }
+
         payload = {
             "threshold": threshold,
             "settings": {
@@ -255,19 +323,13 @@ def main() -> None:
             },
             "results": results,
             "timingsByExhaustiveness": {
-                k: {"runs": len(v),
-                    "meanSeconds": round(sum(x["seconds"] for x in v) / len(v), 1),
-                    "jobs": v}
+                k: summarise_timings(v)
                 for k, v in timings_by_exh.items() if v
             },
             # The deposited-ligand redocks, kept apart from the rate above:
             # they are what the settings comparison is measured on, and they
             # are the wrong basis for a per-compound screen cost.
             "referenceTimings": reference_timings,
-            # Runs in the screen as currently designed, computed rather than
-            # typed: the figure was 48,429 when nine site regions were
-            # planned, and a stale constant would quietly misstate the cost
-            # of every later decision.
             # What plausibility adds over RMSD, as a headline the viewer can
             # state rather than leaving the reader to count rows.
             "poseBusters": {
@@ -276,33 +338,21 @@ def main() -> None:
                 "topRanked": sum(1 for x in pb_rows if int(x["rank"]) == 1),
                 "topRankedValid": sum(1 for x in pb_rows if int(x["rank"]) == 1
                                       and x["pb_valid"] == "True"),
-                # The one that matters: a pose ranked first, wrong by RMSD,
-                # and physically unobjectionable. These are what a
-                # plausibility filter cannot catch.
-                "topWrongButValid": sum(
-                    1 for x in pb_rows if int(x["rank"]) == 1
-                    and x["pb_valid"] == "True"
-                    and x["rmsd_within_threshold"] == "False"),
+                # The one that matters: a pose ranked first, genuinely wrong
+                # by RMSD (excluding symmetric-copy matches in regionM), and
+                # physically unobjectionable.
+                "topWrongButValid": sum(1 for x in pb_rows if is_wrong_top_valid(x)),
+                "topWrongButValidBase": sum(
+                    1 for x in pb_rows
+                    if x["variant"] == "base" and is_wrong_top_valid(x)),
                 "worstRankInvalid": (
                     min((int(x["rank"]) for x in pb_rows
                          if x["pb_valid"] == "False"), default=None)),
             } if pb_rows else None,
-            # Where the known binders' scores sit against ordinary library
-            # compounds. Redocking says whether the POSE is right; this says
-            # whether the RANKING would retain the compound, which is the
-            # thing the screen actually does. The two can disagree, and for
-            # ivosidenib they do.
-            #
-            # Caveat carried into the viewer: these 20 were docked into 6IO0
-            # region A, so the comparison is exact for the 6IO0 ligands and
-            # indicative across regions.
             "libraryScores": sorted(
-                float(x["vina_A"]) for x in
-                read_csv(paths.TABLES / "validation_region_comparison.csv")
-                if x.get("vina_A")) or None,
-            "screenRegions": run.config.get("screen", {}).get("regions", []),
-            "siteRegionRuns": (
-                len(run.config.get("screen", {}).get("regions", [])) * n_records),
+                float(x["vina_A"]) for x in comp_rows if x.get("vina_A")) or None,
+            "screenRegions": screen_regions,
+            "siteRegionRuns": placement_runs,
         }
         (OUT / "validation.json").write_text(
             json.dumps(payload, indent=2) + "\n", encoding="utf-8")

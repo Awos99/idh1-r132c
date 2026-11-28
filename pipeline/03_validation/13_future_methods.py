@@ -83,13 +83,21 @@ def main() -> None:
         near = hi <= bench * 1.2 and lo >= bench * 0.6
 
         # ---- how much of the library it could score --------------------
-        heavy = []
+        # Boltz-2 takes one neutral parent SMILES per SUBSTANCE (not one per
+        # protonation/stereoisomer record). Deduplicate by parent_chembl_id
+        # taking the maximum heavy-atom count across records of that substance.
+        rec_heavy = []
+        sub_heavy: dict[str, int] = {}
         for r in csv.DictReader(
                 (paths.TABLES / "library_geometry.csv").open(encoding="utf-8")):
             if r.get("n_heavy_atoms"):
-                heavy.append(int(r["n_heavy_atoms"]))
-        if not heavy:
+                nh = int(r["n_heavy_atoms"])
+                rec_heavy.append(nh)
+                pid = r.get("parent_chembl_id") or r["library_id"]
+                sub_heavy[pid] = max(sub_heavy.get(pid, 0), nh)
+        if not sub_heavy:
             fail("no library_geometry.csv.")
+        heavy = list(sub_heavy.values())
         n = len(heavy)
         within = sum(1 for x in heavy if x <= int(lim["recommended_max_atoms"]))
         hard = sum(1 for x in heavy if x <= int(lim["max_atoms"]))
@@ -98,6 +106,11 @@ def main() -> None:
         shortlist = int(cfg["costing"]["shortlist_size"])
         secs = float(rt["seconds_per_complex_oss"])
         fast = float(rt["seconds_per_complex_tensorrt"])
+        measured_raw = cfg.get("measured") or {}
+        measured = {
+            k: (v.isoformat() if hasattr(v, "isoformat") else v)
+            for k, v in measured_raw.items()
+        } if measured_raw else None
         boltz = {
             "status": cfg["status"],
             "licence": cfg["license"],
@@ -109,12 +122,13 @@ def main() -> None:
             "receptorsNearBenchmark": near,
             "receptors": rec,
             "library": n,
+            "libraryRecords": len(rec_heavy),
             "withinRecommended": within,
             "overRecommended": n - within,
             "overHardLimit": n - hard,
             "recommendedMaxAtoms": int(lim["recommended_max_atoms"]),
             "maxAtoms": int(lim["max_atoms"]),
-            # One run per compound, NOT per compound per region: a co-folding
+            # One run per substance, NOT per compound per region: a co-folding
             # model is given no search regions, so the screen's 15,190 runs
             # do not apply to it.
             "runs": within,
@@ -123,6 +137,7 @@ def main() -> None:
             "shortlistSize": shortlist,
             "shortlistHours": round(shortlist * secs / 3600, 1),
             "minGpuMemoryGb": int(cfg["requirements"]["min_gpu_memory_gb"]),
+            "measured": measured,
         }
 
         # ---- the one that was actually run -----------------------------
@@ -176,9 +191,16 @@ def main() -> None:
                             c.get("secondsPerRun"), "docking run (9 poses)",
                             screen.get("runs"),
                             c.get("wholeScreenHours"), c.get("shortlistHours")])
-            w.writerow(["boltz2", "no", boltz["status"], secs,
-                        "compound (co-folded, no regions)", boltz["runs"],
-                        boltz["wholeLibraryHours"], boltz["shortlistHours"]])
+            w.writerow(["boltz2", "yes" if boltz["status"] == "run" else "no",
+                        boltz["status"],
+                        (measured["seconds_per_structure"]
+                         if measured and measured.get("seconds_per_structure")
+                         else secs),
+                        "substance (co-folded, no regions)", boltz["runs"],
+                        boltz["wholeLibraryHours"],
+                        (measured["wall_clock_hours"]
+                         if measured and measured.get("wall_clock_hours")
+                         else boltz["shortlistHours"])])
 
         run.say("")
         for r in rec:

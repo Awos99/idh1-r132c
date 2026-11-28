@@ -54,7 +54,7 @@ def kabsch(P: np.ndarray, Q: np.ndarray):
 def ca_by_chain(entry: str) -> dict:
     out: dict = {}
     for a in read_cif_atoms(paths.RAW / "pdb" / f"{entry}.cif"):
-        if a.group == "ATOM" and a.name == "CA":
+        if a.group == "ATOM" and a.name == "CA" and a.altloc in ("", ".", "A"):
             out.setdefault(a.chain, {})[a.resseq] = np.array([a.x, a.y, a.z])
     return out
 
@@ -74,6 +74,10 @@ def main() -> None:
                          if a.resname == ligands["6io0"]["code"]])
         pocket = sorted(r for r, xyz in ca["6io0"]["A"].items()
                         if np.linalg.norm(lig6 - xyz, axis=1).min() < 10)
+        shared_pocket = sorted(
+            r for r in pocket
+            if all(r in ca[e][c] for e in entries for c in ("A", "B") if c in ca[e])
+        )
 
         def compare(e1, c1, e2, c2):
             common = sorted(set(ca[e1][c1]) & set(ca[e2][c2]))
@@ -83,12 +87,17 @@ def main() -> None:
             pk = [r for r in pocket if r in ca[e1][c1] and r in ca[e2][c2]]
             Pp = np.array([ca[e1][c1][r] for r in pk])
             Qp = np.array([ca[e2][c2][r] for r in pk])
+            Psh = np.array([ca[e1][c1][r] for r in shared_pocket])
+            Qsh = np.array([ca[e2][c2][r] for r in shared_pocket])
             return {
                 "global": round(float(np.sqrt(
                     ((((P - Pc) @ R.T + Qc) - Q) ** 2).sum(1).mean())), 3),
                 "pocket": round(float(np.sqrt(
                     ((((Pp - Pc) @ R.T + Qc) - Qp) ** 2).sum(1).mean())), 3),
                 "residues": len(pk),
+                "pocketShared": round(float(np.sqrt(
+                    ((((Psh - Pc) @ R.T + Qc) - Qsh) ** 2).sum(1).mean())), 3),
+                "sharedResidues": len(shared_pocket),
             }
 
         within, across = [], []
@@ -119,6 +128,9 @@ def main() -> None:
                     comparison.append({
                         "id": r["library_id"], "name": r["name"],
                         "heavy": int(r["heavy_atoms"]),
+                        "longestA": (float(r["longest_dimension_A"])
+                                     if r.get("longest_dimension_A") else None),
+                        "placeableInA": (r.get("placeable_in_A", "True") == "True"),
                         "rmsd": float(r["top_pose_rmsd_A"]),
                         "vinaA": float(r["vina_A"]) if r["vina_A"] else None,
                         "vinaM": float(r["vina_M"]) if r["vina_M"] else None,
@@ -145,6 +157,7 @@ def main() -> None:
         cfg = run.config.get("region_comparison", {})
         payload = {
             "pocketResidues": len(pocket),
+            "sharedPocketResidues": len(shared_pocket),
             "within": within, "across": across,
             "comparison": comparison,
             "accept": cfg.get("accept", {}),

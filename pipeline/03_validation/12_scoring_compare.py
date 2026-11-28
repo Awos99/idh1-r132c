@@ -165,7 +165,8 @@ def main() -> None:
         OUT.write_text(json.dumps(
             {"threshold": threshold, "copies": copies, "summary": summary,
              "screenedCopies": len(main), "checkCopies": len(extra),
-             "posesScored": sum(c["nPoses"] for c in main), "cost": cost},
+             "posesScored": sum(c["nPoses"] for c in main),
+             "totalPosesScored": len(secs), "cost": cost},
             indent=2) + "\n", encoding="utf-8")
 
         with (paths.TABLES / "validation_scoring_compare.csv").open(

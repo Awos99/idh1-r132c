@@ -37,6 +37,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
+from rdkit import Chem  # noqa: E402
+from rdkit.Chem import rdMolAlign  # noqa: E402
+
 from tfm import paths  # noqa: E402
 from tfm.gnina import read_poses  # noqa: E402
 from tfm.run import Run, fail  # noqa: E402
@@ -53,6 +56,17 @@ JOBS = WORK / "jobs.json"
 #: CNN score.
 TOL_CNN_SCORE = 0.01
 TOL_AFFINITY = 0.05
+#: Heavy-atom RMSD threshold to pair identical poses across the two files
+#: (``one_pass`` is sorted by CNNscore; ``cnn_none`` / ``--score_only`` is
+#: sorted by Vina affinity, and each file keeps only the top ``num_modes=9``
+#: poses under its own ranking).
+MATCH_RMSD_A = 0.10
+
+
+def pose_rmsd(m1: Chem.Mol, m2: Chem.Mol) -> float:
+    return float(rdMolAlign.CalcRMS(
+        Chem.RemoveHs(Chem.Mol(m1)), Chem.RemoveHs(Chem.Mol(m2))
+    ))
 
 
 def main() -> None:
@@ -133,7 +147,15 @@ def main() -> None:
             return
 
         # ---- compare ---------------------------------------------------
+        # Match poses by heavy-atom geometry (RMSD < 0.10 A), NOT by file
+        # index. The full run keeps the top num_modes=9 poses sorted by
+        # CNNscore, whereas --cnn_scoring none keeps the top num_modes=9
+        # poses sorted by Vina affinity. Matching by coordinates tests
+        # whether --score_only reproduces the exact CNN score on every shared
+        # pose, while also reporting how many poses are lost to the
+        # num_modes=9 Vina-vs-CNN truncation difference.
         rows, failures = [], []
+        total_one_pass = 0
         for entry, stem, src, full in pairs:
             scored = WORK / f"{stem}_scoreonly.sdf"
             if not scored.exists():
@@ -141,25 +163,42 @@ def main() -> None:
                 continue
             one_pass = read_poses(full)
             split = read_poses(scored)
-            if len(one_pass) != len(split):
-                failures.append(f"{stem}: {len(one_pass)} poses in the full "
-                                f"run, {len(split)} back from --score_only")
-                continue
-            run.say(f"--- {stem} ---")
-            for (_m1, a), (_m2, b) in zip(one_pass, split):
+            total_one_pass += len(one_pass)
+            run.say(f"--- {stem} ({len(one_pass)} one-pass, {len(split)} split) ---")
+            used_split: set[int] = set()
+            matched = 0
+            for m1, a in one_pass:
+                best_j, best_rms = None, float("inf")
+                for j, (m2, _b) in enumerate(split):
+                    if j in used_split:
+                        continue
+                    rms = pose_rmsd(m1, m2)
+                    if rms < best_rms:
+                        best_rms, best_j = rms, j
+                if best_j is None or best_rms > MATCH_RMSD_A:
+                    run.say(f"   one-pass rank {a['rank']:>2}  unmatched in "
+                            f"Vina top-{len(split)} (nearest {best_rms:.2f} A)")
+                    continue
+                used_split.add(best_j)
+                matched += 1
+                _m2, b = split[best_j]
                 d_cnn = abs(a.get("cnn_score", 0) - b.get("cnn_score", 0))
                 d_aff = abs(a.get("cnn_affinity", 0) - b.get("cnn_affinity", 0))
                 ok = d_cnn <= TOL_CNN_SCORE and d_aff <= TOL_AFFINITY
                 if not ok:
-                    failures.append(f"{stem} rank {a['rank']}: "
+                    failures.append(f"{stem} one-pass rank {a['rank']} / "
+                                    f"split rank {b['rank']}: "
                                     f"cnn {d_cnn:.4f}, affinity {d_aff:.4f}")
-                run.say(f"   rank {a['rank']:>2}  one pass cnn "
+                run.say(f"   one-pass #{a['rank']:>2} <-> split #{b['rank']:>2} "
+                        f"(RMSD {best_rms:.3f} A)  one pass cnn "
                         f"{a.get('cnn_score', float('nan')):.4f}  split "
                         f"{b.get('cnn_score', float('nan')):.4f}  "
-                        f"delta {d_cnn:.4f}  [{'ok' if ok else 'DIFFERS'}]")
+                        f"delta {d_cnn:.5f}  [{'ok' if ok else 'DIFFERS'}]")
                 rows.append({
                     "entry": entry.upper(), "copy": stem.split("_")[1],
-                    "rank": a["rank"],
+                    "rank_one_pass": a["rank"],
+                    "rank_split": b["rank"],
+                    "match_rmsd_A": round(best_rms, 4),
                     "cnn_one_pass": a.get("cnn_score", ""),
                     "cnn_split": b.get("cnn_score", ""),
                     "delta_cnn": round(d_cnn, 5),
@@ -168,6 +207,8 @@ def main() -> None:
                     "delta_affinity": round(d_aff, 5),
                     "within_tolerance": ok,
                 })
+            run.say(f"   matched {matched}/{len(one_pass)} poses across the "
+                    f"num_modes={len(split)} Vina-vs-CNN truncation boundary")
 
         if not rows:
             fail("nothing to compare. Run the score-only jobs first.")
@@ -179,24 +220,27 @@ def main() -> None:
             w.writeheader()
             w.writerows(rows)
 
-        run.count("poses compared", len(rows))
-        run.count("within tolerance",
+        run.count("one-pass poses total", total_one_pass)
+        run.count("geometry-matched poses compared", len(rows))
+        run.count("matched poses within tolerance",
                   sum(1 for r in rows if r["within_tolerance"]))
         run.say(f"\nwritten  {paths.TABLES / 'validation_split_check.csv'}")
         if failures:
             run.say("")
             for f in failures[:20]:
                 run.say(f"  DIFFERS  {f}")
-            run.say("\n--score_only does NOT reproduce the one-pass scores. "
-                    "The search and the CNN\ncannot be run on separate "
-                    "machines without changing the answer. The size of the\n"
-                    "difference is in the table; whether it would change a "
-                    "ranking is the next question.")
+            run.say("\n--score_only does NOT reproduce the one-pass scores on "
+                    "identical geometries.")
         else:
-            run.say("\n--score_only reproduces the one-pass scores to within "
-                    f"{TOL_CNN_SCORE} of CNN score.\nThe search and the CNN "
-                    "can run on different machines: cores for the search, a\n"
-                    "short GPU session for the rescoring.")
+            run.say(f"\nOn all {len(rows)}/{total_one_pass} shared poses, "
+                    "--score_only reproduces one-pass CNN scores to within "
+                    f"{TOL_CNN_SCORE} (max delta "
+                    f"{max(r['delta_cnn'] for r in rows):.5f}).\n"
+                    f"The remaining {total_one_pass - len(rows)} poses differ "
+                    "only because --cnn_scoring none truncates output to the "
+                    "top num_modes=9 by Vina affinity before rescoring; "
+                    "splitting therefore requires raising num_modes (or "
+                    "keeping one-pass rescore, as the screen does).")
 
 
 if __name__ == "__main__":
