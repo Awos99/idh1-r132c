@@ -80,7 +80,8 @@ ACIDIC = [
     # rather than assigned, which is why a bisphosphonate comes out at -2 and
     # not -4.
     ("phosphonic/phosphoric acid (first proton)", "[PX4](=O)[OX2H1]", 2.0, -1, (0,)),
-    ("tetrazole", "c1nnn[nH]1", 4.9, -1, (0,)),
+    ("tetrazole (1H)", "c1nnn[nH]1", 4.9, -1, (0,)),
+    ("tetrazole (2H)", "c1nn[nH]n1", 4.9, -1, (0,)),
 ]
 
 #: Groups protonated at physiological pH.
@@ -96,8 +97,8 @@ BASIC = [
     # carbons are claimed, which is what stops guanidine and amidine from
     # firing on the remainder of the same conjugated system.
     ("biguanide", "[#7]~[CX3](~[#7])~[#7]~[CX3](~[#7])~[#7]", 12.4, +1, (1, 4)),
-    ("guanidine", "[NX3]~[CX3](=[NX2])~[NX3]", 12.5, +1, (1,)),
-    ("amidine", "[NX3]~[CX3]=[NX2]", 11.5, +1, (1,)),
+    ("guanidine", "[NX3;!$(N[OX2]);!$(N[SX4]);!$(N[CX3]=O)]~[CX3;!$([c])](=[NX2;!$(N[OX2]);!$(N[SX4]);!$([n])])~[NX3;!$(N[OX2]);!$(N[SX4]);!$(N[CX3]=O)]", 12.5, +1, (1,)),
+    ("amidine", "[NX3;!$(N[SX4]);!$(Nc);!$(N[OX2]);!$(N[CX3]=O)]-[CX3;!$(C[OX2]);!$(C(=O));!$([c])]=[NX2;!$(N[OX2]);!$(N[SX4]);!$([n]);!$(Nc)]", 11.5, +1, (1,)),
     ("aliphatic primary amine", "[NX3;H2;!$(NC=[O,S,N]);!$(Nc);!$(N[SX4])]", 10.6, +1, (0,)),
     ("aliphatic secondary amine", "[NX3;H1;!$(NC=[O,S,N]);!$(Nc);!$(N[SX4])]", 10.8, +1, (0,)),
     ("aliphatic tertiary amine",
@@ -160,6 +161,50 @@ def apply_rules(mol, rules, claimed: set[int]):
     return total, found
 
 
+def neutralise_preserving_permanent(mol, uncharger):
+    """Neutralise ionisable sites without creating unphysical zwitterions on
+    permanent quaternary cations.
+
+    RDKit's Uncharger attempts to reduce overall net charge toward zero by
+    deprotonating neutral carbamates or phenols whenever a permanent [N+] is
+    present (e.g. carbachol, edrophonium). When a molecule carries a permanent
+    cation (quaternary ammonium, N-alkyl pyridinium, etc.), we instead only
+    re-protonate removable anionic atoms and deprotonate removable protonated
+    bases, leaving permanent charges intact.
+    """
+    has_perm_cat = any(
+        a.GetFormalCharge() > 0 and a.GetTotalNumHs() == 0
+        and not any(nb.GetFormalCharge() < 0 for nb in a.GetNeighbors())
+        for a in mol.GetAtoms()
+    )
+    if not has_perm_cat:
+        try:
+            return uncharger.uncharge(mol)
+        except Exception:
+            return mol
+
+    rw = Chem.RWMol(mol)
+    for atom in rw.GetAtoms():
+        q = atom.GetFormalCharge()
+        if q < 0:
+            # Skip dipolar pairs like nitro [N+](=O)[O-] or N-oxides
+            if any(nb.GetFormalCharge() > 0 for nb in atom.GetNeighbors()):
+                continue
+            if atom.GetAtomicNum() in (7, 8, 16):
+                atom.SetFormalCharge(0)
+                atom.SetNumExplicitHs(atom.GetTotalNumHs() + (-q))
+        elif q > 0 and atom.GetTotalNumHs() > 0:
+            if atom.GetAtomicNum() == 7:
+                atom.SetFormalCharge(0)
+                atom.SetNumExplicitHs(max(0, atom.GetTotalNumHs() - q))
+    out = rw.GetMol()
+    try:
+        Chem.SanitizeMol(out)
+        return out
+    except Exception:
+        return mol
+
+
 def main() -> None:
     with Run(STAGE, "05_reference_charge", config="library") as run:
         standardised = LIB_DIR / "library_standardised.csv"
@@ -204,17 +249,17 @@ def main() -> None:
             parsed = Chem.MolFromSmiles(row["smiles"])
             if parsed is None:
                 continue
-            try:
-                mol = uncharger.uncharge(parsed)
-            except Exception:
-                mol = parsed
+            mol = neutralise_preserving_permanent(parsed, uncharger)
             neutral_smiles = Chem.MolToSmiles(mol)
 
+            base_charge = int(Chem.GetFormalCharge(mol))
             claimed: set[int] = set()
             neg, neg_groups = apply_rules(mol, acidic, claimed)
             pos, pos_groups = apply_rules(mol, basic, claimed)
-            charge = neg + pos
-            groups = neg_groups + pos_groups
+            charge = base_charge + neg + pos
+            perm_groups = ([f"{base_charge:+d} permanent formal charge"]
+                           if base_charge != 0 else [])
+            groups = perm_groups + neg_groups + pos_groups
             for g in groups:
                 group_tally[g.split(" ", 1)[1].split(" (x")[0]] += 1
 

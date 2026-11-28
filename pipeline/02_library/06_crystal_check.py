@@ -62,47 +62,61 @@ LIB_DIR = paths.PROCESSED / "library"
 CCD_DIR = paths.RAW / "ccd"
 OUT = paths.APP_DATA / "library" / "crystal_check"
 
-#: RDKit's strict rotatable-bond definition. Bonds matching this are the ones
-#: the docking search re-samples, so whatever value our conformer gives them is
-#: discarded before scoring. Everything else acyclic and single is held rigid,
-#: which means our value for it DOES reach the pose, and therefore has to be
-#: checked.
-ROTATABLE = Chem.MolFromSmarts("[!$(*#*)&!D1]-&!@[!$(*#*)&!D1]")
+#: RDKit's strict rotatable-bond definition (excludes amide/ester/thioamide
+#: resonance bonds that Vina holds rigid, as well as terminal/triple bonds).
+ROTATABLE = Chem.MolFromSmarts(
+    "[!$(*#*)&!D1&!$(C(F)(F)F)&!$(C(Cl)(Cl)Cl)&!$(C(Br)(Br)Br)"
+    "&!$(C([CH3])([CH3])[CH3])"
+    "&!$([CD3](=[N,O,S])-!@[#7,O,S!D1])&!$([#7,O,S!D1]-!@[CD3]=[N,O,S])"
+    "&!$([CD3](=[N+])-!@[#7!D1])&!$([#7!D1]-!@[CD3]=[N+])]"
+    "-!@[!$(*#*)&!D1&!$(C(F)(F)F)&!$(C(Cl)(Cl)Cl)&!$(C(Br)(Br)Br)"
+    "&!$(C([CH3])([CH3])[CH3])]"
+)
 
 
 def held_bond_deviation(crystal, ours, match) -> tuple[float, int, int]:
-    """Worst dihedral deviation over acyclic single bonds Vina holds rigid.
+    """Worst dihedral deviation over non-terminal, non-linear acyclic single
+    bonds Vina holds rigid (e.g. acyclic amide C-N bonds).
 
-    Returns (worst degrees, number of held bonds, number of rotatable bonds).
-    This is the decisive check on whether our conformer matters: a held bond in
-    the wrong configuration propagates into every docked pose, while a
-    rotatable one is thrown away.
+    Returns (worst degrees, number of non-terminal held bonds, number of
+    rotatable bonds). Both endpoints and their dihedral reference neighbours
+    are mapped through ``match`` so the same four atoms are measured in both
+    structures.
     """
     rotatable = {tuple(sorted(m)) for m in crystal.GetSubstructMatches(ROTATABLE)}
     held = []
     for bond in crystal.GetBonds():
         if bond.IsInRing() or bond.GetBondType() != Chem.BondType.SINGLE:
             continue
-        key = tuple(sorted((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx())))
+        a_atom, b_atom = bond.GetBeginAtom(), bond.GetEndAtom()
+        # Terminal atoms (D1) and linear sp atoms (e.g. Ar-C#N) have no
+        # well-defined torsion angle.
+        if a_atom.GetDegree() <= 1 or b_atom.GetDegree() <= 1:
+            continue
+        if (a_atom.GetHybridization() == Chem.HybridizationType.SP
+                or b_atom.GetHybridization() == Chem.HybridizationType.SP):
+            continue
+        key = tuple(sorted((a_atom.GetIdx(), b_atom.GetIdx())))
         if key not in rotatable:
             held.append(key)
-
-    def dihedral(mol, conf, a, b):
-        na = [x.GetIdx() for x in mol.GetAtomWithIdx(a).GetNeighbors()
-              if x.GetIdx() != b]
-        nb = [x.GetIdx() for x in mol.GetAtomWithIdx(b).GetNeighbors()
-              if x.GetIdx() != a]
-        if not na or not nb:
-            return None
-        return rdMolTransforms.GetDihedralDeg(conf, na[0], a, b, nb[0])
 
     worst = 0.0
     cconf, oconf = crystal.GetConformer(), ours.GetConformer()
     for a, b in held:
-        dc = dihedral(crystal, cconf, a, b)
-        do = dihedral(ours, oconf, match[a], match[b])
-        if dc is None or do is None:
+        na = [x.GetIdx() for x in crystal.GetAtomWithIdx(a).GetNeighbors()
+              if x.GetIdx() != b]
+        nb = [x.GetIdx() for x in crystal.GetAtomWithIdx(b).GetNeighbors()
+              if x.GetIdx() != a]
+        if not na or not nb:
             continue
+        i, j = na[0], nb[0]
+        # Skip nearly-collinear bonds where the dihedral is ill-conditioned.
+        ang1 = rdMolTransforms.GetAngleDeg(cconf, i, a, b)
+        ang2 = rdMolTransforms.GetAngleDeg(cconf, a, b, j)
+        if ang1 > 165.0 or ang2 > 165.0:
+            continue
+        dc = rdMolTransforms.GetDihedralDeg(cconf, i, a, b, j)
+        do = rdMolTransforms.GetDihedralDeg(oconf, match[i], match[a], match[b], match[j])
         worst = max(worst, abs(((dc - do + 180) % 360) - 180))
     return worst, len(held), len(rotatable)
 

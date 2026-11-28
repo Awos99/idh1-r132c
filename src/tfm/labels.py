@@ -16,27 +16,21 @@ from __future__ import annotations
 import re
 
 #: Substance lists are written with varying separators, and a few labels put
-#: several ingredients in one string.
-_SPLIT = re.compile(r"\s+AND\s+|,|;|/")
+#: several ingredients in one string. Do NOT split on commas followed by
+#: stereochemical/positional notation such as ``LINALOOL, (+/-)-``.
+_SPLIT = re.compile(r"\s+AND\s+|;|/|,\s+(?=[A-Za-z]{3,})")
+
+#: Long-acting depot esters that are chemically distinct prodrugs with separate
+#: regulatory labels (e.g. haloperidol decanoate is an adult-only monthly depot
+#: injection, whereas haloperidol/haloperidol lactate is established from age 3).
+_DEPOT_ESTERS = {
+    "DECANOATE", "PALMITATE", "ENANTHATE", "CYPIONATE",
+    "UNDECANOATE", "HEXANOATE", "OCTANOATE", "VALERATE", "PIVALATE",
+}
 
 
 def substances(label: dict) -> list[str]:
-    """Active substances this label lists, upper-cased, de-duplicated, in order.
-
-    More than one means a co-formulated product. Two consequences, both measured
-    on 28 November 2026:
-
-    - **Its paediatric section may be about the other ingredient.** Caduet is
-      amlodipine with atorvastatin, and its section 8.4 establishes use "in
-      pediatric patients 10 years of age and older" for *atorvastatin*. Read as
-      a statement about amlodipine it is false; amlodipine's own labels say 6 to
-      17.
-    - **Its substance list is not a list of names for the candidate.** Benzyl
-      benzoate's label is a topical product whose substances include water,
-      glycerin, alcohol and FD&C Yellow No. 5. Searching a trial registry under
-      those returned 502 studies, of which the first was a positron emission
-      study of oxygen-15 water.
-    """
+    """Active substances this label lists, upper-cased, de-duplicated, in order."""
     openfda = label.get("openfda", {})
     names = openfda.get("substance_name") or openfda.get("generic_name") or []
     out: list[str] = []
@@ -51,3 +45,14 @@ def substances(label: dict) -> list[str]:
 def is_single_substance(label: dict) -> bool:
     """True when the label covers exactly one active substance."""
     return len(substances(label)) == 1
+
+
+def is_wrong_depot_ester(label: dict, candidate_name: str) -> bool:
+    """True if a single-substance label is for a depot ester not in candidate_name."""
+    subs = substances(label)
+    if len(subs) != 1:
+        return False
+    cand_tokens = set(re.findall(r"[A-Z0-9]+", candidate_name.upper()))
+    sub_tokens = set(re.findall(r"[A-Z0-9]+", subs[0]))
+    extra_esters = (sub_tokens & _DEPOT_ESTERS) - cand_tokens
+    return bool(extra_esters)

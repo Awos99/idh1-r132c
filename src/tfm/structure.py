@@ -152,10 +152,11 @@ def cif_entry_metadata(path: Path) -> dict[str, str]:
             meta.setdefault("revision_date", s.split()[-1])
         if s.startswith("_citation.pdbx_database_id_DOI"):
             meta.setdefault("doi", s.split()[-1].strip("'\""))
-    # Revision history is usually a loop; take the last date-looking token.
+    # Revision history is usually a loop; take the last ISO date token.
+    import re
     dates = [
         tok for line in lines for tok in line.split()
-        if len(tok) == 10 and tok[4] == "-" and tok[7] == "-"
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", tok)
     ]
     if dates:
         meta["revision_date"] = max(dates)

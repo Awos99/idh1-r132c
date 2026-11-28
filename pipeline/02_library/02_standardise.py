@@ -167,6 +167,10 @@ def main() -> None:
                 losses.append(("single molecule", cid, reason))
                 tally[reason] += 1
                 continue
+            if rec.get("polymer_flag"):
+                losses.append(("single molecule", cid, "polymer_flag"))
+                tally["polymer_flag"] += 1
+                continue
             if rec.get("molecule_type") in NON_SMALL_MOLECULE_TYPES:
                 reason = f"molecule_type {rec.get('molecule_type')}"
                 losses.append(("single molecule", cid, reason))
@@ -325,10 +329,11 @@ def main() -> None:
         steps.append((f"protonation states at pH {ph} +/- {window}", len(stage5)))
 
         # ---- step 6: stereoisomer enumeration ------------------------------
-        opts = StereoEnumerationOptions(
+        max_isomers = int(cfg["stereochemistry"]["max_isomers"])
+        probe_opts = StereoEnumerationOptions(
             onlyUnassigned=True,
             unique=True,
-            maxIsomers=cfg["stereochemistry"]["max_isomers"],
+            maxIsomers=max_isomers + 1,
         )
         stage6: list[dict] = []
         flagged_beyond_cap: set[str] = set()
@@ -343,16 +348,17 @@ def main() -> None:
                     mol, includeUnassigned=True, useLegacyImplementation=False
                 ) if c[1] == "?"
             )
-            beyond_cap = unassigned > 2
+            try:
+                enumerated = list(EnumerateStereoisomers(mol, options=probe_opts))
+            except Exception:
+                enumerated = [mol]
+            beyond_cap = len(enumerated) > max_isomers
             if beyond_cap:
                 flagged_beyond_cap.add(cid)
-                isomers = [mol]
+                isomers = [enumerated[0]]
             else:
-                try:
-                    isomers = list(EnumerateStereoisomers(mol, options=opts))
-                except Exception:
-                    isomers = [mol]
-            if unassigned:
+                isomers = enumerated
+            if unassigned or len(enumerated) > 1:
                 with_unassigned.add(cid)
             for s_index, iso in enumerate(isomers):
                 stage6.append({

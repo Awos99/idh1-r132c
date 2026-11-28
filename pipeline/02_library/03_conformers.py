@@ -106,9 +106,14 @@ def _embed(mol: Chem.Mol, cfg: dict, random_coords: bool):
     note = ""
     try:
         results = AllChem.MMFFOptimizeMoleculeConfs(molh, maxIters=cfg["max_iterations"])
-        energies = [e for _converged, e in results]
-        if any(converged != 0 for converged, _ in results):
-            note = "MMFF did not fully converge for some conformers"
+        if all(converged == -1 for converged, _ in results):
+            energies = [0.0] * len(ids)
+            note = "MMFF parameters unavailable; conformers unoptimised"
+        else:
+            energies = [float("inf") if converged == -1 else e
+                        for converged, e in results]
+            if any(converged != 0 for converged, _ in results):
+                note = "MMFF did not fully converge for some conformers"
     except Exception:
         energies = [0.0] * len(ids)
         note = "MMFF parameters unavailable; conformers unoptimised"
@@ -180,12 +185,21 @@ def build(indexed: tuple[int, dict]) -> dict:
         built.SetProp(key, str(row.get(key, "")))
     built.SetProp("_Name", row["library_id"])
 
+    import io
+    buf = io.StringIO()
+    with Chem.SDWriter(buf) as w:
+        w.SetKekulize(False)
+        w.write(built)
+    sdf_block = buf.getvalue()
+    if sdf_block.endswith("$$$$\n"):
+        sdf_block = sdf_block[:-len("$$$$\n")]
+
     return {
         **out,
         "ok": True,
         "recovered": recovered,
         "note": note,
-        "molblock": Chem.MolToMolBlock(built, kekulize=False),
+        "molblock": sdf_block,
         "longest_dimension_A": round(longest_dimension(built), 3),
         "parent_chembl_id": row["parent_chembl_id"],
         "n_heavy_atoms": row["n_heavy_atoms"],
@@ -350,7 +364,7 @@ def main() -> None:
                     # recoveries, which is a description of this run and not of
                     # the library.
                     retried += sum(1 for r in prior_geom.values()
-                                   if str(r.get("note", "")).startswith("recovered"))
+                                   if "recovered with random coordinates" in str(r.get("note", "")))
                     notes += sum(1 for r in prior_geom.values()
                                  if r.get("note"))
             merged_blocks = dict(carried_by_id)

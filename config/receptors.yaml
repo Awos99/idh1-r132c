@@ -74,8 +74,8 @@ pdb_census:
     substitution that confers ivosidenib resistance, so those three are a
     resistant pocket and the wrong receptor for this question. 6IO0 is
     therefore not merely the only R132C entry in this set, it is the only
-    usable one that exists. The shortlist's structure imbalance (79 of 100
-    scored best in 8T7O against 3 in 6IO0) cannot be repaired by adding
+    usable one that exists. The shortlist's structure imbalance (64 of 100
+    scored best in 8T7O, 30 in 6U4J, and 6 in 6IO0) cannot be repaired by adding
     structures, and must be reported rather than fixed.
   enasidenib: >
     Enasidenib has no IDH1 structure: its only deposited appearance is 5I96,
@@ -96,7 +96,22 @@ excluded_residue: 132
 excluded_chains: [A, B]
 
 # 4.5 A throughout the project, so every contact measurement is commensurable.
+# Evaluated on HEAVY ATOMS ONLY (both receptor and ligand), matching the
+# unprotonated deposited crystal structures, the heavy-atom box sizing rule,
+# and the Boltz-2 predictions (which emit heavy atoms only), and removing any
+# dependence on the receptor protonation tool.
+#
+# Measured cost against all-atom receptor coordinates (28 Nov 2026):
+#   - 28 poses lost their residue-132 flag (50 -> 22; 16 -> 7 in the top 100).
+#   - 24 compounds reclassified to `other` because their anchor contacts were
+#     hydrogen-only (eligible pool 365 -> 341; shortlist pool 284 -> 281).
+#   - 8 compounds swapped in the top 100:
+#     out: glafenine, proguanil, desloratadine, diflunisal, triazolam,
+#          azelastine, flumexadol, phenformin
+#     in:  articaine, brivaracetam, cyclopentolate, dicumarol,
+#          melphalan flufenamide, sulconazole, sulfaphenazole, valdecoxib
 contact_cutoff_A: 4.5
+contact_heavy_atoms_only: true
 
 # Protonation is NOT set here. The receptors are prepared by
 # pipeline/03_validation/01_prepare_receptors.py, which reads

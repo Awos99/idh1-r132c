@@ -49,7 +49,13 @@ def rotation_to_axis(u: np.ndarray, axis: np.ndarray | None = None) -> np.ndarra
     v = np.cross(u, axis)
     c = float(np.dot(u, axis))
     if np.linalg.norm(v) < 1e-12:
-        return np.eye(3) if c > 0 else np.diag([1.0, -1.0, -1.0])
+        if c > 0:
+            return np.eye(3)
+        # 180-degree rotation about any axis orthogonal to `axis` (det = +1)
+        ref = np.array([0.0, 1.0, 0.0]) if abs(axis[1]) < 0.9 else np.array([0.0, 0.0, 1.0])
+        perp = np.cross(axis, ref)
+        perp = perp / np.linalg.norm(perp)
+        return 2.0 * np.outer(perp, perp) - np.eye(3)
     vx = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
     return np.eye(3) + vx + vx @ vx * ((1 - c) / (np.linalg.norm(v) ** 2))
 

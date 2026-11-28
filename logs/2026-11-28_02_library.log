@@ -1,0 +1,137 @@
+
+========================================================================
+02_library / 05_reference_charge
+started  2026-11-28T15:56:25+00:00
+config   library.yaml  sha256 83e57a02265e9935
+========================================================================
+reference state at pH 7.1, the chondrocyte cytosol, where IDH1 sits and binding happens
+docking input is unchanged: all enumerated states are still built and still docked
+
+reported charge distribution
+  -4       7 substances
+  -3       5 substances
+  -2      47 substances
+  -1     263 substances
+  +0     990 substances
+  +1     686 substances
+  +2      98 substances
+  +3       8 substances
+  +4       5 substances
+  +5       4 substances
+  +8       1 substances
+
+     2,114  substances
+       990  neutral as reported
+        77  flagged compartment-sensitive (pKa 6-8)
+        69  where enumeration never produced the reference charge
+
+groups driving the assignment
+     482  aliphatic tertiary amine
+     373  carboxylic acid
+     210  aliphatic secondary amine
+     145  aliphatic primary amine
+      86  permanent formal charge
+      44  phosphonic/phosphoric acid (first proton)
+      38  FLAG phosphate second proton
+      29  amidine
+      27  FLAG imide
+      25  sulfonic acid
+      24  guanidine
+      10  FLAG thiol
+       8  tetrazole (2H)
+       6  biguanide
+
+self-test: 18/18 known charges reproduced
+
+written  ./results/tables/library_reference_charge.csv
+
+summary
+     2,114  substances
+       990  neutral as reported
+        77  flagged compartment-sensitive (pKa 6-8)
+        69  where enumeration never produced the reference charge
+
+finished in 0.6s
+
+========================================================================
+02_library / 06_crystal_check
+started  2026-11-28T15:56:26+00:00
+config   library.yaml  sha256 83e57a02265e9935
+========================================================================
+
+ivosidenib / IV3 in 8T7O
+  IV3: component definition already present
+  deposited : 41 heavy atoms, copy A502
+  ours      : 41 heavy atoms, CHEMBL3989958_p0_s0
+  InChIKey deposited WIJZXSAJMHAVGX-DHLKQENFSA-N
+           ours      WIJZXSAJMHAVGX-DHLKQENFSA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  kept conformer, RMSD to crystal     : 3.87 A   (lowest MMFF energy)
+  CLOSEST conformer in our ensemble   : 1.32 A   (energy rank 2 of 10, +0.22 kcal/mol)
+  worst single-ring pucker RMSD       : 0.250 A   (the part Vina cannot re-sample)
+  per ring                            : 0.016, 0.242, 0.016, 0.250, 0.024
+  7 rotatable bonds are re-sampled by docking; 2 acyclic single bonds are held
+  worst HELD-bond deviation           : 8.7 deg   (this one does reach the pose)
+
+olutasidenib / PWV in 6U4J
+  PWV: component definition already present
+  deposited : 25 heavy atoms, copy A503
+  ours      : 25 heavy atoms, CHEMBL4297610_p0_s0
+  InChIKey deposited NEQYWYXGTJDAKR-JTQLQIEISA-N
+           ours      NEQYWYXGTJDAKR-JTQLQIEISA-N
+  same heavy-atom graph : YES
+  same stereochemistry  : YES
+  kept conformer, RMSD to crystal     : 0.45 A   (lowest MMFF energy)
+  CLOSEST conformer in our ensemble   : 0.45 A   (energy rank 1 of 7, +0.00 kcal/mol)
+  worst single-ring pucker RMSD       : 0.060 A   (the part Vina cannot re-sample)
+  per ring                            : 0.060, 0.043, 0.024
+  3 rotatable bonds are re-sampled by docking; 0 acyclic single bonds are held
+  worst HELD-bond deviation           : 0.0 deg   (this one does reach the pose)
+
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+Identity confirmed for both. The RMSD values above are reported for information:
+an MMFF-minimised conformer is not expected to reproduce a bound pose, and
+§3.2.2 does not ask it to.
+
+written  ./results/tables/library_crystal_check.csv
+         ./app/public/data/library/crystal_check
+
+summary
+         2  comparisons
+         2  identical molecule and stereochemistry
+
+finished in 1.1s
+
+========================================================================
+02_library / 04_export_app
+started  2026-11-28T15:56:27+00:00
+========================================================================
+splitting the 3D library into per-record files
+     5,381  3D structures exported
+     5,407  library records indexed
+
+written  ./results/tables/library_excluded_substances.csv
+         3  medicines absent from the screen
+        10  medicines built in part
+    EXCLUDED  BUPRENORPHINE          CHEMBL511142     0 of 4 records, 34 heavy atoms
+    EXCLUDED  DOLASETRON             CHEMBL2368924    0 of 4 records, 24 heavy atoms
+    EXCLUDED  PRAJMALIUM             CHEMBL3833382    0 of 2 records, 27 heavy atoms
+written  ./results/tables/library_stereo_capped.csv
+        61  substances past the stereocentre cap
+
+written  ./app/public/data/library/index.json
+         ./app/public/data/library/summary.json
+         ./app/public/data/library/sdf/  (5381 files)
+         ./app/public/data/manifest.json
+
+summary
+     5,381  3D structures exported
+     5,407  library records indexed
+         3  medicines absent from the screen
+        10  medicines built in part
+        61  substances past the stereocentre cap
+
+finished in 2.0s

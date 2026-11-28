@@ -1,0 +1,54 @@
+
+========================================================================
+01_receptors / 06_regions
+started  2026-11-28T15:56:24+00:00
+config   receptors.yaml  sha256 3aad76b292322818
+========================================================================
+p95 longest dimension from the rebuilt library: 19.97 A (from 5,381 records)
+
+=== 6IO0 ===
+  A  side  19.176 A  spin   0.0  native        res132 inside 0  NADPH  0  waters   5
+  B  side  21.083 A  spin  83.4  native        res132 inside 0  NADPH  0  waters  12
+  X  side  16.233 A  spin  82.3  transplanted  res132 inside 0  NADPH  0  waters   1
+  M  longest  36.702 A  (union of A, B, X: 31.54 x 36.70 x 36.45)  res132 inside 12  NADPH  83  waters  58
+
+=== 8T7O ===
+  A  side  19.937 A  spin  35.9  transplanted  res132 inside 0  NADPH  0  waters   2
+  B  side  26.175 A  spin   9.3  transplanted  res132 inside 0  NADPH  1  waters   5
+  X  side  21.318 A  spin   0.0  native        res132 inside 0  NADPH  0  waters   2
+  M  longest  43.468 A  (union of A, B, X: 38.68 x 43.47 x 43.31)  res132 inside 20  NADPH  88  waters  40
+
+=== 6U4J ===
+  A  side  18.387 A  spin  77.2  native        res132 inside 0  NADPH  0  waters  18
+  B  side  18.317 A  spin   0.0  native        res132 inside 0  NADPH  0  waters  14
+  X  side  13.534 A  spin   0.0  transplanted  res132 inside 0  NADPH  0  waters  14
+  M  longest  36.762 A  (union of A, B, X: 29.71 x 36.76 x 33.90)  res132 inside 20  NADPH  87  waters 204
+
+        12  regions built
+         3  regions enclosing residue 132
+
+written  ./results/tables/receptor_regions.csv
+         ./data/interim/receptors/regions.json
+
+summary
+        12  regions built
+         3  regions enclosing residue 132
+
+finished in 0.3s
+
+========================================================================
+01_receptors / 05_export_app
+started  2026-11-28T15:56:25+00:00
+config   receptors.yaml  sha256 3aad76b292322818
+========================================================================
+         3  structures copied
+        12  regions exported
+
+written  ./app/public/data/receptors/receptors.json
+         ./app/public/data/receptors/structures/
+
+summary
+         3  structures copied
+        12  regions exported
+
+finished in 0.1s

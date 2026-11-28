@@ -119,10 +119,11 @@ def main() -> None:
                        f"{limiting.name} chain {limiting.chain}"
             want_atom = expect["limiting_atom"]
             same = (limiting.name in want_atom
-                    and f"chain {limiting.chain}" in want_atom.replace("chain ", "chain ")
-                    or limiting.name in want_atom and limiting.chain in want_atom)
+                    and f"chain {limiting.chain}" in want_atom)
             run.say(f"  {'limiting atom':<34s} {got_atom:>12s}  "
-                    f"expected {want_atom}  [{'ok' if same else 'CHECK'}]")
+                    f"expected {want_atom}  [{'ok' if same else 'FAIL'}]")
+            if not same:
+                failures.append(f"{label} limiting atom: {got_atom} vs {want_atom}")
 
             # Confirm the analytic ceiling with two independent searches.
             found = {}
@@ -136,6 +137,9 @@ def main() -> None:
                 if found[seq] > half + 1e-9:
                     failures.append(
                         f"{label}: {seq} search exceeded the analytic ceiling")
+                elif not ok:
+                    failures.append(
+                        f"{label}: {seq} search fell short of analytic ceiling by {delta:.4f} A")
 
             # Resolve the degenerate family on the stated criterion.
             other = [a for k, v in ligand_copies.items() if k != label for a in v]

@@ -132,12 +132,33 @@ def main() -> None:
                     "rmsd_carried": 0.0, "chain_mapping": "",
                 }
             else:
+                # Direct pairwise CA RMSD when transplanting X via 6IO0 into a
+                # third structure (e.g. 8T7O -> 6IO0 -> 6U4J), so rmsd_carried
+                # reflects the full two-structure divergence rather than only
+                # the first hop.
+                if e == "6io0":
+                    rmsd_c = transforms[x_native_entry]["global_rmsd_A"]
+                    cmap_c = transforms[x_native_entry]["chain_mapping"]
+                else:
+                    cas_src = {(a.chain, a.resseq): a.xyz for a in atoms[x_native_entry]
+                               if a.group == "ATOM" and a.name == "CA" and a.altloc in ("", "A")}
+                    cas_dst = {(a.chain, a.resseq): a.xyz for a in atoms[e]
+                               if a.group == "ATOM" and a.name == "CA" and a.altloc in ("", "A")}
+                    shared_k = sorted(set(cas_src) & set(cas_dst))
+                    P = np.array([cas_src[k] for k in shared_k])
+                    Q = np.array([cas_dst[k] for k in shared_k])
+                    Pc, Qc = P.mean(0), Q.mean(0)
+                    U, _S, Vt = np.linalg.svd((P - Pc).T @ (Q - Qc))
+                    d = np.sign(np.linalg.det(Vt.T @ U.T))
+                    Rm = Vt.T @ np.diag([1.0, 1.0, d]) @ U.T
+                    rmsd_c = round(float(np.sqrt((((P - Pc) @ Rm.T + Qc - Q) ** 2).sum(1).mean())), 4)
+                    cmap_c = f"{transforms[x_native_entry]['chain_mapping']} via 6io0"
                 centres[(e, "X")] = {
                     "centre": to_frame(x_centre_native, x_native_entry, e),
                     "provenance": "transplanted",
                     "source": f"{x_native_entry}:{sorted(copies[x_native_entry])[0]}",
-                    "rmsd_carried": transforms[x_native_entry]["global_rmsd_A"],
-                    "chain_mapping": transforms[x_native_entry]["chain_mapping"],
+                    "rmsd_carried": rmsd_c,
+                    "chain_mapping": cmap_c,
                 }
 
         # 8T7O has one ligand copy, so its A and B come from 6IO0.
@@ -230,9 +251,16 @@ def main() -> None:
                                      - np.max(np.abs((coords(own) - centre) @ R.T),
                                               axis=0)))
                         if own else None)
-            n_nadph = int(inside_strict(coords(nadph), centre, R, half).sum()) if nadph else 0
+            nadph_mask = inside_strict(coords(nadph), centre, R, half) if nadph else np.array([], bool)
+            # Count unique (chain, resseq, icode, atom_name) so alternate
+            # conformations (e.g. 6U4J chain A NADP altlocs A & B) do not
+            # double-count atoms past the physical atom count.
+            n_nadph = len({(nadph[i].chain, nadph[i].resseq, nadph[i].icode, nadph[i].name)
+                           for i in np.flatnonzero(nadph_mask)}) if nadph else 0
             n_132 = int(inside_strict(res_xyz, centre, R, half).sum())
             prot_mask = inside_strict(coords(protein), centre, R, half)
+            prot_atoms_unique = len({(protein[i].chain, protein[i].resseq, protein[i].icode, protein[i].name)
+                                     for i in np.flatnonzero(prot_mask)})
             prot_res = {(protein[i].chain, protein[i].resseq)
                         for i in np.flatnonzero(prot_mask)}
 
@@ -257,7 +285,7 @@ def main() -> None:
                 "nadph_atoms": n_nadph,
                 "waters": n_water,
                 "residue_132_inside": n_132,
-                "protein_atoms": int(prot_mask.sum()),
+                "protein_atoms": prot_atoms_unique,
                 "protein_residues": len(prot_res),
             }
             rows.append(row)
@@ -278,7 +306,7 @@ def main() -> None:
                     "ownLigand": own_inside,
                     "headroom": row["headroom_A"],
                     "otherCopy": n_other, "nadph": n_nadph, "waters": n_water,
-                    "residue132": n_132, "proteinAtoms": int(prot_mask.sum()),
+                    "residue132": n_132, "proteinAtoms": prot_atoms_unique,
                     "proteinResidues": len(prot_res),
                 },
             })

@@ -11,84 +11,9 @@ and what has to change. An entry is deleted only when the code matches, and the
 commit that deletes it is the evidence.
 
 Opened 21 November 2026, against the chapter as of 12 November 2026.
-
----
-
-## G1 — The third search region is missing from the configuration
-
-**Chapter.** §3.3.2, "A third search region", settled 11 November. Ivosidenib
-binds centrally on the two-fold axis rather than in either Arg119 sub-pocket, and
-its 41 atoms fall inside the union of A501 and B506 but inside neither one
-individually (B506 misses a single atom by 0.23 Å, A501 misses nineteen). Since
-the search places a whole ligand inside one region or not at all, **without a
-third region the screen is structurally incapable of finding a compound that
-binds the way an approved IDH1 inhibitor binds.** The region is centred on the
-transplanted ivosidenib centroid at (12.52, −33.21, 5.06) with a side of
-16.232 Å at the analytic ceiling.
-
-**Repository.** `config/box_orientation.yaml` defines two copies, A501 and B506,
-written by `pipeline/01_receptors/06_close_box.py` on 1 November. The third
-region post-dates it and was never generated.
-
-**Consequence if left.** Poses per compound are 18, not the 27 the chapter
-specifies throughout §3.5 and §3.6. Every pose count, filter count and cost
-estimate downstream is computed against the wrong denominator.
-
-**To change.** Generate the third region by the same procedure as the other two,
-including the degeneracy tie-break, and record its differing provenance: A501 and
-B506 derive from 6IO0's own deposited coordinates, whereas this centre comes from
-a C-alpha superposition of 8T7O onto 6IO0 at 2.09 Å RMSD and therefore carries
-that alignment error.
-
----
-
-## G2 — The pose rule lacks its dual-allosteric tie-break
-
-**Chapter.** §3.3.2, "The pose classification rule", addition forced by the test.
-Ivosidenib classifies as **both** allosteric-A and allosteric-B, qualifying
-through both chains' tryptophan pairs. The resolution: a pose qualifying for both
-is assigned to the subunit whose Arg119 is nearer; where neither Arg119 is within
-4.5 Å, it is assigned by nearest pocket centroid **and flagged**, since an
-axis-straddling pose is a distinct binding mode worth seeing rather than silently
-bucketed.
-
-**Repository.** `pipeline/01_receptors/06_close_box.py` implements the rule and
-flags the allosteric-plus-catalytic conflict, which is the case the rule was
-written to anticipate. The dual-allosteric case is not handled.
-
-**Consequence if left.** A pose binding the way ivosidenib binds is assigned to
-one subunit arbitrarily, by whichever branch the code evaluates first, and is not
-flagged. The binding mode that motivated G1 would then be invisible in the output.
-
-**To change.** Add the tie-break and the flag, and extend the rule's test to the
-ivosidenib copy, which is the reference case that produces it.
-
----
-
-## G3 — Library protonation uses SMARTS rules at pH 7.4, which §3.2.2 supersedes
-
-**Chapter.** §3.2.2. Protonation is by **Dimorphite-DL at pH 7.2 ± 0.5**,
-enumerating states, with all states docked and the best per compound kept. Two
-reasons are given, and both matter. RDKit has no pKa model, so a rule-based
-assignment "could not honestly be written up as pH-resolved". And the pH is 7.2,
-not 7.4, because IDH1 is cytosolic, so binding happens inside the chondrocyte and
-cytosolic pH is about 7.2; 7.4 is plasma pH, which would be convention rather
-than justification.
-
-**Repository.** `pipeline/02_library/02_standardise.py` applies SMARTS rules at
-pH 7.4. Its own module docstring says this is not a pKa prediction and that a
-group with a pKa near 7.4 is not resolved by it, so the script is honest about
-what it does; the chapter has since replaced the approach.
-
-**Consequence if left.** This is upstream of everything. Enumerating states
-changes the number of records entering the screen, so the attrition table of
-§3.2.2, the box exceedance fractions of §3.3.2 and every compute estimate are all
-computed against a library that the methods chapter no longer describes.
-
-**To change.** Add Dimorphite-DL, re-run stage 02 from `data/raw/`, and report
-how many compounds yielded more than one state, which §3.2.2 asks for explicitly.
-The existing attrition table is superseded, not corrected: it is the output of a
-different procedure.
+G1 (third search region X), G2 (dual-allosteric tie-break and axis-straddling flag),
+and G3 (Dimorphite-DL protonation at cytosolic pH 7.1) have been implemented and
+removed per the rule above.
 
 ---
 
@@ -133,21 +58,31 @@ R132H proxies, where His132 is a larger residue than Cys132.
 **Why it is not being fixed by re-deriving the boxes.** Re-sizing on protonated
 coordinates would change a rule the chapter states, invalidate every
 pre-registered self-test value, and make the regions depend on which
-protonation tool was run. The box was never the guard against a pose reaching
-residue 132: the **4.5 A contact rule** applied after docking is, and it
-operates on the pose, not on the box.
+protonation tool was run. Both the box sizing rule and the post-docking 4.5 Å
+contact rule (`contact_heavy_atoms_only: true` in `config/receptors.yaml`) are
+defined on **heavy atoms** so that docked poses, deposited crystal structures,
+and Boltz-2 predictions (which emit heavy atoms only) are measured on the same
+basis.
 
-**Consequence if left.** A pose could in principle make van der Waals contact
-with a hydrogen of residue 132 while lying inside a region defined to exclude
-that residue. Such a pose would be caught by the contact rule and classified
-`catalytic`, so it would not be ranked as allosteric; but the claim "the
-region excludes residue 132" is true of heavy atoms only and must be written
-that way.
+**Consequence if left.** A pose can make van der Waals contact with a
+protruding hydrogen of residue 132 (up to 0.90 Å inside 8T7O B and 0.69 Å
+inside 8T7O X) while its heavy atoms stay more than 4.5 Å from residue 132's
+heavy atoms. Because the 4.5 Å contact rule is heavy-atom-only, **such a
+hydrogen-only contact is NOT caught or flagged as catalytic by the site rule**;
+steric clashes remain governed by PoseBusters (`minimum_distance_to_protein`),
+not by the site rule. Measured on the 399 plausible top poses when receptor
+hydrogens were excluded from the site rule (`contact_heavy_atoms_only: true`):
+28 poses lost their catalytic flag (50 to 22), and 24 of those fell to `other`
+rather than `allosteric` because their anchor contacts were hydrogen-only too
+(eligible pool 365 to 341, 8 compounds swapped in the top 100; recorded in
+`config/receptors.yaml`). Both the claim "the region excludes residue 132" and
+the claim "the contact rule catches residue-132 contacts" are true of **heavy
+atoms only** and must be written that way.
 
 **To change.** Nothing in the geometry. The methods text must say *heavy
-atoms* wherever it says the regions exclude residue 132, and quote the
-measured hydrogen protrusion. The per-region counts are in
-`data/interim/docking/receptors/manifest.json`.
+atoms* wherever it describes either the box exclusion or the 4.5 Å contact
+rule, and quote both the measured hydrogen protrusion (`data/interim/docking/receptors/manifest.json`)
+and the measured cost of heavy-atom contact evaluation (`config/receptors.yaml`).
 
 ---
 
@@ -345,56 +280,56 @@ and catalytic is "flagged for inspection, never silently assigned".
 **Repository.** The flagging works and the flag travels with the compound.
 Since 27 November 2026 a flagged pose stays in the ranking carrying its mark
 (`shortlist.flagged_handling: flag_in_place`) instead of being moved to a
-parallel list; **16 of the top 100 are flagged**, and 34 more flagged
-compounds rank below the cut, 50 in all. **What has never happened is the
-inspection.** Nothing decides whether a given flagged pose is an allosteric
-binder that reaches or a catalytic-site binder that happens to touch a
-tryptophan.
+parallel list; **7 of the top 100 are flagged** (heavy-atom contacts at 4.5 Å),
+and 15 more flagged compounds rank below the cut, **22 in all**. **What has
+never happened is the inspection.** Nothing decides whether a given flagged pose
+is an allosteric binder that reaches or a catalytic-site binder that happens to
+touch a tryptophan.
 
 **What the consequence now is.** Under the previous handling the top 100 could
 be described as purely allosteric and the ambiguity sat off to one side.
-It cannot be described that way any more: **the top 100 contains 16 compounds
+It cannot be described that way any more: **the top 100 contains 7 compounds
 that touch residue 132**, and the memoria must say so wherever the list is
 presented. That is the honest cost of the change, and it was accepted
 deliberately, because the separate list made the flag look like a verdict the
 measurement does not support.
 
-**What is known about them**, from the dated run in `logs/`: all 50 contact
-residue 132 in the *same* chain as their allosteric anchor, none bridges the
-two pockets, and the median pose puts **2 atoms** within 4.5 Å of residue 132
-against a median of **56% of the ligand** against the allosteric anchors.
-Twenty of the fifty are flagged by a **single atom** and eighteen come no
-closer than 4.0 Å. For comparison, **all five deposited ligands have zero
-atoms within 4.5 Å of residue 132**, at 5.79 to 6.41 Å.
+**What is known about them**, from the dated run in `logs/`: across all 22
+flagged poses (heavy-atom distances), the median pose puts **2 atoms** within
+4.5 Å of residue 132 (**6.5%** of ligand heavy atoms) against a median of
+**39.4%** of ligand heavy atoms against the allosteric anchors. Nine of the 22
+are flagged by a **single atom** and nine come no closer than 4.0 Å (nearest
+3.22 Å, median 3.79 Å). For comparison, **all five deposited ligands have zero
+heavy atoms within 4.5 Å of residue 132**, at 5.82 to 6.41 Å.
 
-**Why it cannot simply be thresholded.** The rule discriminates on 1.29 Å of
-margin (5.79 Å for the nearest crystal ligand against a 4.5 Å cutoff) while
+**Why it cannot simply be thresholded.** The rule discriminates on 1.32 Å of
+margin (5.82 Å for the nearest crystal ligand against a 4.5 Å cutoff) while
 redocking error across the five references runs 0.23, 0.29, 0.67, 1.05 and
 **4.15 Å**. Ivosidenib is the proof: its crystal pose is 6.09 Å from residue
-132 with no contact, its docked pose 3.47 Å with three atoms, and that docked
-pose is the 4.15 Å redocking failure. **A pose error of the size this method
-actually makes is enough to manufacture the contact.** Any relaxed threshold
-would be chosen after seeing the numbers above, which is the tuning trap of
-G7, and there is no measured anchor for a relaxed rule: the deposited ligands
-give zero contacts, which anchors the strict rule and nothing else.
+132 with no contact, its docked pose contacts residue 132 with heavy atoms, and
+that docked pose is the 4.15 Å redocking failure. **A pose error of the size
+this method actually makes is enough to manufacture the contact.** Any relaxed
+threshold would be chosen after seeing the numbers above, which is the tuning
+trap of G7, and there is no measured anchor for a relaxed rule: the deposited
+ligands give zero contacts, which anchors the strict rule and nothing else.
 
 **The fix was to let an independent method arbitrate** rather than a
 threshold or an eye. That has now been tried, and it did not work. Boltz-2 ran
-on the full top 100 on 27-28 November 2026 (`config/boltz2.yaml` `measured`,
+on the top 100 on 27-28 November 2026 (`config/boltz2.yaml` `measured`,
 `results/tables/boltz_results.csv`, 8.3 h on a rented RTX A6000) and the same
 stage 01 rule was applied to the co-folded complexes through `tfm.siterule`,
 so both tracks are judged by one piece of code. Three reasons it does not
 settle anything, in order of how fatal they are:
 
 1. **The arbitrator's predictions are mostly not physically valid.** Of the
-   15 flagged compounds in this set, **14 fail PoseBusters**, overwhelmingly
-   on `minimum_distance_to_protein`: measured heavy-atom contacts down to
-   2.10 Å, mostly against Glu277 and Ser280. Across all 100 predictions 61
-   fail and 37 pass. The evidence that would resolve the flag is largely
-   evidence that cannot be used.
+   7 docking-flagged compounds in the final shortlist, **all 7 fail PoseBusters**,
+   overwhelmingly on `minimum_distance_to_protein`: measured heavy-atom contacts
+   down to 2.10 Å, mostly against Gln277 and Ser280. Across all 100 predictions
+   61 fail and 37 pass (2 not assessed). The evidence that would resolve the
+   flag cannot be used.
 2. **It disagrees with the docking as often as it agrees.** Identical pose
-   verdict on **52 of 100**, and the affinity order is statistically
-   independent of the docking order (Spearman +0.133, p = 0.189, n = 99). A
+   verdict on **53 of 100**, and the affinity order is statistically
+   independent of the docking order (Spearman +0.152, p = 0.150, n = 91). A
    second opinion that correlates with the first at chance level arbitrates
    nothing.
 3. **Its own controls fail, which G8 predicted and the run made worse.** The
@@ -403,11 +338,10 @@ settle anything, in order of how fatal they are:
    inhibitor of this exact mutant last cannot be trusted to rule on which of
    our poses reaches residue 132.
 
-On the flag itself it reproduces the residue-132 contact for only **2 of 15**
-(imidaprilat and ertugliflozin, and those two go deeper than the docking did,
-9 and 7 atoms against 2 and 6), calls 7 allosteric-only and 6 neither. Taken
-at face value that would clear 13 of the 15, which is exactly the conclusion
-points 1 to 3 forbid drawing.
+On the flag itself it reproduces the residue-132 contact for only **1 of 7**
+(imidapril), calls 3 allosteric-only and 3 neither. Taken at face value that
+would clear 6 of the 7, which is exactly the conclusion points 1 to 3 forbid
+drawing.
 
 **So G9 stays open, and is now closed to this line of attack.** The gap is no
 longer "an independent method has not been tried"; it is "the independent
@@ -512,23 +446,23 @@ shortlisted candidate", and §3.8 makes the FDA prescribing information the
 source, following chapter 1 §1.1, which already uses it for the three approved
 inhibitors.
 
-**Repository.** 68 of the top 100 returned at least one label. **32 returned
+**Repository.** 67 of the top 100 returned at least one label. **33 returned
 none**, in two kinds:
 
-- **13 are withdrawn** (triparanol, benzbromarone, benziodarone, nialamide,
-  glafenine, cloforex, metabromsalan, naftazone, lumiracoxib, veralipride,
-  flumexadol, rimonabant, phenformin). For these the absence *is* the
-  regulatory status and nothing is missing.
-- **19 are approved only outside the United States** (sulpiride, halofantrine,
+- **11 are withdrawn** (triparanol, benzbromarone, benziodarone, nialamide,
+  cloforex, metabromsalan, naftazone, lumiracoxib, veralipride, rimonabant,
+  valdecoxib). For these the absence *is* the regulatory status and nothing is
+  missing.
+- **22 are approved only outside the United States** (sulpiride, halofantrine,
   bromazepam, fenticonazole, fluspirilene, bromodiphenhydramine, ketanserin,
   enoximone, imidapril, chlorphenoxamine, methyldopate, haloprogin,
   gliclazide, sulfabenzamide, epalrestat, lormetazepam, tofogliflozin,
-  amprenavir, isoconazole). For these SO3.1 is **not answered**, only
-  unanswerable from this source.
+  amprenavir, isoconazole, melphalan flufenamide, dicumarol, sulfaphenazole).
+  For these SO3.1 is **not answered**, only unanswerable from this source.
 
 §3.2.1 anticipated the second case exactly, writing that such a compound is
 "reported as 'approved elsewhere, no US label' rather than dropped", so the
-handling is as specified. What was not anticipated is the **size**: 19% of the
+handling is as specified. What was not anticipated is the **size**: 22% of the
 shortlist, and they are not at the bottom of it. Sulpiride is rank 8,
 halofantrine 10, bromazepam 11 and fenticonazole 12, so four of the top twelve
 have no US regulatory status at all.
@@ -536,10 +470,10 @@ have no US regulatory status at all.
 **Why it bites.** Four of the nine non-control compounds in the top 12 are in
 this set, and the azole cluster that dominates the head of the ranking loses
 fenticonazole and isoconazole to it. Any statement of the form "n of the top
-100 have paediatric authorisation" therefore has a denominator of 68, not 100,
+100 have paediatric authorisation" therefore has a denominator of 67, not 100,
 and the memoria must say so.
 
-**The fix, not done.** A second regulatory source for the 19, the obvious
+**The fix, not done.** A second regulatory source for the 22, the obvious
 candidate being the EMA's published medicine tables, which carry a paediatric
 indication field. This was considered and not built: it is a second source with
 its own retrieval, its own provenance and its own vocabulary to reconcile
@@ -548,36 +482,35 @@ regulatory axis is a US-only axis and is reported as one.
 
 SO3.2 does not rescue them, and an earlier version of this entry said it did.
 The registry half was *searched* for all 100, which is not the same as reaching
-them: of the 32 compounds with no US label, **17 appear in no confirmed study
-at all and 9 only in adult studies**, so just **6 have any paediatric registry
-evidence** (sulpiride, benzbromarone, lumiracoxib, gliclazide and epalrestat at
-`paediatric_study`, amprenavir at `paediatric_results`), and **none of the 32
-has a counted under-18 enrolment**. For 26 of the 100 both axes are silent, and
-that is the finding, not a coverage note.
+them: of the 33 compounds with no US label, **17 appear in no confirmed study
+at all and 9 only in adult studies**, so just **7 have any paediatric registry
+evidence** (6 at `paediatric_study` and 1 at `paediatric_results`), and
+**none of the 33 has a counted under-18 enrolment**. For 26 of the 100 both
+axes are silent, and that is the finding, not a coverage note.
 
-## G14 — 17 compounds post paediatric results in a form the pipeline cannot count
+## G14 — 21 compounds post paediatric results in a form the pipeline cannot count
 
 Found 28 November 2026 by reviewing stage 05 rather than by running it, and
 recorded here rather than fixed because fixing it is a parser, not a patch.
 
 The exposure tier `enrolled_children` requires the registry's standard
-`<=18 years` baseline category. 17 compounds have posted paediatric baseline
-data that carries **no such band**, and they are now their own tier,
-`paediatric_results`, instead of being filed with the counted ones. Bosutinib
-and vorasidenib are both in it, and both matter: bosutinib is on the
-four-compound dominance frontier and vorasidenib is a positive control.
+`<=18 years` baseline category. **21 compounds** have posted paediatric
+baseline data that carries **no such band** (or zero enrolled under-18), and
+they are now their own tier, `paediatric_results`, instead of being filed with
+the 22 counted ones. Bosutinib and vorasidenib are both in it, and both matter:
+vorasidenib is a positive control and bosutinib is established from age 1.
 
 Those studies do report age. They report it as a continuous mean, or in their
 own custom bands ("Children (1-11 years)", "6 to 11 years"), neither of which
 this pipeline parses, because a custom band has no controlled vocabulary and
-each one would have to be read and mapped by hand. So for these 17 the
+each one would have to be read and mapped by hand. So for these 21 the
 statement "children were enrolled" is almost certainly true and is not
 *counted*, and the memoria must not quote them in any sum of under-18
 participants.
 
 **The fix, not done.** Parse `Age, Continuous` means and hand-map the custom
-category titles for these 17, which is perhaps 40 baselines to read. It would
-move some of them up a tier and change no verdict on the regulatory axis.
+category titles for these 21. It would move some of them up a tier and change
+no verdict on the regulatory axis.
 
 **The narrower residue.** Confirmation against intervention names is now a
 word-boundary match, which separates amprenavir from fosamprenavir, amlodipine

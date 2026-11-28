@@ -81,6 +81,7 @@ def failed_checks(res: dict) -> list[str]:
 
 
 def verdict(res: dict) -> bool:
-    """The headline: every screenable group that produced a value passed."""
+    """The headline: at least one screenable group produced a value and all passed."""
     g = group_result(res)
-    return all(g[k] for k in SCREENABLE if g.get(k) is not None)
+    vals = [g[k] for k in SCREENABLE if g.get(k) is not None]
+    return bool(vals) and all(vals)
