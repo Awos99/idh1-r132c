@@ -34,8 +34,9 @@ export default function Overview({ onOpen, ready, facts }) {
             {num(f.regions?.screened)} regions, one sub-pocket per
             structure.</strong>{' '}
           {num(f.regions?.built)} were built and measured;{' '}
-          {num((f.regions?.built ?? 0) - (f.regions?.screened ?? 0))} are not
-          used, and each one says why on its own card.
+          {f.regions?.built != null && f.regions?.screened != null
+            ? num(f.regions.built - f.regions.screened) : '…'} are not
+          used, and step 03 accounts for every one of them.
         </p>
         <p>
           That reduction is a <strong>result, not a decision</strong>. Within a
@@ -54,7 +55,7 @@ export default function Overview({ onOpen, ready, facts }) {
           tested on {num(f.merged?.compounds)} library compounds against a
           threshold set beforehand: it reproduced the small box for{' '}
           {num(f.merged?.agreed)} of them against a required{' '}
-          {num((f.merged?.threshold ?? 0) * 100)}%, and was rejected.
+          {f.merged?.threshold != null ? num(f.merged.threshold * 100) : '…'}%, and was rejected.
         </p>
       </Verdict>
 

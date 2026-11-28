@@ -13,13 +13,37 @@ import * as $3Dmol from '3dmol'
  * The structures shown are what the pipeline exported, never re-derived in the
  * browser: the point is to see what will be docked.
  */
+function hashSdf(s) {
+  let h = 2166136261
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return (h >>> 0).toString(36)
+}
+
 export default function MoleculeViewer({ models = [], label, height = 380 }) {
   const host = useRef(null)
   const viewer = useRef(null)
   const [error, setError] = useState(null)
 
   const present = models.filter((m) => m && m.sdf)
-  const key = present.map((m) => `${m.color}:${(m.sdf || '').length}`).join('|')
+  const key = present.map((m) => `${m.color}:${hashSdf(m.sdf || '')}`).join('|')
+
+  useEffect(() => {
+    return () => {
+      if (viewer.current) {
+        try { viewer.current.clear() } catch {}
+        viewer.current = null
+      }
+      const canvas = host.current?.querySelector('canvas')
+      if (canvas) {
+        const gl = canvas.getContext('webgl2') || canvas.getContext('webgl')
+        gl?.getExtension('WEBGL_lose_context')?.loseContext()
+        canvas.remove()
+      }
+    }
+  }, [])
 
   useEffect(() => {
     if (!host.current) return

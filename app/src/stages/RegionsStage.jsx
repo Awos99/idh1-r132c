@@ -40,7 +40,7 @@ export default function RegionsStage({ stage, onOpen, ready, facts }) {
 
       <Band hint="two questions, each settled by measurement">Analysis</Band>
 
-      <RegionEvidence />
+      <RegionEvidence facts={facts} />
 
       {f.placement && (
         <div className="card">

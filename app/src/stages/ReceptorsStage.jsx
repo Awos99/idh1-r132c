@@ -37,7 +37,24 @@ for (let i = 0; i < 8; i++) {
 function StructureView({ entry, regions, markers, visible, selected, onSelect }) {
   const host = useRef(null)
   const viewer = useRef(null)
-  const [loading, setLoading] = useState(true)
+  const pdbCache = useRef({})
+  const lastEntry = useRef(null)
+  const [state, setState] = useState('loading')
+
+  useEffect(() => {
+    return () => {
+      if (viewer.current) {
+        try { viewer.current.clear() } catch {}
+        viewer.current = null
+      }
+      const canvas = host.current?.querySelector('canvas')
+      if (canvas) {
+        const gl = canvas.getContext('webgl2') || canvas.getContext('webgl')
+        gl?.getExtension('WEBGL_lose_context')?.loseContext()
+        canvas.remove()
+      }
+    }
+  }, [])
 
   useEffect(() => {
     if (!host.current) return
@@ -49,66 +66,74 @@ function StructureView({ entry, regions, markers, visible, selected, onSelect })
     }
     const v = viewer.current
     let cancelled = false
-    setLoading(true)
 
-    fetch(`/data/receptors/structures/${entry}.pdb`)
-      .then((r) => r.text())
-      .then((pdb) => {
-        if (cancelled) return
-        v.clear()
-        v.addModel(pdb, 'pdb')
-        v.setStyle({ chain: 'A' }, { cartoon: { color: CHAIN_A, opacity: 0.75 } })
-        v.setStyle({ chain: 'B' }, { cartoon: { color: CHAIN_B, opacity: 0.75 } })
-        // One selection per heteroatom group, so each can carry its own
-        // colour and its own click handler. Selecting by residue name alone
-        // would merge the two copies of the drug into one object.
-        const groups = markers?.hetGroups || []
-        groups.forEach((g) => {
-          const sel = { chain: g.chain, resi: g.resseq, resn: g.resname }
-          const isSel = selected && selected.label === g.label
-          v.addStyle(sel, {
-            stick: {
-              radius: isSel ? 0.26 : 0.16,
-              color: ROLE_COLOUR[g.role] || LIGAND,
-            },
-          })
-          v.setClickable(sel, true, () => onSelect(g))
-          v.setHoverable(sel, true,
-            (atom, vw) => {
-              vw.addLabel(`${g.name} (${g.label}) · ${ROLE_LABEL[g.role]}`, {
-                position: atom, backgroundColour: 'black', fontSize: 12,
-                backgroundOpacity: 0.75,
-              })
-              vw.render()
-            },
-            (atom, vw) => { vw.removeAllLabels(); vw.render() })
+    const draw = (pdb) => {
+      if (cancelled) return
+      const shouldZoom = lastEntry.current !== entry
+      lastEntry.current = entry
+      v.clear()
+      v.addModel(pdb, 'pdb')
+      v.setStyle({ chain: 'A' }, { cartoon: { color: CHAIN_A, opacity: 0.75 } })
+      v.setStyle({ chain: 'B' }, { cartoon: { color: CHAIN_B, opacity: 0.75 } })
+      const groups = markers?.hetGroups || []
+      groups.forEach((g) => {
+        const sel = { chain: g.chain, resi: g.resseq, resn: g.resname }
+        const isSel = selected && selected.label === g.label
+        v.addStyle(sel, {
+          stick: {
+            radius: isSel ? 0.26 : 0.16,
+            color: ROLE_COLOUR[g.role] || LIGAND,
+          },
         })
-
-        // Residue 132, the one every box must exclude.
-        ;(markers?.residue132 || []).forEach((a) => {
-          v.addSphere({
-            center: { x: a.xyz[0], y: a.xyz[1], z: a.xyz[2] },
-            radius: 0.55, color: RES132,
-          })
-        })
-
-        regions.forEach((reg) => {
-          if (!visible[reg.region]) return
-          const c = reg.corners
-          EDGES.forEach(([i, j]) => {
-            v.addLine({
-              start: { x: c[i][0], y: c[i][1], z: c[i][2] },
-              end: { x: c[j][0], y: c[j][1], z: c[j][2] },
-              color: BOX_COLOUR[reg.region] || '#333',
-              linewidth: 2,
+        v.setClickable(sel, true, () => onSelect(g))
+        v.setHoverable(sel, true,
+          (atom, vw) => {
+            vw.addLabel(`${g.name} (${g.label}) · ${ROLE_LABEL[g.role]}`, {
+              position: atom, backgroundColor: 'black', fontSize: 12,
+              backgroundOpacity: 0.75,
             })
+            vw.render()
+          },
+          (atom, vw) => { vw.removeAllLabels(); vw.render() })
+      })
+
+      ;(markers?.residue132 || []).forEach((a) => {
+        v.addSphere({
+          center: { x: a.xyz[0], y: a.xyz[1], z: a.xyz[2] },
+          radius: 0.55, color: RES132,
+        })
+      })
+
+      regions.forEach((reg) => {
+        if (!visible[reg.region]) return
+        const c = reg.corners
+        EDGES.forEach(([i, j]) => {
+          v.addLine({
+            start: { x: c[i][0], y: c[i][1], z: c[i][2] },
+            end: { x: c[j][0], y: c[j][1], z: c[j][2] },
+            color: BOX_COLOUR[reg.region] || '#333',
+            linewidth: 2,
           })
         })
-
-        v.zoomTo()
-        v.render()
-        setLoading(false)
       })
+
+      if (shouldZoom) v.zoomTo()
+      v.render()
+      setState('ready')
+    }
+
+    if (pdbCache.current[entry]) {
+      draw(pdbCache.current[entry])
+    } else {
+      setState('loading')
+      fetch(`/data/receptors/structures/${entry}.pdb`)
+        .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text() })
+        .then((pdb) => {
+          pdbCache.current[entry] = pdb
+          draw(pdb)
+        })
+        .catch(() => { if (!cancelled) setState('error') })
+    }
 
     return () => { cancelled = true }
   }, [entry, JSON.stringify(visible), regions.length,
@@ -126,7 +151,8 @@ function StructureView({ entry, regions, markers, visible, selected, onSelect })
   return (
     <div className="viewer" style={{ height: 460 }}>
       <div ref={host} style={{ position: 'absolute', inset: 0 }} />
-      {loading && <div className="viewer-empty">Loading structure…</div>}
+      {state === 'loading' && <div className="viewer-empty">Loading structure…</div>}
+      {state === 'error' && <div className="viewer-empty">Could not load structure.</div>}
     </div>
   )
 }
@@ -211,9 +237,18 @@ function StatDetail({ id, data }) {
         <p>
           Glycerol, citrate and chloride are crystallisation additives and
           are removed. The <strong>cofactor stays</strong>: NADP is part of
-          the working enzyme and occupies real volume. Waters are a decision
-          rather than a default, because five bridge ligand to protein and
-          three of those positions recur in both subunits.
+          the working enzyme and occupies real volume. <strong>Waters are
+          discarded</strong>: although five waters bridge ligand to protein in
+          6IO0 (three recurring in both subunits), a conserved water reflects
+          the hydration shell of its co-crystallised ligand and would impose
+          that hydration pattern on unrelated library compounds.
+        </p>
+        <h3>Why 6VEI is deliberately withheld</h3>
+        <p>
+          A fourth high-resolution structure exists: <strong>6VEI</strong>{' '}
+          (2.10 Å, vorasidenib bound to IDH1 R132H). It is deliberately held
+          out of the receptor set so that vorasidenib remains a genuine
+          out-of-structure prediction rather than co-crystal recall.
         </p>
         <p className="note">
           Ligand codes are never assumed from the entry. Groups are listed,
@@ -306,7 +341,7 @@ function StatDetail({ id, data }) {
                       : r.sides.map((v) => v.toFixed(1)).join(' × ') + ' Å'}
                   </td>
                   <td className="num">{r.region === 'M' ? '—' : `${r.spin}°`}</td>
-                  <td className="num">{r.provenance}</td>
+                  <td>{r.provenance}</td>
                 </tr>
               ))}
             </tbody>
@@ -398,20 +433,19 @@ function StatDetail({ id, data }) {
         </p>
         <h3>Why the test is strict</h3>
         <p>
-          The optimum lies <em>on the boundary</em>: the limiting atom sits
-          exactly on a face of the best cube. Containment is therefore tested
-          with <code>&lt;</code> and not <code>≤</code>: with <code>≤</code>,
-          the optimal box reports itself as violating its own constraint.
+          The optimum lies <em>on the boundary</em>: the limiting heavy atom of
+          residue {res} sits exactly on a face of the optimal cube. Containment
+          is therefore tested strictly (<code>&lt;</code> rather than{' '}
+          <code>≤</code>), with a 10⁻⁹ Å boundary tolerance far below atomic
+          scale so the limiting atom on the face is separated cleanly from true
+          interior atoms.
         </p>
         <p>
-          There is a tolerance of 10⁻⁹ Å on the face, chosen from measurement
-          rather than taste. At the optimum the limiting atom&rsquo;s distance
-          equals the half-side to about 10⁻¹⁵ Å, so which side of the
-          comparison it falls on is decided by rounding: 6IO0 rounded outside,
-          6U4J&rsquo;s region B rounded inside and reported residue {res}{' '}
-          enclosed by a box defined to exclude it. The next nearest atom there
-          is 0.49 Å clear, so any tolerance far below atomic scale separates
-          the boundary from a real containment.
+          Because the box rule is defined on heavy atoms, hydrogens added to
+          His132 during protonation can protrude slightly (up to 0.90 Å in the
+          R132H proxies; 0 in 6IO0). The guard against a docked pose reaching
+          residue {res} is therefore the post-docking 4.5 Å heavy-atom contact
+          rule, not the search box alone.
         </p>
         <h3>Why M is not counted here</h3>
         <p>
@@ -476,7 +510,7 @@ export default function ReceptorsStage({ stage, onOpen, ready }) {
         { n: '3', k: 'PDB entries, fetched and hashed' },
         { n: '1', k: 'carrying R132C, the target variant' },
         { n: '2', k: 'carrying R132H, used as proxies' },
-        { n: 'pH 7.1', k: 'cartilage matrix, PROPKA' },
+        { n: 'pH 7.1', k: 'intracellular chondrocyte, PROPKA' },
       ]}>
       <p>
         Waters are discarded and buffers stripped; the NADPH cofactor is kept,
@@ -653,9 +687,11 @@ export default function ReceptorsStage({ stage, onOpen, ready }) {
         </div>
       </div>
 
-      <h2 style={{ fontSize: 15, margin: '26px 0 2px' }}>
-        The four regions built on {info.id.toUpperCase()}
-      </h2>
+      {info && (
+        <h2 style={{ fontSize: 15, margin: '26px 0 2px' }}>
+          The four regions built on {info.id.toUpperCase()}
+        </h2>
+      )}
       <p className="muted" style={{ fontSize: 12.5, margin: '0 0 12px' }}>
         A region is the largest box on its centre, in any orientation, that
         keeps residue {data.excludedResidue} outside. Its size is therefore

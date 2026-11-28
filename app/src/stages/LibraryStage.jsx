@@ -7,19 +7,6 @@ import Modal from '../components/Modal.jsx'
 
 const MAX_ROWS = 400
 
-function Stat({ n, k, onOpen }) {
-  const body = (
-    <>
-      <div className="n">{typeof n === 'number' ? n.toLocaleString() : n}</div>
-      <div className="k">{k}</div>
-      {onOpen && <div className="stat-more">How this was built →</div>}
-    </>
-  )
-  return onOpen
-    ? <button className="card stat" onClick={onOpen}>{body}</button>
-    : <div className="card stat">{body}</div>
-}
-
 /** The long explanation behind each library headline number. */
 const LIB_STATS = {
   substances: {
@@ -71,13 +58,13 @@ function LibDetail({ id, summary, facts }) {
           were never developed for this target.
         </p>
         <p className="note">
-          Three defects were found and fixed in this step, each of which
-          looked reasonable until it was measured: a tautomer canonicaliser
-          that silently destroyed stereochemistry; deduplication on InChIKey
-          that discarded protonation states, because a zwitterion and its
-          neutral form share a key; and a size threshold standing in for
-          &ldquo;is this organic&rdquo;, which dropped hydroxyurea, glycine,
-          cysteamine and DMSO.
+          Standardisation is ordered deliberately to preserve chemistry:
+          stereochemistry is protected during tautomer handling, duplicates are
+          merged on InChIKey before protonation enumeration so distinct
+          ionisation states are not collapsed, and organic identity is checked
+          compositionally (presence of carbon) rather than by a heavy-atom
+          size floor that would remove small approved drugs such as hydroxyurea
+          or glycine.
         </p>
       </>
     )
@@ -199,9 +186,9 @@ function LibDetail({ id, summary, facts }) {
           Tested, not assumed. The pipeline rebuilds ivosidenib and
           olutasidenib from their names alone and compares them with the
           molecules in the deposited crystal structures. Identity matches
-          exactly. Ring puckers agree to within 0.25 Å and held bonds to
-          within a couple of degrees, and both of those survive into a docked
-          pose because docking does not change them.
+          exactly. Ring puckers agree to within 0.25 Å and rigid amide bonds
+          held fixed during docking agree to within 9° (0.0° for olutasidenib,
+          8.7° for ivosidenib).
         </p>
         <p>
           The rotatable torsions differ more, and that is expected rather
@@ -223,20 +210,19 @@ function LibDetail({ id, summary, facts }) {
         </p>
         <h3>Why this is reported rather than buried</h3>
         <p>
-          They are <strong>not a random sample</strong>, so they bias the
-          geometry they are missing from. Every one is a bridged polycyclic
-          that exceeded the per-molecule time budget rather than being
-          refused: quinuclidines (quinine, quinidine, solifenacin,
-          palonosetron, dolasetron, umeclidinium, aclidinium), the bridged
-          morphinan buprenorphine, the ajmaline prajmalium, and maprotiline.
-          Compact molecules, so they belong near the median of the size
-          distribution rather than in its tail.
+          They are <strong>not a random sample</strong>, so their omission is
+          structured rather than uniform. Every failed record exceeded the
+          120-second per-molecule embedding budget: bridged polycyclics
+          (quinuclidines such as quinine, quinidine, solifenacin, palonosetron,
+          dolasetron, umeclidinium and aclidinium, the bridged morphinan
+          buprenorphine, prajmalium and maprotiline) plus the macrocyclic
+          streptogramin quinupristin.
         </p>
         <p>
-          The 95th-percentile longest dimension is nonetheless quoted as a{' '}
-          <strong>floor, not an estimate</strong>, because recovering missing
-          records can only move a percentile upward, and any box sized from
-          it is therefore sized from a lower bound.
+          Because bridged polycyclics sit near the centre of the size
+          distribution while macrocycles sit in the upper tail, the excluded
+          medicines are listed by name so the coverage boundary of the screen
+          is explicit.
         </p>
         <h3>Which medicines are absent from the screen</h3>
         <p>
@@ -458,7 +444,7 @@ function Browser({ index }) {
   )
 }
 
-function Attrition({ summary, facts }) {
+function Attrition({ summary }) {
   return (
     <div style={{ display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
       <div className="card">
@@ -506,19 +492,18 @@ function Attrition({ summary, facts }) {
             work exists to escape.
           </p>
         </Verdict>
-        <Verdict kind="limit" label="What the missing records do to the numbers">
+        <Verdict kind="limit" label="What the missing records mean for coverage">
           <p>
-            Those {summary.embeddingFailures} are <em>not</em> a random
-            sample, so they bias the geometry they are missing from. They
-            divide into large macrocycles, which belong in the tail of the
-            size distribution, and compact bridged polycyclics, which belong
-            near the median.
+            Those {summary.embeddingFailures} records are <em>not</em> a random
+            sample: they consist of compact bridged polycyclics (quinuclidines,
+            buprenorphine, prajmalium, maprotiline) plus the macrocycle
+            quinupristin, all of which exceeded the 120-second distance-geometry
+            budget.
           </p>
           <p>
-            The missing tail is why the 95th-percentile longest dimension is
-            quoted as a <strong>floor rather than an estimate</strong>:
-            recovering these records can only move it upward, so every box
-            sized against it is sized against a lower bound.
+            Because they are absent from the 3D library, every excluded
+            medicine is named below rather than silently dropped from the
+            denominator.
           </p>
         </Verdict>
 
@@ -567,7 +552,8 @@ function Attrition({ summary, facts }) {
           screen can state what it did not cover.
           {summary.partialSubstances?.length > 0 && (
             <> A further {summary.partialSubstances.length} are screened on
-            fewer forms than were enumerated; open the card above for those.</>
+            fewer forms than were enumerated; open the embedding failures
+            figure below for those.</>
           )}
           </p>
         </Verdict>

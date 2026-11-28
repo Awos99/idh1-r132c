@@ -32,15 +32,25 @@ export default function CrystalCheck() {
 
   useEffect(() => {
     if (!active || structures[active]) return
+    let cancelled = false
+    const getText = (url, required = true) =>
+      fetch(url).then((r) => (r.ok ? r.text() : required ? Promise.reject(new Error(`HTTP ${r.status}`)) : null))
     Promise.all([
-      fetch(`/data/library/crystal_check/${active}_crystal.sdf`).then((r) => r.text()),
-      fetch(`/data/library/crystal_check/${active}_generated.sdf`).then((r) => r.text()),
-      fetch(`/data/library/crystal_check/${active}_closest.sdf`).then((r) =>
-        r.ok ? r.text() : null
-      ),
-    ]).then(([crystal, generated, closest]) =>
-      setStructures((s) => ({ ...s, [active]: { crystal, generated, closest } }))
-    )
+      getText(`/data/library/crystal_check/${active}_crystal.sdf`),
+      getText(`/data/library/crystal_check/${active}_generated.sdf`),
+      getText(`/data/library/crystal_check/${active}_closest.sdf`, false),
+    ])
+      .then(([crystal, generated, closest]) => {
+        if (!cancelled) {
+          setStructures((s) => ({ ...s, [active]: { crystal, generated, closest } }))
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setStructures((s) => ({ ...s, [active]: { crystal: null, generated: null, closest: null } }))
+        }
+      })
+    return () => { cancelled = true }
   }, [active])
 
   if (!rows) return <p className="muted">Loading…</p>

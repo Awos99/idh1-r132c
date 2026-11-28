@@ -10,13 +10,15 @@ import { useEffect, useRef } from 'react'
 export default function Modal({ title, subtitle, onClose, children }) {
   const panel = useRef(null)
   const opener = useRef(null)
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
 
   useEffect(() => {
     opener.current = document.activeElement
     panel.current?.focus()
 
     const onKey = (e) => {
-      if (e.key === 'Escape') { onClose(); return }
+      if (e.key === 'Escape') { onCloseRef.current(); return }
       if (e.key !== 'Tab') return
       const focusable = panel.current?.querySelectorAll(
         'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
@@ -37,7 +39,7 @@ export default function Modal({ title, subtitle, onClose, children }) {
       document.body.style.overflow = prev
       opener.current?.focus?.()
     }
-  }, [onClose])
+  }, [])
 
   return (
     <div className="modal-backdrop" onMouseDown={(e) => {

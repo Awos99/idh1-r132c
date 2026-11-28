@@ -68,7 +68,24 @@ function sdfCoords(sdf) {
 function PoseView({ result, shownRanks, threshold, posesFile, showProtein }) {
   const host = useRef(null)
   const viewer = useRef(null)
+  const textCache = useRef({})
+  const lastCopy = useRef(null)
   const [state, setState] = useState('loading')
+
+  useEffect(() => {
+    return () => {
+      if (viewer.current) {
+        try { viewer.current.clear() } catch {}
+        viewer.current = null
+      }
+      const canvas = host.current?.querySelector('canvas')
+      if (canvas) {
+        const gl = canvas.getContext('webgl2') || canvas.getContext('webgl')
+        gl?.getExtension('WEBGL_lose_context')?.loseContext()
+        canvas.remove()
+      }
+    }
+  }, [])
 
   useEffect(() => {
     if (!host.current || !result) return
@@ -80,30 +97,43 @@ function PoseView({ result, shownRanks, threshold, posesFile, showProtein }) {
     }
     const v = viewer.current
     let cancelled = false
-    setState('loading')
+
+    const cachedFetch = (url, optional = false) => {
+      if (!url) return Promise.resolve(null)
+      if (url in textCache.current) return Promise.resolve(textCache.current[url])
+      return fetch(url)
+        .then((r) => {
+          if (!r.ok) {
+            if (optional) return null
+            throw new Error(`HTTP ${r.status}`)
+          }
+          return r.text()
+        })
+        .then((t) => {
+          if (t != null) textCache.current[url] = t
+          return t
+        })
+        .catch((err) => (optional ? null : Promise.reject(err)))
+    }
 
     const entry = result.entry.toLowerCase()
+    const crystalUrl = `/data/validation/${result.files.crystal}`
+    const posesUrl = posesFile ? `/data/validation/${posesFile}` : null
+    const protUrl = showProtein ? `/data/receptors/structures/${entry}.pdb` : null
+    if (!(crystalUrl in textCache.current)) setState('loading')
+
     Promise.all([
-      fetch(`/data/validation/${result.files.crystal}`).then((r) => r.text()),
-      posesFile ? fetch(`/data/validation/${posesFile}`).then((r) => r.text()) : null,
-      showProtein
-        ? fetch(`/data/receptors/structures/${entry}.pdb`)
-          .then((r) => (r.ok ? r.text() : null)).catch(() => null)
-        : null,
+      cachedFetch(crystalUrl),
+      cachedFetch(posesUrl),
+      cachedFetch(protUrl, true),
     ])
       .then(([crystalSdf, posesSdf, proteinPdb]) => {
         if (cancelled) return
+        const copyKey = `${entry}:${result.copy}`
+        const shouldZoom = lastCopy.current !== copyKey
+        lastCopy.current = copyKey
         v.clear()
 
-        // Style each model through the handle addModel returns, never through
-        // a {model: n} selector. An earlier version used {model: -1} meaning
-        // "the one just added"; 3Dmol does not read it that way, so every
-        // pose silently took the last style applied and the colour that
-        // encodes pass or fail was wrong.
-        // Models are styled through explicit indices. An earlier version
-        // used {model: -1} for "the one just added", which 3Dmol does not
-        // read that way, so every pose took the last style applied and the
-        // colour encoding pass or fail was wrong.
         let idx = 0
         v.addModel(crystalSdf, 'sdf')
         const crystalIdx = idx++
@@ -113,8 +143,6 @@ function PoseView({ result, shownRanks, threshold, posesFile, showProtein }) {
         if (proteinPdb) {
           v.addModel(proteinPdb, 'pdb')
           const protIdx = idx++
-          // Blank first: 3Dmol draws any atom with no style as a line, so an
-          // unstyled dimer appears as a wireframe over everything.
           v.setStyle({ model: protIdx }, {})
           const near = pocketResidues(proteinPdb, sdfCoords(crystalSdf), 6.0)
           const colour = { A: '#7E8CA0', B: '#C9A978' }
@@ -127,15 +155,6 @@ function PoseView({ result, shownRanks, threshold, posesFile, showProtein }) {
         }
 
         if (posesSdf) {
-          // One model per pose, so each can be shown or hidden on its own.
-          //
-          // Split on the terminator INCLUDING its newline. Splitting on
-          // '$$$$' alone leaves the previous record's trailing newline at the
-          // head of the next block, which shifts the molfile's four-line
-          // header by one: the first pose parses and every later one does
-          // not. The symptom is a checkbox that ticks and changes nothing,
-          // with no error anywhere, because 3Dmol accepts the block and finds
-          // no atoms in it.
           const blocks = posesSdf
             .split(/\$\$\$\$\r?\n/)
             .map((b) => b.replace(/^\r?\n(?=\r?\n)/, ''))
@@ -152,12 +171,14 @@ function PoseView({ result, shownRanks, threshold, posesFile, showProtein }) {
           })
         }
 
-        v.zoomTo({ model: crystalIdx })
-        v.zoom(0.55)
+        if (shouldZoom) {
+          v.zoomTo({ model: crystalIdx })
+          v.zoom(0.55)
+        }
         v.render()
         setState('ready')
       })
-      .catch(() => setState('error'))
+      .catch(() => { if (!cancelled) setState('error') })
 
     return () => { cancelled = true }
   }, [result?.copy, posesFile, shownRanks.join(','), threshold, showProtein])
@@ -290,15 +311,17 @@ function WhatThisMeans({ data, onClose }) {
  * Both halves of the answer are measured, including the cost, because "more
  * search" is only an option if the screen can afford it.
  */
-function MoreSearch({ r, harder, data, screenTiming }) {
+function MoreSearch({ r, harder, data, screenTiming, facts }) {
+  const f = facts || {}
   const found = harder.firstRank != null
   const base = r.seconds
   const more = harder.seconds
   const ratio = base && more ? more / base : null
   const searchRatio = harder.exhaustiveness / data.settings.exhaustiveness
-  const hours = screenTiming
-    ? (f.cost?.runs ?? data.siteRegionRuns) * screenTiming.meanSeconds / 3600 : null
-  const hoursMore = hours && ratio ? hours * ratio : null
+  const runCount = f.cost?.runs ?? data.siteRegionRuns
+  const hours = screenTiming && runCount
+    ? runCount * screenTiming.meanSeconds / 3600 : null
+  const hoursMore = hours != null && ratio != null ? hours * ratio : null
   const fmt = (n) => n.toLocaleString(undefined, { maximumFractionDigits: 0 })
 
   return (
@@ -393,9 +416,11 @@ function MoreSearch({ r, harder, data, screenTiming }) {
             <strong>So the screen keeps exhaustiveness{' '}
               {data.settings.exhaustiveness} and reports the limitation
               instead of paying to half-fix it.</strong>{' '}
-            {fmt(hoursMore - hours)} extra GPU-hours would move this
-            compound&rsquo;s correct pose from absent to fifth, and would still
-            leave the wrong pose ranked first.
+            {hoursMore != null && hours != null && (
+              <>{fmt(hoursMore - hours)} extra GPU-hours would move this
+              compound&rsquo;s correct pose from absent to fifth, and would still
+              leave the wrong pose ranked first.</>
+            )}
           </p>
         </Verdict>
       )}
@@ -596,10 +621,11 @@ function ThirdOpinion({ s }) {
           neural network here.</strong> It improves on Vina alone
           ({s.summary.mmgbsa.meanChosenRmsd.toFixed(2)} Å against{' '}
           {s.summary.vina.meanChosenRmsd.toFixed(2)} Å), but the CNN is
-          closer still at {s.summary.cnn.meanChosenRmsd.toFixed(2)} Å, picks
-          a passing pose on {s.summary.cnn.withinThreshold} of{' '}
-          {s.summary.cnn.copies} copies against{' '}
-          {s.summary.mmgbsa.withinThreshold}, and is the closer of the two on{' '}
+          closer still at {s.summary.cnn.meanChosenRmsd.toFixed(2)} Å;{' '}
+          {s.summary.cnn.withinThreshold === s.summary.mmgbsa.withinThreshold
+            ? `both pick a passing pose on ${s.summary.cnn.withinThreshold} of ${s.summary.cnn.copies} copies`
+            : `the CNN picks a passing pose on ${s.summary.cnn.withinThreshold} of ${s.summary.cnn.copies} copies against ${s.summary.mmgbsa.withinThreshold}`},
+          {' '}and the CNN is the closer of the two on{' '}
           {cnnCloser} {cnnCloser === 1 ? 'copy' : 'copies'} while MM-GBSA is
           closer on {mmCloser}.
         </p>
@@ -684,18 +710,21 @@ function NextSteps({ f }) {
   const m = f.mmgbsa
   if (!b) return null
   const mc = m?.cost || {}
+  const bm = b.measured || null
+  const boltzRan = b.status === 'run' && bm != null
   const h = (x) => x == null ? '…' : `${Math.round(x).toLocaleString()} h`
 
   return (
     <div className="card">
-      <div className="k-head">Possible next steps, and what each would cost</div>
+      <div className="k-head">Methods weighed alongside docking, and their cost</div>
       <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 10px' }}>
-        Two refinements were weighed against this screen. <strong>Neither is
-        part of this work.</strong> One of them was run on the validation
-        poses and is judged on what it did; the other was never run here, and
-        its figures are quoted from published benchmarks on hardware this
-        project does not have. The table keeps that difference in its first
-        column, because the two kinds of number are not equally strong.
+        Two orthogonal methods were evaluated against the docking screen:
+        <strong> MM-GBSA</strong> (physics-based rescoring on the validation
+        poses, deferred for the full screen) and <strong>Boltz-2</strong>{' '}
+        (co-folding from sequence and SMILES, costed for the whole library and{' '}
+        {boltzRan
+          ? `subsequently run on the top ${bm.inputs_processed} shortlisted compounds as an independent check`
+          : 'costed from published benchmarks'}).
       </p>
 
       <table>
@@ -704,7 +733,7 @@ function NextSteps({ f }) {
             <th>Method</th>
             <th>Evidence</th>
             <th className="num">Unit cost</th>
-            <th className="num">Applied to everything</th>
+            <th className="num">Whole library / screen</th>
             <th className="num">On a shortlist of {b.shortlistSize}</th>
           </tr>
         </thead>
@@ -717,7 +746,7 @@ function NextSteps({ f }) {
                 </span>
               </td>
               <td style={{ color: POSE_OK, fontSize: 12 }}>
-                run here, on {m.copies * 9} poses
+                run here, on {mc.posesScored || (m.copies * 9)} poses
               </td>
               <td className="num">
                 {mc.secondsPerRun ? `${Math.round(mc.secondsPerRun)} s` : '…'}
@@ -736,30 +765,49 @@ function NextSteps({ f }) {
           <tr>
             <td><strong>Boltz-2</strong><br />
               <span className="muted" style={{ fontSize: 11.5 }}>
-                predicts the complex itself, then reads an affinity off it
+                predicts the complex from sequence and SMILES, plus affinity
               </span>
             </td>
             <td style={{ fontSize: 12 }}>
-              <span style={{ color: POSE_BAD }}>not run</span>
-              <br /><span className="muted" style={{ fontSize: 11 }}>
-                published benchmark, {b.gpu}
-              </span>
+              {boltzRan ? (
+                <>
+                  <span style={{ color: POSE_OK, fontWeight: 600 }}>run on shortlist</span>
+                  <br /><span className="muted" style={{ fontSize: 11 }}>
+                    {bm.hardware} ({bm.inputs_processed} complexes)
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span style={{ color: POSE_BAD }}>not run</span>
+                  <br /><span className="muted" style={{ fontSize: 11 }}>
+                    published benchmark, {b.gpu}
+                  </span>
+                </>
+              )}
             </td>
-            <td className="num">{b.secondsPerComplex} s
+            <td className="num">
+              {boltzRan ? `${bm.seconds_per_structure} s` : `${b.secondsPerComplex} s`}
               <br /><span className="muted" style={{ fontSize: 11 }}>
-                per compound, no regions
+                {boltzRan ? 'measured per structure' : 'per substance, no regions'}
               </span>
             </td>
             <td className="num">{h(b.wholeLibraryHours)}
               <br /><span className="muted" style={{ fontSize: 11 }}>
-                over {b.runs.toLocaleString()} compounds
+                {b.runs.toLocaleString()} substances ({b.gpu} floor)
               </span>
             </td>
-            <td className="num">{h(b.shortlistHours)}</td>
+            <td className="num">
+              {boltzRan ? `${bm.wall_clock_hours} h` : h(b.shortlistHours)}
+              {boltzRan && (
+                <><br /><span className="muted" style={{ fontSize: 11 }}>
+                  measured (~${bm.approximate_cost_usd})
+                </span></>
+              )}
+            </td>
           </tr>
           <tr>
             <td colSpan={3} className="muted" style={{ fontSize: 12 }}>
-              for comparison, the screen this work does run
+              for comparison, the docking screen this work runs
             </td>
             <td className="num" style={{ fontWeight: 600 }}>
               {h(f.screen?.gpuHours)}
@@ -772,76 +820,50 @@ function NextSteps({ f }) {
         </tbody>
       </table>
 
-      <Verdict label="Conclusion · both are future work, for different reasons">
+      <Verdict label="Conclusion · why neither replaces the docking screen">
         <p>
-          <strong>MM-GBSA is deferred on measurement.</strong> It was run, and
-          on the validation copies it picked poses no better than the CNN
-          already does
+          <strong>MM-GBSA is deferred on measurement.</strong> It was run on
+          all validation poses, and on the screened copies it picked poses no
+          better than the CNN already does
           {mc.timesDocking ? ` at ${mc.timesDocking} times the cost per run` : ''}.
-          It stays available as a refinement on a shortlist, where{' '}
-          {h(mc.shortlistHours)} is affordable, and its settings are already
-          fixed in <code>config/mmgbsa.yaml</code>.
+          It remains available as a refinement on a shortlist, where{' '}
+          {h(mc.shortlistHours)} is affordable, with its settings fixed in{' '}
+          <code>config/mmgbsa.yaml</code>.
         </p>
         <p>
-          <strong>Boltz-2 is deferred on three grounds, and the arithmetic is
-          the weakest of them.</strong> It is not a rescoring step at all: it
-          predicts the complex from sequence, so it would <em>replace</em> this
-          screen rather than refine it, and the search regions chosen in step
-          03 would play no part unless the prediction were steered with the
-          template and pocket constraints its input format provides.
-        </p>
-        <p>
-          <strong>It could not be validated the way the docking was.</strong>{' '}
-          The redocking test on this page is honest because the search has to
-          find the pose. Boltz-2 was trained on the Protein Data Bank and its
-          affinity head on measured affinity data; all three structures here
-          are deposited and all three drugs have published affinities, so a
-          good result could be recall rather than prediction and nothing in
-          the test would separate the two. <strong>That is the blocking
-          objection, and no amount of computing time removes it.</strong>
-        </p>
-        <p>
-          <strong>Then the hardware.</strong> Its documentation sets a floor of{' '}
-          {b.minGpuMemoryGb} GB of GPU memory, with affinity prediction needing
-          two to three times what structure prediction alone does. The docking
-          here was timed on a 16 GB T4. The {h(b.wholeLibraryHours)} above is
-          an {b.gpu} figure and is not a number this project could reproduce.
+          <strong>Boltz-2 cannot replace the screen, and serves as an
+          orthogonal shortlist check instead.</strong> It predicts complexes
+          from sequence without search boxes, requires at least{' '}
+          {b.minGpuMemoryGb} GB of GPU memory (confirmed by a measured peak of{' '}
+          {bm?.peak_gpu_mib ? `${bm.peak_gpu_mib.toLocaleString()} MiB` : `${b.minGpuMemoryGb} GB`}),
+          and cannot be independently validated against deposited PDB
+          structures because all three approved IDH1 inhibitors were published
+          before its training cutoff.
+          {boltzRan && (
+            <> When run on the shortlisted compounds on a rented {bm.hardware}{' '}
+            ({bm.wall_clock_hours} h), its affinity head spanned ranks 1 to 100
+            on the approved inhibitors, so it is reported in step 05 as a
+            concordance check rather than a ranking.</>
+          )}
         </p>
       </Verdict>
 
-      <Verdict kind="limit" label="What the Boltz-2 figures are, and are not">
+      <Verdict kind="limit" label="Scope of the whole-library Boltz-2 projection">
         <p>
-          <strong>Nothing in that row was measured here.</strong> The seconds
-          are a published benchmark at {b.benchmarkResidues} residues, quoted
-          because this work&rsquo;s prepared receptors are{' '}
-          {b.receptorResidues[0]}&ndash;{b.receptorResidues[1]} residues and so
-          sit beside it; runtime is documented to scale roughly quadratically
-          with length, so that closeness is what makes the row usable at all.
-          The benchmark&rsquo;s sampling settings are not published, and the
-          vendor&rsquo;s own example runs reduced ones, so treat the figure as
-          a floor.
-        </p>
-        <p>
-          <strong>The run count is one per compound, not one per region.</strong>{' '}
-          {b.runs.toLocaleString()} rather than{' '}
-          {f.screen?.runs?.toLocaleString()}, because a co-folding model is
-          given no search regions. It is also{' '}
-          {b.withinRecommended.toLocaleString()} of{' '}
-          {b.library.toLocaleString()} library records rather than all of them:
-          the affinity module is documented as not recommended above{' '}
-          {b.recommendedMaxAtoms} atoms, which leaves{' '}
-          {b.overRecommended} records outside it, and that count is a lower
-          bound because the library measures heavy atoms only.
-          {b.overHardLimit === 0 && (
-            <> None exceeds the hard {b.maxAtoms}-atom limit.</>
+          The whole-library column uses the published {b.gpu} benchmark at{' '}
+          {b.benchmarkResidues} residues (close to this work&rsquo;s{' '}
+          {b.receptorResidues[0]}&ndash;{b.receptorResidues[1]}-residue IDH1
+          dimers) over <strong>{b.runs.toLocaleString()}</strong> of{' '}
+          {b.library.toLocaleString()} unique substances within the recommended{' '}
+          {b.recommendedMaxAtoms}-atom affinity limit ({b.overRecommended}
+          {' '}exceed it; {b.overHardLimit} exceed the hard {b.maxAtoms}-atom
+          ceiling).
+          {boltzRan && (
+            <> Measured runtime on our receptor at default settings was{' '}
+            {bm.seconds_per_structure} s per structure on an RTX A6000, showing
+            that the {b.secondsPerComplex} s {b.gpu} benchmark is a lower
+            bound.</>
           )}
-        </p>
-        <p className="muted" style={{ fontSize: 12 }}>
-          Sources, as read on the dates given, are listed in{' '}
-          <code>config/boltz2.yaml</code>
-          {f.sources?.length
-            ? `: ${f.sources.map((x) => x.read).filter((v, i, a) => a.indexOf(v) === i).join(', ')}`
-            : ''}. It is MIT licensed, so the licence is not the obstacle.
         </p>
       </Verdict>
     </div>
@@ -919,7 +941,9 @@ function ScoringCompared({ data }) {
                         fail → pass</span>
                     : r.on < r.off - 0.005
                       ? <span style={{ color: POSE_OK }}>closer</span>
-                      : <span className="muted">unchanged</span>}
+                      : r.on > r.off + 0.005
+                        ? <span style={{ color: POSE_BAD }}>worse</span>
+                        : <span className="muted">unchanged</span>}
                 </td>
               </tr>
             )
@@ -977,18 +1001,15 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
 
   useEffect(() => {
     fetch('/data/validation/validation.json')
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : { results: [] }))
       .then(setData)
       .catch(() => setData({ results: [] }))
-    // Written by 12_scoring_compare.py. Absent until MM-GBSA has been run,
-    // and the panel simply does not render in that case.
     fetch('/data/validation/scoring.json')
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : null))
       .then(setScoring)
       .catch(() => setScoring(null))
-    // Written by 13_future_methods.py: the methods weighed and not used.
     fetch('/data/validation/future.json')
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : null))
       .then(setFuture)
       .catch(() => setFuture(null))
   }, [])
@@ -1021,8 +1042,11 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
   // redocking table answers "is the pose right"; this answers "would the
   // ranking keep the compound", which is what the screen is for.
   const libBest = data.libraryScores?.length ? data.libraryScores[0] : null
-  const libMedian = data.libraryScores?.length
-    ? data.libraryScores[Math.floor(data.libraryScores.length / 2)] : null
+  const libMid = data.libraryScores?.length ? Math.floor(data.libraryScores.length / 2) : 0
+  const libMedian = !data.libraryScores?.length ? null
+    : data.libraryScores.length % 2 === 1
+      ? data.libraryScores[libMid]
+      : (data.libraryScores[libMid - 1] + data.libraryScores[libMid]) / 2
   const worstRefVina = Math.max(
     ...data.results.filter((x) => x.vina != null).map((x) => x.vina))
 
@@ -1058,7 +1082,7 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
 
       <Band hint="what this step was given">Input</Band>
       <Inputs items={[
-        { n: '3', k: 'search regions, chosen in step 03' },
+        { n: '5', k: 'site regions redocked (3 screened + 2 symmetric B copies)' },
         { n: '5', k: 'deposited ligand copies with a known answer' },
         { n: '3', k: 'drugs they belong to' },
         { n: `${data.settings.exhaustiveness}`, k: 'exhaustiveness' },
@@ -1352,7 +1376,7 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
         {scoring && <ThirdOpinion s={scoring} />}
         {future && <NextSteps f={future} />}
         {harder && <MoreSearch r={r} harder={harder} data={data}
-          screenTiming={screenTiming} />}
+          screenTiming={screenTiming} facts={facts} />}
         {pb && <PoseBustersPanel pb={pb} data={data} />}
       </div>
 
@@ -1366,7 +1390,9 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
             k: 'accuracy where it works' },
           ...(screenTiming ? [{
             n: `${screenTiming.meanSeconds.toFixed(0)} s`,
-            k: `mean per library compound · ~${((f.cost?.runs ?? data.siteRegionRuns) * screenTiming.meanSeconds / 3600).toLocaleString(undefined, { maximumFractionDigits: 0 })} GPU-hours for the screen`,
+            k: f.cost?.measuredGpuHours != null
+              ? `pilot rate per docking run · ${Math.round(f.cost.measuredGpuHours).toLocaleString()} GPU-hours measured across the screen`
+              : `mean per docking run · ~${((f.cost?.runs ?? data.siteRegionRuns) * screenTiming.meanSeconds / 3600).toLocaleString(undefined, { maximumFractionDigits: 0 })} GPU-hours projected`,
           }] : []),
         ]}
         onFigure={() => setOpen(true)}

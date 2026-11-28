@@ -68,7 +68,7 @@ function SizeScatter({ rows, score, rho, region, width = 330, height = 210 }) {
   // under them. A positive control hidden behind the library is not evidence.
   const order = [...pts].sort((a, b) => (a.c ? 1 : 0) - (b.c ? 1 : 0))
   return (
-    <svg width={width} height={height} role="img"
+    <svg viewBox={`0 0 ${width} ${height}`} width="100%" style={{ maxWidth: width, display: 'block' }} role="img"
       aria-label={`${score} against heavy atoms, Spearman ${rho}`}>
       <line x1={pad.l} y1={height - pad.b} x2={width - pad.r} y2={height - pad.b}
         stroke="#cbc8bf" />
@@ -147,7 +147,7 @@ function Funnel({ steps, width = 660, scaleFrom = 1 }) {
   // scaled to the first of them, so the drops can actually be compared.
   const base = steps[scaleFrom].n
   return (
-    <svg width={width} height={steps.length * rowH + 12} role="img"
+    <svg viewBox={`0 0 ${width} ${steps.length * rowH + 12}`} width="100%" style={{ maxWidth: width, display: 'block' }} role="img"
       aria-label={`funnel from ${steps[0].n} to ${steps[steps.length - 1].n}`}>
       {steps.map((s, i) => {
         const scaled = i >= scaleFrom
@@ -251,11 +251,11 @@ function PoseTable({ rows, limit, showRank, showDepth }) {
               {showDepth && (
                 <>
                   <td className="num" style={{
-                    fontWeight: r.atomsNear132 === 1 ? 400 : 600,
-                    color: r.atomsNear132 === 1 ? '#8d8b84' : undefined,
+                    fontWeight: (r.atomsNear132 ?? 0) > 0 ? 600 : 400,
+                    color: (r.atomsNear132 ?? 0) === 0 ? '#8d8b84' : NEG,
                   }}>{r.atomsNear132 ?? '\u2014'}</td>
                   <td className="num" style={{
-                    color: r.minDist132 > 4.0 ? '#8d8b84' : undefined,
+                    color: r.minDist132 > 4.5 ? '#8d8b84' : undefined,
                   }}>{r.minDist132 != null ? `${r.minDist132.toFixed(2)} \u00c5` : '\u2014'}</td>
                 </>
               )}
@@ -275,6 +275,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
   const [bias, setBias] = useState(null)
   const [plaus, setPlaus] = useState(null)
   const [sites, setSites] = useState(null)
+  const [proto, setProto] = useState(null)
   const [boltz, setBoltz] = useState(null)
   const [list, setList] = useState('top')
   const [listLimit, setListLimit] = useState(100)
@@ -293,6 +294,8 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
       .then(setPlaus).catch(() => setPlaus(null))
     fetch('/data/screen/sites.json').then((r) => (r.ok ? r.json() : null))
       .then(setSites).catch(() => setSites(null))
+    fetch('/data/screen/protonation.json').then((r) => (r.ok ? r.json() : null))
+      .then(setProto).catch(() => setProto(null))
     fetch('/data/screen/boltz.json').then((r) => (r.ok ? r.json() : null))
       .then(setBoltz).catch(() => setBoltz(null))
   }, [])
@@ -326,8 +329,11 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
   }
 
   const ctl = data.controls || {}
-  const positives = Object.entries(ctl).filter(([, c]) => c.role === 'positive')
+  const positives = Object.entries(ctl)
+    .filter(([, c]) => c.role === 'positive')
+    .sort((a, b) => a[1].rank - b[1].rank)
   const independent = positives.filter(([, c]) => !c.recall)
+  const siteRankOf = (name) => sites?.controls?.[name]?.siteRank ?? ctl[name]?.rank ?? '—'
 
   // Which of the three post-filter lists is on screen, and the per-structure
   // split of the shortlist. The split is computed here rather than exported
@@ -395,11 +401,11 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
             : 'not yet run' },
         { q: '6 · So what is the shortlist?',
           a: sites
-            ? `${sites.rows.length} compounds, olutasidenib 1st, ivosidenib 7th and vorasidenib 9th. ${sites.flaggedInTop} of the 100 carry a flag for reaching residue 132.`
+            ? `${sites.rows.length} compounds, with olutasidenib #${siteRankOf('OLUTASIDENIB')}, ivosidenib #${siteRankOf('IVOSIDENIB')} and vorasidenib #${siteRankOf('VORASIDENIB')}. ${sites.flaggedInTop} of the ${sites.rows.length} carry a flag for reaching residue 132.`
             : 'not yet decided' },
         { q: '7 · Does an independent method agree?',
           a: boltz
-            ? `Boltz-2 co-folded all ${boltz.run.processed}. It agrees on the pose for ${boltz.poseRule.identical} of ${boltz.poseRule.total}, its affinity order is independent of ours (Spearman ${boltz.agreement?.spearman >= 0 ? '+' : ''}${boltz.agreement?.spearman}, p ${boltz.agreement?.pValue}), and ${boltz.posebusters.fail} of its ${boltz.poseRule.total} complexes fail PoseBusters. Reported, never ranked on.`
+            ? `Boltz-2 co-folded ${boltz.run.processed} compounds (shortlisted candidates plus enasidenib; palonosetron failed 3D conformer generation). It agrees on the pose verdict for ${boltz.poseRule.identical} of ${boltz.poseRule.total}, its affinity order is independent of ours (Spearman ${boltz.agreement?.spearman >= 0 ? '+' : ''}${boltz.agreement?.spearman}, p ${boltz.agreement?.pValue}), and ${boltz.posebusters.fail} of its ${boltz.poseRule.total} complexes fail PoseBusters. Reported, never ranked on.`
             : 'not yet run' },
         { q: '8 · What does that result rest on?',
           a: sites
@@ -461,11 +467,11 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
 
       <h2>1 &middot; Which score should order the list?</h2>
       <p>
-        The library contains all four approved mutant-IDH1 inhibitors. They are
-        the only compounds here known to bind this enzyme, so they are the
-        screen's own positive controls, and they are the first thing to look
-        at: a ranking that cannot find them is not a ranking to trust on
-        anything else.
+        The library contains three approved mutant-IDH1 inhibitors
+        (olutasidenib, ivosidenib and vorasidenib) plus one IDH2-selective
+        comparator (enasidenib). They are the only compounds here with
+        documented mutant-IDH1 activity, so they are the first thing to inspect
+        when comparing scoring functions.
       </p>
       <table style={{ marginBottom: 14 }}>
         <thead>
@@ -526,17 +532,16 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
       </p>
 
       <Verdict label="What the controls say" figures={[
-        ...positives.slice(0, 2).map(([n, c]) => ({
+        ...positives.map(([n, c]) => ({
           n: `#${c.rank}`, k: n.toLowerCase(),
         })),
-        { n: `#${ctl.ENASIDENIB?.rank ?? '—'}`, k: 'enasidenib (IDH2 only)' },
+        { n: `#${ctl.ENASIDENIB?.rank ?? '—'}`, k: 'enasidenib (IDH2-selective)' },
       ]}>
         <p>
-          Olutasidenib and ivosidenib come out {positives.slice(0, 2)
-            .map(([, c]) => `${c.rank}`).join(' and ')} of{' '}
-          {data.count.toLocaleString()}, and the IDH2-selective near-negative
-          is well below both. On the pooled list the method puts the right
-          compounds at the top.
+          {positives.map(([n, c]) => `${n.toLowerCase()} (#${c.rank})`).join(', ')}{' '}
+          all rank at the head of {data.count.toLocaleString()} substances, and
+          the IDH2-selective weak control (enasidenib, #{ctl.ENASIDENIB?.rank ?? '—'})
+          sits well below them.
         </p>
       </Verdict>
 
@@ -682,12 +687,12 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
 
           <Verdict kind="limit" label="What that choice costs">
             <p>
-              <b>CNNscore is biased towards small compounds</b>, rho &minus;0.35
-              to &minus;0.54, which is the one measure CNN_VS wins. It shows in
-              the list: chloroform, four heavy atoms, and dimercaprol, six, sit
-              in the top fifteen. Neither can make the contacts the site rule
-              asks for, so the pose filter is expected to remove them, and
-              until that step runs the list carries them.
+              <b>CNNscore is biased towards small compounds</b>, rho{' '}
+              {rhoRange('cnn_score') ?? '−0.35 to −0.54'}, which is the one
+              measure CNN_VS wins. In the unfiltered baseline this pulls very
+              small molecules (such as chloroform, 4 heavy atoms, and
+              dimercaprol, 6) into the top ranks; the site rule and contact
+              floor in step 5 remove them.
             </p>
             <p>
               <b>It also saturates.</b> It is a bounded pose-classification
@@ -756,7 +761,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
                 }}>
                   {r.name}
                   {pos && <span className="tag" style={{ marginLeft: 6 }}>approved for IDH1</span>}
-                  {neg && <span className="tag warn" style={{ marginLeft: 6 }}>IDH2 only</span>}
+                  {neg && <span className="tag warn" style={{ marginLeft: 6 }}>IDH2-selective</span>}
                 </td>
                 <td className="num">{r.heavy ?? '—'}</td>
                 <td className="num">{r.scores.cnn_vs?.toFixed(2) ?? '—'}</td>
@@ -868,16 +873,10 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
               filter and not a refinement of this one.
             </p>
             <p>
-              One artefact had to be handled rather than filtered. gnina writes
-              poses through OpenBabel, which loses bond orders on charged
-              heterocycles: the tetrazole-bearing sartans came back with a
-              nitrogen carrying both a formal charge and a double bond, and so
-              failed as invalid chemistry that the input never had. Bond orders
-              are restored from the library template before any check runs.
-              Separately, the internal-energy ratio is meaningless for a
-              molecule with no rotatable bonds (chloroform scored a ratio of
-              1,112,899 against a reference of 1.8&times;10&#8315;&#8311;), so
-              it is excluded from the verdict for rigid molecules only.
+              Bond orders on charged heterocycles (such as tetrazolate anions)
+              are preserved from the prepared library templates prior to
+              PoseBusters evaluation, and the conformer internal-energy ratio
+              is evaluated only for molecules with at least one rotatable bond.
             </p>
           </Verdict>
         </>
@@ -943,31 +942,31 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
           </table>
 
           <Verdict label="What the rule cost, in known inhibitors" figures={[
-            { n: '1', k: 'approved inhibitor flagged' },
+            { n: String(Object.values(sites.controls).filter((c) => c.site === 'flagged').length),
+              k: 'approved inhibitor flagged' },
             { n: '0', k: 'lost to the contact floor' },
             { n: `${sites.removedByFloor}`, k: 'compounds held back by the floor' },
             { n: `${sites.qualifyBy.tryptophansOnly} / ${sites.qualifyBy.of}`,
               k: 'qualify on the tryptophan pair alone' },
           ]}>
             <p>
-              The rule removes <b>one</b> of the four approved inhibitors from
-              the shortlist, and it is ivosidenib, because its <i>docked</i>{' '}
-              pose reaches residue 132 of chain B. Its crystal pose does not.
-              That docked pose is also stage 03&rsquo;s single redocking
-              failure, at 4.15&nbsp;&Aring;, so the rule is flagging a pose
-              already known to be wrong. It stays in the list at rank 7
-              carrying its flag, which is what the stage 01 rule prescribes:
-              flagged is never silently assigned, and that is not the same as
-              removed.
+              The rule <b>flags</b> one approved inhibitor (ivosidenib, at
+              shortlist rank #{siteRankOf('IVOSIDENIB')}) because its{' '}
+              <i>docked</i> pose reaches residue 132 of chain B, whereas its
+              crystal pose does not. That docked pose is stage 03&rsquo;s
+              single redocking failure (4.15&nbsp;&Aring;). Following the stage
+              01 rule, flagged poses are kept in the ranking carrying their
+              flag rather than silently assigned or discarded.
             </p>
             <p>
               The contact floor of {sites.floor} residues cost <b>nothing</b>{' '}
-              in controls, the weakest of the four being enasidenib at 16, and
-              removed {sites.removedByFloor} compounds that were passing the
-              site rule on almost no contact at all: the volatile anaesthetics,
-              chloroform, trichloroethane, phenol, dimercaprol. The floor is
-              set at the contact count of the weakest compound known to bind
-              this pocket, measured on this pocket.
+              in controls, the weakest of the four being enasidenib at{' '}
+              {sites.controls?.ENASIDENIB?.contacts ?? 16} contacting residues,
+              and removed {sites.removedByFloor} compounds that satisfied the
+              site rule on minimal contact (such as volatile anaesthetics and
+              simple solvents). The floor is anchored to the contact count of
+              the weakest compound known to bind this pocket, measured on this
+              pocket.
             </p>
           </Verdict>
 
@@ -975,20 +974,15 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
             <p>
               Only <b>{sites.qualifyBy.arg119} of {sites.qualifyBy.of}</b>{' '}
               survivors reach Arg119, the pocket&rsquo;s one charged residue and
-              the anchor the deposited inhibitors use.{' '}
+              the anchor used by olutasidenib and compound A.{' '}
               <b>{sites.qualifyBy.tryptophansOnly}</b> qualify on the
-              Trp124/Trp267 pair alone, and those two side chains approach
-              within <b>5.37&nbsp;&Aring;</b> of each other, so a compound of
-              three heavy atoms sitting between them satisfies the test. The
-              tryptophan alternative is not removable: ivosidenib needs it,
-              reaching neither chain&rsquo;s Arg119 at 7.78 and
-              8.80&nbsp;&Aring;. The contact floor exists because of this
-              measurement, not in spite of it.
-            </p>
-            <p>
-              A prediction recorded before the run and <b>wrong</b>: the
-              volatile anaesthetics were expected to fail the site rule. They
-              passed it, and it took the contact floor to remove them.
+              Trp124/Trp267 pair alone, because those two side chains approach
+              within <b>5.37&nbsp;&Aring;</b> of each other so a small molecule
+              sitting between them contacts both. The tryptophan alternative
+              cannot be dropped because ivosidenib depends on it (reaching
+              neither chain&rsquo;s Arg119 at 7.78 and 8.80&nbsp;&Aring;). The{' '}
+              {sites.floor}-residue contact floor exists to close that gap
+              without imposing a size filter.
             </p>
           </Verdict>
 
@@ -1039,17 +1033,16 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
             </Verdict>
           )}
 
-          <h2>6 &middot; The outcome: the top 100</h2>
+          <h2>6 &middot; The outcome: the top {sites.rows.length}</h2>
           <p>
             One list, drawn from the {sites.checked} compounds whose best pose
-            survived every check, with the compounds the contact floor held
-            back shown separately. A pose that is allosteric <i>and</i> reaches
-            residue 132 stays here carrying a <b>flagged</b> mark rather than
-            being moved to a list of its own: the measurement below says those
-            are allosteric poses that reach, not catalytic poses, and a
-            separate list made the flag look like a verdict. <b>was</b> is the compound&rsquo;s
-            place in the unfiltered ranking above, so the gap between the two
-            columns is what the filters did to it.
+            survived plausibility checking, with the compounds held back by the
+            contact floor shown separately. A pose that is allosteric <i>and</i>{' '}
+            reaches residue 132 stays in the ranking carrying a <b>flagged</b>{' '}
+            mark so its rank and residue-132 depth are both visible.{' '}
+            <b>was</b> is the compound&rsquo;s place in the unfiltered ranking
+            above, so the gap between the two columns shows what the filters did
+            to it.
           </p>
           <div className="toggles" style={{ marginBottom: 10 }}>
             {[['top', `the top ${sites.rows.length}`],
@@ -1074,6 +1067,43 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
           {shown.length > listLimit && (
             <button className="tab" style={{ marginTop: 10 }}
               onClick={() => setListLimit((n) => n + 100)}>show more</button>
+          )}
+
+          {proto && (
+            <>
+              <h3>Protonation sensitivity</h3>
+              <p>
+                Every compound was docked across all protonation states
+                enumerated by Dimorphite-DL at pH 7.1 &plusmn; 0.5 and ranked on
+                its best state. To measure how much the ranking depends on
+                minority ionisation states, the screen was re-ranked restricting
+                each substance strictly to its single predominant reference
+                charge at pH 7.1.
+              </p>
+              <Verdict label="How much protonation enumeration moves the list" figures={[
+                { n: proto.spearman >= 0 ? `+${proto.spearman.toFixed(3)}` : proto.spearman.toFixed(3),
+                  k: `Spearman across ${proto.substances.toLocaleString()} substances` },
+                { n: `${proto.topOverlap} / ${proto.keep}`,
+                  k: 'raw top-100 overlap' },
+                ...(proto.shortlist ? [{
+                  n: `${proto.shortlist.inBoth} / ${proto.shortlist.liveSize}`,
+                  k: 'post-filter shortlist overlap',
+                }] : []),
+              ]}>
+                <p>
+                  Restricting to predominant charge states alone preserves the
+                  broad library order (Spearman{' '}
+                  {proto.spearman >= 0 ? '+' : ''}{proto.spearman.toFixed(3)})
+                  {proto.shortlist && (
+                    <> and retains <b>{proto.shortlist.inBoth} of{' '}
+                    {proto.shortlist.liveSize}</b> shortlisted compounds after
+                    the plausibility, site and contact filters</>
+                  )}. The remaining movement measures how much the screen
+                  relies on minority ionisation states enabled by the broad
+                  pK<sub>a</sub> window.
+                </p>
+              </Verdict>
+            </>
           )}
 
           <h2>7 &middot; Does an independent method agree?</h2>
@@ -1158,11 +1188,12 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
                 for docking: docking moved a conformer that was already valid,
                 whereas Boltz-2 generates every ligand coordinate itself.
               </p>
-              <div className="toggles" style={{ marginBottom: 10 }}>
-                <span className="tab active">{boltz.posebusters.pass} pass</span>
-                <span className="tab">{boltz.posebusters.fail} fail</span>
-                <span className="tab">
-                  {boltz.posebusters.notAssessed} not assessed</span>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
+                <span className="tag" style={{ borderColor: KNOWN, color: KNOWN, fontWeight: 600 }}>
+                  {boltz.posebusters.pass} pass
+                </span>
+                <span className="tag warn">{boltz.posebusters.fail} fail</span>
+                <span className="tag">{boltz.posebusters.notAssessed} not assessed</span>
               </div>
               <table style={{ marginBottom: 10 }}>
                 <thead>
@@ -1193,7 +1224,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
                   bond angles, ring flatness, internal energy. The other{' '}
                   <b>{boltz.posebusters.onComplex}</b> are the pose against
                   its own protein, mostly a steric clash, measured down to
-                  2.10 &Aring; heavy-atom contacts against Glu277 and Ser280,
+                  2.10 &Aring; heavy-atom contacts against Gln277 and Ser280,
                   the cross-subunit residues. <b>Boltz-2&rsquo;s ligand
                   chemistry is sound here and its packing is not.</b> And
                   because the receptor is predicted too, such a clash may be
@@ -1378,8 +1409,9 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
             those three are a resistant pocket and the wrong receptor for this
             question. Nothing has been deposited since the stage 01 survey.
             <b> 6IO0 is not merely the only R132C structure in this set, it is
-            the only usable one in the world</b>, so 3 of 100 is a hard limit
-            rather than a selection artefact.
+            the only usable one in the world</b>, so{' '}
+            {byEntry.find(([e]) => e === '6io0')?.[1] ?? 0} of {sites.rows.length} is a
+            hard structural limit rather than a selection artefact.
           </p>
 
           <h3>And why no clean positive control is possible</h3>
@@ -1481,8 +1513,8 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
           { n: data.count.toLocaleString(), k: 'substances ranked' },
           { n: String(sites.rows.length), k: 'shortlisted' },
           { n: `${sites.flaggedInTop} of ${sites.rows.length}`, k: 'flagged, and kept' },
-          { n: '#1', k: 'olutasidenib' },
-          { n: `#${ctl.VORASIDENIB?.rank ?? '—'}`, k: 'vorasidenib, the clean control' },
+          { n: `#${siteRankOf('OLUTASIDENIB')}`, k: 'olutasidenib' },
+          { n: `#${siteRankOf('VORASIDENIB')}`, k: 'vorasidenib, the clean control' },
         ] : [
           { n: data.count.toLocaleString(), k: 'substances ranked' },
           { n: `#${ctl.OLUTASIDENIB?.rank ?? '—'}`, k: 'olutasidenib' },
@@ -1494,30 +1526,25 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
         onOpen={onOpen}
       >
         <p>
-          Three things had to happen before the ranking became a shortlist. Two
-          have: the pose plausibility check, which turned out to be almost a
-          no-op and removed one compound, and the site rule from step 01, which
-          did the real work by flagging {sites?.counts?.flagged ?? '—'}{' '}
-          poses that reach residue 132 and, with the contact floor, removing
-          the solvents and anaesthetics that a size-biased score had pulled
-          into the top. <b>The third has not.</b> No decision has been taken
-          about which structure leads, and the shortlist as it stands is
-          mostly 8T7O, an R132H structure with the largest search box.
+          Two post-docking filters narrow the raw ranking to a defensible
+          shortlist: PoseBusters plausibility (removing physically impossible
+          geometries) and the stage 01 site rule with its {sites?.floor ?? 12}-contact
+          floor (flagging {sites?.counts?.flagged ?? '—'} poses that reach
+          residue 132 and removing non-specific small molecules pulled up by
+          CNNscore&rsquo;s small-molecule bias). The pooled shortlist remains
+          heavily weighted toward 8T7O, an R132H structure with the largest
+          search box, so per-structure scores are carried on every row.
         </p>
         <p>
           <b>One thing this page cannot be read as.</b> The primary score was
-          chosen by comparing where the four approved inhibitors ranked under
-          each of the four scores. Those same inhibitors then appear near the
-          top of the shortlist. That is <i>selection on the controls</i>, so
-          their positions here are not independent evidence that the method
-          works, and must never be quoted as validation of it. The choice is
-          recorded in{' '}
-          <span className="mono">config/docking.yaml</span> with the
-          comparison that produced it, so the circularity is on the record
-          rather than hidden; but the decision rests on <b>one</b> clean
-          positive control, vorasidenib, and on no negative control set at all.
-          Breaking that circle needs a method that was not tuned here, which
-          is what the next step exists for.
+          chosen by comparing where the approved inhibitors ranked under each
+          of the four scores. Their positions near the head of the shortlist
+          are therefore not independent validation, and the decision rests on{' '}
+          <b>one</b> held-out positive control (vorasidenib) with no negative
+          control set. An orthogonal Boltz-2 co-folding check was run on the
+          shortlist and proved unable to order the controls, so the top{' '}
+          {sites?.rows?.length ?? 100} passes whole into step 06 to be
+          characterised on paediatric safety independently of binding rank.
         </p>
       </StepConclusion>
     </>

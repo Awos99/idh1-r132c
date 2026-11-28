@@ -21,21 +21,21 @@ export function nodes(f = {}) {
   const n = (v, alt = '…') => v == null ? alt : v.toLocaleString()
   return [
   {
-    id: 'protein', slug: 'receptors', step: '1', col: 0,
+    id: 'protein', slug: 'receptors', step: '01', col: 0,
     title: 'The protein',
     lines: [`${n(f.regions?.entries)} crystal structures, one R132C and two R132H`,
             `waters discarded, cofactor kept, protonated at pH ${n(f.protonation?.ph)}`],
     out: `${n(f.regions?.entries)} prepared receptors · ${n(f.regions?.built)} candidate regions`,
   },
   {
-    id: 'library', slug: 'library', step: '2', col: 1,
+    id: 'library', slug: 'library', step: '02', col: 1,
     title: 'The drug library',
     lines: ['ChEMBL, approved somewhere in the world',
             `salts stripped, pH ${n(f.protonation?.ph)}, 3D conformers built`],
     out: `${n(f.library?.with3d)} dockable records · ${n(f.library?.substances)} substances`,
   },
   {
-    id: 'selection', slug: 'regions', step: '3', col: 'span', kind: 'group',
+    id: 'selection', slug: 'regions', step: '03', col: 'span', kind: 'group',
     title: 'Which regions do we actually need?',
     lines: ['a · are the two copies of the pocket the same?  Cα geometry',
             'b · the same question asked by docking, not geometry',
@@ -50,38 +50,42 @@ export function nodes(f = {}) {
             `one sub-pocket per structure, down from ${n(f.regions?.built)}`],
   },
   {
-    id: 'validation', slug: 'validation', step: '4', col: 'span', kind: 'group',
+    id: 'validation', slug: 'validation', step: '04', col: 'span', kind: 'group',
     title: 'Does the method work?',
     lines: ['redock the three known drugs into those regions',
-            'settings compared · pose plausibility · cost measured'],
+            'settings compared · pose plausibility · MM-GBSA check · cost measured'],
     out: `${n(f.redock?.copiesOk)} of ${n(f.redock?.copies)} copies · `
        + `${n(f.redock?.drugsOk)} of ${n(f.redock?.drugs)} molecules · limits recorded`,
   },
   {
-    id: 'screen', slug: 'screening', step: '5', col: 'span',
+    id: 'screen', slug: 'screening', step: '05a', col: 'span',
     title: 'Screen the library',
-    lines: [`${n(f.cost?.runs)} site-region runs, about ${n(f.cost?.gpuHours)} GPU-hours`,
-            'nine poses kept per run, scored four ways'],
+    lines: [
+      f.cost?.measuredGpuHours != null
+        ? `${n(f.cost?.runs)} site-region runs, ${Math.round(f.cost.measuredGpuHours).toLocaleString()} GPU-hours measured`
+        : `${n(f.cost?.runs)} site-region runs, about ${n(f.cost?.gpuHours)} GPU-hours`,
+      'nine poses kept per run, scored four ways',
+    ],
     out: `${n(f.screen?.substances)} substances ranked`,
   },
   {
-    id: 'rank', slug: 'screening', step: '6', col: 'span',
-    title: 'Rank, then filter',
-    lines: ['choose the score, measure its size bias',
-            'pose plausibility · the stage 01 site rule · a contact floor'],
+    id: 'rank', slug: 'screening', step: '05b', col: 'span',
+    title: 'Rank, filter, and cross-check',
+    lines: ['choose the score, measure its size bias and protonation sensitivity',
+            'pose plausibility · stage 01 site rule · contact floor · Boltz-2 check'],
     out: `${n(f.screen?.shortlist)} compounds, ${n(f.screen?.flaggedInTop)} of them flagged`,
   },
   {
-    id: 'safety', slug: 'safety', step: '7', col: 'span',
+    id: 'safety', slug: 'safety', step: '06', col: 'span',
     title: 'Paediatric safety',
     lines: [`${n(f.safety?.labelStatements)} FDA label sections, ${n(f.safety?.paediatricStudies)} paediatric study records`,
             'two sources, crossed and never merged into a score'],
     out: `${n(f.safety?.withAgeUnder12)} establish use below age ${n(f.safety?.gateAge)}`,
   },
   {
-    id: 'report', step: '8', col: 'span', kind: 'todo',
+    id: 'report', step: '07', col: 'span', kind: 'todo',
     title: 'A hypothesis set',
-    lines: ['the three axes reported separately, never as a treatment'],
+    lines: ['the binding and safety axes reported separately, never as a treatment'],
   },
   ]
 }

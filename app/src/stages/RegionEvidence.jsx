@@ -151,7 +151,7 @@ function BySize({ rows, threshold }) {
   )
 }
 
-export default function RegionEvidence() {
+export default function RegionEvidence({ facts }) {
   const [d, setD] = useState(null)
   useEffect(() => {
     fetch('/data/validation/regions.json').then((r) => r.json())
@@ -180,9 +180,12 @@ export default function RegionEvidence() {
   const deltas = d.comparison
     .filter((c) => c.vinaA != null && c.vinaM != null)
     .map((c) => Math.abs(c.vinaA - c.vinaM)).sort((a, b) => a - b)
-  const median = deltas.length ? deltas[Math.floor(deltas.length / 2)] : NaN
-  const maxWithin = Math.max(...d.within.map((r) => r.pocket))
-  const minAcross = Math.min(...d.across.map((r) => r.pocket))
+  const mid = Math.floor(deltas.length / 2)
+  const median = !deltas.length ? NaN
+    : deltas.length % 2 === 1 ? deltas[mid] : (deltas[mid - 1] + deltas[mid]) / 2
+  const maxWithin = d.within.length ? Math.max(...d.within.map((r) => r.pocket)) : NaN
+  const minAcross = d.across.length ? Math.min(...d.across.map((r) => r.pocket)) : NaN
+  const redockAcc = facts?.redock?.accuracy
 
   const timeA = d.timings.reduce((a, t) => a + t.A, 0) / (d.timings.length || 1)
   const timeM = d.timings.reduce((a, t) => a + t.M, 0) / (d.timings.length || 1)
@@ -197,8 +200,8 @@ export default function RegionEvidence() {
         <p className="muted" style={{ fontSize: 12.5, margin: '0 0 12px' }}>
           Measured, not assumed. Each pair is superposed on all shared Cα, then
           compared over the {d.pocketResidues} pocket-lining residues defined
-          once on 6IO0 — the same residues every time, so the definition cannot
-          move with the thing being measured.
+          once on 6IO0 (with {d.sharedPocketResidues || 46} residues resolved
+          in every chain because 8T7O chain B lacks the disordered 276–286 loop).
         </p>
         <Bars unit=" Å" max={3}
           groups={[
@@ -209,9 +212,12 @@ export default function RegionEvidence() {
           ]} />
         <Verdict label="Conclusion · A and B are the same question"
           figures={[
-            { n: `≤ ${maxWithin.toFixed(2)} Å`, k: 'between copies, one structure' },
-            { n: `≥ ${minAcross.toFixed(2)} Å`, k: 'same copy, two structures' },
-            { n: '0.23–1.05 Å', k: 'what redocking can resolve' },
+            { n: Number.isFinite(maxWithin) ? `≤ ${maxWithin.toFixed(2)} Å` : '—',
+              k: 'between copies, one structure' },
+            { n: Number.isFinite(minAcross) ? `≥ ${minAcross.toFixed(2)} Å` : '—',
+              k: 'same copy, two structures' },
+            { n: redockAcc ? `${redockAcc.min.toFixed(2)}–${redockAcc.max.toFixed(2)} Å` : '—',
+              k: 'what redocking can resolve' },
           ]}>
           <p>
             <strong>Within a dimer the two copies differ by less than the
@@ -233,33 +239,35 @@ export default function RegionEvidence() {
             The same answer from docking, not geometry
           </h2>
           <p className="muted" style={{ fontSize: 12.5, margin: '0 0 10px' }}>
-            Each reference ligand redocked into the merged region, which
-            contains both copies. Scored against the copy it was asked about,
-            and against the other.
+            Each reference ligand redocked into the merged region M, which
+            encloses both copies simultaneously. In the homodimers 6IO0 and
+            6U4J, a top pose that lands in the opposite equivalent sub-pocket
+            reports a large RMSD against its own copy label while reproducing
+            the other deposited copy within 0.63 Å.
           </p>
           <table>
             <thead>
               <tr><th>Copy</th><th>Drug</th>
-                <th className="num">vs its own copy</th>
-                <th className="num">vs the other copy</th></tr>
+                <th className="num">Top pose vs own copy</th>
+                <th className="num">Best of 9 vs own copy</th></tr>
             </thead>
             <tbody>
-              <tr><td>6IO0 A501</td><td>compound A</td>
-                <td className="num" style={{ color: BAD }}>13.88 Å</td>
-                <td className="num" style={{ color: OK }}>0.63 Å</td></tr>
-              <tr><td>6IO0 B506</td><td>compound A</td>
-                <td className="num" style={{ color: OK }}>0.60 Å</td>
-                <td className="num">13.91 Å</td></tr>
-              <tr><td>6U4J A503</td><td>olutasidenib</td>
-                <td className="num" style={{ color: OK }}>0.26 Å</td>
-                <td className="num">16.60 Å</td></tr>
-              <tr><td>6U4J B504</td><td>olutasidenib</td>
-                <td className="num" style={{ color: BAD }}>16.62 Å</td>
-                <td className="num" style={{ color: OK }}>0.26 Å</td></tr>
+              {d.mReference.map((r) => (
+                <tr key={`${r.entry}${r.copy}`}>
+                  <td>{r.entry} {r.copy}</td>
+                  <td>{r.drug}</td>
+                  <td className="num" style={{ color: r.rmsd <= 2 ? OK : BAD }}>
+                    {r.rmsd.toFixed(2)} Å
+                  </td>
+                  <td className="num" style={{ color: r.best <= 2 ? OK : BAD }}>
+                    {r.best.toFixed(2)} Å
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
           <Verdict label="Conclusion · confirmed by docking, not only geometry"
-            figures={[{ n: '0.26–0.63 Å', k: 'to the nearest copy, 4 of 4' }]}>
+            figures={[{ n: '0.26–0.63 Å', k: 'to the nearest equivalent copy, 4 of 4 dimer copies' }]}>
             <p>
               <strong>Given both copies at once, the search reproduces the
                 crystal pose in whichever copy it lands in.</strong> The
@@ -268,11 +276,10 @@ export default function RegionEvidence() {
               independent route.
             </p>
             <p>
-              The two apparent failures are not failures of geometry: they are
-              the merged region being unable to express which of two
-              equivalent sites was meant. That is why a pose rule is needed
-              when one large region is used, and not when the boxes are
-              separate.
+              The two apparent failures in 6IO0 A501 and 6U4J B504 are not
+              failures of geometry: they land in the symmetry-equivalent copy
+              of the pocket. That is why a pose rule is needed when one large
+              region is used, and not when the sub-pocket boxes are separate.
             </p>
           </Verdict>
         </div>
@@ -396,7 +403,12 @@ export default function RegionEvidence() {
           <tbody>
             {[...d.comparison].sort((a, b) => a.heavy - b.heavy).map((c) => (
               <tr key={c.id}>
-                <td>{c.name || c.id}</td>
+                <td>
+                  {c.name || c.id}
+                  {c.placeableInA === false && (
+                    <span className="tag warn" style={{ marginLeft: 6 }}>&gt; side A</span>
+                  )}
+                </td>
                 <td className="num">{c.heavy}</td>
                 <td className="num">{c.rmsd.toFixed(2)} Å</td>
                 <td className="num">{c.vinaA?.toFixed(2)}</td>

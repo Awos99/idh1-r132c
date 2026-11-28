@@ -50,20 +50,19 @@ function fmt(v, d = 0) {
  * already reviewed, which is the only thing a label supports, and the caption
  * says so because the distinction is the whole point of the chapter.
  */
-function AgeStrip({ rows, gate, width = 620 }) {
+function AgeStrip({ rows, gate, width = 640 }) {
   if (!rows.length) return null
-  const pad = { l: 150, r: 28, t: 26, b: 34 }
-  const row = 17
+  const pad = { l: 186, r: 28, t: 26, b: 34 }
+  const row = 18
   const height = pad.t + pad.b + rows.length * row
   const x1 = 18   // the ceiling of the axis: adulthood, in years
   const sx = (v) => pad.l + (Math.min(x1, v) / x1) * (width - pad.l - pad.r)
   const ticks = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
+  const anyCombo = rows.some((r) => r.ageFromCombination)
   return (
     <figure style={{ margin: '4px 0 0' }}>
       <svg viewBox={`0 0 ${width} ${height}`} width="100%" role="img"
         aria-label="establishing age per compound, against the approved inhibitors">
-        {/* The band in which no approved mutant-IDH1 inhibitor is authorised,
-            taken from the controls' own labels in this data set. */}
         {gate != null && (
           <>
             <rect x={sx(0)} y={pad.t - 6} width={sx(gate) - sx(0)}
@@ -90,19 +89,20 @@ function AgeStrip({ rows, gate, width = 620 }) {
         {rows.map((r, i) => {
           const y = pad.t + i * row + row / 2
           const colour = r.control ? KNOWN : GOOD
+          const ageLabel = r.minAge === 0 ? 'birth' : fmt(r.minAge, r.minAge < 1 ? 2 : 0)
           return (
             <g key={r.name}>
-              <text x={pad.l - 8} y={y + 3.5} fontSize="10" textAnchor="end"
+              <text x={pad.l - 42} y={y + 3.5} fontSize="10" textAnchor="end"
                 fill={r.control ? KNOWN : '#3c3a35'}
                 fontWeight={r.control ? 600 : 400}>
-                {r.name.toLowerCase()}
+                {r.name.toLowerCase()}{r.ageFromCombination ? ' *' : ''}
               </text>
+              <text x={pad.l - 10} y={y + 3.5} fontSize="9"
+                fill="#8c897f" textAnchor="end">{ageLabel}</text>
               <line x1={sx(r.minAge)} x2={sx(x1)} y1={y} y2={y}
                 stroke={colour} strokeWidth="4" opacity={r.control ? 1 : 0.75}
                 strokeLinecap="round" />
               <circle cx={sx(r.minAge)} cy={y} r="3.2" fill={colour} />
-              <text x={sx(r.minAge) - 6} y={y + 3.5} fontSize="9"
-                fill="#8c897f" textAnchor="end">{fmt(r.minAge, r.minAge < 1 ? 1 : 0)}</text>
             </g>
           )
         })}
@@ -113,6 +113,7 @@ function AgeStrip({ rows, gate, width = 620 }) {
         inhibitor. A bar is evidence that a regulator has already reviewed
         paediatric use for <em>some</em> indication, which is not evidence of
         safety in enchondromatosis and not a dose.
+        {anyCombo && ' An asterisk (*) marks an age taken from a combination product label.'}
       </figcaption>
     </figure>
   )
@@ -278,7 +279,12 @@ function StudyEvidence({ rows }) {
       intervention list.
     </p>
   }
-  const shown = rows.slice(0, 40)
+  const ordered = [...rows].sort((a, b) =>
+    ((b.under18 || 0) > 0 ? 1 : 0) - ((a.under18 || 0) > 0 ? 1 : 0)
+    || (b.hasResults ? 1 : 0) - (a.hasResults ? 1 : 0)
+    || (b.under18 || 0) - (a.under18 || 0)
+    || a.nct.localeCompare(b.nct))
+  const shown = ordered.slice(0, 40)
   return (
     <>
       <table>
@@ -286,7 +292,7 @@ function StudyEvidence({ rows }) {
           <tr>
             <th>Study</th><th className="num">n</th><th>Ages admitted</th>
             <th className="num">&le;18</th><th className="num">F / M</th>
-            <th className="num">arms</th>
+            <th className="num">interventions</th>
           </tr>
         </thead>
         <tbody>
@@ -352,7 +358,8 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
   // The colour of a ladder position: green where something establishes use,
   // red for a positive statement against it, neutral for the kinds of silence.
   const regColour = (k) =>
-    ESTABLISHING.has(k) ? GOOD : k === 'contraindicated' ? WARN : '#8c897f'
+    ESTABLISHING.has(k) ? GOOD
+      : (k === 'contraindicated' || k === 'mixed_contraindicated') ? WARN : '#8c897f'
   const expColour = (k) =>
     k === 'enrolled_children' ? GOOD : k === 'no_registry_record' ? WARN : '#8c897f'
 
@@ -403,7 +410,7 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
 
       <Band hint="what this step was given">Input</Band>
       <Inputs items={[
-        { n: fmt(s.compounds), k: 'ranked compounds, from step 06' },
+        { n: fmt(s.compounds), k: 'ranked compounds, from step 05' },
         { n: fmt(s.labelStatements), k: 'FDA label sections classified' },
         { n: fmt(s.paediatricStudies), k: 'paediatric study records read' },
         { n: fmt(s.regulatoryReaches), k: `of ${fmt(s.compounds)} have any FDA label` },
@@ -442,13 +449,13 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
         <Verdict label="What the label axis settles" figures={[
           { n: fmt(s.withAge), k: 'compounds with an establishing age' },
           { n: fmt(s.withAgeUnder12), k: `of those, below ${fmt(gate)} years` },
-          { n: fmt(s.youngestAge, 1), k: 'youngest age established, years' },
+          { n: s.youngestAge === 0 ? 'birth' : fmt(s.youngestAge, 2), k: 'youngest age established' },
         ]}>
           <p>
             {fmt(s.withAgeUnder12)} of the ranked compounds carry an FDA label
             establishing paediatric use below the age at which no approved
             mutant-IDH1 inhibitor is authorised, and the youngest reaches
-            {' '}{fmt(s.youngestAge, 1)} years. That is the gap this thesis set
+            {' '}{s.youngestAge === 0 ? 'birth' : `${fmt(s.youngestAge, 2)} years`}. That is the gap this thesis set
             out to find candidates for, and it is a statement about completed
             regulatory review, not about efficacy against this disease.
           </p>
@@ -550,15 +557,16 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
         </table>
 
         <Verdict label="What crossing them settles" figures={[
-          { n: fmt(s.notDominated), k: 'compounds not dominated on the safety axis' },
+          { n: fmt(s.notDominated), k: `${s.notDominated === 1 ? 'compound' : 'compounds'} not dominated on the safety axis` },
           { n: fmt(s.noEvidenceEither), k: 'with no paediatric evidence from either source' },
         ]}>
           <p>
             Strict dominance on the safety axis alone leaves
-            {' '}{fmt(s.notDominated)} compounds, which is a true statement
-            about the set and too narrow to be the shortlist, so the
-            cross-tabulation is what the shortlist is drawn from. At the other
-            end, {fmt(s.noEvidenceEither)} compounds have nothing from either
+            {' '}{fmt(s.notDominated)} {s.notDominated === 1 ? 'compound' : 'compounds'}
+            {s.notDominated === 1
+              ? ' (remifentanil, an ultra-short-acting parenteral opioid anaesthetic established from birth with a black-box warning), which sits at the extreme of an evidence-of-review axis rather than representing a chronic oral repurposing candidate. Strict dominance is therefore too narrow to guide selection, and the cross-tabulation does all the real narrowing work.'
+              : ', which is a true statement about the set and too narrow to be the shortlist, so the cross-tabulation is what the shortlist is drawn from.'}
+            {' '}At the other end, {fmt(s.noEvidenceEither)} compounds have nothing from either
             source: no US label and either never studied or studied only in
             adults.
           </p>
@@ -577,10 +585,8 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
           made from, with its application number and effective date, and the
           studies behind its exposure tier.
         </p>
-        <div className="search" style={{ marginBottom: 10 }}>
-          <input value={q} onChange={(e) => setQ(e.target.value)}
-            placeholder="find a compound" />
-        </div>
+        <input className="search" value={q} onChange={(e) => setQ(e.target.value)}
+          placeholder="find a compound" />
         <div className="toggles" style={{ marginBottom: 10 }}>
           <label>
             <input type="checkbox" checked={onlyEvidence}
@@ -619,14 +625,14 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
                   <b style={{ color: c.control ? KNOWN : undefined }}>
                     {c.name.toLowerCase()}
                   </b>
-                  {c.control && <span className="tag" style={{ marginLeft: 6 }}>approved</span>}
+                  {c.control && <span className="tag" style={{ marginLeft: 6 }}>IDH1 inhibitor</span>}
                   {c.withdrawn && <span className="tag warn" style={{ marginLeft: 6 }}>withdrawn</span>}
                   {c.notDominated && <span className="tag" style={{ marginLeft: 6 }}>not dominated</span>}
                 </td>
                 <td className="mono" style={{ fontSize: 11, color: regColour(c.regulatory) }}>
                   {c.regulatory}
                 </td>
-                <td className="num">{c.minAge == null ? '—' : fmt(c.minAge, c.minAge < 1 ? 1 : 0)}</td>
+                <td className="num">{c.minAge == null ? '—' : c.minAge === 0 ? 'birth' : fmt(c.minAge, c.minAge < 1 ? 2 : 0)}</td>
                 <td className="mono muted" style={{ fontSize: 11 }}>{c.exposure}</td>
                 <td className="num">{c.paedStudies || '—'}</td>
                 <td className="num">{c.under18Ceiling == null ? '—' : fmt(c.under18Ceiling)}</td>
@@ -659,7 +665,7 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
                 <div className="k">label position, over {detail.labels} label(s)</div>
               </div>
               <div className="stat">
-                <div className="n">{detail.minAge == null ? '—' : fmt(detail.minAge, detail.minAge < 1 ? 1 : 0)}</div>
+                <div className="n">{detail.minAge == null ? '—' : detail.minAge === 0 ? 'birth' : fmt(detail.minAge, detail.minAge < 1 ? 2 : 0)}</div>
                 <div className="k">{detail.ageText || 'no establishing age stated'}</div>
               </div>
               <div className="stat">
@@ -670,7 +676,12 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
                 <div className="n">
                   {detail.female == null ? 'not reported' : `${fmt(detail.female)} / ${fmt(detail.male)}`}
                 </div>
-                <div className="k">female / male, over {detail.sexStudies} studies</div>
+                <div className="k">
+                  F / M across {detail.sexStudies} study(s)
+                  {detail.femaleSole != null && (
+                    <> · sole-drug {fmt(detail.femaleSole)} / {fmt(detail.maleSole)}</>
+                  )}
+                </div>
               </div>
             </div>
             {detail.disagreement && (

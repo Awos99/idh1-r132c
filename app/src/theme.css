@@ -175,7 +175,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-fam
   padding: 8px 12px; border-bottom: 1px solid var(--rule);
 }
 .row:last-child { border-bottom: 0; }
-.row:hover { background: var(--paper); }
+button.row:hover { background: var(--paper); }
+div.row { cursor: default; }
 .row.selected { background: var(--accent-soft); }
 .row .rname { font-weight: 500; }
 .row .rmeta { color: var(--ink-faint); font-size: 11.5px; font-family: var(--mono); }
@@ -192,6 +193,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-fam
   overflow: hidden;
 }
 .viewer-empty {
+  position: relative; z-index: 2; background: var(--surface);
   display: flex; align-items: center; justify-content: center;
   height: 100%; color: var(--ink-faint); font-size: 13px; text-align: center; padding: 20px;
 }
@@ -394,9 +396,13 @@ button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
 /* A step whose data has not been exported yet: listed, not clickable. */
 .flownode.pending { opacity: 0.6; }
 
-/* A group of sub-steps rather than one operation: dashed, like the reference
-   flowcharts, so the reader can see it contains several things. */
-.flownode.is-group { border-style: dashed; background: transparent; }
+/* A group of sub-steps rather than one operation: solid border with subtle
+   accent rail, distinct from dashed unbuilt stages (.is-todo). */
+.flownode.is-group {
+  border-style: solid;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+}
 
 /* The conclusion the map exists to deliver. */
 .flownode.is-answer {
@@ -491,20 +497,21 @@ button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
 }
 .stepend .senext button:hover { background: var(--accent); color: #fff; }
 
-/* A factual marker, not a conclusion: which regions the screen ends up using
-   is decided in step 03, and step 01 only points at it. */
-.k-head .chip {
-  float: right;
+/* A factual marker, usable both inside .k-head and inside table cells. */
+.chip {
+  display: inline-block;
   font-size: 10px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 2px 7px; border-radius: 20px;
   background: var(--paper); color: var(--ink-faint);
   border: 1px solid var(--rule);
+  white-space: nowrap;
 }
-.k-head .chip.on {
+.chip.on {
   background: var(--accent-soft); color: var(--accent);
   border-color: var(--accent);
 }
+.k-head .chip { float: right; }
 
 /* ---- the box a step opens on ----------------------------------------- */
 /*
