@@ -139,7 +139,7 @@ frames:
 validation:
   # Stage 03. Redock each deposited ligand copy into its own structure and
   # measure how far the top pose lands from the crystal pose. This is the
-  # check that the whole chain works before 48,429 screening runs are started.
+  # check that the whole chain works before the 15,190 screening runs are started.
   redock_rmsd_threshold_A: 2.0  # the conventional success criterion
   # Reported, not just the threshold: symmetry-corrected RMSD, the rank of the
   # first pose under 2 A, and both scores. A protocol that only succeeds at
@@ -200,7 +200,7 @@ screen:
   #
   # One sub-pocket per structure, because A and B differ by 0.78 to 1.07 A
   # over the pocket-lining Ca while the same copy across two structures
-  # differs by 2.10 to 2.66 A, and the redocking accuracy is 0.23 to 1.05 A.
+  # differs by 1.16 to 2.66 A, and the redocking accuracy is 0.23 to 1.05 A.
   # The two copies differ by less than the method can resolve; the structures
   # by more than it. Confirmed by docking: given both copies at once in the
   # merged region, the search reproduces the crystal pose in whichever it
@@ -478,13 +478,13 @@ shortlist:
   #
   # Why the first version was worse. Splitting the survivors into two lists
   # made the flag look like a verdict, when the measurement underneath it
-  # says the opposite: over the 50 flagged poses the median is 2 atoms within
-  # 4.5 A of residue 132 and 9% of the ligand, against 56% of the ligand
-  # against the allosteric anchors, and 20 of the 50 are flagged by a single
-  # atom. These are allosteric poses that reach, not catalytic poses. A
-  # separate list also forced a reader to compare two rankings by eye to see
-  # where a flagged compound stood, and it left the top 100 claiming a purity
-  # the 1.29 A margin does not support.
+  # says the opposite: over the 22 flagged poses (heavy-atom contacts) the
+  # median is 2 atoms within 4.5 A of residue 132 and 6.5% of the ligand,
+  # against 39.4% of the ligand against the allosteric anchors, and 9 of the
+  # 22 are flagged by a single atom. These are allosteric poses that reach,
+  # not catalytic poses. A separate list also forced a reader to compare two
+  # rankings by eye to see where a flagged compound stood, and it left the top
+  # 100 claiming a purity the 1.29 A margin does not support.
   #
   # What the change costs, stated so it cannot be read as a loosening in
   # disguise: the top 100 now contains compounds that touch residue 132, so
@@ -504,26 +504,26 @@ shortlist:
 
   # THE CONTACT FLOOR, and why it is not a size cut in disguise.
   #
-  # 267 of the 315 allosteric survivors qualify through the Trp124 + Trp267
-  # alternative alone rather than through Arg119. Measured on 8T7O, those two
-  # side chains approach within 5.37 A of each other, so anything occupying
-  # the gap between them contacts both inside the 4.5 A cutoff. The
+  # 296 of the 341 allosteric/flagged survivors qualify through the Trp124 +
+  # Trp267 alternative alone rather than through Arg119. Measured on 8T7O,
+  # those two side chains approach within 5.37 A of each other, so anything
+  # occupying the gap between them contacts both inside the 4.5 A cutoff. The
   # alternative is load-bearing (ivosidenib reaches no Arg119 at all) and
   # close to a formality for everything else: the smallest compound passing
   # it has 3 heavy atoms.
   #
   # The floor is set from what is known to touch THIS pocket, not from a
-  # general notion of drug-likeness:
+  # general notion of drug-likeness (heavy-atom contacts at 4.5 A):
   #
-  #   olutasidenib 22    ivosidenib 23    vorasidenib 20    enasidenib 16
+  #   olutasidenib 20    ivosidenib 22    vorasidenib 19    enasidenib 16
   #   chloroform 10   trichloroethane 9   the five inhalational anaesthetics 11
   #
   # 12 sits below every one of the four approved inhibitors, including the
-  # IDH2-selective near-negative, and above the entire non-specific class. It
-  # keeps 284 of 315 and costs no control. A floor of 18 would also drop
-  # enasidenib, which is tempting and is exactly the kind of tuning that
-  # would make the near-negative's low rank an artefact of the filter rather
-  # than a result.
+  # IDH2-selective weak binder, and above the entire non-specific class. It
+  # keeps 281 of 341 (removing 60) and costs no control. A floor of 18 would
+  # also drop enasidenib, which is tempting and is exactly the kind of tuning
+  # that would make the weak control's low rank an artefact of the filter
+  # rather than a result.
   #
   # It is a CONTACT criterion, not a size criterion. A large compound making
   # few contacts fails it too, which is the intended behaviour: the question

@@ -58,6 +58,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import statistics
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -85,31 +86,38 @@ REFERENCES = [
 ]
 
 
-def receptor_atoms(pdb: Path) -> tuple[np.ndarray, list[tuple[str, int]]]:
+def receptor_atoms(pdb: Path,
+                   heavy_only: bool = True) -> tuple[np.ndarray, list[tuple[str, int]]]:
     """Protein atom coordinates and their (chain, residue number).
 
     Parsed from the fixed columns in plain Python, per the stage 01
     convention, so every number traces to a column range rather than to a
-    library's interpretation of the file.
+    library's interpretation of the file. ``heavy_only`` is read from
+    ``config/receptors.yaml`` (``contact_heavy_atoms_only``) so Materials and
+    Methods quotes one YAML file rather than a script constant.
     """
     xyz, who = [], []
     with pdb.open(encoding="utf-8") as fh:
         for line in fh:
             if not line.startswith("ATOM"):
                 continue
+            if heavy_only:
+                el = line[76:78].strip().upper()
+                aname = line[12:16].strip()
+                if el == "H" or (not el and aname.startswith("H")):
+                    continue
             xyz.append((float(line[30:38]), float(line[38:46]),
                         float(line[46:54])))
             who.append((line[21:22], int(line[22:26])))
     return np.asarray(xyz, dtype=float), who
 
 
-def pose_coords(sdf: Path, rank: int) -> np.ndarray | None:
-    """Heavy-atom coordinates of one pose, read straight from the SDF block.
+def pose_coords(sdf: Path, rank: int, heavy_only: bool = True) -> np.ndarray | None:
+    """Coordinates of one pose, read straight from the SDF block.
 
     No chemistry: the rule is a distance measurement, and the step before
-    this one has already decided whether the molecule is sound. Hydrogens are
-    dropped because the 4.5 A cutoff and the anchors were defined on heavy
-    atoms in stage 01.
+    this one has already decided whether the molecule is sound. ``heavy_only``
+    comes from ``config/receptors.yaml`` (``contact_heavy_atoms_only``).
     """
     blocks, cur = [], []
     for line in sdf.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -127,7 +135,7 @@ def pose_coords(sdf: Path, rank: int) -> np.ndarray | None:
     out = []
     for line in b[4:4 + n_atoms]:
         el = line[31:34].strip()
-        if el == "H":
+        if heavy_only and el == "H":
             continue
         out.append((float(line[0:10]), float(line[10:20]), float(line[20:30])))
     return np.asarray(out, dtype=float) if out else None
@@ -135,7 +143,8 @@ def pose_coords(sdf: Path, rank: int) -> np.ndarray | None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--keep", type=int, default=100)
+    ap.add_argument("--keep", type=int, default=None,
+                    help="override shortlist size from config/docking.yaml")
     ap.add_argument("--tag", default="",
                     help="read screen_shortlist<TAG>.csv and write "
                          "screen_site_rule<TAG>.csv; for sensitivity runs")
@@ -144,11 +153,14 @@ def main() -> None:
     with Run(STAGE, "08_site_rule", config="receptors") as run:
         cfg = run.config
         cut = float(cfg["contact_cutoff_A"])
+        heavy_only = bool(cfg.get("contact_heavy_atoms_only", True))
         anchors = cfg["pocket_anchors"]
-        run.say(f"\nrule: contacts within {cut} A of Arg{anchors['arginine']}, "
+        excluded_res = int(cfg["excluded_residue"])
+        run.say(f"\nrule: contacts within {cut} A ({'heavy atoms only' if heavy_only else 'all atoms'}) "
+                f"of Arg{anchors['arginine']}, "
                 f"or of BOTH Trp{anchors['tryptophans'][0]} and "
                 f"Trp{anchors['tryptophans'][1]}, in one chain.\n"
-                f"      residue {cfg['excluded_residue']} contact = "
+                f"      residue {excluded_res} contact = "
                 "catalytic; both = flagged.")
 
         # ---- the gate ---------------------------------------------------
@@ -162,22 +174,26 @@ def main() -> None:
             if not pdb.exists() or not crystal.exists():
                 fail(f"gate input missing: {pdb.name} / {crystal.name}")
             if entry not in rec_cache:
-                rec_cache[entry] = receptor_atoms(pdb)
+                rec_cache[entry] = receptor_atoms(pdb, heavy_only=heavy_only)
             rxyz, who = rec_cache[entry]
-            lig = pose_coords(crystal, 1)
+            lig = pose_coords(crystal, 1, heavy_only=heavy_only)
             if lig is None:
                 fail(f"could not read {crystal.name}")
-            c = classify(lig, rxyz, who, cut, anchors)
+            c = classify(lig, rxyz, who, cut, anchors,
+                         excluded_residue=excluded_res)
             good = c["allosteric"] and not c["flagged"]
             ok = ok and good
             deposited_depth.append({
                 "copy": f"{entry.upper()} {copy}",
                 "atomsNear132": c["atomsNear132"],
-                "minDist132": c["minDist132"]})
+                "minDist132": c["minDist132"],
+                "dualAllosteric": c["dualAllosteric"],
+                "axisStraddling": c["axisStraddling"]})
             run.say(f"  {entry.upper()} {copy:<6s} {c['verdict']:<11s} "
                     f"{','.join(c['labels']):<26s} "
-                    f"residue 132: {c['atomsNear132']} atom(s) within "
+                    f"residue {excluded_res}: {c['atomsNear132']} atom(s) within "
                     f"{cut} A, closest {c['minDist132']} A  "
+                    + ("(axis-straddling) " if c["axisStraddling"] else "")
                     + ("ok" if good else "FAIL"))
         if not ok:
             fail("the pose rule does not reproduce the deposited copies. "
@@ -198,14 +214,17 @@ def main() -> None:
             entry, region = r["valid_entry"], r["valid_region"]
             key = f"{entry}_{region}"
             if key not in rec_cache:
-                rec_cache[key] = receptor_atoms(RECEPTORS / f"{key}.pdb")
+                rec_cache[key] = receptor_atoms(RECEPTORS / f"{key}.pdb",
+                                                heavy_only=heavy_only)
             rxyz, who = rec_cache[key]
             sdf = POSES / (f"{r['valid_library_id']}_{entry}_{region}.sdf")
-            lig = pose_coords(sdf, int(r["valid_pose_rank"]))
+            lig = pose_coords(sdf, int(r["valid_pose_rank"]),
+                              heavy_only=heavy_only)
             if lig is None:
                 fail(f"could not read pose {int(r['valid_pose_rank'])} of "
                      f"{sdf.name}")
-            c = classify(lig, rxyz, who, cut, anchors)
+            c = classify(lig, rxyz, who, cut, anchors,
+                         excluded_residue=excluded_res)
             out_rows.append({**r, **{f"site_{k}": v for k, v in c.items()
                                      if k not in ("labels", "anchors")},
                              "site_labels": "|".join(c["labels"]),
@@ -230,30 +249,29 @@ def main() -> None:
         # to know which.
         flg = [r for r in out_rows if r["_c"]["flagged"]]
         if flg:
-            n132 = sorted(r["_c"]["atomsNear132"] for r in flg)
-            d132 = sorted(r["_c"]["minDist132"] for r in flg)
-            mid = lambda xs: xs[len(xs) // 2]  # noqa: E731
+            n132 = [r["_c"]["atomsNear132"] for r in flg]
+            d132 = [r["_c"]["minDist132"] for r in flg]
             one = sum(1 for r in flg if r["_c"]["atomsNear132"] == 1)
             far = sum(1 for r in flg if r["_c"]["minDist132"] > cut - 0.5)
-            fr132 = mid(sorted(r["_c"]["atomsNear132"] / r["_c"]["ligandAtoms"]
-                               for r in flg))
-            franc = mid(sorted(r["_c"]["atomsNearAnchors"] / r["_c"]["ligandAtoms"]
-                               for r in flg))
-            run.say(f"\n  HOW DEEP IS THE RESIDUE-132 CONTACT, "
+            fr132 = statistics.median(
+                r["_c"]["atomsNear132"] / r["_c"]["ligandAtoms"] for r in flg)
+            franc = statistics.median(
+                r["_c"]["atomsNearAnchors"] / r["_c"]["ligandAtoms"] for r in flg)
+            run.say(f"\n  HOW DEEP IS THE RESIDUE-{excluded_res} CONTACT, "
                     f"over {len(flg)} flagged pose(s)?")
             run.say(f"    deposited ligands, for comparison: "
                     + ", ".join(f"{d['copy']} {d['atomsNear132']} atom(s) at "
                                 f"{d['minDist132']} A"
                                 for d in deposited_depth[:2]) + ", ...")
-            run.say(f"    atoms within {cut} A of residue 132: median "
-                    f"{mid(n132)}, range {n132[0]} to {n132[-1]}")
+            run.say(f"    atoms within {cut} A of residue {excluded_res}: median "
+                    f"{statistics.median(n132):g}, range {min(n132)} to {max(n132)}")
             run.say(f"    flagged by a SINGLE atom: {one} of {len(flg)} "
                     f"({100 * one / len(flg):.0f}%)")
-            run.say(f"    closest approach: median {mid(d132):.2f} A, "
-                    f"nearest {d132[0]:.2f} A")
+            run.say(f"    closest approach: median {statistics.median(d132):.2f} A, "
+                    f"nearest {min(d132):.2f} A")
             run.say(f"    no closer than {cut - 0.5} A (ie within 0.5 A of "
                     f"the cutoff): {far} of {len(flg)}")
-            run.say(f"    share of the ligand against residue 132: median "
+            run.say(f"    share of the ligand against residue {excluded_res}: median "
                     f"{100 * fr132:.0f}%, against the allosteric anchors "
                     f"{100 * franc:.0f}%")
             run.say("    Reported only. No threshold is applied to these "
@@ -261,19 +279,23 @@ def main() -> None:
                     "after seeing them.")
 
         # ---- the agreed criteria, from config/docking.yaml -------------
-        scfg = (load_config("docking").get("shortlist") or {})
+        dcfg = load_config("docking")
+        scfg = dcfg.get("shortlist") or {}
+        primary = (dcfg.get("ranking") or {}).get("primary", "cnn_score")
+        score_col = f"valid_{primary}"
         floor = int(scfg.get("min_contact_residues", 0))
-        keep_n = int(scfg.get("size", args.keep))
+        keep_n = (args.keep if args.keep is not None
+                  else int(scfg.get("size", 100)))
         flagged_handling = scfg.get("flagged_handling", "flag_in_place")
 
         # `flag_in_place`: a flagged pose is allosteric AND catalytic, so it
         # SATISFIES the site criterion and stays in the ranking carrying its
-        # flag. Under the previous `inspection_list` handling it was moved to
-        # a parallel list, which read as a verdict the measurement does not
-        # support (median 2 atoms and 9% of the ligand at residue 132, against
-        # 56% at the anchors). The flag is still computed, still reported and
-        # still attached to every row; only its consequence changed.
-        eligible = [r for r in out_rows if r["_c"]["allosteric"]]
+        # flag. `inspection_list` removes flagged poses from the eligible pool.
+        if flagged_handling == "inspection_list":
+            eligible = [r for r in out_rows
+                        if r["_c"]["verdict"] == "allosteric"]
+        else:
+            eligible = [r for r in out_rows if r["_c"]["allosteric"]]
         flagged = [r for r in out_rows if r["_c"]["verdict"] == "flagged"]
         passing = [r for r in eligible
                    if r["_c"]["contactResidues"] >= floor]
@@ -363,7 +385,7 @@ def main() -> None:
             run.say(f"{r['site_rank']:>4}  "
                     f"{(r['pref_name'] or r['parent_chembl_id'])[:29]:<30s}"
                     f"{float(r['n_heavy_atoms']):>6.0f}"
-                    f"{float(r['valid_cnn_score']):>8.3f}"
+                    f"{float(r[score_col]):>8.3f}"
                     f"{r['_c']['verdict']:>13}"
                     f"{r['_c']['contactResidues']:>5}  "
                     f"{r['valid_entry'].upper() + ' ' + r['valid_region']:<9s}"
@@ -377,11 +399,11 @@ def main() -> None:
                     "flag. The stage 01\nrule says flagged is never silently "
                     "assigned; it does not say removed.")
             for r in sorted(flagged_in_top,
-                            key=lambda x: -float(x["valid_cnn_score"]))[:12]:
+                            key=lambda x: int(x["new_rank"]))[:12]:
                 mark = " <-- known drug" if r["is_known_drug"] == "yes" else ""
                 run.say(f"  rank {int(r['new_rank']):>4}  "
                         f"{(r['pref_name'] or r['parent_chembl_id'])[:28]:<28s}"
-                        f"{float(r['valid_cnn_score']):>7.3f}  "
+                        f"{float(r[score_col]):>7.3f}  "
                         f"{r['_c']['contactResidues']:>3} residues  "
                         f"{' '.join(r['_c']['anchors'])}" + mark)
 
@@ -419,6 +441,9 @@ def main() -> None:
                     "anchors": r["_c"]["anchors"],
                     "atomsNear132": r["_c"]["atomsNear132"],
                     "minDist132": r["_c"]["minDist132"],
+                    "dualAllosteric": r["_c"]["dualAllosteric"],
+                    "axisStraddling": r["_c"]["axisStraddling"],
+                    "assignedSubunit": r["_c"]["assignedSubunit"],
                     "scores": {k: float(r[f"valid_{k}"])
                                for k in ("cnn_score", "cnn_vs",
                                          "cnn_affinity", "vina_kcal")
@@ -432,25 +457,29 @@ def main() -> None:
                        ("allosteric", "flagged", "catalytic", "other")},
             "removedByFloor": len(thin),
             "pool": len(passing),
+            "dualAllostericInTop": sum(
+                1 for r in shortlist if r["_c"]["dualAllosteric"]),
+            "axisStraddlingInTop": sum(
+                1 for r in shortlist if r["_c"]["axisStraddling"]),
             "depositedDepth": deposited_depth,
             "flagDepth": ({
                 "n": len(flg),
-                "atomsNear132Median": sorted(
-                    r["_c"]["atomsNear132"] for r in flg)[len(flg) // 2],
+                "atomsNear132Median": round(statistics.median(
+                    r["_c"]["atomsNear132"] for r in flg), 2),
                 "atomsNear132Max": max(r["_c"]["atomsNear132"] for r in flg),
                 "flaggedBySingleAtom": sum(
                     1 for r in flg if r["_c"]["atomsNear132"] == 1),
-                "minDist132Median": sorted(
-                    r["_c"]["minDist132"] for r in flg)[len(flg) // 2],
+                "minDist132Median": round(statistics.median(
+                    r["_c"]["minDist132"] for r in flg), 2),
                 "minDist132Nearest": min(r["_c"]["minDist132"] for r in flg),
                 "withinHalfAngstromOfCutoff": sum(
                     1 for r in flg if r["_c"]["minDist132"] > cut - 0.5),
-                "ligandShareNear132Median": round(sorted(
+                "ligandShareNear132Median": round(statistics.median(
                     r["_c"]["atomsNear132"] / r["_c"]["ligandAtoms"]
-                    for r in flg)[len(flg) // 2], 3),
-                "ligandShareNearAnchorsMedian": round(sorted(
+                    for r in flg), 3),
+                "ligandShareNearAnchorsMedian": round(statistics.median(
                     r["_c"]["atomsNearAnchors"] / r["_c"]["ligandAtoms"]
-                    for r in flg)[len(flg) // 2], 3),
+                    for r in flg), 3),
             } if flg else None),
             # Counted over EVERY allosteric pose, flagged included, since the
             # question is how the site rule was satisfied and a flagged pose
@@ -469,6 +498,7 @@ def main() -> None:
                 "contacts": r["_c"]["contactResidues"],
                 "anchors": r["_c"]["anchors"],
                 "role": r["control_role"],
+                "siteRank": r.get("site_rank"),
                 "inShortlist": any(x is r for x in shortlist)}
                 for r in out_rows if r["is_known_drug"] == "yes"},
             "rows": [row_json(r, i) for i, r in enumerate(shortlist, 1)],
@@ -484,9 +514,13 @@ def main() -> None:
 
         for r in out_rows:
             r.pop("_c", None)
+            r.setdefault("site_rank", "")
+        fieldnames = list(out_rows[0].keys())
+        if "site_rank" not in fieldnames:
+            fieldnames.append("site_rank")
         out_csv = paths.TABLES / f"screen_site_rule{args.tag}.csv"
         with out_csv.open("w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(out_rows[0].keys()))
+            w = csv.DictWriter(fh, fieldnames=fieldnames)
             w.writeheader()
             w.writerows(out_rows)
         run.count("poses classified", len(out_rows))

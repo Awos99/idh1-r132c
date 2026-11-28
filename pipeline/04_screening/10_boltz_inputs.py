@@ -71,7 +71,8 @@ this target permits.
 
 Usage::
 
-    uv run python pipeline/04_screening/10_boltz_inputs.py --top 50
+    uv run python pipeline/04_screening/10_boltz_inputs.py --top 100
+    uv run python pipeline/04_screening/10_boltz_inputs.py --top 100 --overwrite
 """
 
 from __future__ import annotations
@@ -148,14 +149,34 @@ def atom_count(smiles: str) -> int | None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--top", type=int, default=50,
-                    help="how many of the shortlist to submit (default 50)")
+    ap.add_argument("--top", type=int, default=None,
+                    help="how many of the shortlist to submit "
+                         "(default: costing.shortlist_size from config/boltz2.yaml)")
     ap.add_argument("--calibrators", default="ENASIDENIB",
                     help="comma-separated extra compounds to include "
                          "whatever their rank")
+    ap.add_argument("--overwrite", action="store_true",
+                    help="explicitly allow replacing existing staged YAMLs and "
+                         "boltz_inputs.csv (refused by default once predictions exist)")
     args = ap.parse_args()
 
     with Run(STAGE, "10_boltz_inputs", config="boltz2") as run:
+        top_n = (args.top if args.top is not None
+                 else int((run.config.get("costing") or {}).get("shortlist_size", 100)))
+        mpath = paths.TABLES / "boltz_inputs.csv"
+        preds_dir = OUT.parent / "predictions"
+        has_existing = (
+            mpath.exists()
+            or (OUT.exists() and any(OUT.glob("*.yaml")))
+            or (preds_dir.exists() and any(preds_dir.iterdir()))
+        )
+        if has_existing and not args.overwrite:
+            fail(
+                "Staged Boltz-2 inputs, boltz_inputs.csv, or predictions already "
+                "exist. Rewriting them would overwrite the submitted manifest and "
+                "break the join to data/interim/boltz/predictions/. Pass --overwrite "
+                "explicitly only if you intend to stage a brand-new Boltz-2 run."
+            )
         # ---- the receptor, checked rather than assumed ------------------
         pdb = paths.RAW / "pdb" / f"{ENTRY}.pdb"
         if not pdb.exists():
@@ -195,7 +216,7 @@ def main() -> None:
                for r in csv.DictReader(refc.open(encoding="utf-8"))}
 
         chosen = [r for r in rows
-                  if r.get("site_rank") and int(r["site_rank"]) <= args.top]
+                  if r.get("site_rank") and int(r["site_rank"]) <= top_n]
         chosen.sort(key=lambda r: int(r["site_rank"]))
         have = {r["parent_chembl_id"] for r in chosen}
         extra = [c.strip().upper() for c in args.calibrators.split(",") if c.strip()]
@@ -233,8 +254,11 @@ def main() -> None:
                                 f"{n} atoms exceeds the {MAX_ATOMS} ceiling"))
                 continue
             name = (r["pref_name"] or sub).replace(" ", "_")
-            stem = f"{int(r['site_rank']):03d}_{name}" if r.get("site_rank") \
-                else f"xxx_{name}"
+            # Keyed by immutable parent_chembl_id rather than site_rank so a
+            # downstream re-rank cannot rename files and break the join to
+            # predictions/. (The completed 27-28 Nov 2026 run predates this
+            # change and used rank-prefixed stems recorded in boltz_inputs.csv.)
+            stem = f"{sub}_{name}"
             # Written by hand rather than through a YAML library: the file is
             # six keys, and a literal here is auditable against the schema in
             # the Boltz docs without knowing how a dumper quotes things.
@@ -277,7 +301,7 @@ def main() -> None:
             w = csv.DictWriter(fh, fieldnames=list(manifest[0].keys()))
             w.writeheader()
             w.writerows(manifest)
-        (OUT / "receptor.json").write_text(json.dumps({
+        (OUT.parent / "receptor.json").write_text(json.dumps({
             "entry": ENTRY, "sha256": paths.sha256(pdb),
             "residues": len(seq), "chains": PROTEIN_IDS,
             "residue132": "CYS", "cofactor": "NDP",

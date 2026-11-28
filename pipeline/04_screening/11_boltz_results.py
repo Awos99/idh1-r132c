@@ -143,17 +143,18 @@ def read_cif(path: Path) -> list[Atom]:
     return atoms
 
 
-def split_atoms(atoms: list[Atom], ligand_comp: str = "LIG1"):
-    """Protein, cofactor and ligand, with hydrogens dropped throughout.
+def split_atoms(atoms: list[Atom], ligand_comp: str = "LIG1",
+                heavy_only: bool = True):
+    """Protein, cofactor and ligand, respecting ``contact_heavy_atoms_only``.
 
-    The rule's 4.5 A cutoff and its anchors were defined on heavy atoms in
-    stage 01, and Boltz emits none anyway, so this is a guard rather than a
-    filter.
+    Read from ``config/receptors.yaml`` so both tracks use the same config
+    parameter. Boltz emits heavy atoms only anyway, so this is a guard rather
+    than a filter.
     """
     prot_xyz, prot_who, prot_atoms = [], [], []
     cof, lig = [], []
     for a in atoms:
-        if a.element.upper() == "H":
+        if heavy_only and a.element.upper() == "H":
             continue
         if not a.het and a.comp in AMINO:
             prot_xyz.append(a.xyz)
@@ -276,17 +277,18 @@ def main() -> None:
     with Run(STAGE, "11_boltz_results", config="receptors") as run:
         cfg = run.config
         cut = float(cfg["contact_cutoff_A"])
+        heavy_only = bool(cfg.get("contact_heavy_atoms_only", True))
         anchors = cfg["pocket_anchors"]
+        excluded_res = int(cfg["excluded_residue"])
 
         inputs = read_table(paths.TABLES / "boltz_inputs.csv", "file")
         smiles = {k.replace(".yaml", ""): v["submitted_smiles"]
                   for k, v in inputs.items()}
-        # Joined on site_rank, NOT on name. Step 10 put the compound name in
-        # the filename with spaces turned into underscores, so "BENZYL
-        # BENZOATE" comes back as "BENZYL_BENZOATE" and a name join silently
-        # drops it. site_rank is carried by both tables and is unique.
+        # Joined on parent_chembl_id (immutable substance identity), NOT on
+        # name (spaces turned to underscores) or site_rank (which changes if
+        # upstream site-rule classification is updated).
         sr = paths.TABLES / "screen_site_rule.csv"
-        dock = {r["site_rank"]: r for r in csv.DictReader(
+        dock = {r["parent_chembl_id"]: r for r in csv.DictReader(
             sr.open(encoding="utf-8"))} if sr.exists() else {}
 
         dirs = sorted(d for d in PREDICTIONS.iterdir() if d.is_dir())
@@ -314,13 +316,15 @@ def main() -> None:
             if not cif.exists():
                 fail(f"{tag}: no {cif.name}")
             atoms = read_cif(cif)
-            rxyz, who, prot_atoms, cof, lig = split_atoms(atoms)
+            rxyz, who, prot_atoms, cof, lig = split_atoms(
+                atoms, heavy_only=heavy_only)
             check_numbering(prot_atoms, tag)
             if not lig:
                 fail(f"{tag}: no LIG1 atoms in the prediction")
 
             c = classify(np.asarray([a.xyz for a in lig], dtype=float),
-                         rxyz, who, cut, anchors)
+                         rxyz, who, cut, anchors,
+                         excluded_residue=excluded_res)
 
             aff = json.loads(next(d.glob("affinity_*.json")).read_text())
             conf = json.loads(next(d.glob("confidence_*.json")).read_text())
@@ -349,17 +353,20 @@ def main() -> None:
                             pb_failed = ";".join(failed_checks(res))
 
             irow = inputs.get(f"{tag}.yaml", {})
-            rank = irow.get("site_rank", "")
+            sub_id = irow.get("parent_chembl_id", "")
             # The library's own name, with its spaces, not the filename form.
             name = irow.get("pref_name") or tag.split("_", 1)[1]
-            drow = dock.get(rank, {})
-            if rank and not drow:
-                fail(f"{tag}: site_rank {rank!r} is not in "
+            drow = dock.get(sub_id, {})
+            if sub_id and not drow:
+                fail(f"{tag}: parent_chembl_id {sub_id!r} is not in "
                      "screen_site_rule.csv; the two tables disagree")
+            rank = drow.get("site_rank", "")
             rows.append({
                 "prediction": tag,
+                "parent_chembl_id": sub_id,
                 "compound": name,
                 "dock_site_rank": rank,
+                "submitted_site_rank": irow.get("site_rank", ""),
                 "boltz_verdict": c["verdict"],
                 "boltz_anchors": " ".join(c["anchors"]),
                 "boltz_contact_residues": c["contactResidues"],
@@ -390,7 +397,8 @@ def main() -> None:
             r["boltz_rank"] = n
 
         out = paths.TABLES / "boltz_results.csv"
-        cols = ["boltz_rank", "dock_site_rank", "compound", "prediction",
+        cols = ["boltz_rank", "dock_site_rank", "submitted_site_rank",
+                "parent_chembl_id", "compound", "prediction",
                 "affinity_probability_binary", "affinity_pred_value",
                 "confidence_score", "ligand_iptm", "cnn_score",
                 "boltz_verdict", "dock_verdict", "dock_entry",
@@ -619,6 +627,7 @@ def main() -> None:
 
         run.count("predictions read", len(rows))
         run.count("boltz allosteric", bt.get("allosteric", 0))
+        run.count("boltz flagged", bt.get("flagged", 0))
         run.count("boltz catalytic", bt.get("catalytic", 0))
         run.count("boltz other", bt.get("other", 0))
         run.count("same verdict as docking", same)

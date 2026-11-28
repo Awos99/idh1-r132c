@@ -217,7 +217,7 @@ submission:
   # pipeline/04_screening/10_boltz_inputs.py and gated there.
   receptor: 6IO0 SEQRES, dimer, chains A and B, R132C carried by the sequence
   cofactor: NDP (NADPH) as a CCD ligand
-  ligand_form: reference (predominant) charge state, NOT the docked state
+  ligand_form: neutral parent SMILES from library_reference_charge.csv (NOT the predominant pH 7.1 protonation state and NOT the docked state)
   steered: false
   note: >
     Unsteered deliberately: no pocket constraint and no template, so that the
@@ -232,7 +232,7 @@ result:
     # Boltz rank out of 100, with the docking site_rank for comparison.
     VORASIDENIB:  {boltz: 1,   docking: 9,   p_binder: 0.821, approved_idh1: true}
     OLUTASIDENIB: {boltz: 64,  docking: 1,   p_binder: 0.241, approved_idh1: true}
-    ENASIDENIB:   {boltz: 94,  docking: 301, p_binder: 0.111, approved_idh1: false}
+    ENASIDENIB:   {boltz: 94,  docking: 251, p_binder: 0.111, approved_idh1: false}
     IVOSIDENIB:   {boltz: 100, docking: 7,   p_binder: 0.046, approved_idh1: true}
     reading: >
       The three approved R132C inhibitors span rank 1 to rank 100, the widest
@@ -240,14 +240,16 @@ result:
       ends of its own ranking cannot order this library. Enasidenib sitting
       low is not evidence of discrimination once ivosidenib sits lower.
   agreement_with_docking:
-    spearman_rho: 0.133
-    p_value: 0.189
-    n: 99
+    spearman_rho: 0.152
+    p_value: 0.150
+    n: 91
     top20_overlap: 7
-    identical_pose_verdict: 52
+    identical_pose_verdict: 53
     reading: >
-      Not significant at n = 99. The two rankings are statistically
-      independent, so Boltz-2 is a second opinion rather than a confirmation.
+      Not significant at n = 91 (the Boltz-scored compounds present in the
+      final heavy-atom site-filtered top 100). The two rankings are
+      statistically independent, so Boltz-2 is a second opinion rather than a
+      confirmation.
   posebusters:
     config: dock
     pass: 37
@@ -260,7 +262,7 @@ result:
       angles, ring flatness, internal energy); 58 of the rest are
       minimum_distance_to_protein. Boltz-2's ligand chemistry is sound here
       and its PACKING is not: measured clashes run to 2.10 A heavy-atom
-      contacts, mostly against Glu277 and Ser280, the cross-subunit residues.
+      contacts, mostly against Gln277 and Ser280, the cross-subunit residues.
       Because the receptor is predicted too, such a clash may be the protein's
       geometry rather than the ligand's, which is not true of docking into a
       crystal structure. Ligands are rebuilt against their input SMILES to
@@ -268,17 +270,17 @@ result:
       orders and are NOT ASSESSED, never counted as passes.
   gap_G9:
     resolved: false
-    docking_flagged: 15
-    boltz_also_catalytic: 2       # IMIDAPRIL, ERTUGLIFLOZIN
-    boltz_allosteric_only: 7
-    boltz_other: 6
-    of_those_failing_posebusters: 14
+    docking_flagged: 7
+    boltz_also_catalytic: 1       # IMIDAPRIL
+    boltz_allosteric_only: 3
+    boltz_other: 3
+    of_those_failing_posebusters: 7
     reading: >
       This run was commissioned largely to settle the flagged compounds, and
-      it does not. Boltz reproduces the residue-132 contact for only 2 of 15,
-      but 14 of the 15 predictions fail PoseBusters, so the evidence that
-      would settle the question is mostly evidence that cannot be used. G9
-      stays open.
+      it does not. Boltz reproduces the residue-132 contact for only 1 of 7
+      docking-flagged compounds in the final shortlist, and all 7 of those 7
+      predictions fail PoseBusters, so the evidence that would settle the
+      question cannot be used. G9 stays open.
   concordant_and_valid:
     # Top 20 on both methods AND passing PoseBusters. The strongest thing the
     # run supports, and it is not strong.

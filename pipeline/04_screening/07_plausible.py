@@ -190,6 +190,9 @@ def main() -> None:
     ap.add_argument("--tag", default="",
                     help="read screen_ranking<TAG>.csv and write "
                          "screen_shortlist<TAG>.csv; for sensitivity runs")
+    ap.add_argument("--predominant-only", action="store_true",
+                    help="restrict the pose pool to records docked in each "
+                         "substance's reference (predominant) charge state")
     ap.add_argument("--workers", type=int, default=0,
                     help="processes (default: one per core)")
     args = ap.parse_args()
@@ -204,15 +207,32 @@ def main() -> None:
             fail("config/docking.yaml has no usable ranking.primary")
         better = SCORES[primary]
 
-        runs = {(r["library_id"], r["entry"], r["region"]): r
-                for r in csv.DictReader(
-                    (WORK / "best_per_run.csv").open(encoding="utf-8"))}
+        allowed_lids: set[str] | None = None
+        if args.predominant_only:
+            lib = paths.PROCESSED / "library" / "library_standardised.csv"
+            refc = paths.TABLES / "library_reference_charge.csv"
+            for f in (lib, refc):
+                if not f.exists():
+                    fail(f"--predominant-only needs {f}")
+            want = {r["parent_chembl_id"]: int(r["reference_charge"])
+                    for r in csv.DictReader(refc.open(encoding="utf-8"))}
+            allowed_lids = {
+                r["library_id"]
+                for r in csv.DictReader(lib.open(encoding="utf-8"))
+                if r["parent_chembl_id"] in want
+                and int(float(r["formal_charge"])) == want[r["parent_chembl_id"]]
+            }
+            run.say(f"\n  --predominant-only: restricting pose pool to "
+                    f"{len(allowed_lids):,} predominant-charge record(s)")
+
         # Every pose of every run, with its own score, so a compound can fall
         # back from its best pose to its next best WHEREVER that pose is.
         poses: dict[str, list[dict]] = defaultdict(list)
         with (WORK / "scores.csv").open(encoding="utf-8") as fh:
             for p in csv.DictReader(fh):
                 if not p[primary]:
+                    continue
+                if allowed_lids is not None and p["library_id"] not in allowed_lids:
                     continue
                 poses[p["library_id"]].append(
                     {"library_id": p["library_id"], "entry": p["entry"],
@@ -245,7 +265,9 @@ def main() -> None:
         t0 = time.time()
         pending = {k: 0 for k in pool}          # index of next pose to try
 
-        for round_no in range(1, 30):
+        round_no = 0
+        while pending:
+            round_no += 1
             batch: dict[str, list] = defaultdict(list)
             for key, idx in list(pending.items()):
                 if key in results or idx >= len(pool[key]):
@@ -340,17 +362,22 @@ def main() -> None:
         # displaceable by anything we did not check.
         safe = len(kept) >= args.keep
         margin = len(kept) - args.keep
+        unchecked_best = None
+        if safe and len(ranked) > depth:
+            unchecked_best = float(ranked[depth][f"best_{primary}"])
+            kth_score = kept[args.keep - 1]["valid_score"]
+            if better * unchecked_best > better * kth_score:
+                safe = False
         run.say(f"\n  {len(kept):,} survivors from the top {depth:,}, so the "
                 f"shortlist of {args.keep} has a margin of {margin:,}.")
         if not safe:
-            run.say("  NOT SAFE: fewer survivors than the shortlist size. "
-                    "Re-run with a larger --depth.")
+            run.say("  NOT SAFE: unchecked substances below the depth cut can "
+                    "still displace the shortlist. Re-run with a larger --depth.")
         else:
-            run.say(f"  Everything below rank {depth:,} would have to beat "
-                    f"the {args.keep}th survivor's score of "
-                    f"{kept[args.keep - 1]['valid_score']:.4f} to enter, and "
-                    "nothing below\n  that rank scores that highly before "
-                    "filtering, so the shortlist is settled.")
+            run.say(f"  Everything below rank {depth:,} scores at most "
+                    f"{unchecked_best:.4f} (vs the {args.keep}th survivor's "
+                    f"{kept[args.keep - 1]['valid_score']:.4f}), so nothing "
+                    "below the cut can enter the shortlist.")
 
         # What the filter actually did to the order.
         moved = [(r["pref_name"] or r["parent_chembl_id"],
