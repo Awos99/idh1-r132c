@@ -1442,3 +1442,81 @@ summary
        128  never docked in their reported state
 
 finished in 0.4s
+
+========================================================================
+04_screening / 10_boltz_inputs
+started  2026-11-27T14:16:42+00:00
+config   boltz2.yaml  sha256 b359704eb7423607
+========================================================================
+
+receptor  6IO0 SEQRES, 414 residues, identical in both chains
+          residue 132 is CYS in SEQRES and in both chains' ATOM records (R132C confirmed)
+          sha256 3a5598fae5e2e52f
+  calibrator added: ENASIDENIB (site rank 301)
+
+51 input(s) written to ./data/interim/boltz/inputs
+        51  inputs written
+         0  over the recommended atom count
+         0  not submitted
+
+written  ./results/tables/boltz_inputs.csv
+
+WHAT TO DO NEXT, on a rented GPU with at least 48 GB
+----------------------------------------------------
+    pip install boltz -U
+    boltz predict <inputs>/ --use_msa_server --out_dir <results>/
+
+--use_msa_server sends the SEQUENCE ONLY to the public MSA server. It is a
+deposited human sequence from a published structure, so nothing private
+leaves the machine, but the call is named here rather than buried.
+
+The MSA is computed once per unique sequence and reused, so the per-complex
+cost is the prediction itself: about 39 s on an H100 at the published
+benchmark, which is a floor rather than an expectation.
+
+
+summary
+        51  inputs written
+         0  over the recommended atom count
+         0  not submitted
+
+finished in 0.1s
+
+========================================================================
+04_screening / 10_boltz_inputs
+started  2026-11-27T14:56:01+00:00
+config   boltz2.yaml  sha256 b359704eb7423607
+========================================================================
+
+receptor  6IO0 SEQRES, 414 residues, identical in both chains
+          residue 132 is CYS in SEQRES and in both chains' ATOM records (R132C confirmed)
+          sha256 3a5598fae5e2e52f
+  calibrator added: ENASIDENIB (site rank 301)
+
+101 input(s) written to ./data/interim/boltz/inputs
+       101  inputs written
+         0  over the recommended atom count
+         0  not submitted
+
+written  ./results/tables/boltz_inputs.csv
+
+WHAT TO DO NEXT, on a rented GPU with at least 48 GB
+----------------------------------------------------
+    pip install boltz -U
+    boltz predict <inputs>/ --use_msa_server --out_dir <results>/
+
+--use_msa_server sends the SEQUENCE ONLY to the public MSA server. It is a
+deposited human sequence from a published structure, so nothing private
+leaves the machine, but the call is named here rather than buried.
+
+The MSA is computed once per unique sequence and reused, so the per-complex
+cost is the prediction itself: about 39 s on an H100 at the published
+benchmark, which is a floor rather than an expectation.
+
+
+summary
+       101  inputs written
+         0  over the recommended atom count
+         0  not submitted
+
+finished in 1.2s

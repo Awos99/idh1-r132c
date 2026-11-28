@@ -336,7 +336,8 @@ these same controls).
 
 ---
 
-## G9 — A flagged pose still has no resolution procedure
+## G9 — A flagged pose has no resolution procedure, and the method that
+was to provide one has now been tried and found unfit
 
 **Chapter.** §3.3.2 and the stage 01 pose rule: a pose that is both allosteric
 and catalytic is "flagged for inspection, never silently assigned".
@@ -377,13 +378,44 @@ would be chosen after seeing the numbers above, which is the tuning trap of
 G7, and there is no measured anchor for a relaxed rule: the deposited ligands
 give zero contacts, which anchors the strict rule and nothing else.
 
-**The fix** is to let an independent method arbitrate rather than a threshold
-or an eye. That is weaker than it sounds, for the reason in G8: a co-folding
-model has memorised every positive control on this target, so its verdict on
-a flagged pose would be an unvalidated second opinion, not a measurement.
-Scoped and deliberately deferred. Until then the flag is carried, the depth
-behind it is shown per compound in the viewer, and no flagged compound is
-presented as a clean allosteric hit.
+**The fix was to let an independent method arbitrate** rather than a
+threshold or an eye. That has now been tried, and it did not work. Boltz-2 ran
+on the full top 100 on 27-28 November 2026 (`config/boltz2.yaml` `measured`,
+`results/tables/boltz_results.csv`, 8.3 h on a rented RTX A6000) and the same
+stage 01 rule was applied to the co-folded complexes through `tfm.siterule`,
+so both tracks are judged by one piece of code. Three reasons it does not
+settle anything, in order of how fatal they are:
+
+1. **The arbitrator's predictions are mostly not physically valid.** Of the
+   15 flagged compounds in this set, **14 fail PoseBusters**, overwhelmingly
+   on `minimum_distance_to_protein`: measured heavy-atom contacts down to
+   2.10 Å, mostly against Glu277 and Ser280. Across all 100 predictions 61
+   fail and 37 pass. The evidence that would resolve the flag is largely
+   evidence that cannot be used.
+2. **It disagrees with the docking as often as it agrees.** Identical pose
+   verdict on **52 of 100**, and the affinity order is statistically
+   independent of the docking order (Spearman +0.133, p = 0.189, n = 99). A
+   second opinion that correlates with the first at chance level arbitrates
+   nothing.
+3. **Its own controls fail, which G8 predicted and the run made worse.** The
+   three approved R132C inhibitors come out at ranks 1, 64 and 100 of 100
+   (vorasidenib, olutasidenib, ivosidenib). A method that puts an approved
+   inhibitor of this exact mutant last cannot be trusted to rule on which of
+   our poses reaches residue 132.
+
+On the flag itself it reproduces the residue-132 contact for only **2 of 15**
+(imidaprilat and ertugliflozin, and those two go deeper than the docking did,
+9 and 7 atoms against 2 and 6), calls 7 allosteric-only and 6 neither. Taken
+at face value that would clear 13 of the 15, which is exactly the conclusion
+points 1 to 3 forbid drawing.
+
+**So G9 stays open, and is now closed to this line of attack.** The gap is no
+longer "an independent method has not been tried"; it is "the independent
+method available was tried and is not fit to arbitrate on this target". That
+is a reportable result rather than an omission, and the memoria should carry
+it as one. The flag continues to be carried, the depth behind it is shown per
+compound in the viewer, and no flagged compound is presented as a clean
+allosteric hit.
 
 ---
 

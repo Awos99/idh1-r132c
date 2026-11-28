@@ -1,8 +1,16 @@
 # Boltz-2 co-folding and affinity prediction.
 #
-# NOT RUN IN THIS WORK. This file exists so that the claim "it was considered
-# and deferred" has something behind it, and so that anyone picking the work
-# up has the numbers and the obstacles in one place rather than a sentence.
+# RUN ON THE TOP 100, 27-28 November 2026, on a rented GPU. This file was
+# written while the method was still deferred, and the blocks below headed
+# `sources`, `runtime`, `requirements`, `ligand_limits` and `defaults` are
+# still that: someone else's documented numbers, kept because
+# pipeline/03_validation/13_future_methods.py costs the method from them. What
+# this work actually measured is in `measured`, `environment` and `result`,
+# and where the two disagree the measured block wins.
+#
+# The outcome in one line: it ran, and its affinity head FAILED ITS OWN
+# CONTROLS on this target, so it is reported as a concordance check and never
+# as a ranking. See `result`.
 #
 # WHAT IT IS, AND WHY IT IS NOT A DROP-IN ADDITION.
 #
@@ -14,21 +22,36 @@
 # search regions, how big a box) is bypassed unless the prediction is steered
 # with the `templates` and `pocket` entries its input format provides.
 #
-# WHY IT IS DEFERRED RATHER THAN USED. Three reasons, in order of how hard
-# they are to remove:
+# WHY IT WAS DEFERRED, AND WHAT THE RUN DID TO EACH REASON. Three reasons were
+# given before the run; they did not survive equally.
 #
 #   1. It cannot be validated the way the docking was. The redocking test is
 #      honest because the search has to find the pose. Boltz-2 was trained on
 #      the PDB, and its affinity head on measured affinity data. All three
 #      validation structures are deposited and all three drugs have published
 #      affinities, so a good result on them could be recall rather than
-#      prediction, and nothing in the test would tell the difference. This is
-#      the blocking objection and no amount of compute removes it.
-#   2. Hardware. See `requirements` below.
+#      prediction, and nothing in the test would tell the difference.
+#      STILL STANDS, and the run made it worse rather than better: the
+#      controls did not merely fail to prove anything, they came out in the
+#      wrong order. See `result.controls`.
+#   2. Hardware. See `requirements` below. OVERCOME BY RENTING, not by being
+#      wrong: peak use was 48,508 MiB against the 48 GB floor stated there, so
+#      that figure was accurate and no GPU available to this project locally
+#      would have run it.
 #   3. Scope. Its affinity head answers "how tightly", which is a different
-#      question from the one this work asks of the screen.
+#      question from the one this work asks of the screen. STILL STANDS, and
+#      it is why the affinity number is reported beside the ranking rather
+#      than inside it.
+#
+# A FOURTH REASON WAS GIVEN TWICE IN THIS PROJECT AND IS WRONG. "It folds its
+# own receptor per compound, so its energies are not comparable across the
+# library." The affinity head is a regression onto an absolute scale
+# (log10 IC50 in uM) and is comparable across compounds by design. The honest
+# reason to distrust it here is the control failure, not incomparability.
 
-status: deferred
+# Read by 13_future_methods.py and shown in the app. It is no longer
+# "deferred": the method ran on the top 100.
+status: run
 license: MIT
 repository: https://github.com/jwohlwend/boltz
 
@@ -77,9 +100,11 @@ requirements:
   note: >
     The docking in this work was timed on a Colab T4, which has 16 GB. A
     Colab L4 has 22.5 GB and a Colab A100 has 40 GB, all below the stated
-    floor. At this receptor size Boltz-2 affinity prediction is unlikely to
-    run on the hardware available to this project at all, which is why no
-    attempt was made and no timing of our own appears anywhere in this file.
+    floor. At this receptor size Boltz-2 affinity prediction does not run on
+    the hardware available to this project, so the run was done on a rented
+    RTX A6000 (48 GB). Measured peak was 48,508 MiB of 49,140, which confirms
+    the documented floor rather than contradicting it: 40 GB would not have
+    been enough. Our own timings are in `measured`.
 
 ligand_limits:
   # From the input-format documentation. The screen's library is measured
@@ -124,3 +149,145 @@ costing:
   # config/mmgbsa.yaml so the two deferred methods are costed on the same
   # basis and can be compared.
   shortlist_size: 100
+
+# ===========================================================================
+# MEASURED IN THIS WORK. Everything above this line is documentation; what
+# follows was observed on 27-28 November 2026 and traces to the run log
+# logs/2026-11-28_04_screening.log and to results/tables/boltz_results.csv.
+# ===========================================================================
+measured:
+  date: "2026-11-28"
+  hardware: RTX A6000, 48 GB (rented)
+  hardware_note: >
+    Rented on vast.ai and destroyed after the results were pulled back and
+    verified. The per-structure .npz files (pae, pde, plddt, pre_affinity)
+    were not pulled and are gone with it; the structures, affinity and
+    confidence JSONs are in data/interim/boltz/predictions/.
+  dollars_per_hour: 0.42
+  inputs_submitted: 101          # top 100 by site_rank, plus enasidenib
+  inputs_processed: 100          # palonosetron lost, see failures below
+  structures_returned: 100
+  affinity_returned: 100
+  wall_clock_hours: 8.3
+  approximate_cost_usd: 5
+  seconds_per_structure: 170     # once the GPU was not shared; see note
+  seconds_per_affinity: 54
+  peak_gpu_mib: 48508
+  note: >
+    The 170 s figure is the steady rate measured over 33 consecutive
+    completions after the affinity phase had finished. Boltz runs the affinity
+    phase while the structure phase is still going, and during that 45-minute
+    overlap only 8 structures completed, so a rate computed across the whole
+    run (340 s per structure) is an average over two different regimes rather
+    than a cost per structure. Quote 170 s with the condition attached.
+    Compare the documented floor of 38.65 s on an H100: the real cost on this
+    receptor was about 4x that, on a slower card, at default settings.
+  failures:
+    - compound: PALONOSETRON
+      stage: input processing, before the GPU
+      error: "ValueError: Failed to compute 3D conformer"
+      note: >
+        Quinuclidine, a bridged bicyclic. The same compound class failed
+        conformer generation in stage 02, so this is the known RDKit ETKDG
+        weakness and not a Boltz limitation.
+
+environment:
+  # Four cascading failures found this; the error messages lead away from it.
+  # Recorded so a rerun does not rediscover them.
+  image: pytorch/pytorch_2.5.1-cuda12.4-cudnn9-runtime
+  torch: 2.5.1+cu124
+  numpy: 2.1.3
+  cuequivariance_torch: not installed
+  flags: --no_kernels
+  traps:
+    - "Installing cuequivariance_torch upgrades torch to 2.15.0+cu132 and
+       breaks CUDA. --no_kernels removes the need for it, so the missing
+       module is the wrong thing to chase."
+    - "Reverting torch after that upgrade breaks torchvision:
+       'operator torchvision::nms does not exist'."
+    - "numpy must be pinned to 2.1.3 or numba refuses to import."
+    - "Only .yaml or .fasta may sit in the input directory. A stray
+       receptor.json gives 'RuntimeError: Unable to parse filetype .json'."
+    - "The affinity phase resumes: 'Found some existing affinity predictions
+       (51), skipping and running only the missing ones'. A part-finished run
+       does not need --override."
+
+submission:
+  # What was actually sent, which differs from `steering` below. Fixed in
+  # pipeline/04_screening/10_boltz_inputs.py and gated there.
+  receptor: 6IO0 SEQRES, dimer, chains A and B, R132C carried by the sequence
+  cofactor: NDP (NADPH) as a CCD ligand
+  ligand_form: reference (predominant) charge state, NOT the docked state
+  steered: false
+  note: >
+    Unsteered deliberately: no pocket constraint and no template, so that the
+    pose is Boltz's own answer and can be compared with the docking rather
+    than being held in the same place by construction. The `steering` block
+    below describes what was available and declined.
+
+result:
+  # The findings. results/tables/boltz_results.csv carries the per-compound rows.
+  verdict: concordance check only, never a ranking
+  controls:
+    # Boltz rank out of 100, with the docking site_rank for comparison.
+    VORASIDENIB:  {boltz: 1,   docking: 9,   p_binder: 0.821, approved_idh1: true}
+    OLUTASIDENIB: {boltz: 64,  docking: 1,   p_binder: 0.241, approved_idh1: true}
+    ENASIDENIB:   {boltz: 94,  docking: 301, p_binder: 0.111, approved_idh1: false}
+    IVOSIDENIB:   {boltz: 100, docking: 7,   p_binder: 0.046, approved_idh1: true}
+    reading: >
+      The three approved R132C inhibitors span rank 1 to rank 100, the widest
+      spread the list allows. A score whose own positive controls land at both
+      ends of its own ranking cannot order this library. Enasidenib sitting
+      low is not evidence of discrimination once ivosidenib sits lower.
+  agreement_with_docking:
+    spearman_rho: 0.133
+    p_value: 0.189
+    n: 99
+    top20_overlap: 7
+    identical_pose_verdict: 52
+    reading: >
+      Not significant at n = 99. The two rankings are statistically
+      independent, so Boltz-2 is a second opinion rather than a confirmation.
+  posebusters:
+    config: dock
+    pass: 37
+    fail: 61
+    not_assessed: 2
+    failures_on_the_complex: 66
+    failures_on_the_ligand_alone: 6
+    reading: >
+      Only 6 failures are checks on the ligand by itself (bond lengths, bond
+      angles, ring flatness, internal energy); 58 of the rest are
+      minimum_distance_to_protein. Boltz-2's ligand chemistry is sound here
+      and its PACKING is not: measured clashes run to 2.10 A heavy-atom
+      contacts, mostly against Glu277 and Ser280, the cross-subunit residues.
+      Because the receptor is predicted too, such a clash may be the protein's
+      geometry rather than the ligand's, which is not true of docking into a
+      crystal structure. Ligands are rebuilt against their input SMILES to
+      give PoseBusters a bonded graph; 2 compounds would not accept bond
+      orders and are NOT ASSESSED, never counted as passes.
+  gap_G9:
+    resolved: false
+    docking_flagged: 15
+    boltz_also_catalytic: 2       # IMIDAPRIL, ERTUGLIFLOZIN
+    boltz_allosteric_only: 7
+    boltz_other: 6
+    of_those_failing_posebusters: 14
+    reading: >
+      This run was commissioned largely to settle the flagged compounds, and
+      it does not. Boltz reproduces the residue-132 contact for only 2 of 15,
+      but 14 of the 15 predictions fail PoseBusters, so the evidence that
+      would settle the question is mostly evidence that cannot be used. G9
+      stays open.
+  concordant_and_valid:
+    # Top 20 on both methods AND passing PoseBusters. The strongest thing the
+    # run supports, and it is not strong.
+    compounds: [VORASIDENIB, MICONAZOLE, OXICONAZOLE, SERTACONAZOLE]
+    reading: >
+      Four compounds, of which one is a positive control and the other three
+      are all imidazole antifungals, so the surviving set is a single
+      chemotype plus a control. Read as a hypothesis about one chemotype, not
+      as four independent hits. The wider high-probability end of the Boltz
+      list (metabromsalan, benziodarone, benzbromarone, haloprogin, benzyl
+      benzoate) is a lipophilic promiscuous-binder chemotype, and benzbromarone
+      was withdrawn in several markets for hepatotoxicity.

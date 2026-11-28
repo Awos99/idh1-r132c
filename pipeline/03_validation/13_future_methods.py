@@ -202,8 +202,29 @@ def main() -> None:
                 f"{boltz['shortlistHours']:.0f} h")
         run.say(f"\n  BUT: {boltz['minGpuMemoryGb']} GB of GPU memory is the "
                 "documented floor, and the docking here was timed on a 16 GB "
-                "T4.\n  Neither number above was measured on this project's "
-                "hardware, and Boltz-2 was never run.")
+                "T4,\n  so none of the figures above was measured on this "
+                "project's own hardware.")
+        # Boltz-2 was deferred when this script was written and has since been
+        # run, on a rented GPU, over the top 100 only. The costing above is
+        # still a WHOLE-LIBRARY projection from someone else's benchmark, which
+        # is what this script is for, so it stays; but the measured numbers
+        # must be the ones quoted for what was actually done.
+        m = load_config("boltz2").get("measured") or {}
+        if m:
+            run.say(f"\n  SINCE MEASURED on a rented RTX A6000 "
+                    f"({m['date']}): {m['inputs_processed']} compounds of the "
+                    f"top 100, {m['wall_clock_hours']} h, about "
+                    f"${m['approximate_cost_usd']}.")
+            run.say(f"  {m['seconds_per_structure']} s per structure against "
+                    f"the {rt['seconds_per_complex_oss']} s benchmark above, "
+                    "on a slower card at default settings;")
+            run.say(f"  peak {m['peak_gpu_mib']:,} MiB, which confirms the "
+                    f"{boltz['minGpuMemoryGb']} GB floor rather than "
+                    "contradicting it.")
+            run.say("  The projection above is therefore a FLOOR by a factor "
+                    "of about 4 on this receptor.")
+            run.say("  What the run found: see config/boltz2.yaml `result` "
+                    "and results/tables/boltz_results.csv.")
         run.say(f"\nwritten  {OUT}")
         run.say(f"         {paths.TABLES / 'future_methods.csv'}")
 

@@ -109,7 +109,7 @@ function SizeScatter({ rows, score, rho, region, width = 330, height = 210 }) {
 /**
  * What the step did, in order, each line carrying its own answer.
  *
- * This page runs seven analyses and the earlier version simply began with
+ * This page runs eight analyses and the earlier version simply began with
  * the first one, so a reader had to get to the bottom before learning that
  * the 2,066-row table near the top is a baseline rather than the result.
  * The roadmap exists so the arc is readable in ten seconds and so no section
@@ -275,6 +275,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
   const [bias, setBias] = useState(null)
   const [plaus, setPlaus] = useState(null)
   const [sites, setSites] = useState(null)
+  const [boltz, setBoltz] = useState(null)
   const [list, setList] = useState('top')
   const [listLimit, setListLimit] = useState(100)
   const [flaggedOnly, setFlaggedOnly] = useState(false)
@@ -292,6 +293,8 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
       .then(setPlaus).catch(() => setPlaus(null))
     fetch('/data/screen/sites.json').then((r) => (r.ok ? r.json() : null))
       .then(setSites).catch(() => setSites(null))
+    fetch('/data/screen/boltz.json').then((r) => (r.ok ? r.json() : null))
+      .then(setBoltz).catch(() => setBoltz(null))
   }, [])
 
   const rows = useMemo(() => {
@@ -366,7 +369,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
       <h1>{stage.title}</h1>
       <p className="lede">{stage.subtitle}</p>
 
-      <Band hint="the seven questions, in the order they were asked">
+      <Band hint="the eight questions, in the order they were asked">
         What this step did
       </Band>
       <Roadmap steps={[
@@ -394,7 +397,11 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
           a: sites
             ? `${sites.rows.length} compounds, olutasidenib 1st, ivosidenib 7th and vorasidenib 9th. ${sites.flaggedInTop} of the 100 carry a flag for reaching residue 132.`
             : 'not yet decided' },
-        { q: '7 · What does that result rest on?',
+        { q: '7 · Does an independent method agree?',
+          a: boltz
+            ? `Boltz-2 co-folded all ${boltz.run.processed}. It agrees on the pose for ${boltz.poseRule.identical} of ${boltz.poseRule.total}, its affinity order is independent of ours (Spearman ${boltz.agreement?.spearman >= 0 ? '+' : ''}${boltz.agreement?.spearman}, p ${boltz.agreement?.pValue}), and ${boltz.posebusters.fail} of its ${boltz.poseRule.total} complexes fail PoseBusters. Reported, never ranked on.`
+            : 'not yet run' },
+        { q: '8 · What does that result rest on?',
           a: sites
             ? `One R132H structure supplies ${byEntry.find(([e]) => e === '8t7o')?.[1] ?? 0} of the ${sites.rows.length}, and no clean positive control is possible on this target at all.`
             : '' },
@@ -1069,7 +1076,231 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
               onClick={() => setListLimit((n) => n + 100)}>show more</button>
           )}
 
-          <h2>7 &middot; What the result rests on</h2>
+          <h2>7 &middot; Does an independent method agree?</h2>
+          <p>
+            Everything above is one method: gnina&rsquo;s CNN, scoring poses
+            docked into deposited structures. <b>Boltz-2</b> asks the same
+            question a different way, predicting the whole complex from
+            sequence and SMILES rather than placing a ligand in a crystal
+            structure, so it has no access to our boxes, our receptors or our
+            pose search. It was run unsteered on purpose: no pocket
+            constraint and no template, so the pose is its own answer and can
+            be compared rather than held in place by construction.
+          </p>
+          {!boltz && (
+            <p className="muted">
+              Not yet run. <code>config/boltz2.yaml</code> holds the costing.
+            </p>
+          )}
+          {boltz && (
+            <>
+              <p className="hits">
+                {boltz.run.processed} of {boltz.run.submitted} compounds
+                co-folded on {boltz.run.hardware}, {boltz.run.hours} h, about
+                ${boltz.run.costUsd}. Peak{' '}
+                {boltz.run.peakGpuMib?.toLocaleString()} MiB.
+                One compound lost before the GPU: {boltz.run.lost}.
+              </p>
+
+              <h3>Its own controls come out at both ends of its own list</h3>
+              <table style={{ marginBottom: 10 }}>
+                <thead>
+                  <tr>
+                    <th>Compound</th>
+                    <th className="num">Boltz rank</th>
+                    <th className="num">Our rank</th>
+                    <th className="num">p(binder)</th>
+                    <th className="num" style={{ textTransform: 'none' }}>
+                      log<sub>10</sub> IC<sub>50</sub> &micro;M</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {boltz.controls.map((c) => (
+                    <tr key={c.compound}>
+                      <td style={{ color: c.approvedIdh1 ? KNOWN : NEG,
+                        fontWeight: 600 }}>{c.compound}</td>
+                      <td className="num" style={{ fontWeight: 700 }}>
+                        {c.boltzRank}</td>
+                      <td className="num">{c.dockRank}</td>
+                      <td className="num">{c.pBinder?.toFixed(3)}</td>
+                      <td className="num">{c.predValue?.toFixed(3)}</td>
+                      <td className="muted" style={{ fontSize: 12 }}>
+                        {c.approvedIdh1
+                          ? 'approved, names R132C'
+                          : 'IDH2-selective, our near-negative'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <Verdict kind="limit" label="Why this is reported and never ranked on"
+                figures={[
+                  { n: boltz.controls[0]?.compound, k: 'its rank 1' },
+                  { n: boltz.controls[boltz.controls.length - 1]?.compound,
+                    k: `its rank ${boltz.poseRule.total}` },
+                ]}>
+                <p>
+                  Three of these four are <b>approved inhibitors of this exact
+                  mutant</b>, and they span rank 1 to rank{' '}
+                  {boltz.poseRule.total}, the widest spread the list allows. A
+                  score whose own positive controls land at both ends of its
+                  own ranking cannot order this library. Enasidenib sitting
+                  low is <i>not</i> evidence of discrimination once ivosidenib
+                  sits lower.
+                </p>
+              </Verdict>
+
+              <h3>Most of its complexes are not physically valid</h3>
+              <p>
+                The same PoseBusters configuration step 4 used, so the two
+                columns are comparable. This matters more here than it does
+                for docking: docking moved a conformer that was already valid,
+                whereas Boltz-2 generates every ligand coordinate itself.
+              </p>
+              <div className="toggles" style={{ marginBottom: 10 }}>
+                <span className="tab active">{boltz.posebusters.pass} pass</span>
+                <span className="tab">{boltz.posebusters.fail} fail</span>
+                <span className="tab">
+                  {boltz.posebusters.notAssessed} not assessed</span>
+              </div>
+              <table style={{ marginBottom: 10 }}>
+                <thead>
+                  <tr>
+                    <th>Failed check</th><th className="num">n</th>
+                    <th>What it is a check on</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {boltz.posebusters.checks.map((c) => (
+                    <tr key={c.check}>
+                      <td className="mono" style={{ fontSize: 12 }}>{c.check}</td>
+                      <td className="num" style={{ fontWeight: 700 }}>{c.n}</td>
+                      <td className="muted" style={{ fontSize: 12,
+                        color: c.scope === 'ligand' ? undefined : NEG }}>
+                        {c.scope === 'ligand'
+                          ? 'the ligand on its own'
+                          : 'the pose against its own receptor'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <Verdict label="What the failures are, and are not">
+                <p>
+                  Only <b>{boltz.posebusters.onLigandAlone}</b> of the
+                  failures are checks on the ligand by itself: bond lengths,
+                  bond angles, ring flatness, internal energy. The other{' '}
+                  <b>{boltz.posebusters.onComplex}</b> are the pose against
+                  its own protein, mostly a steric clash, measured down to
+                  2.10 &Aring; heavy-atom contacts against Glu277 and Ser280,
+                  the cross-subunit residues. <b>Boltz-2&rsquo;s ligand
+                  chemistry is sound here and its packing is not.</b> And
+                  because the receptor is predicted too, such a clash may be
+                  the protein&rsquo;s geometry rather than the
+                  ligand&rsquo;s, which is not true of docking into a crystal
+                  structure.
+                </p>
+              </Verdict>
+
+              <h3>Where it puts the ligand, against where we did</h3>
+              <p>
+                The <i>same</i> stage 01 site rule, applied through the same
+                module, so the two tracks are judged by one piece of code
+                rather than by two that agree today.
+              </p>
+              <table style={{ marginBottom: 10 }}>
+                <thead>
+                  <tr>
+                    <th>Our verdict</th><th>Boltz verdict</th>
+                    <th className="num">Compounds</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {boltz.poseRule.cross.map((c) => (
+                    <tr key={`${c.docking}-${c.boltz}`}>
+                      <td>{c.docking}</td>
+                      <td style={{ fontWeight: c.docking === c.boltz ? 700 : 400 }}>
+                        {c.boltz}</td>
+                      <td className="num" style={{ fontWeight: 700 }}>{c.n}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="hits">
+                Identical verdict on {boltz.poseRule.identical} of{' '}
+                {boltz.poseRule.total}. The affinity orders are independent
+                too: Spearman{' '}
+                {boltz.agreement?.spearman >= 0 ? '+' : ''}
+                {boltz.agreement?.spearman} at p = {boltz.agreement?.pValue},
+                n = {boltz.agreement?.n}, which is not significant.
+              </p>
+
+              <h3>
+                And it does not settle the flagged compounds, which is what it
+                was for
+              </h3>
+              <table style={{ marginBottom: 10 }}>
+                <thead>
+                  <tr>
+                    <th>Compound</th><th>Boltz verdict</th><th>PoseBusters</th>
+                    <th className="num">Atoms near 132, Boltz</th>
+                    <th className="num">ours</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {boltz.gapG9.rows.map((r) => (
+                    <tr key={r.compound}>
+                      <td>{r.compound}</td>
+                      <td style={{ fontWeight: r.boltz === 'catalytic' ? 700 : 400,
+                        color: r.boltz === 'catalytic' ? NEG : undefined }}>
+                        {r.boltz}</td>
+                      <td style={{ color: r.posebusters === 'pass' ? undefined : NEG,
+                        fontWeight: r.posebusters === 'pass' ? 700 : 400 }}>
+                        {r.posebusters}</td>
+                      <td className="num">{r.near132Boltz}</td>
+                      <td className="num">{r.near132Dock}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <Verdict kind="limit" label="Gap G9 stays open"
+                figures={[
+                  { n: boltz.gapG9.notPassingPosebusters, k: `of ${boltz.gapG9.flagged} fail PoseBusters` },
+                  { n: boltz.gapG9.boltzVerdicts.catalytic ?? 0,
+                    k: 'reach 132 on both methods' },
+                ]}>
+                <p>
+                  This run was commissioned largely to arbitrate the flagged
+                  compounds. Read at face value it clears{' '}
+                  {boltz.gapG9.flagged - (boltz.gapG9.boltzVerdicts.catalytic ?? 0)}{' '}
+                  of {boltz.gapG9.flagged} of them. That reading is not
+                  available: <b>{boltz.gapG9.notPassingPosebusters} of the{' '}
+                  {boltz.gapG9.flagged} predictions fail PoseBusters</b>, the
+                  two methods agree at chance level, and the arbitrator puts
+                  an approved inhibitor of this mutant last of{' '}
+                  {boltz.poseRule.total}. The gap therefore changes from
+                  &ldquo;no independent method has been tried&rdquo; to
+                  &ldquo;the independent method available was tried and is not
+                  fit to arbitrate on this target&rdquo;, which is a result
+                  rather than an omission.
+                </p>
+              </Verdict>
+
+              <h3>What the run does support</h3>
+              <p className="hits">
+                Top 20 on both methods <i>and</i> passing PoseBusters:{' '}
+                <b>{boltz.agreement?.concordantAndValid?.join(', ')}</b>.
+                One of those is a positive control and the rest are all
+                imidazole antifungals, so this is one chemotype plus a
+                control, not {boltz.agreement?.concordantAndValid?.length}{' '}
+                independent hits. Nothing here changes the top 100 or its
+                order.
+              </p>
+            </>
+          )}
+
+          <h2>8 &middot; What the result rests on</h2>
           <p>
             Each shortlisted compound takes its score from whichever of the
             three structures scored it best. This is how that choice fell out,

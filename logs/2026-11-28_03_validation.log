@@ -1,0 +1,74 @@
+
+========================================================================
+03_validation / 13_future_methods
+started  2026-11-28T07:23:21+00:00
+config   boltz2.yaml  sha256 cf689f1f0e0aed3a
+========================================================================
+
+  6IO0   800 residues  A=400 B=400
+  6U4J   827 residues  A=415 B=412
+  8T7O   799 residues  A=407 B=392
+
+  benchmark row is 858 residues; ours are 799-827: usable
+     5,381  library records measured
+     5,146  within the recommended 56 atoms
+       235  over it (lower bound, heavy atoms only)
+         0  over the hard 128-atom limit
+
+  Boltz-2 would be 5,146 runs, one per compound, not 15,190
+  38.6s each on an H100  ->  55 GPU-hours (28 with TensorRT), against 125 for the docking screen
+  on a shortlist of 100: 1 h
+
+  BUT: 48 GB of GPU memory is the documented floor, and the docking here was timed on a 16 GB T4.
+  Neither number above was measured on this project's hardware, and Boltz-2 was never run.
+
+written  ./app/public/data/validation/future.json
+         ./results/tables/future_methods.csv
+
+summary
+     5,381  library records measured
+     5,146  within the recommended 56 atoms
+       235  over it (lower bound, heavy atoms only)
+         0  over the hard 128-atom limit
+
+finished in 0.0s
+
+========================================================================
+03_validation / 13_future_methods
+started  2026-11-28T07:23:40+00:00
+config   boltz2.yaml  sha256 cf689f1f0e0aed3a
+========================================================================
+
+  6IO0   800 residues  A=400 B=400
+  6U4J   827 residues  A=415 B=412
+  8T7O   799 residues  A=407 B=392
+
+  benchmark row is 858 residues; ours are 799-827: usable
+     5,381  library records measured
+     5,146  within the recommended 56 atoms
+       235  over it (lower bound, heavy atoms only)
+         0  over the hard 128-atom limit
+
+  Boltz-2 would be 5,146 runs, one per compound, not 15,190
+  38.6s each on an H100  ->  55 GPU-hours (28 with TensorRT), against 125 for the docking screen
+  on a shortlist of 100: 1 h
+
+  BUT: 48 GB of GPU memory is the documented floor, and the docking here was timed on a 16 GB T4,
+  so none of the figures above was measured on this project's own hardware.
+
+  SINCE MEASURED on a rented RTX A6000 (2026-11-28): 100 compounds of the top 100, 8.3 h, about $5.
+  170 s per structure against the 38.65 s benchmark above, on a slower card at default settings;
+  peak 48,508 MiB, which confirms the 48 GB floor rather than contradicting it.
+  The projection above is therefore a FLOOR by a factor of about 4 on this receptor.
+  What the run found: see config/boltz2.yaml `result` and results/tables/boltz_results.csv.
+
+written  ./app/public/data/validation/future.json
+         ./results/tables/future_methods.csv
+
+summary
+     5,381  library records measured
+     5,146  within the recommended 56 atoms
+       235  over it (lower bound, heavy atoms only)
+         0  over the hard 128-atom limit
+
+finished in 0.0s

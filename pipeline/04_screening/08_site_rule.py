@@ -68,6 +68,7 @@ import numpy as np  # noqa: E402
 
 from tfm import paths  # noqa: E402
 from tfm.run import Run, fail, load_config  # noqa: E402
+from tfm.siterule import classify  # noqa: E402
 
 STAGE = "04_screening"
 WORK = paths.INTERIM / "docking" / "screen"
@@ -130,73 +131,6 @@ def pose_coords(sdf: Path, rank: int) -> np.ndarray | None:
             continue
         out.append((float(line[0:10]), float(line[10:20]), float(line[20:30])))
     return np.asarray(out, dtype=float) if out else None
-
-
-def classify(lig: np.ndarray, rxyz: np.ndarray, who: list, cut: float,
-             anchors: dict) -> dict:
-    """Apply the stage 01 pose rule to one pose."""
-    arg = int(anchors["arginine"])
-    trps = [int(t) for t in anchors["tryptophans"]]
-    # The FULL receptor-atom x ligand-atom matrix, kept rather than reduced
-    # straight away, because the rule needs it twice: once per receptor atom
-    # (which residues does this pose touch) and once per LIGAND atom (how much
-    # of the molecule is actually against residue 132).
-    #
-    # Why the second question is asked at all: the rule is a yes/no on one
-    # cutoff, and stage 01 measured its margin as thin, the nearest deposited
-    # ligand sitting 5.79 A from residue 132 against a 4.5 A cutoff. A flag
-    # raised by one atom at 4.4 A and a flag raised by six atoms at 3.1 A are
-    # not the same finding, and reporting only the verdict hides which one a
-    # pose is. The depth is measured and reported; it does NOT change the
-    # classification, because any threshold on it would be chosen after
-    # seeing these numbers.
-    d2full = ((rxyz[:, None, :] - lig[None, :, :]) ** 2).sum(-1)
-    d2 = d2full.min(axis=1)
-    near = d2 <= cut * cut
-    contacts = {who[i] for i in np.nonzero(near)[0]}
-    res = {(c, r) for c, r in contacts}
-
-    def depth(pick) -> tuple[int, float]:
-        """Ligand atoms within the cutoff of a residue set, and how close."""
-        idx = [i for i, (_, r) in enumerate(who) if pick(r)]
-        if not idx:
-            return 0, float("nan")
-        sub = d2full[idx]
-        return (int((sub <= cut * cut).any(axis=0).sum()),
-                round(float(np.sqrt(sub.min())), 2))
-
-    n132, d132 = depth(lambda r: r == 132)
-    nanc, danc = depth(lambda r: r in (arg, *trps))
-
-    labels = []
-    for ch in ("A", "B"):
-        if (ch, arg) in res or all((ch, t) in res for t in trps):
-            labels.append(f"allosteric-{ch}")
-    catalytic = ("A", 132) in res or ("B", 132) in res
-    allosteric = bool(labels)
-    if catalytic:
-        labels.append("catalytic")
-    if not labels:
-        labels = ["other"]
-    return {
-        "labels": labels,
-        "allosteric": allosteric,
-        "catalytic": catalytic,
-        "flagged": allosteric and catalytic,
-        "verdict": ("flagged" if (allosteric and catalytic)
-                    else "allosteric" if allosteric
-                    else "catalytic" if catalytic else "other"),
-        "contactResidues": len(res),
-        "anchors": sorted(f"{c}{r}" for c, r in res
-                          if r in (arg, *trps, 132)),
-        # How substantial each half of the verdict is. Reported, never used
-        # to classify.
-        "ligandAtoms": int(lig.shape[0]),
-        "atomsNear132": n132,
-        "minDist132": d132,
-        "atomsNearAnchors": nanc,
-        "minDistAnchors": danc,
-    }
 
 
 def main() -> None:
