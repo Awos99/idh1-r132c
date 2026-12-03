@@ -1,0 +1,625 @@
+# Stage 06 (Step 07 in the viewer): the three-axis report and hypothesis set.
+# Chapter 3 §3.9, T7 / SO2.4 + SO3.3.
+#
+# Brings together the three axes of the study WITHOUT merging them into a
+# weighted score:
+#
+#   Axis 1  Binding           stage 04 (docking rank, CNNscore, Vina, site
+#                             verdict, Boltz-2 concordance)
+#   Axis 2  Target tissue     SO2.4 (molecular weight, cLogP, TPSA, net charge
+#                             at cytosolic pH 7.1, cartilage transport
+#                             heuristics, route, Cys269 proximity)
+#   Axis 3  Paediatric safety stage 05 (FDA regulatory status, establishing
+#                             age, ClinicalTrials.gov exposure) plus clinical
+#                             suitability for chronic daily dosing (10+ years
+#                             during childhood skeletal growth)
+#
+# Every clinical profile below was verified against the retrieved FDA label
+# JSON in data/raw/openfda/, and 02_hypothesis_set.py exports the verbatim
+# FDA label sections alongside every summary so no claim has to be taken on
+# trust.
+
+tissue_properties:
+  # SO2.4: mechanistic heuristics for intramedullary cartilaginous tumour
+  # penetration, derived from articular cartilage transport studies and the
+  # 6IO0 pocket analysis (Chapter 2 / Chapter 3 §3.9). Reported as heuristics,
+  # never as a pharmacokinetic model.
+  #
+  # Fixed negative charge on aggrecan sulfated glycosaminoglycans (GAGs):
+  #   - neutral (charge 0): priority class; proven at this pocket by both
+  #     ivosidenib and olutasidenib, not Donnan-excluded by matrix GAGs.
+  #   - cationic (+1): drawn into negatively charged matrix; >= +2 risks
+  #     surface trapping and poor depth distribution.
+  #   - anionic (< 0): Donnan-excluded by sulfated GAGs; flagged especially
+  #     when the docked pose contacts Arg119 (the pocket/tissue charge conflict).
+  #   - zwitterionic: net charge 0 carrying both positive and negative ionisable
+  #     groups; reported separately because microspecies and permeability differ
+  #     from uncharged neutrals.
+  clogp_moderate_min: 0.0
+  clogp_moderate_max: 4.0
+  strong_cation_charge: 2
+  # Non-covalent docking caveat: Cys269 sits in the allosteric pocket (target
+  # of covalent IDH1 inhibitors such as LY3410738). Flag heavy-atom proximity
+  # to Cys269 SG in the docked pose.
+  cys269_residue: 269
+  cys269_proximity_A: 4.5
+
+paediatric_sub12_review:
+  # The clinical question for Ollier disease: lesions form in the first decade
+  # of life, where no approved mutant-IDH1 inhibitor is authorised (below age
+  # 12), and any disease-modifying therapy would need to be taken every day for
+  # 10+ years during childhood skeletal growth. Administration route (oral,
+  # parenteral, topical) is reported as an attribute, never applied as a filter.
+  age_cutoff_years: 12.0
+  require_paediatric_studies_for_primary_cohort: true
+
+  # Three transparent suitability tiers for 10+ year daily paediatric therapy.
+  # Reporting order only; never summed or multiplied by binding rank, and never
+  # filtered on oral route.
+  chronic_tiers:
+    - id: chronic_plausible
+      label: Chronic daily paediatric precedent, no black-box warning
+      meaning: >
+        Approved for chronic daily paediatric use below age 12, with confirmed
+        paediatric studies and no FDA black-box warning. Route is reported
+        beside each compound rather than used to exclude it. Still carries real
+        pharmacological, PK, or age-floor caveats that require experimental and
+        clinical scrutiny.
+    - id: chronic_major_caveats
+      label: Chronic or repeated paediatric use, major safety or duration caveats
+      meaning: >
+        Paediatric precedent below age 12 with paediatric studies, but carries
+        an FDA black-box warning, oncology-grade organ toxicity, short-term-only
+        paediatric label limits (e.g. 8 weeks or 6 months), or chronic
+        CNS/anticholinergic burden incompatible with benign 10+ year childhood
+        prophylaxis.
+    - id: acute_or_procedural_only
+      label: Acute, procedural, or short-term local indication only
+      meaning: >
+        Approved below age 12 solely for acute or procedural indications
+        (surgical general anaesthesia, single-dose chemotherapy antiemesis,
+        dental nerve block, or short-term topical diaper dermatitis) with no
+        chronic systemic paediatric dosing precedent.
+    - id: no_registry_studies
+      label: Approved below age 12, zero confirmed paediatric registry studies
+      meaning: >
+        FDA label establishes paediatric use below age 12, but ClinicalTrials.gov
+        holds zero confirmed paediatric studies under this molecule's own name
+        (shown transparently beside the primary 17-drug cohort).
+
+  # Curated clinical summaries verified directly against data/raw/openfda/*.json
+  # on 2026-11-28. Every entry cites the exact FDA label it was verified against
+  # and is paired with verbatim label sections in the exported JSON and CSV.
+  profiles:
+    PANTOPRAZOLE:
+      tier: chronic_major_caveats
+      therapeutic_class: Proton pump inhibitor (PPI)
+      paediatric_indication: >
+        Short-term treatment of erosive oesophagitis associated with GERD:
+        oral up to 8 weeks from age 1 (tablets/suspension, >=5 y dose table);
+        IV up to 7 days from 3 months (Protonix I.V.).
+      dosing_pattern: Short-term once-daily oral (up to 8 weeks in children) or short-term IV (up to 7 days).
+      contraindications_summary: >
+        Hypersensitivity to pantoprazole or substituted benzimidazoles;
+        concomitant rilpivirine-containing products.
+      chronic_10yr_assessment: >
+        Paediatric approval is strictly short-term (up to 8 weeks oral, 7 days IV).
+        Long-term daily PPI therapy carries FDA warnings for osteoporosis-related
+        bone fractures (directly sensitive in a skeletal disorder), hypomagnesaemia,
+        vitamin B12 deficiency, acute tubulointerstitial nephritis, fundic gland
+        polyps, and C. difficile diarrhoea.
+      reference_label: NDA020987 / NDA020988
+
+    MICONAZOLE:
+      tier: acute_or_procedural_only
+      therapeutic_class: Imidazole antifungal
+      paediatric_indication: >
+        Topical combination ointment (Vusion, with zinc oxide and petrolatum)
+        for diaper dermatitis complicated by candidiasis in infants 4 weeks
+        and older; OTC vaginal creams; adult buccal tablet (Oravig, not
+        established below age 16).
+      dosing_pattern: Short-term topical/local application; no chronic systemic dosing precedent.
+      contraindications_summary: >
+        Hypersensitivity to miconazole, milk protein concentrate (buccal tablet),
+        or excipients.
+      chronic_10yr_assessment: >
+        No chronic systemic paediatric dosing precedent exists: paediatric age
+        4 weeks comes solely from a short-term topical diaper-rash combination
+        ointment, and historical IV miconazole was withdrawn due to systemic
+        toxicity (anaphylaxis, cardiotoxicity, hyperlipidaemia).
+      reference_label: NDA021026 / NDA022404
+
+    BOSUTINIB:
+      tier: chronic_major_caveats
+      therapeutic_class: BCR-ABL1 / Src-family tyrosine kinase inhibitor (antineoplastic)
+      paediatric_indication: >
+        Chronic-phase Philadelphia chromosome-positive chronic myelogenous
+        leukaemia (Ph+ CML), newly diagnosed or resistant/intolerant, in
+        children 1 year of age and older (BOSULIF).
+      dosing_pattern: Chronic once-daily oral therapy with food.
+      contraindications_summary: >
+        History of hypersensitivity to bosutinib (anaphylaxis reported).
+      chronic_10yr_assessment: >
+        True chronic daily paediatric precedent from age 1 with no black-box
+        warning, but it is a cytotoxic/antineoplastic multi-kinase inhibitor
+        carrying severe FDA warnings for myelosuppression, hepatotoxicity
+        (monthly LFT monitoring), severe diarrhoea (~80%), cardiac failure and
+        fluid retention, renal toxicity, and embryo-fetal toxicity. High systemic
+        burden for a benign skeletal disorder; docked pose is also flagged (touches
+        residue 132).
+      reference_label: NDA203341
+
+    CLEMASTINE:
+      tier: chronic_major_caveats
+      therapeutic_class: First-generation sedating H1 antihistamine
+      paediatric_indication: >
+        Symptomatic relief of allergic rhinitis in children 6 through 12 years
+        (oral syrup) and mild urticaria/angioedema (2 mg dose).
+      dosing_pattern: Twice-daily oral syrup/tablets for symptomatic allergy relief.
+      contraindications_summary: >
+        Hypersensitivity to antihistamines of similar structure; newborns or
+        premature infants; nursing mothers; concomitant MAOIs.
+      chronic_10yr_assessment: >
+        No black-box warning, but a sedating first-generation antihistamine
+        causing daily CNS depression/impaired alertness and anticholinergic
+        effects (caution in glaucoma, GI/urinary obstruction, asthma), with
+        sparse paediatric trial documentation (3 studies, 0 posted results).
+        Poor fit for 10+ years of continuous daily paediatric dosing at school age.
+      reference_label: ANDA073399
+
+    AMLODIPINE:
+      tier: chronic_plausible
+      therapeutic_class: Dihydropyridine calcium channel blocker (antihypertensive)
+      paediatric_indication: >
+        Treatment of hypertension in children 6 to 17 years (2.5 to 5 mg once
+        daily) and adults; coronary artery disease and angina in adults.
+      dosing_pattern: Chronic once-daily oral tablets (multi-year/decade maintenance).
+      contraindications_summary: >
+        Known sensitivity to amlodipine only.
+      chronic_10yr_assessment: >
+        One of the strongest chronic daily paediatric safety profiles in the
+        top 100: routinely given once daily for years without a black-box warning
+        and with minimal contraindications. Main caveats for 10+ year repurposing
+        in normotensive children with Ollier disease are on-target blood-pressure
+        lowering (symptomatic hypotension / reflex tachycardia / peripheral
+        oedema), cationic charge (+1 at pH 7.1), and a 6-year minimum label age.
+      reference_label: NDA019787
+
+    FLUOXETINE:
+      tier: chronic_major_caveats
+      therapeutic_class: Selective serotonin reuptake inhibitor (SSRI)
+      paediatric_indication: >
+        Acute and maintenance treatment of obsessive-compulsive disorder (OCD,
+        ages 7 and older) and major depressive disorder (MDD, ages 8 and older)
+        (Prozac).
+      dosing_pattern: Chronic once-daily oral capsules/tablets/solution.
+      contraindications_summary: >
+        Concomitant MAOIs (5-week washout after stopping fluoxetine, 14 days
+        after MAOI; linezolid or IV methylene blue); pimozide; thioridazine
+        (QT prolongation).
+      chronic_10yr_assessment: >
+        Chronic daily paediatric precedent exists, but carries an FDA Black
+        Box Warning for suicidal thoughts and behaviours in children and
+        adolescents, plus specific paediatric warnings for decreased weight gain
+        and potential suppression of longitudinal height growth (directly
+        concerning in a growth-plate disorder), serotonin syndrome, mania
+        activation, bleeding risk, and QT prolongation.
+      reference_label: NDA018936
+
+    FLUVOXAMINE:
+      tier: chronic_major_caveats
+      therapeutic_class: Selective serotonin reuptake inhibitor (SSRI)
+      paediatric_indication: >
+        Treatment of obsessive-compulsive disorder (OCD) in children and
+        adolescents aged 8 to 17 years (10-week controlled trial plus 1 to 3
+        year open-label paediatric extension).
+      dosing_pattern: Chronic daily oral tablets (bedtime or divided twice daily).
+      contraindications_summary: >
+        Coadministration with tizanidine, thioridazine, alosetron, pimozide,
+        or ramelteon; concomitant MAOIs (14-day washout) due to serotonin syndrome.
+      chronic_10yr_assessment: >
+        Chronic daily paediatric precedent exists, but carries an FDA Black
+        Box Warning for paediatric suicidality, broad CYP1A2/CYP2C19/CYP3A4
+        inhibition creating extensive drug-interaction liability, and SSRI
+        paediatric behavioural/growth warnings.
+      reference_label: NDA021519
+
+    REMIFENTANIL:
+      tier: acute_or_procedural_only
+      therapeutic_class: Ultra-short-acting mu-opioid agonist (IV anaesthetic)
+      paediatric_indication: >
+        Continuous intravenous infusion as an analgesic for induction and
+        maintenance of general anaesthesia in paediatric surgery from birth
+        (Ultiva).
+      dosing_pattern: Continuous monitored IV infusion during surgery only.
+      contraindications_summary: >
+        Epidural or intrathecal administration (glycine excipient);
+        hypersensitivity to remifentanil.
+      chronic_10yr_assessment: >
+        Unsuitable for chronic daily use: acute surgical anaesthetic with an FDA
+        Black Box Warning for opioid addiction, abuse, misuse, and
+        life-threatening respiratory depression. Illustrates why strict dominance
+        on an evidence-of-review axis does not identify a chronic candidate.
+      reference_label: NDA020630
+
+    TENOFOVIR ALAFENAMIDE:
+      tier: chronic_major_caveats
+      therapeutic_class: HBV nucleoside reverse transcriptase inhibitor (antiviral prodrug)
+      paediatric_indication: >
+        Treatment of chronic hepatitis B virus (HBV) infection with compensated
+        liver disease in children 6 years and older weighing at least 25 kg
+        (Vemlidy; studied up to 96 weeks in Trial 1092).
+      dosing_pattern: Chronic once-daily oral tablet (25 mg once daily with food).
+      contraindications_summary: >
+        None listed on single-substance Vemlidy label (pre-treatment HIV testing
+        required; monotherapy must not be used in HIV-infected patients).
+      chronic_10yr_assessment: >
+        Real multi-year once-daily paediatric precedent from age 6, and its
+        FDA Black Box Warning (severe acute HBV flare upon discontinuation)
+        applies specifically to HBV-infected patients. However, long-term daily
+        use carries FDA warnings for renal impairment/tubulopathy (creatinine
+        and urine monitoring), lactic acidosis with severe hepatomegaly and
+        steatosis, HIV-1 resistance if undiagnosed coinfection occurs, and
+        paediatric bone mineral density (BMD) monitoring considerations; it is
+        also a phosphoramidate prodrug cleaved intracellularly to tenofovir
+        (which is anionic and structurally distinct from the docked prodrug).
+      reference_label: NDA208464
+
+    FOSAPREPITANT:
+      tier: acute_or_procedural_only
+      therapeutic_class: Neurokinin-1 (NK1) receptor antagonist (antiemetic prodrug)
+      paediatric_indication: >
+        Prevention of acute and delayed chemotherapy-induced nausea and vomiting
+        (CINV) in children 6 months to 17 years (single-dose IV infusion or
+        3-day IV/oral aprepitant schedule, Focinvez).
+      dosing_pattern: Single-dose or 3-day acute IV infusion prior to chemotherapy.
+      contraindications_summary: >
+        Hypersensitivity to fosaprepitant/aprepitant; concomitant pimozide
+        (CYP3A4 inhibition risking QT prolongation).
+      chronic_10yr_assessment: >
+        No chronic daily paediatric safety precedent: approved exclusively as an
+        acute intermittent chemotherapy antiemetic (rapidly converted to
+        aprepitant), with CYP3A4 inhibitor/inducer drug-interaction liability.
+      reference_label: NDA216686
+
+    RITONAVIR:
+      tier: chronic_major_caveats
+      therapeutic_class: HIV-1 protease inhibitor / CYP3A4 pharmacokinetic booster
+      paediatric_indication: >
+        Treatment of HIV-1 infection in combination with other antiretrovirals
+        in children >1 month (Norvir oral powder/tablets) and >=14 days
+        (Kaletra, lopinavir/ritonavir combination).
+      dosing_pattern: Chronic twice-daily oral therapy with meals.
+      contraindications_summary: >
+        Hypersensitivity (TEN/SJS); extensive list of drugs dependent on CYP3A
+        clearance (antiarrhythmics, sedatives, ergot alkaloids, certain statins,
+        etc.).
+      chronic_10yr_assessment: >
+        Chronic multi-year paediatric precedent exists, but carries an FDA
+        Black Box Warning for life-threatening drug-drug interactions (potent
+        irreversible CYP3A4 inhibition), plus hepatotoxicity, pancreatitis,
+        PR/QT prolongation, dyslipidaemia/lipodystrophy, and high GI toxicity,
+        which is an unacceptable systemic risk for benign non-HIV prophylaxis.
+      reference_label: NDA022417 / NDA021906
+
+    GLYCOPYRRONIUM:
+      tier: chronic_major_caveats
+      therapeutic_class: Quaternary ammonium anticholinergic (antimuscarinic)
+      paediatric_indication: >
+        Once-daily topical axillary cloth for primary axillary hyperhidrosis
+        in children 9 years and older (Qbrexza). (Note: oral glycopyrrolate
+        solution is also approved under the salt name for chronic paediatric
+        drooling ages 3 to 16.)
+      dosing_pattern: Chronic once-daily topical cloth (underarm skin); oral/parenteral forms also exist.
+      contraindications_summary: >
+        Medical conditions exacerbated by anticholinergic activity: glaucoma,
+        paralytic ileus, unstable cardiovascular status in acute haemorrhage,
+        severe ulcerative colitis, toxic megacolon, myasthenia gravis,
+        Sjogren syndrome.
+      chronic_10yr_assessment: >
+        Has chronic daily paediatric maintenance precedent with no black-box
+        warning and 197 sole-drug trial children, but carries two major
+        systemic-therapy caveats regardless of route: (1) it is a permanent
+        quaternary cation (+1) formulated topically to minimise systemic
+        absorption (~3% oral bioavailability), and (2) chronic systemic
+        antimuscarinic exposure causes urinary retention, constipation,
+        tachycardia, blurred vision, and anhidrosis/heatstroke risk in active
+        children.
+      reference_label: NDA210361
+
+    EZETIMIBE:
+      tier: chronic_plausible
+      therapeutic_class: Cholesterol absorption inhibitor (NPC1L1)
+      paediatric_indication: >
+        Adjunct to diet (in combination with a statin) to reduce elevated LDL-C
+        in children 10 years and older with heterozygous familial
+        hypercholesterolaemia (HeFH) (Zetia; monotherapy approved in adults).
+      dosing_pattern: Chronic once-daily oral tablet (10 mg/day, multi-year/decade maintenance).
+      contraindications_summary: >
+        Known hypersensitivity to ezetimibe (anaphylaxis/angioedema reported);
+        statin/fenofibrate contraindications apply when co-administered.
+      chronic_10yr_assessment: >
+        One of the cleanest chronic daily paediatric safety profiles in the
+        top 100: no black-box warning, benign tolerability, and routine
+        multi-year daily use in paediatric HeFH. Two major scientific caveats:
+        (1) its paediatric floor is age 10 (only 2 years below vorasidenib's
+        age-12 gate), and (2) it undergoes rapid, extensive intestinal
+        glucuronidation to act locally at the gut brush border, leaving very
+        low systemic unbound parent plasma concentrations (major SO2.4
+        cartilage-exposure challenge) alongside high lipophilicity (cLogP > 4).
+      reference_label: NDA021445
+
+    CELECOXIB:
+      tier: chronic_major_caveats
+      therapeutic_class: Selective COX-2 nonsteroidal anti-inflammatory drug (NSAID)
+      paediatric_indication: >
+        Relief of signs and symptoms of juvenile rheumatoid arthritis (JRA) in
+        children 2 years and older (Celebrex; oral twice daily).
+      dosing_pattern: Twice-daily oral capsules; label directs lowest dose for shortest duration.
+      contraindications_summary: >
+        Hypersensitivity or sulfonamide allergy; asthma, urticaria, or allergic
+        reactions to aspirin or NSAIDs; coronary artery bypass graft (CABG)
+        surgery setting.
+      chronic_10yr_assessment: >
+        Approved from age 2, but carries an FDA Black Box Warning for serious
+        and fatal cardiovascular thrombotic events and GI bleeding/ulceration/
+        perforation (risk increases with duration). The label explicitly warns
+        that safety and efficacy have NOT been studied beyond 6 months in
+        children and long-term paediatric cardiovascular toxicity is unknown;
+        unsuitable for 10+ year continuous daily prophylaxis.
+      reference_label: NDA020998
+
+    PALONOSETRON:
+      tier: acute_or_procedural_only
+      therapeutic_class: 5-HT3 receptor antagonist (antiemetic)
+      paediatric_indication: >
+        Single intravenous dose prior to chemotherapy for prevention of acute
+        chemotherapy-induced nausea and vomiting (CINV) in children 1 month to
+        less than 17 years (Posfrea / Aloxi).
+      dosing_pattern: Single-dose acute IV infusion before chemotherapy only.
+      contraindications_summary: >
+        Known hypersensitivity to palonosetron or its components.
+      chronic_10yr_assessment: >
+        No chronic daily paediatric safety precedent: paediatric approval is
+        solely for acute single-dose chemotherapy antiemesis (serotonin
+        syndrome warning).
+      reference_label: NDA203050
+
+    BRIVARACETAM:
+      tier: chronic_plausible
+      therapeutic_class: SV2A ligand antiepileptic (anticonvulsant)
+      paediatric_indication: >
+        Monotherapy or adjunctive treatment of partial-onset seizures in
+        patients 1 month of age and older (Briviact; oral tablets, oral
+        solution, and IV).
+      dosing_pattern: Chronic twice-daily maintenance therapy from infancy (oral or IV).
+      contraindications_summary: >
+        Hypersensitivity to brivaracetam or excipients (bronchospasm and
+        angioedema reported) only.
+      chronic_10yr_assessment: >
+        Strongest combination of early-childhood chronic daily precedent (from
+        1 month, 370 children in sole-drug trials, no black-box warning) and
+        cartilage-friendly physicochemical properties (neutral charge 0,
+        MW 212 Da, moderate cLogP 0.90, ~100% bioavailability). Key caveats for
+        10+ year non-epilepsy use: CNS-active anticonvulsant carrying FDA class
+        warnings for suicidal behaviour/ideation, somnolence/fatigue, and
+        paediatric behavioural/psychiatric adverse reactions (irritability,
+        aggression), DEA Schedule V status, lower binding rank (#96), and
+        absence from the completed Boltz-2 batch (entered top 100 under heavy-atom
+        contact evaluation).
+      reference_label: NDA205836
+
+    ARTICAINE:
+      tier: acute_or_procedural_only
+      therapeutic_class: Amide local anaesthetic (combined with epinephrine)
+      paediatric_indication: >
+        Local, infiltrative, or conductive dental anaesthesia by intraoral
+        submucosal injection in children 4 years and older (Septocaine).
+      dosing_pattern: Single procedural submucosal dental injection only.
+      contraindications_summary: >
+        Known hypersensitivity to sulfite-containing products.
+      chronic_10yr_assessment: >
+        Unsuitable for chronic systemic daily therapy: procedural local
+        anaesthetic whose systemic exposure risks CNS convulsions, coma, and
+        cardiorespiratory arrest.
+      reference_label: NDA022466
+
+    # Two additional <12 FDA-labelled drugs in the top 100 with ZERO confirmed
+    # paediatric studies in ClinicalTrials.gov (included for completeness).
+    CARBINOXAMINE:
+      tier: no_registry_studies
+      therapeutic_class: First-generation sedating H1 antihistamine
+      paediatric_indication: >
+        Symptomatic treatment of allergic rhinitis, allergic conjunctivitis,
+        and mild urticaria in children 2 years and older (Karbinal ER oral
+        suspension).
+      dosing_pattern: Twice-daily oral suspension for symptomatic allergy relief.
+      contraindications_summary: >
+        Children younger than 2 years of age (deaths reported); hypersensitivity;
+        concomitant MAOIs.
+      chronic_10yr_assessment: >
+        Zero confirmed paediatric clinical studies on ClinicalTrials.gov;
+        sedating first-generation antihistamine with daily CNS sedation,
+        anticholinergic warnings, and fatal toxicity in children under 2.
+        Unsuitable for 10+ year daily prophylactic use.
+      reference_label: NDA022556
+
+    LEVAMLODIPINE:
+      tier: no_registry_studies
+      therapeutic_class: Dihydropyridine calcium channel blocker (S-enantiomer of amlodipine)
+      paediatric_indication: >
+        Treatment of hypertension in adults and children 6 years and older
+        (Conjupri; 1.25 to 2.5 mg once daily).
+      dosing_pattern: Chronic once-daily oral tablet (multi-year maintenance).
+      contraindications_summary: >
+        Known sensitivity to amlodipine only.
+      chronic_10yr_assessment: >
+        Pharmacologically active S-enantiomer of #50 amlodipine with the same
+        chronic daily profile and minimal contraindications, but zero confirmed
+        paediatric studies under its own name in ClinicalTrials.gov (paediatric
+        clinical trials were conducted on racemic amlodipine). Same
+        hypotension/oedema and +1 cationic caveats as amlodipine.
+      reference_label: NDA212895
+
+    CICLESONIDE:
+      tier: chronic_major_caveats
+      therapeutic_class: Inhaled / intranasal corticosteroid
+      paediatric_indication: >
+        Seasonal allergic rhinitis in children 6 years and older (Omnaris nasal
+        spray) and asthma maintenance in older children/adolescents.
+      dosing_pattern: Daily intranasal or inhaled topical steroid; minimal systemic exposure by design.
+      contraindications_summary: >
+        Hypersensitivity to ciclesonide or excipients; primary treatment of status asthmaticus.
+      chronic_10yr_assessment: >
+        Topical/local airway corticosteroid engineered for minimal systemic
+        bioavailability; chronic systemic exposure would carry growth-velocity
+        suppression and adrenal-axis caveats in growing children.
+      reference_label: NDA021658 / NDA022004
+
+    AZELASTINE:
+      tier: chronic_major_caveats
+      therapeutic_class: Intranasal H1-receptor antagonist (antihistamine)
+      paediatric_indication: >
+        Relief of seasonal allergic rhinitis symptoms in paediatric patients
+        6 years and older (Dymista nasal spray, combined with fluticasone propionate).
+      dosing_pattern: Twice-daily intranasal spray; age below 12 derived from combination steroid label.
+      contraindications_summary: >
+        None listed for monotherapy nasal spray; combination carries corticosteroid precautions.
+      chronic_10yr_assessment: >
+        Local intranasal formulation with no chronic oral systemic paediatric
+        precedent; combination steroid component drives the 6-year label.
+      reference_label: NDA202236 / NDA213872
+
+    DAPAGLIFLOZIN:
+      tier: chronic_major_caveats
+      therapeutic_class: SGLT2 inhibitor
+      paediatric_indication: >
+        Adjunct to diet and exercise to improve glycaemic control in paediatric
+        patients aged 10 years and older with type 2 diabetes mellitus (Farxiga).
+      dosing_pattern: Chronic once-daily oral tablet (long-term metabolic maintenance).
+      contraindications_summary: >
+        History of serious hypersensitivity reaction to dapagliflozin;
+        ketoacidosis and volume depletion warnings.
+      chronic_10yr_assessment: >
+        Genuine chronic daily oral paediatric precedent from age 10, but
+        carries ketoacidosis, volume depletion, and urogenital infection
+        warnings, plus combination-product boxed warnings (lactic acidosis with
+        metformin) and a 10-year age floor leaving the first decade uncovered.
+      reference_label: NDA202293 / NDA205649
+
+    ESOMEPRAZOLE:
+      tier: chronic_major_caveats
+      therapeutic_class: Proton pump inhibitor (S-enantiomer of omeprazole)
+      paediatric_indication: >
+        Short-term treatment of erosive oesophagitis due to acid-mediated GERD
+        in infants 1 month to less than 1 year (up to 6 weeks) and children
+        1 to 17 years (up to 8 weeks; Nexium).
+      dosing_pattern: Short-term once-daily oral suspension/capsule (6 to 8 weeks in children).
+      contraindications_summary: >
+        Known hypersensitivity to substituted benzimidazoles; concomitant
+        rilpivirine-containing products.
+      chronic_10yr_assessment: >
+        Paediatric approval is strictly short-term (6 to 8 weeks); long-term
+        daily PPI therapy carries FDA warnings for osteoporosis-related bone
+        fractures (sensitive in a skeletal disorder), hypomagnesaemia, and B12
+        deficiency.
+      reference_label: NDA021153 / NDA021957
+
+    ATAZANAVIR:
+      tier: chronic_major_caveats
+      therapeutic_class: HIV-1 protease inhibitor
+      paediatric_indication: >
+        Treatment of HIV-1 infection in combination with other antiretroviral
+        agents in paediatric patients 3 months and older weighing at least 5 kg
+        (Reyataz).
+      dosing_pattern: Chronic once-daily oral capsule/powder (lifelong HIV maintenance).
+      contraindications_summary: >
+        Prior hypersensitivity; extensive CYP3A4/UGT1A1 drug-drug
+        contraindications; not recommended below 3 months due to kernicterus risk.
+      chronic_10yr_assessment: >
+        Extensive chronic daily oral paediatric precedent from 3 months, but
+        carries PR-interval prolongation, nephrolithiasis/cholelithiasis,
+        hyperbilirubinaemia, and severe CYP3A4 interaction burden.
+      reference_label: NDA021567 / NDA206352
+
+    DARUNAVIR:
+      tier: chronic_major_caveats
+      therapeutic_class: HIV-1 protease inhibitor
+      paediatric_indication: >
+        Treatment of HIV-1 infection in combination with other antiretroviral
+        agents in paediatric patients 3 years and older (Prezista; cobicistat
+        combination Prezcobix >=40 kg).
+      dosing_pattern: Chronic once-daily or twice-daily oral tablet/suspension (requires PK booster).
+      contraindications_summary: >
+        Concomitant use with drugs highly dependent on CYP3A for clearance;
+        hepatotoxicity and severe skin reaction warnings.
+      chronic_10yr_assessment: >
+        Chronic daily oral paediatric precedent from age 3, but requires
+        ritonavir/cobicistat CYP3A4 boosting and carries hepatotoxicity,
+        severe rash (SJS/TEN), and combination boxed-warning caveats.
+      reference_label: NDA021976 / NDA202895
+
+    VALGANCICLOVIR:
+      tier: chronic_major_caveats
+      therapeutic_class: Deoxynucleoside analogue antiviral (ganciclovir prodrug)
+      paediatric_indication: >
+        Prevention of CMV disease in paediatric kidney transplant patients
+        (4 months to 16 years) and heart transplant patients (1 month to 16 years;
+        Valcyte).
+      dosing_pattern: Once-daily oral solution/tablet for 100 to 200 days post-transplant.
+      contraindications_summary: >
+        Hypersensitivity to valganciclovir or ganciclovir.
+      chronic_10yr_assessment: >
+        Carries an FDA boxed warning for haematologic toxicity (severe
+        leukopenia, neutropenia, anaemia, thrombocytopenia), impairment of
+        fertility, and teratogenicity/carcinogenesis in animal studies,
+        incompatible with 10+ year benign paediatric prophylaxis.
+      reference_label: NDA021304 / NDA022257
+
+    VALACYCLOVIR:
+      tier: chronic_plausible
+      therapeutic_class: Nucleoside analogue antiviral (acyclovir prodrug)
+      paediatric_indication: >
+        Treatment of chickenpox (varicella) in immunocompetent paediatric
+        patients aged 2 to less than 18 years (5 days) and cold sores from
+        age 12 (Valtrex).
+      dosing_pattern: Short-course oral tablet (5 days in children; chronic suppressive dosing in adults).
+      contraindications_summary: >
+        Clinically significant hypersensitivity to valacyclovir or acyclovir.
+      chronic_10yr_assessment: >
+        Clean oral safety profile with no black-box warning and paediatric
+        approval from age 2, though paediatric label duration is short-term
+        (5 days for varicella) and renal/TTP-HUS precautions apply in
+        immunocompromised or renally impaired patients.
+      reference_label: NDA020487
+
+    FAMOTIDINE:
+      tier: chronic_plausible
+      therapeutic_class: Histamine H2-receptor antagonist
+      paediatric_indication: >
+        Treatment of peptic ulcer disease and GERD in paediatric patients
+        1 year to less than 17 years (oral suspension/tablets and IV injection).
+      dosing_pattern: Once- or twice-daily oral suspension/tablet (multi-week to chronic acid suppression).
+      contraindications_summary: >
+        History of hypersensitivity to famotidine or other H2-receptor antagonists.
+      chronic_10yr_assessment: >
+        Well-tolerated oral agent from age 1 with no black-box warning and
+        long-standing paediatric clinical familiarity, without the PPI
+        bone-fracture class warning; renal dose adjustment applies.
+      reference_label: NDA020325 / NDA020958
+
+    APREPITANT:
+      tier: acute_or_procedural_only
+      therapeutic_class: Substance P / NK1-receptor antagonist (antiemetic)
+      paediatric_indication: >
+        Prevention of acute and delayed chemotherapy-induced nausea and vomiting
+        in patients 6 months and older (Emend oral suspension/capsules; 3-day
+        per-cycle regimen).
+      dosing_pattern: Intermittent 3-day oral course per chemotherapy cycle; no chronic daily dosing.
+      contraindications_summary: >
+        Hypersensitivity; concomitant pimozide (CYP3A4 inhibition).
+      chronic_10yr_assessment: >
+        Approved from 6 months solely for intermittent 3-day chemotherapy
+        antiemesis, with no chronic daily paediatric dosing precedent and
+        moderate CYP3A4 inhibitor/inducer interactions.
+      reference_label: NDA021549 / NDA207865

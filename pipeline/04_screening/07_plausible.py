@@ -56,7 +56,7 @@ STAGE = "04_screening"
 WORK = paths.INTERIM / "docking" / "screen"
 POSES = WORK / "poses"
 RECEPTORS = paths.INTERIM / "docking" / "receptors"
-SCORES = {"cnn_vs": +1, "cnn_score": +1, "cnn_affinity": +1, "vina_kcal": -1}
+SCORES = {"consensus_cs_cv": +1, "cnn_vs": +1, "cnn_score": +1, "cnn_affinity": +1, "vina_kcal": -1}
 
 
 TEMPLATES = paths.PROCESSED / "library" / "library_3d.sdf"

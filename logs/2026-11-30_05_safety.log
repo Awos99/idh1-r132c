@@ -1,0 +1,70 @@
+
+========================================================================
+05_safety / 09_g14_age_audit
+started  2026-11-30T18:55:29+00:00
+========================================================================
+found 21 compounds in paediatric_results (G14)
+
+FAILED after 0.0s: KeyError: 'parent_chembl_id'
+
+========================================================================
+05_safety / 10_fetch_ema_status
+started  2026-11-30T18:55:46+00:00
+========================================================================
+
+FAILED after 10.5s: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+
+========================================================================
+05_safety / 09_g14_age_audit
+started  2026-11-30T18:56:07+00:00
+========================================================================
+found 21 compounds in paediatric_results (G14)
+wrote ./results/tables/safety_g14_age_audit.csv (21 compounds)
+compounds with counted custom under-18 bands: 0 / 21
+compounds with continuous mean/median age < 18y: 0 / 21
+
+finished in 0.0s
+
+========================================================================
+05_safety / 09_g14_age_audit
+started  2026-11-30T18:56:35+00:00
+========================================================================
+found 21 compounds in paediatric_results (G14)
+wrote ./results/tables/safety_g14_age_audit.csv (21 compounds)
+compounds with counted custom under-18 bands: 7 / 21
+compounds with continuous mean/median age < 18y: 14 / 21
+  TIZANIDINE           custom_u18=  10 min_cont_age=     y  NCT01405950:2-3 years=3 | NCT01405950:4-5 years=1 | NCT01405
+  AMBRISENTAN          custom_u18=   0 min_cont_age= 2.92y  
+  FOSAPREPITANT        custom_u18=  69 min_cont_age= 5.02y  NCT00818259:6 months to <2 years=19 | NCT00818259:2 years to
+  BENZYL BENZOATE      custom_u18=  65 min_cont_age=     y  NCT04205669:<12 years=65
+  AMLODIPINE           custom_u18= 381 min_cont_age=  9.7y  NCT01365481:6 - 11 years=45 | NCT01365481:12 - 17 years=105 
+  FOSAMPRENAVIR        custom_u18=   0 min_cont_age= 10.2y  
+  PALONOSETRON         custom_u18=1370 min_cont_age=  5.6y  NCT00828295:<2 years=7 | NCT00828295:2 to <6 years=34 | NCT0
+  ERTUGLIFLOZIN        custom_u18= 327 min_cont_age= 14.4y  NCT04029480:Children (2-11 years)=9 | NCT04029480:Adolescent
+  CAPECITABINE         custom_u18=   0 min_cont_age=  7.5y  
+  TENOFOVIR ALAFENAMIDE custom_u18=   0 min_cont_age= 0.02y  
+  COBIMETINIB          custom_u18=   0 min_cont_age=  8.5y  
+  LUMATEPERONE         custom_u18=   0 min_cont_age= 15.2y  
+  SULFASALAZINE        custom_u18=   0 min_cont_age= 15.0y  
+  CHLORPHENIRAMINE     custom_u18=   0 min_cont_age=  8.7y  
+  PIOGLITAZONE         custom_u18=   0 min_cont_age= 13.8y  
+  FLUVOXAMINE          custom_u18=  37 min_cont_age= 13.3y  NCT01933919:6-11 years=8 | NCT01933919:12-18 years=29
+
+finished in 0.0s
+
+========================================================================
+05_safety / 10_fetch_ema_status
+started  2026-11-30T19:19:00+00:00
+========================================================================
+fetched medicines-output-medicines-report_en.xlsx (907882 bytes, sha256 1081c0cc3d2b7dd2)
+EMA header at row 8: 39 columns
+loaded 2365 EMA human medicine records
+wrote ./results/tables/safety_ema_status.csv (100 compounds)
+EMA central EPAR matches: 34/100 (including 4 of the no_label compounds)
+EMA authorised products mentioning paediatric/children in indication: 14
+  NO-FDA RESCUED BY EMA: #88 AMPRENAVIR (Withdrawn): Agenerase
+  NO-FDA RESCUED BY EMA: #92 RIMONABANT (Withdrawn): Acomplia; Zimulti
+  NO-FDA RESCUED BY EMA: #93 MELPHALAN FLUFENAMIDE (Authorised): Pepaxti
+  NO-FDA RESCUED BY EMA: #100 VALDECOXIB (Withdrawn): Bextra; Valdyn; Valdyn (previously Kudeq)
+
+finished in 1.5s

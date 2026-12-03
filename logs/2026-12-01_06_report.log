@@ -1,0 +1,142 @@
+
+========================================================================
+06_report / 04_export_phase1_app
+started  2026-12-01T09:03:22+00:00
+========================================================================
+wrote app/public/data/validation/phase1.json
+wrote app/public/data/screen/phase1.json
+wrote app/public/data/safety/phase1.json
+
+finished in 0.0s
+
+========================================================================
+06_report / 01_tissue_properties
+started  2026-12-01T09:46:08+00:00
+config   report.yaml  sha256 902147921fcbb0be
+========================================================================
+
+SO2.4 target-tissue heuristics across 100 shortlisted compounds
+------------------------------------------------------------------------
+        48  charge class: neutral
+        38  charge class: cationic
+         7  charge class: anionic
+         4  charge class: strong_cationic
+         3  charge class: zwitterionic
+        57  cLogP band (0.0..4.0): moderate
+        40  cLogP band (0.0..4.0): high
+         3  cLogP band (0.0..4.0): hydrophilic
+        70  oral route recorded in ChEMBL
+         2  anionic compounds touching Arg119 (charge conflict)
+        39  docked pose within 4.5 A of Cys269 SG
+
+Controls (reference baseline for SO2.4):
+  # 1 OLUTASIDENIB   MW  354.8  cLogP  2.92 (moderate   )  TPSA  90.7  q=+0 (neutral )  Cys269=7.27 A
+  # 3 IVOSIDENIB     MW  583.0  cLogP  4.32 (high       )  TPSA 119.3  q=+0 (neutral )  Cys269=3.91 A
+  #31 VORASIDENIB    MW  414.7  cLogP  4.31 (high       )  TPSA  75.6  q=+0 (neutral )  Cys269=8.52 A
+
+written  ./results/tables/report_tissue_properties.csv
+
+summary
+        48  charge class: neutral
+        38  charge class: cationic
+         7  charge class: anionic
+         4  charge class: strong_cationic
+         3  charge class: zwitterionic
+        57  cLogP band (0.0..4.0): moderate
+        40  cLogP band (0.0..4.0): high
+         3  cLogP band (0.0..4.0): hydrophilic
+        70  oral route recorded in ChEMBL
+         2  anionic compounds touching Arg119 (charge conflict)
+        39  docked pose within 4.5 A of Cys269 SG
+
+finished in 0.2s
+
+========================================================================
+06_report / 02_hypothesis_set
+started  2026-12-01T09:46:09+00:00
+config   report.yaml  sha256 902147921fcbb0be
+========================================================================
+
+FAILED after 0.0s: SystemExit: 1
+
+========================================================================
+06_report / 02_hypothesis_set
+started  2026-12-01T09:47:21+00:00
+config   report.yaml  sha256 6412b57d575f9430
+========================================================================
+
+STAGE 06 / STEP 07 SUMMARY (THREE AXES, NO COMBINED SCORE)
+------------------------------------------------------------------------
+       100  shortlisted compounds on all three axes
+        20  FDA-established below age 12 (all)
+        19  FDA-established below age 12 AND >=1 paediatric study
+         4    chronic daily plausible (no BBW, route unfiltered)
+        10    chronic/repeated use with major caveats
+         5    acute, procedural, or short-term local only
+         1    below age 12 with 0 registry studies
+
+Chronic daily plausible candidates (<12 y, >=1 study, no BBW):
+  #46 AMLODIPINE         age 6.00 y  paed=20  floor=  0  q=+1 (cationic)  cLogP=2.48  MW=408.88
+  #77 EZETIMIBE          age 10.00 y  paed=22  floor=  0  q=+0 (neutral)  cLogP=4.89  MW=409.43
+  #90 VALACYCLOVIR       age 2.00 y  paed=21  floor=  0  q=+1 (cationic)  cLogP=-0.8  MW=324.34
+  #96 FAMOTIDINE         age 1.00 y  paed=10  floor=  0  q=+1 (cationic)  cLogP=-0.95  MW=337.46
+
+written  ./results/tables/report_three_axes.csv
+written  ./results/tables/report_paediatric_sub12_clinical.csv
+written  ./app/public/data/report/report.json
+merged   ./app/public/data/facts.json key 'report'
+updated  ./app/public/data/manifest.json slug 'report'
+
+summary
+       100  shortlisted compounds on all three axes
+        20  FDA-established below age 12 (all)
+        19  FDA-established below age 12 AND >=1 paediatric study
+         4    chronic daily plausible (no BBW, route unfiltered)
+        10    chronic/repeated use with major caveats
+         5    acute, procedural, or short-term local only
+         1    below age 12 with 0 registry studies
+
+finished in 0.0s
+
+========================================================================
+06_report / 04_export_phase1_app
+started  2026-12-01T09:47:26+00:00
+========================================================================
+wrote app/public/data/validation/phase1.json
+wrote app/public/data/screen/phase1.json
+wrote app/public/data/safety/phase1.json
+
+finished in 0.0s
+
+========================================================================
+06_report / 04_export_phase1_app
+started  2026-12-01T13:26:43+00:00
+========================================================================
+wrote app/public/data/validation/phase1.json
+wrote app/public/data/screen/phase1.json
+wrote app/public/data/screen/phase2_boltz.json
+wrote app/public/data/safety/phase1.json
+
+finished in 0.0s
+
+========================================================================
+06_report / 04_export_phase1_app
+started  2026-12-01T14:35:09+00:00
+========================================================================
+wrote app/public/data/validation/phase1.json
+wrote app/public/data/screen/phase1.json
+wrote app/public/data/screen/phase2_boltz.json
+wrote app/public/data/safety/phase1.json
+
+finished in 0.0s
+
+========================================================================
+06_report / 04_export_phase1_app
+started  2026-12-01T14:58:55+00:00
+========================================================================
+wrote app/public/data/validation/phase1.json
+wrote app/public/data/screen/phase1.json
+wrote app/public/data/screen/phase2_boltz.json
+wrote app/public/data/safety/phase1.json
+
+finished in 0.0s

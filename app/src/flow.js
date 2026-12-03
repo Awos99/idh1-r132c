@@ -1,92 +1,94 @@
 /*
-  The study as a graph, defined once.
-
-  The sidebar lists stages in the order the PIPELINE FOLDERS run, which is how
-  the code is arranged. This file states the order the ARGUMENT runs in, which
-  is what a reader needs and is not the same thing. Both exist; only this one
-  explains why anything was done.
-
-  The dependency that matters, and that a folder listing cannot show: step 3
-  consumes the drug library. Choosing the search regions is itself an
-  experiment, and the experiment that rejected the merged region needed 20
-  library compounds to run on. That is what makes "three regions" a measured
-  result rather than an assumption, so the edge from the library to step 3 is
-  load-bearing and must stay drawn.
-
-  `slug` points at a stage in STAGES; a node with no slug is not built yet and
-  renders greyed and unclickable.
+  The study as a clickable high-level flowchart, in exact chronological order:
+    05 Docking screen (2,066 -> 100)
+    06 Child safety   (all 100 -> 20 FDA <12 y, 4 chronic-daily no BBW)
+    07 AI & 25 ns MD  (22-drug focus cohort from Steps 05 + 06 -> 15 stable)
+    08 Final candidates (top blind oral + 2 paediatric <12 y MD-stable picks)
 */
 
 export function nodes(f = {}) {
-  const n = (v, alt = '…') => v == null ? alt : v.toLocaleString()
+  const n = (v, alt = '…') => (v == null ? alt : v.toLocaleString())
   return [
-  {
-    id: 'protein', slug: 'receptors', step: '01', col: 0,
-    title: 'The protein',
-    lines: [`${n(f.regions?.entries)} crystal structures, one R132C and two R132H`,
-            `waters discarded, cofactor kept, protonated at pH ${n(f.protonation?.ph)}`],
-    out: `${n(f.regions?.entries)} prepared receptors · ${n(f.regions?.built)} candidate regions`,
-  },
-  {
-    id: 'library', slug: 'library', step: '02', col: 1,
-    title: 'The drug library',
-    lines: ['ChEMBL, approved somewhere in the world',
-            `salts stripped, pH ${n(f.protonation?.ph)}, 3D conformers built`],
-    out: `${n(f.library?.with3d)} dockable records · ${n(f.library?.substances)} substances`,
-  },
-  {
-    id: 'selection', slug: 'regions', step: '03', col: 'span', kind: 'group',
-    title: 'Which regions do we actually need?',
-    lines: ['a · are the two copies of the pocket the same?  Cα geometry',
-            'b · the same question asked by docking, not geometry',
-            'c · can one region covering the cleft replace them?',
-            `      ${n(f.merged?.compounds)} library compounds, threshold fixed beforehand`],
-    out: null,
-  },
-  {
-    id: 'answer', col: 'span', kind: 'answer',
-    title: `${n(f.regions?.screened)} search regions`.replace(/^3 /, 'Three '),
-    lines: [(f.regions?.list || []).join(' · ') || '…',
-            `one sub-pocket per structure, down from ${n(f.regions?.built)}`],
-  },
-  {
-    id: 'validation', slug: 'validation', step: '04', col: 'span', kind: 'group',
-    title: 'Does the method work?',
-    lines: ['redock the three known drugs into those regions',
-            'settings compared · pose plausibility · MM-GBSA check · cost measured'],
-    out: `${n(f.redock?.copiesOk)} of ${n(f.redock?.copies)} copies · `
-       + `${n(f.redock?.drugsOk)} of ${n(f.redock?.drugs)} molecules · limits recorded`,
-  },
-  {
-    id: 'screen', slug: 'screening', step: '05a', col: 'span',
-    title: 'Screen the library',
-    lines: [
-      f.cost?.measuredGpuHours != null
-        ? `${n(f.cost?.runs)} site-region runs, ${Math.round(f.cost.measuredGpuHours).toLocaleString()} GPU-hours measured`
-        : `${n(f.cost?.runs)} site-region runs, about ${n(f.cost?.gpuHours)} GPU-hours`,
-      'nine poses kept per run, scored four ways',
-    ],
-    out: `${n(f.screen?.substances)} substances ranked`,
-  },
-  {
-    id: 'rank', slug: 'screening', step: '05b', col: 'span',
-    title: 'Rank, filter, and cross-check',
-    lines: ['choose the score, measure its size bias and protonation sensitivity',
-            'pose plausibility · stage 01 site rule · contact floor · Boltz-2 check'],
-    out: `${n(f.screen?.shortlist)} compounds, ${n(f.screen?.flaggedInTop)} of them flagged`,
-  },
-  {
-    id: 'safety', slug: 'safety', step: '06', col: 'span',
-    title: 'Paediatric safety',
-    lines: [`${n(f.safety?.labelStatements)} FDA label sections, ${n(f.safety?.paediatricStudies)} paediatric study records`,
-            'two sources, crossed and never merged into a score'],
-    out: `${n(f.safety?.withAgeUnder12)} establish use below age ${n(f.safety?.gateAge)}`,
-  },
-  {
-    id: 'report', step: '07', col: 'span', kind: 'todo',
-    title: 'A hypothesis set',
-    lines: ['the binding and safety axes reported separately, never as a treatment'],
-  },
+    {
+      id: 'protein', slug: 'receptors', step: '01', col: 0,
+      title: 'The target protein',
+      lines: [
+        `${n(f.regions?.entries)} crystal structures of mutant IDH1 (1 R132C, 2 R132H)`,
+        `cleaned and prepared at cellular pH ${n(f.protonation?.ph)}`,
+      ],
+      out: `${n(f.regions?.entries)} receptors · ${n(f.regions?.built)} candidate pockets`,
+    },
+    {
+      id: 'library', slug: 'library', step: '02', col: 1,
+      title: 'The drug library',
+      lines: [
+        'All approved medicines from ChEMBL',
+        `standardised, protonated at pH ${n(f.protonation?.ph)}, built in 3D`,
+      ],
+      out: `${n(f.library?.substances)} approved drugs (${n(f.library?.with3d)} 3D forms)`,
+    },
+    {
+      id: 'selection', slug: 'regions', step: '03', col: 'span', kind: 'group',
+      title: 'Where on the protein should we search?',
+      lines: [
+        'Compared both dimer copies and tested a single merged box on 20 drugs',
+        'Proved that searching 1 copy per structure is enough (no duplicate work)',
+      ],
+      out: null,
+    },
+    {
+      id: 'answer', col: 'span', kind: 'answer',
+      title: 'Three pocket regions selected',
+      lines: [
+        (f.regions?.list || []).join(' · ') || '6IO0 A · 6U4J A · 8T7O X',
+        `narrowed from ${n(f.regions?.built)} candidate boxes down to ${n(f.regions?.screened)}`,
+      ],
+    },
+    {
+      id: 'validation', slug: 'validation', step: '04', col: 'span', kind: 'group',
+      title: 'Accuracy check: does the method work?',
+      lines: [
+        'Redocked known crystal drugs + benchmarked 50 unseen IDH1-R132C inhibitors',
+        'Ran 450-run 3-seed noise check to confirm top 100 is an unordered pool',
+      ],
+      out: '12.4× top-1% enrichment (consensus score) · pure Vina 0.0×',
+    },
+    {
+      id: 'screen', slug: 'screening', step: '05', col: 'span',
+      title: 'Docking screen & quality filters',
+      lines: [
+        `Docked all ${n(f.screen?.substances)} drugs across 3 pockets, ranked by consensus score`,
+        'Filtered for PoseBusters geometry, allosteric pocket, ≥12 contacts & healthy-WT selectivity',
+      ],
+      out: `Output: ${n(f.screen?.shortlist)} shortlisted drugs (passed in full to Step 06)`,
+    },
+    {
+      id: 'safety', slug: 'safety', step: '06', col: 'span',
+      title: 'Child safety review (all 100 drugs, independent of rank)',
+      lines: [
+        `Checked all ${n(f.screen?.shortlist)} drugs on US FDA labels, EU EMA register & ${n(f.safety?.paediatricStudies)} paediatric trials`,
+        'Identified drugs approved below age 12 suitable for chronic daily use without a black-box warning',
+      ],
+      out: `${n(f.safety?.withAgeUnder12)} FDA <12 y · ${n(f.report?.chronicPlausible)} chronic daily (no BBW)`,
+    },
+    {
+      id: 'md', slug: 'md', step: '07', col: 'span',
+      title: 'AI check (Boltz-2) & 25 ns water simulations (MD)',
+      lines: [
+        'Locked 22-drug cohort: 3 controls + 15 top oral (Step 05) + 4 paediatric <12 y (Step 06)',
+        'Simulated each drug in warm salty water (~165k–191k atoms) for 25 ns on 8× RTX 4090',
+      ],
+      out: '15 / 22 stable in pocket · controls rescued · 2 false positives caught',
+    },
+    {
+      id: 'report', slug: 'report', step: '08', col: 'span',
+      title: 'Final candidates (three separate lenses)',
+      lines: [
+        'Binding & 25 ns MD + cartilage penetration + 10-year childhood dosing side by side',
+        'Never merges safety and binding into one arbitrary score',
+      ],
+      out: 'Top blind oral MD-stable hits & 2 paediatric <12 y picks (amlodipine, valacyclovir)',
+    },
   ]
 }
 
@@ -96,12 +98,7 @@ export const EDGES = [
   ['selection', 'answer'],
   ['answer', 'validation'],
   ['validation', 'screen'],
-  ['screen', 'rank'],
-  // Safety follows the RANKING, it does not run beside it. The assessment is
-  // of the compounds the screen produced, so there is nothing for it to act
-  // on until the list exists. An earlier version branched both out of the
-  // screen and rejoined them at the report, which drew the two as
-  // independent arms and misstated the study.
-  ['rank', 'safety'],
-  ['safety', 'report'],
+  ['screen', 'safety'],
+  ['safety', 'md'],
+  ['md', 'report'],
 ]

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Verdict from '../components/Verdict.jsx'
 import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
+import { SafetyPhase1 } from '../components/Phase1Panel.jsx'
 
 /*
   Step 6: the paediatric safety axis. SO3.1, SO3.2 and SO3.3.
@@ -710,6 +711,8 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
         )}
       </div>
 
+      <SafetyPhase1 />
+
       <StepConclusion
         headline={
           `Of the ${fmt(s.compounds)} ranked compounds, ${fmt(s.withAgeUnder12)} ` +
@@ -723,8 +726,8 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
           { n: fmt(s.noEvidenceEither), k: 'with nothing from either source' },
           { n: fmt(s.notDominated), k: 'not dominated on the safety axis' },
         ]}
-        next={{ step: '07', slug: 'report', title: 'Report',
-          ready: ready?.has('report') }}
+        next={{ step: '07', slug: 'md', title: 'AI & 25 ns MD',
+          ready: ready?.has('md') }}
         onOpen={onOpen}
       >
         <p>

@@ -618,7 +618,7 @@ function Attrition({ summary }) {
 export default function LibraryStage({ stage, onOpen, ready, facts }) {
   const [index, setIndex] = useState(null)
   const [summary, setSummary] = useState(null)
-  const [tab, setTab] = useState('browse')
+  const [tab, setTab] = useState('attrition')
   const [open, setOpen] = useState(null)
 
   useEffect(() => {
@@ -667,14 +667,14 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
       <Band hint="standardised, then built in 3D">Analysis</Band>
 
       <div className="tabs">
-        <button className={`tab ${tab === 'browse' ? 'active' : ''}`} onClick={() => setTab('browse')}>
-          Browse
-        </button>
         <button className={`tab ${tab === 'attrition' ? 'active' : ''}`} onClick={() => setTab('attrition')}>
-          Attrition
+          1 · How 4,225 became 2,066 (Attrition)
         </button>
         <button className={`tab ${tab === 'crystal' ? 'active' : ''}`} onClick={() => setTab('crystal')}>
-          Crystal check
+          2 · 3D Geometry Check
+        </button>
+        <button className={`tab ${tab === 'browse' ? 'active' : ''}`} onClick={() => setTab('browse')}>
+          3 · Explore All 3D Forms ({index.length.toLocaleString()})
         </button>
       </div>
 
@@ -696,7 +696,7 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
               k: 'embedding failures', open: 'failures' },
           ]}
           onFigure={setOpen}
-          next={{ step: '03', slug: 'regions', title: 'Which regions',
+          next={{ step: '03', slug: 'regions', title: 'Where to search',
                   ready: ready?.has('regions') }}
           onOpen={onOpen}>
           <p>

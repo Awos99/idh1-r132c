@@ -1,0 +1,3 @@
+pair,drug,ligand,source_entry,source_copy,target_entry,target_region,pocket_ca_rmsd_A,top_pose_rmsd_A,best_rmsd_A,top_pose_rmsd_local_A,best_rmsd_local_A,first_rank_under_threshold,first_rank_under_threshold_local,vina_kcal_per_mol,cnn_score,cnn_affinity,cnn_vs,n_poses,passed
+AOU_into_6u4j_A,Compound A,AOU,6IO0,A501,6U4J,A,3.185,5.33,5.33,4.962,4.819,,,42.56057,0.451590687,6.8545680046,3.0954589844,9,False
+PWV_into_6io0_A,Olutasidenib,PWV,6U4J,A503,6IO0,A,3.185,3.324,3.324,2.526,2.526,,,-7.88648,0.6455927491,6.7692875862,4.3702030182,9,False

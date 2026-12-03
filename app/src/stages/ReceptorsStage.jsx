@@ -800,8 +800,8 @@ export default function ReceptorsStage({ stage, onOpen, ready }) {
           n: st.value(data), k: st.label(data), open: st.id,
         }))}
         onFigure={setOpen}
-        next={{ step: '03', slug: 'regions', title: 'Which regions',
-                ready: ready?.has('regions') }}
+        next={{ step: '02', slug: 'library', title: 'The drug library',
+                ready: ready?.has('library') }}
         onOpen={onOpen}>
         <p>
           Each structure gives two copies of the Arg119 sub-pocket, the

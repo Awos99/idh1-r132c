@@ -1,35 +1,56 @@
-/* A quiet, academic palette: off-white paper, hairline rules, one accent.
-   The viewer is for reading results, so nothing here competes with the data. */
+/* High-contrast, color-coded scientific UI:
+   - Deep navy sidebar (#0f172a) separates navigation from content
+   - Cool slate canvas (#f1f5f9) lifts pure-white cards (#ffffff)
+   - Semantic colors carry consistent meaning everywhere:
+     Blue = process/active · Teal = stable/winner · Amber = caution/drift · Red = excluded/unstable */
 
 :root {
-  --paper: #fbfaf7;
+  --paper: #f1f5f9;
   --surface: #ffffff;
-  --ink: #1c1c1a;
-  --ink-soft: #5d5c57;
-  --ink-faint: #8d8b84;
-  --rule: #e2e0d9;
-  --rule-strong: #cbc8bf;
-  --accent: #1f4e79;
-  --accent-soft: #eaf0f6;
-  --warn: #9a6a00;
-  --radius: 10px;
+  --surface-tint: #f8fafc;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --ink-faint: #64748b;
+  --rule: #e2e8f0;
+  --rule-strong: #cbd5e1;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --good: #0f766e;
+  --good-soft: #ecfdf5;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --sidebar-bg: #0f172a;
+  --sidebar-ink: #e2e8f0;
+  --sidebar-muted: #94a3b8;
+  --radius: 11px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #16161a;
-    --surface: #1d1d22;
-    --ink: #eceae4;
-    --ink-soft: #a9a69e;
-    --ink-faint: #76736c;
-    --rule: #2d2d34;
-    --rule-strong: #3d3d45;
-    --accent: #7fb0e0;
-    --accent-soft: #1f2b38;
-    --warn: #d9a441;
-  }
+:root[data-theme="dark"] {
+  --paper: #0b1120;
+  --surface: #131c31;
+  --surface-tint: #18233c;
+  --ink: #f1f5f9;
+  --ink-soft: #cbd5e1;
+  --ink-faint: #94a3b8;
+  --rule: #23314d;
+  --rule-strong: #334669;
+  --accent: #60a5fa;
+  --accent-soft: #172554;
+  --good: #2dd4bf;
+  --good-soft: #0f2e2b;
+  --warn: #fbbf24;
+  --warn-soft: #2e2108;
+  --danger: #f87171;
+  --danger-soft: #311216;
+  --sidebar-bg: #070b14;
+  --sidebar-ink: #e2e8f0;
+  --sidebar-muted: #64748b;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 * { box-sizing: border-box; }
@@ -42,7 +63,7 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -51,97 +72,154 @@ body {
 .shell { display: flex; height: 100%; }
 
 .sidebar {
-  width: 236px;
-  flex: 0 0 236px;
-  border-right: 1px solid var(--rule);
-  padding: 22px 16px;
+  width: 248px;
+  flex: 0 0 248px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-ink);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 24px 14px;
   overflow-y: auto;
 }
 
-.brand { font-weight: 600; letter-spacing: -0.01em; margin-bottom: 2px; }
-.brand-sub { color: var(--ink-faint); font-size: 12px; margin-bottom: 24px; }
+.brand { font-weight: 700; font-size: 16px; color: #ffffff; letter-spacing: -0.015em; margin: 0 0 2px 6px; }
+.brand-sub { color: var(--sidebar-muted); font-size: 12px; margin: 0 0 24px 6px; }
 
 .nav-label {
   font-size: 10.5px;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--ink-faint);
-  margin: 0 0 8px 6px;
+  letter-spacing: 0.1em;
+  color: var(--sidebar-muted);
+  margin: 0 0 8px 8px;
+  font-weight: 600;
 }
 
 .nav-item {
-  display: block;
+  display: flex;
+  align-items: center;
   width: 100%;
   text-align: left;
   border: 0;
   background: none;
   font: inherit;
-  color: var(--ink-soft);
-  padding: 7px 10px;
-  border-radius: 7px;
+  font-size: 13.5px;
+  color: #cbd5e1;
+  padding: 8px 10px;
+  border-radius: 8px;
   cursor: pointer;
-  margin-bottom: 1px;
+  margin-bottom: 3px;
+  transition: background 0.12s, color 0.12s;
 }
-.nav-item:hover:not(:disabled) { background: var(--surface); color: var(--ink); }
-.nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 550; }
-.nav-item:disabled { color: var(--ink-faint); cursor: default; opacity: 0.55; }
-.nav-item .step { font-variant-numeric: tabular-nums; opacity: 0.6; margin-right: 7px; }
+.nav-item:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+.nav-item.active {
+  background: #1d4ed8;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(29, 78, 216, 0.45);
+}
+.nav-item:disabled { color: #475569; cursor: default; opacity: 0.6; }
+.nav-item .step {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+  margin-right: 9px;
+  min-width: 18px;
+}
 
-.main { flex: 1; overflow-y: auto; padding: 28px 32px 48px; min-width: 0; }
+.main { flex: 1; overflow-y: auto; padding: 28px 36px 56px; min-width: 0; max-width: 1220px; }
 
-h1 { font-size: 19px; font-weight: 600; margin: 0 0 3px; letter-spacing: -0.015em; }
-/* h2 and h3 had NO rule of their own, so they fell back to the browser's
-   defaults: 21px for h2, which is LARGER than the 19px page title, and the
-   section headings therefore outranked the page they sat on. Sized below h1
-   here, with the Band label left as the strong divider it already was.
-   `.modal-head h2` and `.modal-body h3` are more specific and still win. */
+h1 { font-size: 23px; font-weight: 700; margin: 0 0 5px; letter-spacing: -0.02em; color: var(--ink); }
 h2 {
-  font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em;
-  margin: 28px 0 8px; color: var(--ink);
+  font-size: 16px; font-weight: 700; letter-spacing: -0.01em;
+  margin: 28px 0 10px; color: var(--ink);
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
 }
 h3 {
-  font-size: 13.5px; font-weight: 600; letter-spacing: -0.005em;
+  font-size: 14px; font-weight: 650; letter-spacing: -0.005em;
   margin: 22px 0 6px; color: var(--ink);
 }
-.lede { color: var(--ink-soft); margin: 0 0 22px; }
+.lede { color: var(--ink-soft); font-size: 14.5px; margin: 0 0 22px; }
 
 /* ---- generic pieces -------------------------------------------------- */
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--radius);
-  padding: 16px 18px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
 }
 
-.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-.stat { flex: 1 1 130px; }
-.stat .n { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.stat .k { color: var(--ink-faint); font-size: 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.stat {
+  flex: 1 1 150px;
+  background: var(--surface-tint);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+.stat .n { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.stat .k { color: var(--ink-soft); font-size: 12px; margin-top: 2px; line-height: 1.35; }
 
+.tbl-wrap { overflow-x: auto; margin-top: 6px; }
 table { border-collapse: collapse; width: 100%; font-size: 13px; }
-th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); }
-th { color: var(--ink-faint); font-weight: 500; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+thead th {
+  background: var(--surface-tint);
+  color: var(--ink-faint);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--rule-strong);
+}
+tbody tr:hover { background: var(--accent-soft); }
+tbody tr.highlight { background: var(--good-soft); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
 
-.muted { color: var(--ink-faint); }
+.muted { color: var(--ink-soft); }
 .mono { font-family: var(--mono); font-size: 12.5px; }
 
 .note {
-  border-left: 2px solid var(--rule-strong);
-  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-tint);
+  padding: 8px 14px;
+  border-radius: 0 7px 7px 0;
   color: var(--ink-soft);
   font-size: 13px;
-  margin: 16px 0;
+  margin: 14px 0;
 }
 
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
-.tab {
-  border: 0; background: none; font: inherit; color: var(--ink-soft);
-  padding: 7px 12px; cursor: pointer; border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--rule);
+  padding: 4px;
+  border-radius: 10px;
+  border-bottom: 0;
+  margin-bottom: 18px;
 }
-.tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 550; }
+.tab {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  padding: 6px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-bottom: 0;
+  transition: background 0.12s, color 0.12s;
+}
+.tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.5); }
+.tab.active {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 650;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
 
 /* ---- library browser ------------------------------------------------- */
 
@@ -294,31 +372,32 @@ button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
    filled box.
 */
 .verdict {
-  background: transparent;
-  border: 0;
-  border-left: 3px solid var(--accent);
-  border-radius: 0;
-  padding: 2px 0 2px 14px;
-  margin: 16px 0 0;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 9px 9px 0;
+  padding: 13px 16px;
+  margin: 18px 0 0;
 }
-.verdict + .verdict { margin-top: 10px; }
+.verdict + .verdict { margin-top: 12px; }
 .verdict .vlabel {
-  font-size: 10.5px;
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
-  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-weight: 700;
   color: var(--accent);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
-.verdict .vbody { font-size: 13.5px; line-height: 1.55; color: var(--ink); }
-.verdict .vbody strong { font-weight: 600; }
+.verdict .vbody { font-size: 13.5px; line-height: 1.58; color: var(--ink); }
+.verdict .vbody strong { font-weight: 650; }
 .verdict .vbody p { margin: 0; }
 .verdict .vbody p + p { margin-top: 7px; }
 
-/* A verdict that reports a limit rather than a result. Same structure, so it
-   reads as a conclusion and not as an error; different colour, so a reader
-   skimming for problems finds them. */
-.verdict.limit { border-left-color: var(--warn); }
+.verdict.limit {
+  background: var(--warn-soft);
+  border-color: color-mix(in srgb, var(--warn) 25%, transparent);
+  border-left-color: var(--warn);
+}
 .verdict.limit .vlabel { color: var(--warn); }
 
 .vgrid {
@@ -364,9 +443,10 @@ button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
 .flownode.col1 { grid-column: 2; }
 
 .flownode .fstep {
-  position: absolute; top: -9px; left: 14px;
-  background: var(--paper); padding: 0 6px;
-  font-family: var(--mono); font-size: 11px; color: var(--ink-faint);
+  position: absolute; top: -11px; left: 14px;
+  background: var(--accent); color: #ffffff;
+  padding: 1px 8px; border-radius: 999px;
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700;
 }
 .flownode .ftitle { font-weight: 600; font-size: 14.5px; margin-bottom: 4px; }
 .flownode .fline {
@@ -426,16 +506,18 @@ button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
 
 /* ---- step frame: input, analysis, conclusion -------------------------- */
 .band {
-  display: flex; align-items: baseline; gap: 10px;
-  margin: 26px 0 12px;
+  display: flex; align-items: center; gap: 10px;
+  margin: 30px 0 14px;
 }
 .band:first-of-type { margin-top: 18px; }
 .band .bnum {
-  font-family: var(--mono); font-size: 11px; color: var(--ink-faint);
-  text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;
+  font-family: var(--sans); font-size: 11px; color: #ffffff;
+  background: #1d4ed8;
+  padding: 3px 11px; border-radius: 999px;
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
 }
-.band .brule { flex: 1; height: 1px; background: var(--rule); }
-.band .bhint { font-size: 12px; color: var(--ink-faint); }
+.band .brule { flex: 1; height: 1px; background: var(--rule-strong); }
+.band .bhint { font-size: 12px; color: var(--ink-faint); font-weight: 500; }
 
 .inputs { display: flex; flex-wrap: wrap; gap: 8px 26px; }
 .inputs .ii { font-size: 12.5px; color: var(--ink-soft); }

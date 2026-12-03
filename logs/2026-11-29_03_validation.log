@@ -1,0 +1,190 @@
+
+========================================================================
+03_validation / 14_crossdock
+started  2026-11-29T20:58:24+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+DRY RUN: writing cross-docking jobs.json for Colab
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn rescore, cpu 1
+
+=== Compound A (AOU, 6IO0 A501) -> 6U4J region A ===
+  box 18.39 A  receptor 6u4j_A.pdb
+=== Olutasidenib (PWV, 6U4J A503) -> 6IO0 region A ===
+  box 19.18 A  receptor 6io0_A.pdb
+         2  cross-docking jobs written
+
+written  ./data/interim/docking/validation/jobs.json
+Next: uv run python pipeline/03_validation/04_stage_for_colab.py
+
+summary
+         2  cross-docking jobs written
+
+finished in 0.0s
+
+========================================================================
+03_validation / 04_stage_for_colab
+started  2026-11-29T20:58:25+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+  data/interim/docking/receptors/6io0_A.pdb                1,031,539 bytes
+  data/interim/docking/receptors/6u4j_A.pdb                1,064,911 bytes
+  data/interim/docking/receptors/manifest.json                 6,884 bytes
+  data/interim/docking/validation/6io0_A501_input.sdf          4,515 bytes
+  data/interim/docking/validation/6u4j_A503_input.sdf          3,423 bytes
+
+  16 pose file(s) from an earlier run are NOT being staged:
+    6u4j_A503_regionM_poses.sdf
+    6io0_A501_cnnnone_poses.sdf
+    6u4j_B504_poses.sdf
+    6io0_A501_poses.sdf
+    6u4j_A503_cnnnone_poses.sdf
+    6io0_A501_regionM_poses.sdf
+    6u4j_A503_poses.sdf
+    6io0_B506_cnnnone_poses.sdf
+    8t7o_A502_regionM_poses.sdf
+    6u4j_B504_regionM_poses.sdf
+    8t7o_A502_exh64_poses.sdf
+    6io0_B506_regionM_poses.sdf
+    8t7o_A502_cnnnone_poses.sdf
+    6u4j_B504_cnnnone_poses.sdf
+    6io0_B506_poses.sdf
+    8t7o_A502_poses.sdf
+  The notebook skips jobs whose output exists, so uploading these would keep
+  the old results.
+         6  files staged
+
+staged   ./data/interim/colab_upload
+         2,112,393 bytes in 6 files
+
+WHAT TO DO, in order
+--------------------
+1. Upload the staged folder to Google Drive, so that it lands at
+
+       MyDrive/tfm-idh1/
+
+   The folder's INTERNAL layout must be preserved: the notebook expects
+   MyDrive/tfm-idh1/data/interim/docking/... exactly as staged. Dragging
+   the folder colab_upload/ into MyDrive and renaming it tfm-idh1 does this.
+
+2. Open notebooks/colab_dock.ipynb in Colab.
+   Runtime > Change runtime type > T4 GPU. Then run every cell in order.
+   It will verify the checksums before it docks anything.
+
+3. When it finishes, it writes the poses back to
+
+       MyDrive/tfm-idh1/results/
+
+   Download that folder and put its contents into
+
+       data/interim/docking/validation/
+
+4. Then, back here:
+
+       uv run python pipeline/03_validation/04_stage_for_colab.py --collect
+       uv run python pipeline/03_validation/03_redock.py
+
+   The first checks everything came back and reports the measured timing.
+   The second computes the RMSDs locally, with code that is under version
+   control, rather than in a notebook cell.
+
+
+summary
+         6  files staged
+
+finished in 0.0s
+
+========================================================================
+03_validation / 04_stage_for_colab
+started  2026-11-29T21:09:30+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+Checking what came back from Colab.
+
+  crossdock_AOU_into_6u4j_A_poses.sdf   27,620 bytes
+  crossdock_PWV_into_6io0_A_poses.sdf   22,275 bytes
+
+  mean 61.0s per run on the Colab GPU
+  the full screen is 15,190 site-region runs: about 257 GPU-hours at this rate,
+  though these five are reference ligands and not typical of the library
+         2  pose files returned
+
+All poses are back. Next:
+    uv run python pipeline/03_validation/03_redock.py
+
+summary
+         2  pose files returned
+
+finished in 0.0s
+
+========================================================================
+03_validation / 14_crossdock
+started  2026-11-29T21:09:30+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn rescore, cpu 1
+
+=== Compound A (AOU, 6IO0 A501) -> 6U4J region A ===
+  box 18.39 A  receptor 6u4j_A.pdb
+  reusing crossdock_AOU_into_6u4j_A_poses.sdf
+  top pose 5.33 A  best of 9 5.33 A  first under 2.0 A at rank none  CNNscore 0.452  [FAIL]
+
+=== Olutasidenib (PWV, 6U4J A503) -> 6IO0 region A ===
+  box 19.18 A  receptor 6io0_A.pdb
+  reusing crossdock_PWV_into_6io0_A_poses.sdf
+  top pose 3.32 A  best of 9 3.32 A  first under 2.0 A at rank none  CNNscore 0.646  [FAIL]
+
+         2  cross-docking pairs
+         0  top pose within 2.0 A
+
+written  ./results/tables/validation_crossdock.csv
+
+summary
+         2  cross-docking pairs
+         0  top pose within 2.0 A
+
+finished in 0.0s
+
+========================================================================
+03_validation / 14_crossdock
+started  2026-11-29T21:10:18+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+search   exhaustiveness 8, 9 modes, seed 0xc0ffee, cnn rescore, cpu 1
+
+=== Compound A (AOU, 6IO0 A501) -> 6U4J region A ===
+  box 18.39 A  receptor 6u4j_A.pdb
+  reusing crossdock_AOU_into_6u4j_A_poses.sdf
+  top pose 5.33 A (global) / 4.96 A (pocket-local)  best 5.33 / 4.82 A  Vina +42.56 kcal/mol  CNNscore 0.452  [FAIL]
+
+=== Olutasidenib (PWV, 6U4J A503) -> 6IO0 region A ===
+  box 19.18 A  receptor 6io0_A.pdb
+  reusing crossdock_PWV_into_6io0_A_poses.sdf
+  top pose 3.32 A (global) / 2.53 A (pocket-local)  best 3.32 / 2.53 A  Vina -7.89 kcal/mol  CNNscore 0.646  [FAIL]
+
+         2  cross-docking pairs
+         0  top pose within 2.0 A
+
+written  ./results/tables/validation_crossdock.csv
+
+summary
+         2  cross-docking pairs
+         0  top pose within 2.0 A
+
+finished in 0.1s
+
+========================================================================
+03_validation / 05_export_app
+started  2026-11-29T21:12:52+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+         5  copies exported
+         4  reproduced within 2.0 A
+
+written  ./app/public/data/validation/validation.json
+         ./app/public/data/validation/sdf/
+
+summary
+         5  copies exported
+         4  reproduced within 2.0 A
+
+finished in 0.2s

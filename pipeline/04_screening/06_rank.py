@@ -54,7 +54,7 @@ SLUG = "screening"
 WORK = paths.INTERIM / "docking" / "screen"
 
 #: Direction of better, per score.
-SCORES = {"cnn_vs": +1, "cnn_score": +1, "cnn_affinity": +1, "vina_kcal": -1}
+SCORES = {"consensus_cs_cv": +1, "cnn_vs": +1, "cnn_score": +1, "cnn_affinity": +1, "vina_kcal": -1}
 
 #: The approved mutant-IDH1 inhibitors in the library, and what each one is
 #: evidence for. Enasidenib is IDH2-selective: it is a near-negative, and

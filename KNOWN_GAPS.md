@@ -15,6 +15,14 @@ G1 (third search region X), G2 (dual-allosteric tie-break and axis-straddling fl
 and G3 (Dimorphite-DL protonation at cytosolic pH 7.1) have been implemented and
 removed per the rule above.
 
+**Phase 1 update (1 December 2026):**
+- **G6, G7, G10 (CLOSED):** ChEMBL_37 R132C enrichment benchmark completed (`15_fetch_chembl_actives.py`, `17_build_enrichment_set.py`, `18_collect_enrichment.py`): 50 unseen diverse R132C actives (<=200 nM) vs. 75 experimentally measured mutant-IDH1 inactives (>=10 uM) and 496 property-matched library decoys. `consensus_cs_cv` (50/50 rank consensus of `CNNscore` and `CNN_VS`) won early enrichment (BEDROC20 = 0.520, EF1% = 10.92x/12.42x, EF5% = 6.07x, AUC = 0.773) and was promoted to `ranking.primary` in `config/docking.yaml`, propagating cleanly through Stages 04, 05, 06, and the viewer app.
+- **G11 (CLOSED):** Cross-docking completed (`14_crossdock.py`, `validation_crossdock.csv`): both Arg119 pairs failed rigid cross-docking (5.33 A and 3.32 A RMSD), quantifying receptor-plasticity cost.
+- **G12 (CLOSED):** 50 compounds x 3 regions x 3 seeds (450 runs) completed (`16_stage_seed_variance.py`, `19_collect_seed_variance.py`, `validation_seed_variance.csv`): median `CNNscore` SD = 0.0138 (~28x the ~0.0005 adjacent gap; Spearman rho = 0.461/0.525), confirming the top 100 is a candidate pool rather than a strict order.
+- **G13 (PARTIALLY CLOSED):** EMA central human medicines report fetched (`10_fetch_ema_status.py`, `safety_ema_status.csv`): 44/100 matched in EMA EPARs (16 with paediatric indication text; 3 no-FDA compounds resolved as EMA-withdrawn). Nationally authorised EU generics remain outside central EPAR scope.
+- **G14 (CLOSED):** Continuous-age and custom-band audit completed (`09_g14_age_audit.py`, `safety_g14_age_audit.csv`): 8/26 `paediatric_results` compounds have countable custom under-18 bands and 19/26 have continuous mean/median age < 18 years.
+- **Remaining open:** G4 (documentation-only: heavy-atom wording), G5 (ivosidenib scoring failure), G8 (PDB memorisation ceiling), G9 (flagged poses; Phase 2 steered+relaxed Boltz-2 ablation staged next).
+
 ---
 
 ## Not gaps, recorded so they are not mistaken for gaps

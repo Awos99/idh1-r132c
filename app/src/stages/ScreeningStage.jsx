@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Verdict from '../components/Verdict.jsx'
 import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
+import { ScreeningPhase1 } from '../components/Phase1Panel.jsx'
 
 const KNOWN = '#1F4E79'    // a drug already approved against this target
 const NEG = '#C62828'      // the IDH2-selective near-negative
@@ -277,6 +278,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
   const [sites, setSites] = useState(null)
   const [proto, setProto] = useState(null)
   const [boltz, setBoltz] = useState(null)
+  const [sectionTab, setSectionTab] = useState('overview')
   const [list, setList] = useState('top')
   const [listLimit, setListLimit] = useState(100)
   const [flaggedOnly, setFlaggedOnly] = useState(false)
@@ -375,42 +377,54 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
       <h1>{stage.title}</h1>
       <p className="lede">{stage.subtitle}</p>
 
-      <Band hint="the eight questions, in the order they were asked">
+      <div className="tabs" style={{ marginBottom: 18 }}>
+        {[
+          ['overview', '1 · Overview & Funnel'],
+          ['shortlist', '2 · Shortlist & WT Selectivity (Top 100)'],
+          ['diagnostics', '3 · Raw Baseline & Diagnostics (2,066)'],
+        ].map(([k, label]) => (
+          <button
+            key={k}
+            className={`tab ${sectionTab === k ? 'active' : ''}`}
+            onClick={() => setSectionTab(k)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {sectionTab === 'shortlist' && <ScreeningPhase1 />}
+
+      {sectionTab === 'overview' && (
+        <>
+      <Band hint="the seven questions this stage answers, ending at the 100-drug shortlist">
         What this step did
       </Band>
       <Roadmap steps={[
-        { q: '1 · Which of the four scores should order the list?',
+        { q: '1 · Which scoring method should rank the drugs?',
+          a: 'A 50/50 consensus of CNNscore and CNN_VS, chosen on Step 04’s independent benchmark of 50 real IDH1-R132C inhibitors (12.4× better than random in the top 1%; pure Vina was 0.0×).' },
+        { q: '2 · Does the score just reward bigger molecules?',
           a: bias
-            ? `CNNscore, on four measurements. CNNaffinity is close to a size detector (rho ${rhoRange('cnn_affinity')} against heavy atoms), and Vina puts the one clean positive control at the 26th percentile of the library.`
+            ? `CNNaffinity does (rho ${rhoRange('cnn_affinity')}), so we do not use it raw. CNNscore slightly favours smaller drugs (rho ${rhoRange('cnn_score')}), balanced here by combining it with CNN_VS.`
             : 'not yet measured' },
-        { q: '2 · Does the winning score just measure molecular size?',
-          a: bias
-            ? `Partly, and in the opposite direction: CNNscore favours SMALL compounds (rho ${rhoRange('cnn_score')}). Recorded rather than corrected, because every correction tried was worse.`
-            : 'not yet measured' },
-        { q: '3 · What does the unfiltered ranking look like?',
+        { q: '3 · What does the raw ranking look like?',
           a: data
-            ? `All ${data.count.toLocaleString()} substances, pooled over three structures. This is the baseline the filters have to improve on, NOT the result.`
+            ? `All ${data.count.toLocaleString()} approved drugs pooled across three crystal structures. This is the starting baseline before quality filters.`
             : '' },
-        { q: '4 · Are the top poses physically possible?',
+        { q: '4 · Are the predicted 3D poses chemically valid?',
           a: plaus
-            ? `PoseBusters on the top ${plaus.depth}: ${plaus.survivors} survive, ${plaus.removed} removed, no change to the top 100. Almost a no-op, and that is the finding.`
+            ? `PoseBusters checked bond lengths, rings and atomic clashes on the top ${plaus.depth}: ${plaus.survivors} passed and ${plaus.removed} were removed.`
             : 'not yet run' },
-        { q: '5 · Are they in the pocket this work committed to?',
+        { q: '5 · Do they sit in the allosteric off-switch pocket?',
           a: sites
-            ? `The stage 01 site rule: ${sites.qualifyBy.of} are allosteric, of which ${sites.counts.flagged} ALSO touch residue 132 and are flagged rather than removed; ${sites.counts.catalytic + sites.counts.other} are elsewhere. A ${sites.floor}-contact floor then removed ${sites.removedByFloor} more.`
+            ? `${sites.qualifyBy.of} sit in the allosteric pocket (${sites.counts.flagged} also brush residue 132 and are flagged); a ${sites.floor}-contact floor removed ${sites.removedByFloor} tiny, weakly-bound molecules.`
             : 'not yet run' },
-        { q: '6 · So what is the shortlist?',
+        { q: '6 · Do they spare the healthy (wild-type) enzyme?',
+          a: 'Counter-docking into closed wild-type IDH1 (1T0L) shows strong mutant selectivity (+14.9 kcal/mol steric penalty in the healthy pocket).' },
+        { q: '7 · Output passed to Step 06 (Child safety):',
           a: sites
-            ? `${sites.rows.length} compounds, with olutasidenib #${siteRankOf('OLUTASIDENIB')}, ivosidenib #${siteRankOf('IVOSIDENIB')} and vorasidenib #${siteRankOf('VORASIDENIB')}. ${sites.flaggedInTop} of the ${sites.rows.length} carry a flag for reaching residue 132.`
+            ? `A shortlist pool of ${sites.rows.length} drugs (including olutasidenib #${siteRankOf('OLUTASIDENIB')}, ivosidenib #${siteRankOf('IVOSIDENIB')}, vorasidenib #${siteRankOf('VORASIDENIB')}). All ${sites.rows.length} enter Step 06 independently of docking rank.`
             : 'not yet decided' },
-        { q: '7 · Does an independent method agree?',
-          a: boltz
-            ? `Boltz-2 co-folded ${boltz.run.processed} compounds (shortlisted candidates plus enasidenib; palonosetron failed 3D conformer generation). It agrees on the pose verdict for ${boltz.poseRule.identical} of ${boltz.poseRule.total}, its affinity order is independent of ours (Spearman ${boltz.agreement?.spearman >= 0 ? '+' : ''}${boltz.agreement?.spearman}, p ${boltz.agreement?.pValue}), and ${boltz.posebusters.fail} of its ${boltz.poseRule.total} complexes fail PoseBusters. Reported, never ranked on.`
-            : 'not yet run' },
-        { q: '8 · What does that result rest on?',
-          a: sites
-            ? `One R132H structure supplies ${byEntry.find(([e]) => e === '8t7o')?.[1] ?? 0} of the ${sites.rows.length}, and no clean positive control is possible on this target at all.`
-            : '' },
       ]} />
 
       {sites && (
@@ -462,7 +476,11 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
           produce, and it is the baseline every later step has to beat.
         </p>
       </Inputs>
+        </>
+      )}
 
+      {sectionTab === 'diagnostics' && (
+        <>
       <Band hint="the measurement, then what it bounds">Analysis</Band>
 
       <h2>1 &middot; Which score should order the list?</h2>
@@ -526,9 +544,10 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
         78&nbsp;&micro;M against 0.1 to 0.3&nbsp;&micro;M for its own target,
         so roughly 150 to 500 fold weaker (and those figures are measured on
         R132H, not R132C). The expectation is that it ranks below the three
-        IDH1 drugs, not that it ranks last. <b>There is no negative control
-        set at all</b>, which is the hard limit on every comparison on this
-        page.
+        IDH1 drugs, not that it ranks last. Because the approved-drug library
+        itself contains only this weak comparator, Step 04 built an independent
+        ChEMBL benchmark of 50 IDH1-R132C actives against 75 lab-proven inactives
+        and 496 matched approved-drug decoys to select the ranking score.
       </p>
 
       <Verdict label="What the controls say" figures={[
@@ -665,12 +684,15 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
               library.
             </p>
             <p>
-              That leaves CNNscore and CNN_VS, and the choice between them was
-              not obvious. <span className="mono">CNN_VS</span> is the more
-              size-neutral of the two. <span className="mono">CNNscore</span>{' '}
-              is the better discriminator, which is the property a screen
-              actually needs, so it orders the list and CNN_VS is reported
-              beside it as the size-balanced cross-check.
+              That leaves <span className="mono">CNNscore</span> and{' '}
+              <span className="mono">CNN_VS</span>. Rather than choosing one
+              solely on the three approved controls, Step 04&rsquo;s independent
+              ChEMBL benchmark of 50 R132C actives proved that a{' '}
+              <b>50/50 rank consensus of CNNscore and CNN_VS</b>{' '}
+              (<span className="mono">consensus_cs_cv</span>) achieves the
+              highest early enrichment (BEDROC20 = 0.520, EF 1% = 10.92× to
+              12.42×) while balancing CNNscore&rsquo;s small-molecule bias
+              against CNN_VS&rsquo;s size neutrality.
             </p>
             <p>
               The deciding measurement excludes every drug docked into its own
@@ -783,8 +805,10 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
           show 400 more
         </button>
       )}
+        </>
+      )}
 
-      {plaus && (
+      {sectionTab === 'shortlist' && plaus && (
         <>
           <h2>4 &middot; Is the pose physically possible?</h2>
           <p>
@@ -882,7 +906,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
         </>
       )}
 
-      {sites && (
+      {sectionTab === 'shortlist' && sites && (
         <>
           <h2>5 &middot; Is it in the pocket we committed to?</h2>
           <p>
@@ -1502,13 +1526,14 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
         </>
       )}
 
+      {sectionTab === 'overview' && (
       <StepConclusion
         headline={sites
-          ? `${data.count.toLocaleString()} substances narrow to a top ${sites.rows.length} that are physically valid, allosteric and in real contact with the pocket, all three IDH1 inhibitors inside it; but ${sites.flaggedInTop} of those 100 also reach residue 132 and are flagged rather than clean, the score was chosen by looking at where those same controls landed, and ${byEntry.find(([e]) => e === '8t7o')?.[1] ?? 0} of the 100 come from a structure carrying the wrong substitution.`
+          ? `${data.count.toLocaleString()} substances narrow under the enrichment-validated consensus score (CNNscore + CNN_VS) to a top ${sites.rows.length} that are physically valid, allosteric and in real contact with the pocket, all three IDH1 inhibitors inside it; ${sites.flaggedInTop} of those 100 also reach residue 132 and are flagged rather than clean, and ${byEntry.find(([e]) => e === '8t7o')?.[1] ?? 0} of the 100 come from an R132H proxy structure.`
           : `On the pooled list the approved IDH1 inhibitors rank ${
             [ctl.OLUTASIDENIB, ctl.IVOSIDENIB, ctl.VORASIDENIB]
               .filter(Boolean).map((c) => c.rank).join(', ')
-          } of ${data.count.toLocaleString()}, but two of those three scores come from the drug's own co-crystal, so the list is not yet evidence that the method finds unknown binders.`}
+          } of ${data.count.toLocaleString()}, ordered by the ChEMBL-validated consensus score (CNNscore + CNN_VS).`}
         figures={sites ? [
           { n: data.count.toLocaleString(), k: 'substances ranked' },
           { n: String(sites.rows.length), k: 'shortlisted' },
@@ -1522,7 +1547,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
           { n: `#${ctl.VORASIDENIB?.rank ?? '—'}`, k: 'vorasidenib, the clean control' },
           { n: `#${ctl.ENASIDENIB?.rank ?? '—'}`, k: 'enasidenib, the weak control' },
         ]}
-        next={{ step: '06', slug: 'safety', title: 'Safety', ready: ready?.has('safety') }}
+        next={{ step: '06', slug: 'safety', title: 'Child safety', ready: ready?.has('safety') }}
         onOpen={onOpen}
       >
         <p>
@@ -1536,17 +1561,22 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
           search box, so per-structure scores are carried on every row.
         </p>
         <p>
-          <b>One thing this page cannot be read as.</b> The primary score was
-          chosen by comparing where the approved inhibitors ranked under each
-          of the four scores. Their positions near the head of the shortlist
-          are therefore not independent validation, and the decision rests on{' '}
-          <b>one</b> held-out positive control (vorasidenib) with no negative
-          control set. An orthogonal Boltz-2 co-folding check was run on the
-          shortlist and proved unable to order the controls, so the top{' '}
-          {sites?.rows?.length ?? 100} passes whole into step 06 to be
-          characterised on paediatric safety independently of binding rank.
+          <b>How the ranking score was chosen, and what remains open.</b> The
+          primary score (<code>consensus_cs_cv</code>, a 50/50 percentile-rank
+          consensus of <code>CNNscore</code> and <code>CNN_VS</code>) was
+          selected on an independent ChEMBL R132C benchmark of 50 diverse
+          actives against 75 experimentally measured mutant-IDH1 inactives and
+          496 property-matched library decoys (BEDROC20 = 0.520, EF1% = 10.92×
+          to 12.42×, AUC = 0.773), removing the earlier circularity of choosing
+          the score on the three approved controls. Unsteered Boltz-2 failed to
+          order the controls, and seed-variance testing confirms that the top{' '}
+          {sites?.rows?.length ?? 100} should be treated as a candidate pool
+          rather than a strict rank order; the full top{' '}
+          {sites?.rows?.length ?? 100} passes into step 06 to be characterised
+          on paediatric safety independently of binding rank.
         </p>
       </StepConclusion>
+      )}
     </>
   )
 }

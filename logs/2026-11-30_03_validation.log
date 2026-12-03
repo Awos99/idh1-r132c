@@ -1,0 +1,160 @@
+
+========================================================================
+03_validation / 15_fetch_chembl_actives
+started  2026-11-30T18:44:37+00:00
+========================================================================
+ChEMBL release: ChEMBL_37
+target: CHEMBL2007625 (Isocitrate dehydrogenase [NADP] cytoplasmic)
+  saved activities_0000.json: 1000 records (cumulative 1000)
+  saved activities_0001.json: 1000 records (cumulative 2000)
+  saved activities_0002.json: 1000 records (cumulative 3000)
+  saved activities_0003.json: 1000 records (cumulative 4000)
+  saved activities_0004.json: 1000 records (cumulative 5000)
+  saved activities_0005.json: 1000 records (cumulative 6000)
+  saved activities_0006.json: 1000 records (cumulative 7000)
+  saved activities_0007.json: 1000 records (cumulative 8000)
+  saved activities_0008.json: 1000 records (cumulative 9000)
+  saved activities_0009.json: 1000 records (cumulative 10000)
+
+========================================================================
+03_validation / 16_stage_seed_variance
+started  2026-11-30T18:45:29+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+staged 450 jobs (50 compounds x 3 regions x 3 seeds)
+seeds: ['0xc0ffee', '0x1badd00d', '0x5eed2026']
+bundle: ./data/interim/docking/seed_variance/stage
+manifest: ./data/interim/docking/seed_variance/seed_variance_sample.csv
+run on compute node: python3 run_shard.py --jobs jobs.json --workers 256
+
+finished in 0.1s
+  saved activities_0010.json: 1000 records (cumulative 11000)
+  saved activities_0011.json: 1000 records (cumulative 12000)
+  saved activities_0012.json: 1000 records (cumulative 13000)
+  saved activities_0013.json: 790 records (cumulative 13790)
+wrote ./data/raw/chembl_idh1_actives/PROVENANCE.md (15 files, 13790 records)
+
+finished in 69.7s
+
+========================================================================
+03_validation / 17_build_enrichment_set
+started  2026-11-30T18:47:16+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+parsed 5161 unique ChEMBL IDH1 molecules
+
+FAILED after 0.2s: RuntimeError: bad any cast
+
+========================================================================
+03_validation / 17_build_enrichment_set
+started  2026-11-30T18:47:47+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+parsed 5161 unique ChEMBL IDH1 molecules
+selected 1 scaffold-diverse R132C actives (<=200 nM)
+selected 1 scaffold-diverse measured mutant-IDH1 inactives (>=10 uM)
+matched 0 property-matched library decoys (Tanimoto < 0.35)
+  active_r132c       n=  1 | MW 630.0 | cLogP 4.43 | HA 44.0 | RotB 8.0
+  inactive_measured  n=  1 | MW 249.3 | cLogP 0.40 | HA 17.0 | RotB 1.0
+wrote ./results/tables/validation_enrichment_set.csv (2 rows)
+staged 6 docking jobs (1 actives + 1 measured inactives x 3 regions)
+bundle: ./data/interim/docking/enrichment/stage
+run on compute node: python3 run_shard.py --jobs jobs.json --workers 256
+
+finished in 0.9s
+
+========================================================================
+03_validation / 17_build_enrichment_set
+started  2026-11-30T18:48:32+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+parsed 5161 unique ChEMBL IDH1 molecules
+selected 50 diverse R132C actives (<=200 nM, pairwise Tc < 0.45)
+selected 75 diverse measured mutant-IDH1 inactives (>=10 uM)
+matched 500 property-matched library decoys (Tanimoto < 0.35)
+  active_r132c       n= 50 | MW 461.1 | cLogP 4.45 | HA 32.0 | RotB 6.0
+  inactive_measured  n= 75 | MW 366.6 | cLogP 3.37 | HA 27.0 | RotB 4.0
+  decoy_library      n=500 | MW 435.3 | cLogP 4.00 | HA 31.0 | RotB 6.0
+wrote ./results/tables/validation_enrichment_set.csv (625 rows)
+staged 375 docking jobs (50 actives + 75 measured inactives x 3 regions)
+bundle: ./data/interim/docking/enrichment/stage
+run on compute node: python3 run_shard.py --jobs jobs.json --workers 256
+
+finished in 12.7s
+
+========================================================================
+03_validation / 18_collect_enrichment
+started  2026-11-30T21:29:57+00:00
+========================================================================
+collected 125 scored compounds (500 missing)
+
+Benchmark vs_measured_inactives (actives=50, negatives=75):
+  cnn_score          AUC=0.663  BEDROC20=0.802  EF1%= 2.50  EF5%=2.08  EF10%=1.88
+  cnn_affinity       AUC=0.798  BEDROC20=0.908  EF1%= 2.50  EF5%=2.50  EF10%=2.29
+  cnn_vs             AUC=0.775  BEDROC20=0.885  EF1%= 2.50  EF5%=2.50  EF10%=2.29
+  vina_neg           AUC=0.653  BEDROC20=0.494  EF1%= 0.00  EF5%=1.25  EF10%=1.46
+  consensus_cs_cv    AUC=0.737  BEDROC20=0.833  EF1%= 2.50  EF5%=2.50  EF10%=1.88
+  consensus_cs_vina  AUC=0.697  BEDROC20=0.708  EF1%= 2.50  EF5%=1.67  EF10%=1.67
+
+Benchmark vs_library_decoys (actives=50, negatives=0):
+  cnn_score          AUC=nan  BEDROC20=nan  EF1%= 1.00  EF5%=1.00  EF10%=1.00
+  cnn_affinity       AUC=nan  BEDROC20=nan  EF1%= 1.00  EF5%=1.00  EF10%=1.00
+  cnn_vs             AUC=nan  BEDROC20=nan  EF1%= 1.00  EF5%=1.00  EF10%=1.00
+  vina_neg           AUC=nan  BEDROC20=nan  EF1%= 1.00  EF5%=1.00  EF10%=1.00
+  consensus_cs_cv    AUC=nan  BEDROC20=nan  EF1%= 1.00  EF5%=1.00  EF10%=1.00
+  consensus_cs_vina  AUC=nan  BEDROC20=nan  EF1%= 1.00  EF5%=1.00  EF10%=1.00
+
+Benchmark vs_all_negatives (actives=50, negatives=75):
+  cnn_score          AUC=0.663  BEDROC20=0.802  EF1%= 2.50  EF5%=2.08  EF10%=1.88
+  cnn_affinity       AUC=0.798  BEDROC20=0.908  EF1%= 2.50  EF5%=2.50  EF10%=2.29
+  cnn_vs             AUC=0.775  BEDROC20=0.885  EF1%= 2.50  EF5%=2.50  EF10%=2.29
+  vina_neg           AUC=0.653  BEDROC20=0.494  EF1%= 0.00  EF5%=1.25  EF10%=1.46
+  consensus_cs_cv    AUC=0.737  BEDROC20=0.833  EF1%= 2.50  EF5%=2.50  EF10%=1.88
+  consensus_cs_vina  AUC=0.697  BEDROC20=0.708  EF1%= 2.50  EF5%=1.67  EF10%=1.67
+wrote ./results/tables/validation_enrichment_metrics.csv
+
+finished in 0.1s
+
+========================================================================
+03_validation / 18_collect_enrichment
+started  2026-11-30T21:30:18+00:00
+========================================================================
+collected 621 scored compounds (4 missing)
+
+Benchmark vs_measured_inactives (actives=50, negatives=75):
+  cnn_score          AUC=0.663  BEDROC20=0.802  EF1%= 2.50  EF5%=2.08  EF10%=1.88
+  cnn_affinity       AUC=0.798  BEDROC20=0.908  EF1%= 2.50  EF5%=2.50  EF10%=2.29
+  cnn_vs             AUC=0.775  BEDROC20=0.885  EF1%= 2.50  EF5%=2.50  EF10%=2.29
+  vina_neg           AUC=0.653  BEDROC20=0.494  EF1%= 0.00  EF5%=1.25  EF10%=1.46
+  consensus_cs_cv    AUC=0.746  BEDROC20=0.833  EF1%= 2.50  EF5%=2.50  EF10%=1.88
+  consensus_cs_vina  AUC=0.691  BEDROC20=0.676  EF1%= 2.50  EF5%=1.67  EF10%=1.67
+
+Benchmark vs_library_decoys (actives=50, negatives=496):
+  cnn_score          AUC=0.726  BEDROC20=0.481  EF1%=10.92  EF5%=4.85  EF10%=3.38
+  cnn_affinity       AUC=0.715  BEDROC20=0.272  EF1%= 2.18  EF5%=3.24  EF10%=2.18
+  cnn_vs             AUC=0.796  BEDROC20=0.476  EF1%= 6.55  EF5%=4.85  EF10%=3.77
+  vina_neg           AUC=0.628  BEDROC20=0.160  EF1%= 0.00  EF5%=1.62  EF10%=1.59
+  consensus_cs_cv    AUC=0.773  BEDROC20=0.520  EF1%=10.92  EF5%=6.07  EF10%=3.77
+  consensus_cs_vina  AUC=0.720  BEDROC20=0.406  EF1%= 8.74  EF5%=4.85  EF10%=2.78
+
+Benchmark vs_all_negatives (actives=50, negatives=571):
+  cnn_score          AUC=0.717  BEDROC20=0.434  EF1%=10.35  EF5%=4.81  EF10%=3.41
+  cnn_affinity       AUC=0.726  BEDROC20=0.274  EF1%= 4.14  EF5%=3.21  EF10%=2.40
+  cnn_vs             AUC=0.793  BEDROC20=0.449  EF1%= 8.28  EF5%=4.81  EF10%=3.81
+  vina_neg           AUC=0.631  BEDROC20=0.150  EF1%= 0.00  EF5%=1.60  EF10%=1.60
+  consensus_cs_cv    AUC=0.769  BEDROC20=0.471  EF1%=12.42  EF5%=6.01  EF10%=3.41
+  consensus_cs_vina  AUC=0.716  BEDROC20=0.358  EF1%= 8.28  EF5%=4.81  EF10%=2.60
+wrote ./results/tables/validation_enrichment_metrics.csv
+
+finished in 0.1s
+
+========================================================================
+03_validation / 19_collect_seed_variance
+started  2026-11-30T23:27:40+00:00
+========================================================================
+wrote ./results/tables/validation_seed_variance.csv (50 compounds x 3 seeds)
+CNNscore per-compound SD: median=0.01380, max=0.19329 (vs. ~0.0005 adjacent top-100 gap)
+Vina per-compound SD:     median=0.0505 kcal/mol
+Seed-to-seed rank correlation: Spearman rho=0.461/0.525, Kendall tau=0.334
+
+finished in 0.1s

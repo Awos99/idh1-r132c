@@ -1,0 +1,78 @@
+
+========================================================================
+04_screening / 12_orthogonal_signals
+started  2026-11-30T18:52:38+00:00
+========================================================================
+crystal ref 6io0_A: 0 PLIF bits (HB=0, PI=0, SB=0)
+crystal ref 6u4j_A: 25 PLIF bits (HB=11, PI=1, SB=0)
+crystal ref 8t7o_X: 13 PLIF bits (HB=6, PI=0, SB=0)
+
+FAILED after 2.9s: SystemExit: 1
+
+========================================================================
+04_screening / 12_orthogonal_signals
+started  2026-11-30T18:53:06+00:00
+========================================================================
+crystal ref 6io0_A: 11 PLIF bits (HB=1, PI=0, SB=0)
+crystal ref 6u4j_A: 15 PLIF bits (HB=4, PI=1, SB=0)
+crystal ref 8t7o_X: 13 PLIF bits (HB=3, PI=1, SB=0)
+wrote ./results/tables/screen_orthogonal_signals.csv (100 compounds)
+deliverability breakdown: {'systemic_approved': 67, 'topical_only': 11, 'route_unrecorded': 9, 'withdrawn': 13}
+PAINS > 0: 5
+Brenk > 0: 37
+MD-eligible systemic approved (PAINS=0, blind to GO3): 64
+top 15 MD-eligible systemic non-control candidates:
+  # 6 VANDETANIB           6u4j_A CNN=0.9819 Vina=-11.61 HB=3 PI=1 PLIF=0.476 Shape=0.476 (allosteric)
+  # 8 SULPIRIDE            6u4j_A CNN=0.9788 Vina= -8.18 HB=3 PI=0 PLIF=0.333 Shape=0.383 (flagged)
+  #10 HALOFANTRINE         8t7o_X CNN=0.9742 Vina= -7.21 HB=1 PI=0 PLIF=0.333 Shape=0.382 (allosteric)
+  #14 PANTOPRAZOLE         6u4j_A CNN=0.9702 Vina= -8.90 HB=3 PI=0 PLIF=0.304 Shape=0.583 (allosteric)
+  #15 ACORAMIDIS           6io0_A CNN=0.9699 Vina= -8.17 HB=6 PI=1 PLIF=0.364 Shape=0.391 (allosteric)
+  #17 MICONAZOLE           8t7o_X CNN=0.9672 Vina= -6.72 HB=0 PI=0 PLIF=0.429 Shape=0.422 (allosteric)
+  #18 BROMODIPHENHYDRAMINE 8t7o_X CNN=0.9671 Vina= -5.20 HB=0 PI=0 PLIF=0.250 Shape=0.438 (allosteric)
+  #19 PRIMAQUINE           6u4j_A CNN=0.9670 Vina= -7.35 HB=2 PI=0 PLIF=0.333 Shape=0.407 (allosteric)
+  #20 TIZANIDINE           6u4j_A CNN=0.9667 Vina= -7.11 HB=1 PI=0 PLIF=0.385 Shape=0.332 (flagged)
+  #22 COBIMETINIB          8t7o_X CNN=0.9662 Vina= -7.39 HB=1 PI=0 PLIF=0.429 Shape=0.451 (allosteric)
+  #25 LUMATEPERONE         8t7o_X CNN=0.9636 Vina= -8.42 HB=1 PI=0 PLIF=0.263 Shape=0.377 (allosteric)
+  #26 BOSUTINIB            6u4j_A CNN=0.9630 Vina=-10.60 HB=3 PI=1 PLIF=0.381 Shape=0.411 (flagged)
+  #28 HYDROXYZINE          8t7o_X CNN=0.9606 Vina= -6.89 HB=0 PI=0 PLIF=0.333 Shape=0.398 (allosteric)
+  #31 CLEMASTINE           8t7o_X CNN=0.9573 Vina= -6.33 HB=0 PI=0 PLIF=0.250 Shape=0.410 (allosteric)
+  #33 ENCORAFENIB          8t7o_X CNN=0.9566 Vina= -7.12 HB=1 PI=0 PLIF=0.368 Shape=0.335 (allosteric)
+
+finished in 3.0s
+
+========================================================================
+04_screening / 13_stage_wt_counterdock
+started  2026-11-30T18:54:06+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+fetched ./data/raw/pdb_wt/1t0l.pdb (1246428 bytes, sha256 0cd44372c3606b83)
+6IO0 -> 1T0L dimer superposition: 800 C-alpha, RMSD=5.529 A (mapping {'A': 'A', 'B': 'B'})
+
+FAILED after 7.1s: KeyError: 'centre_A'
+
+========================================================================
+04_screening / 13_stage_wt_counterdock
+started  2026-11-30T18:54:25+00:00
+config   docking.yaml  sha256 e17d89e11d24aa49
+========================================================================
+using cached ./data/raw/pdb_wt/1t0l.pdb (sha256 0cd44372c3606b83)
+6IO0 -> 1T0L dimer superposition: 800 C-alpha, RMSD=5.529 A (mapping {'A': 'A', 'B': 'B'})
+mapped 6IO0_A centre into 1T0L: (49.528, -45.106, 24.781)
+mapped dimer-axis centre into 1T0L: (47.981, -41.361, 29.665)
+prepared holo WT receptor 1t0l_wt.pdb (13080 protein lines, 124 cofactor/substrate lines)
+staged 100 WT counter-docking jobs in ./data/interim/docking/wt_counterdock/stage
+run on compute node: python3 run_shard.py --jobs jobs.json --workers 100
+
+finished in 2.9s
+
+========================================================================
+04_screening / 14_collect_wt_counterdock
+started  2026-11-30T23:51:04+00:00
+========================================================================
+wrote ./results/tables/screen_wt_counterdock.csv (100 compounds)
+median selectivity (mutant better > 0): delta_CNN=+0.3168, delta_Vina=+14.89 kcal/mol
+  CONTROL # 1 OLUTASIDENIB   mut_CNN=0.9956 wt_CNN=0.5754 (d=+0.4202) mut_Vina=-11.36 wt_Vina=6.22
+  CONTROL # 7 IVOSIDENIB     mut_CNN=0.9813 wt_CNN=0.5367 (d=+0.4446) mut_Vina=-9.82 wt_Vina=41.08
+  CONTROL # 9 VORASIDENIB    mut_CNN=0.9764 wt_CNN=0.6768 (d=+0.2996) mut_Vina=-7.42 wt_Vina=8.70
+
+finished in 0.0s

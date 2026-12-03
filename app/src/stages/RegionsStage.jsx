@@ -142,7 +142,7 @@ export default function RegionsStage({ stage, onOpen, ready, facts }) {
           { n: `~${f.cost?.gpuHours?.toLocaleString() ?? '…'} h`,
             k: 'GPU time that implies' },
         ]}
-        next={{ step: '04', slug: 'validation', title: 'Does it work',
+        next={{ step: '04', slug: 'validation', title: 'Accuracy check',
                 ready: ready?.has('validation') }}
         onOpen={onOpen}>
         <p>

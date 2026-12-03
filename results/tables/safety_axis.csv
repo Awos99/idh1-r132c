@@ -1,101 +1,101 @@
 rank,pref_name,parent_chembl_id,site_verdict,cnn_score,routes,withdrawn_flag,black_box_warning,control_role,regulatory_status,min_age_years,n_labels,label_disagreement,exposure_tier,paediatric_studies,under18_ceiling,under18_floor,youngest_trial_age_years,female,male,female_sole_intervention,male_sole_intervention,sex_reported_in_n_studies,sex_sole_reported_in_n_studies,labels_retrieved_on,retrieved_on,not_dominated
 1,OLUTASIDENIB,CHEMBL4297610,allosteric,0.9956,oral,0,1,positive,not_established,,1,,paediatric_study,1,,,12.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-2,OXICONAZOLE,CHEMBL1262,allosteric,0.987,topical,0,0,,mixed_not_establishing,,2,mentioned_only=1;not_established=1,paediatric_study,2,,,12.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-3,ECONAZOLE,CHEMBL808,allosteric,0.9857,topical,0,0,,established,12.0,2,,enrolled_children,4,7,,4.0,101,163,not reported,not reported,1,0,2026-11-28,2026-11-28,0
-4,TIOCONAZOLE,CHEMBL1200438,allosteric,0.9851,topical,0,0,,silent,,18,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-5,SERTACONAZOLE,CHEMBL1200725,allosteric,0.9824,topical,0,0,,established,12.0,2,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-6,VANDETANIB,CHEMBL24828,allosteric,0.9819,oral,0,1,,not_established,,1,,enrolled_children,10,38,19,1.5,190,250,16,10,4,2,2026-11-28,2026-11-28,0
-7,IVOSIDENIB,CHEMBL3989958,flagged,0.9813,oral,0,1,positive,not_established,,1,,enrolled_children,6,1213,2,1.0,603,777,1,2,2,1,2026-11-28,2026-11-28,0
-8,SULPIRIDE,CHEMBL26,flagged,0.9788,oral,0,0,,no_label,,0,,paediatric_study,2,,,16.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-9,VORASIDENIB,CHEMBL4279047,allosteric,0.9764,oral,0,0,positive,established,12.0,1,,paediatric_results,8,,,12.0,144,187,not reported,not reported,1,0,2026-11-28,2026-11-28,0
-10,HALOFANTRINE,CHEMBL1107,allosteric,0.9742,oral,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-11,BROMAZEPAM,CHEMBL277062,allosteric,0.9735,none recorded,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-12,FENTICONAZOLE,CHEMBL1651990,allosteric,0.9706,none recorded,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-13,CARBINOXAMINE,CHEMBL864,allosteric,0.9703,oral,1,0,,established,2.0,2,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-14,PANTOPRAZOLE,CHEMBL1502,allosteric,0.9702,oral+parenteral,0,0,,mixed_establishing,0.25,10,established=5;not_established=5,enrolled_children,26,85,,0.0,336,356,181,229,12,8,2026-11-28,2026-11-28,0
-15,ACORAMIDIS,CHEMBL3940890,allosteric,0.9699,oral,0,0,,not_established,,1,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-16,FLUSPIRILENE,CHEMBL46516,allosteric,0.9696,none recorded,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-17,MICONAZOLE,CHEMBL91,allosteric,0.9672,parenteral+topical,0,0,,mixed_establishing,0.08,16,established=2;not_established=1;silent=13,enrolled_children,6,22,,2.083,410,349,112,88,4,1,2026-11-28,2026-11-28,0
-18,BROMODIPHENHYDRAMINE,CHEMBL1200967,allosteric,0.9671,oral,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-19,PRIMAQUINE,CHEMBL506,allosteric,0.967,oral,0,1,,not_established,,1,,enrolled_children,76,33,,0.25,548,1185,115,139,8,1,2026-11-28,2026-11-28,0
-20,TIZANIDINE,CHEMBL1079,flagged,0.9667,oral,0,0,,not_established,,4,,paediatric_results,2,,,2.0,6,4,not reported,not reported,1,0,2026-11-28,2026-11-28,0
-21,KETANSERIN,CHEMBL51,allosteric,0.9664,none recorded,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-22,COBIMETINIB,CHEMBL2146883,allosteric,0.9662,oral,0,0,,not_established,,1,,paediatric_results,8,,,0.5,40,54,40,54,3,3,2026-11-28,2026-11-28,0
-23,TRIPARANOL,CHEMBL187709,allosteric,0.9652,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-24,BENZBROMARONE,CHEMBL388590,allosteric,0.9647,oral,1,0,,no_label,,0,,paediatric_study,1,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-25,LUMATEPERONE,CHEMBL3306803,allosteric,0.9636,oral,0,1,,not_established,,1,,paediatric_results,6,,,5.0,11,15,not reported,not reported,1,0,2026-11-28,2026-11-28,0
-26,BOSUTINIB,CHEMBL288441,flagged,0.963,oral,0,0,,established,1.0,2,,paediatric_results,4,,,0.0,704,780,not reported,not reported,1,0,2026-11-28,2026-11-28,0
-27,BENZIODARONE,CHEMBL232201,allosteric,0.9612,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-28,HYDROXYZINE,CHEMBL896,allosteric,0.9606,oral+parenteral,0,0,,silent,,25,,enrolled_children,7,82,,1.0,39,43,not reported,not reported,2,0,2026-11-28,2026-11-28,0
-29,NIALAMIDE,CHEMBL1256841,allosteric,0.9589,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-30,SULFASALAZINE,CHEMBL421,allosteric,0.9577,oral,0,0,,not_established,,8,,paediatric_results,3,,,6.0,1,1,1,1,1,1,2026-11-28,2026-11-28,0
-31,CLEMASTINE,CHEMBL1626,allosteric,0.9573,oral,0,0,,mixed_establishing,6.0,4,established=2;silent=2,paediatric_study,3,,,0.057,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-32,ENOXIMONE,CHEMBL249856,allosteric,0.9566,none recorded,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-33,ENCORAFENIB,CHEMBL3301612,allosteric,0.9566,oral,0,0,,not_established,,1,,paediatric_results,4,,,2.0,421,420,not reported,not reported,1,0,2026-11-28,2026-11-28,0
-34,IMIDAPRIL,CHEMBL317094,flagged,0.9557,oral,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-35,CLOFOREX,CHEMBL1697686,allosteric,0.9551,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-36,ERTUGLIFLOZIN,CHEMBL1770248,allosteric,0.9549,oral,0,0,,not_established,,3,,paediatric_results,1,,,10.0,98,68,not reported,not reported,1,0,2026-11-28,2026-11-28,0
-37,HALOPERIDOL,CHEMBL54,allosteric,0.9544,oral+parenteral,0,1,,established,,18,,paediatric_study,7,,,4.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-38,METABROMSALAN,CHEMBL1801800,allosteric,0.9543,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-39,CHLORPHENOXAMINE,CHEMBL2105980,allosteric,0.9542,none recorded,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-40,NAFTAZONE,CHEMBL2106794,allosteric,0.9541,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-41,BUPROPION,CHEMBL894,allosteric,0.9536,oral,0,1,,not_established,,9,,enrolled_children,24,88,,6.0,332,462,not reported,not reported,7,0,2026-11-28,2026-11-28,0
-42,ISOCARBOXAZID,CHEMBL1201168,allosteric,0.9533,oral,1,1,,not_established,,1,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-43,TIPIRACIL,CHEMBL65375,allosteric,0.9532,oral,0,0,,not_established,,1,,paediatric_study,2,,,12.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-44,SITAGLIPTIN,CHEMBL1422,allosteric,0.953,oral,0,0,,mixed_not_establishing,,25,not_established=23;silent=2,enrolled_children,27,13,12,3.0,2282,2363,13,20,10,1,2026-11-28,2026-11-28,0
-45,NEPAFENAC,CHEMBL1021,allosteric,0.9527,topical,0,0,,not_established,,3,,paediatric_study,9,,,0.005,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-46,FLECAINIDE,CHEMBL652,allosteric,0.9519,oral,0,1,,mixed_not_establishing,,25,not_established=23;silent=2,enrolled_children,5,10,,0.083,7,7,not reported,not reported,1,0,2026-11-28,2026-11-28,0
-47,FOSAMPRENAVIR,CHEMBL1664,allosteric,0.9517,oral,0,0,,not_established,,2,,paediatric_results,5,,,2.0,1350,585,not reported,not reported,3,0,2026-11-28,2026-11-28,0
-48,AMBRISENTAN,CHEMBL1111,allosteric,0.9512,oral,0,1,,not_established,,1,,paediatric_results,8,,,2.0,118,51,56,18,5,2,2026-11-28,2026-11-28,0
-49,METHYLDOPATE,CHEMBL1200432,allosteric,0.9509,parenteral,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-50,AMLODIPINE,CHEMBL1491,allosteric,0.9508,oral,0,0,,mixed_establishing,6.0,17,established=7;mentioned_only=4;not_established=6,paediatric_results,20,,,1.0,3292,3226,not reported,not reported,9,0,2026-11-28,2026-11-28,0
-51,FLUOXETINE,CHEMBL41,allosteric,0.9507,oral,0,1,,established,7.0,1,,enrolled_children,65,219,18,2.5,3016,2342,23,10,26,4,2026-11-28,2026-11-28,0
-52,BUSULFAN,CHEMBL820,allosteric,0.9505,oral+parenteral,0,1,,mentioned_only,,1,,enrolled_children,347,1258,,0.0,3056,4002,86,70,112,2,2026-11-28,2026-11-28,0
-53,FLUVOXAMINE,CHEMBL814,allosteric,0.9503,oral,0,1,,established,8.0,5,,paediatric_results,11,,,3.0,17,20,not reported,not reported,1,0,2026-11-28,2026-11-28,0
-54,CAPECITABINE,CHEMBL1773,allosteric,0.9502,oral,0,1,,not_established,,1,,paediatric_results,46,,,0.0,1237,679,15,9,11,1,2026-11-28,2026-11-28,0
-55,FELODIPINE,CHEMBL1480,allosteric,0.9501,oral,0,0,,mixed_not_establishing,,25,not_established=24;silent=1,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-56,REMIFENTANIL,CHEMBL1005,allosteric,0.9501,parenteral,0,1,,established,0.0,2,,enrolled_children,67,12,12,0.0,211,150,47,6,8,2,2026-11-28,2026-11-28,1
-57,HALOPERIDOL DECANOATE,CHEMBL1200986,allosteric,0.9501,parenteral,0,1,,not_established,,1,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-58,BUTOCONAZOLE,CHEMBL1295,allosteric,0.9492,topical,0,0,,not_established,,1,,paediatric_study,2,,,16.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-59,LUMIRACOXIB,CHEMBL404108,allosteric,0.9488,oral,1,0,,no_label,,0,,paediatric_study,1,,,17.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-60,PYRILAMINE,CHEMBL511,allosteric,0.9488,oral+topical,0,0,,silent,,25,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-61,TENOFOVIR ALAFENAMIDE,CHEMBL2107825,allosteric,0.9487,oral,0,1,,mixed_establishing,6.0,7,established=4;not_established=3,paediatric_results,11,,,0.077,1233,10,not reported,not reported,2,0,2026-11-28,2026-11-28,0
-62,HALOPROGIN,CHEMBL1289,allosteric,0.9486,topical,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-63,GLICLAZIDE,CHEMBL427216,allosteric,0.9486,none recorded,0,0,,no_label,,0,,paediatric_study,2,,,17.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-64,SULFABENZAMIDE,CHEMBL1243,allosteric,0.9485,topical,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-65,BENZYL BENZOATE,CHEMBL1239,allosteric,0.9485,topical,0,0,,silent,,1,,paediatric_results,1,,,,52,52,52,52,1,1,2026-11-28,2026-11-28,0
-66,FUROSEMIDE,CHEMBL35,allosteric,0.948,oral+parenteral,0,1,,mixed_establishing,,25,established=23;not_established=1;silent=1,enrolled_children,27,46,,0.0,296,406,not reported,not reported,5,0,2026-11-28,2026-11-28,0
-67,FOSAPREPITANT,CHEMBL1199324,allosteric,0.9479,parenteral,0,0,,mixed_establishing,0.5,5,established=4;mentioned_only=1,paediatric_results,10,,,0.0,253,321,not reported,not reported,5,0,2026-11-28,2026-11-28,0
-68,MECLIZINE,CHEMBL1623,allosteric,0.9478,oral,0,0,,not_established,,17,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-69,CHLORPHENIRAMINE,CHEMBL505,allosteric,0.9478,oral+parenteral,0,0,,mixed_contraindicated,,8,contraindicated=4;silent=4,paediatric_results,3,,,2.0,260,419,not reported,not reported,1,0,2026-11-28,2026-11-28,0
-70,BEXAGLIFLOZIN,CHEMBL1808388,allosteric,0.9468,oral,0,0,,not_established,,3,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+2,VANDETANIB,CHEMBL24828,allosteric,0.9813,oral,0,1,,not_established,,1,,enrolled_children,10,38,19,1.5,190,250,16,10,4,2,2026-11-28,2026-11-28,0
+3,IVOSIDENIB,CHEMBL3989958,flagged,0.9813,oral,0,1,positive,not_established,,1,,enrolled_children,6,1213,2,1.0,603,777,1,2,2,1,2026-11-28,2026-11-28,0
+4,OXICONAZOLE,CHEMBL1262,allosteric,0.987,topical,0,0,,mixed_not_establishing,,2,mentioned_only=1;not_established=1,paediatric_study,2,,,12.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+5,SULPIRIDE,CHEMBL26,flagged,0.9788,oral,0,0,,no_label,,0,,paediatric_study,2,,,16.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+6,BOSUTINIB,CHEMBL288441,flagged,0.963,oral,0,0,,established,1.0,2,,paediatric_results,4,,,0.0,704,780,not reported,not reported,1,0,2026-11-28,2026-11-28,0
+7,HALOFANTRINE,CHEMBL1107,allosteric,0.9742,oral,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+8,BENZBROMARONE,CHEMBL388590,allosteric,0.9647,oral,1,0,,no_label,,0,,paediatric_study,1,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+9,BENZIODARONE,CHEMBL232201,allosteric,0.9612,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+10,PANTOPRAZOLE,CHEMBL1502,allosteric,0.9702,oral+parenteral,0,0,,mixed_establishing,0.25,10,established=5;not_established=5,enrolled_children,26,85,,0.0,336,356,181,229,12,8,2026-11-28,2026-11-28,0
+11,COBIMETINIB,CHEMBL2146883,allosteric,0.9662,oral,0,0,,not_established,,1,,paediatric_results,8,,,0.5,40,54,40,54,3,3,2026-11-28,2026-11-28,0
+12,MICONAZOLE,CHEMBL91,allosteric,0.9672,parenteral+topical,0,0,,mixed_establishing,0.08,16,established=2;not_established=1;silent=13,enrolled_children,6,22,,2.083,410,349,112,88,4,1,2026-11-28,2026-11-28,0
+13,SERTACONAZOLE,CHEMBL1200725,allosteric,0.9824,topical,0,0,,established,12.0,2,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+14,FLUSPIRILENE,CHEMBL46516,allosteric,0.9696,none recorded,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+15,ENCORAFENIB,CHEMBL3301612,allosteric,0.9566,oral,0,0,,not_established,,1,,paediatric_results,4,,,2.0,421,420,not reported,not reported,1,0,2026-11-28,2026-11-28,0
+16,TIPIRACIL,CHEMBL65375,allosteric,0.9495,oral,0,0,,not_established,,1,,paediatric_study,2,,,12.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+17,RITONAVIR,CHEMBL163,allosteric,0.9462,oral,0,1,,mixed_establishing,0.04,3,established=2;not_established=1,enrolled_children,152,23,,0.0,12705,8817,not reported,not reported,40,0,2026-11-28,2026-11-28,1
+18,PRIMAQUINE,CHEMBL506,allosteric,0.967,oral,0,1,,not_established,,1,,enrolled_children,76,33,,0.25,548,1185,115,139,8,1,2026-11-28,2026-11-28,0
+19,HALOPERIDOL DECANOATE,CHEMBL1200986,allosteric,0.9501,parenteral,0,1,,not_established,,1,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+20,ERTUGLIFLOZIN,CHEMBL1770248,allosteric,0.9549,oral,0,0,,not_established,,3,,paediatric_results,1,,,10.0,98,68,not reported,not reported,1,0,2026-11-28,2026-11-28,0
+21,FENTICONAZOLE,CHEMBL1651990,allosteric,0.9706,none recorded,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+22,PIOGLITAZONE,CHEMBL595,allosteric,0.9434,oral,0,1,,not_established,,6,,paediatric_results,25,,,0.083,3253,4736,898,1273,10,4,2026-11-28,2026-11-28,0
+23,BUTOCONAZOLE,CHEMBL1295,allosteric,0.9492,topical,0,0,,not_established,,1,,paediatric_study,2,,,16.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+24,APROCITENTAN,CHEMBL2165326,allosteric,0.9442,oral,0,1,,not_established,,1,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+25,SITAGLIPTIN,CHEMBL1422,allosteric,0.9407,oral,0,0,,mixed_not_establishing,,25,not_established=23;silent=2,enrolled_children,27,13,12,3.0,2282,2363,13,20,10,1,2026-11-28,2026-11-28,0
+26,BROMAZEPAM,CHEMBL277062,allosteric,0.9735,none recorded,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+27,FOSAPREPITANT,CHEMBL1199324,allosteric,0.9479,parenteral,0,0,,mixed_establishing,0.5,5,established=4;mentioned_only=1,paediatric_results,10,,,0.0,253,321,not reported,not reported,5,0,2026-11-28,2026-11-28,0
+28,ACETOPHENAZINE,CHEMBL1085,flagged,0.9363,oral,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+29,BEXAGLIFLOZIN,CHEMBL1808388,allosteric,0.9468,oral,0,0,,not_established,,3,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+30,TRIPARANOL,CHEMBL187709,allosteric,0.9652,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+31,VORASIDENIB,CHEMBL4279047,allosteric,0.9663,oral,0,0,positive,established,12.0,1,,paediatric_results,8,,,12.0,144,187,not reported,not reported,1,0,2026-11-28,2026-11-28,0
+32,SORAFENIB,CHEMBL1336,allosteric,0.9357,oral,0,0,,not_established,,1,,enrolled_children,60,77,,0.079,1009,1048,69,147,8,2,2026-12-01,2026-12-01,0
+33,RIMONABANT,CHEMBL111,allosteric,0.9409,oral,1,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+34,FOSAMPRENAVIR,CHEMBL1664,allosteric,0.9517,oral,0,0,,not_established,,2,,paediatric_results,5,,,2.0,1350,585,not reported,not reported,3,0,2026-11-28,2026-11-28,0
+35,MAVORIXAFOR,CHEMBL518924,allosteric,0.9429,oral,0,0,,established,12.0,1,,paediatric_study,4,,,12.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+36,AMPRENAVIR,CHEMBL116,allosteric,0.9393,oral,0,0,,no_label,,0,,paediatric_results,21,,,0.5,1113,0,not reported,not reported,1,0,2026-11-28,2026-11-28,0
+37,TIOCONAZOLE,CHEMBL1200438,allosteric,0.9782,topical,0,0,,silent,,18,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+38,PALONOSETRON,CHEMBL1720,allosteric,0.942,oral+parenteral,0,0,,mixed_establishing,0.08,4,established=2;not_established=2,paediatric_results,10,,,0.0,608,762,not reported,not reported,4,0,2026-11-28,2026-11-28,0
+39,KETANSERIN,CHEMBL51,allosteric,0.9664,none recorded,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+40,ACORAMIDIS,CHEMBL3940890,allosteric,0.9699,oral,0,0,,not_established,,1,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+41,ECONAZOLE,CHEMBL808,allosteric,0.9649,topical,0,0,,established,12.0,2,,enrolled_children,4,7,,4.0,101,163,not reported,not reported,1,0,2026-11-28,2026-11-28,0
+42,CLONAZEPAM,CHEMBL452,allosteric,0.9368,oral,0,1,,not_established,,1,,paediatric_study,5,,,0.5,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+43,REGORAFENIB,CHEMBL1946170,allosteric,0.9249,oral,0,1,,not_established,,1,,enrolled_children,19,4,,0.5,57,74,not reported,not reported,1,0,2026-12-01,2026-12-01,0
+44,SOTAGLIFLOZIN,CHEMBL3039507,allosteric,0.9276,oral,0,0,,not_established,,1,,paediatric_study,1,,,,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+45,DOCETAXEL,CHEMBL92,allosteric,0.9246,parenteral,0,1,,not_established,,14,,enrolled_children,90,13,,0.0,1360,1178,not reported,not reported,22,0,2026-12-01,2026-12-01,0
+46,AMLODIPINE,CHEMBL1491,allosteric,0.9422,oral,0,0,,mixed_establishing,6.0,17,established=7;mentioned_only=4;not_established=6,paediatric_results,20,,,1.0,3292,3226,not reported,not reported,9,0,2026-11-28,2026-11-28,0
+47,LEVAMLODIPINE,CHEMBL2111097,allosteric,0.9422,oral,0,0,,established,6.0,1,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+48,LUMATEPERONE,CHEMBL3306803,allosteric,0.9636,oral,0,1,,not_established,,1,,paediatric_results,6,,,5.0,11,15,not reported,not reported,1,0,2026-11-28,2026-11-28,0
+49,NIALAMIDE,CHEMBL1256841,allosteric,0.9589,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+50,IPRAGLIFLOZIN,CHEMBL2018096,allosteric,0.9305,oral,0,0,,no_label,,0,,paediatric_study,1,,,,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+51,CICLESONIDE,CHEMBL2040682,allosteric,0.9285,topical,0,0,,established,6.0,2,,enrolled_children,41,2210,64,0.022,5006,4249,759,432,17,2,2026-12-01,2026-12-01,0
+52,PIMOZIDE,CHEMBL1423,allosteric,0.9225,oral,0,0,,mentioned_only,,2,,paediatric_study,2,,,5.0,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+53,TIROFIBAN,CHEMBL916,flagged,0.9277,parenteral,0,0,,not_established,,2,,paediatric_study,2,,,,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+54,TIZANIDINE,CHEMBL1079,flagged,0.9667,oral,0,0,,not_established,,4,,paediatric_results,2,,,2.0,6,4,not reported,not reported,1,0,2026-11-28,2026-11-28,0
+55,NIRAPARIB,CHEMBL1094636,allosteric,0.9276,oral,0,0,,not_established,,2,,paediatric_results,7,,,0.5,22,25,not reported,not reported,1,0,2026-12-01,2026-12-01,0
+56,FELODIPINE,CHEMBL1480,allosteric,0.9501,oral,0,0,,mixed_not_establishing,,25,not_established=24;silent=1,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+57,ENOXIMONE,CHEMBL249856,allosteric,0.9566,none recorded,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+58,DICUMAROL,CHEMBL1466,allosteric,0.939,oral,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+59,CANDESARTAN CILEXETIL,CHEMBL1014,allosteric,0.924,oral,0,1,,mixed_establishing,,5,established=3;not_established=2,paediatric_results,6,,,1.0,12121,11594,8650,8515,5,2,2026-12-01,2026-12-01,0
+60,SERTINDOLE,CHEMBL12713,allosteric,0.9356,oral,1,0,,no_label,,0,,paediatric_study,1,,,,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+61,AMIODARONE,CHEMBL633,allosteric,0.9169,oral+parenteral,0,1,,not_established,,2,,paediatric_study,14,,,0.0,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+62,LUMIRACOXIB,CHEMBL404108,allosteric,0.9488,oral,1,0,,no_label,,0,,paediatric_study,1,,,17.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+63,ISOCONAZOLE,CHEMBL1571863,allosteric,0.941,none recorded,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+64,LINAGLIPTIN,CHEMBL237500,allosteric,0.9331,oral,0,0,,not_established,,7,,paediatric_results,3,,,10.0,112,63,not reported,not reported,1,0,2026-12-01,2026-12-01,0
+65,SULCONAZOLE,CHEMBL1221,allosteric,0.9405,topical,0,0,,not_established,,4,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+66,AZELASTINE,CHEMBL639,flagged,0.922,topical,0,0,,mixed_establishing,6.0,3,established=2;silent=1,enrolled_children,26,1756,,0.5,6395,4034,not reported,not reported,17,0,2026-11-28,2026-11-28,0
+67,PRASUGREL,CHEMBL1201772,allosteric,0.9269,oral,0,1,,not_established,,1,,paediatric_results,4,,,2.0,192,182,19,14,2,1,2026-12-01,2026-12-01,0
+68,NINTEDANIB,CHEMBL502835,allosteric,0.9144,oral,0,0,,not_established,,1,,paediatric_results,10,,,6.0,1516,4784,1501,4760,5,4,2026-12-01,2026-12-01,0
+69,RELUGOLIX,CHEMBL1800159,allosteric,0.9183,oral,0,0,,not_established,,2,,paediatric_study,2,,,0.0,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+70,TOFOGLIFLOZIN,CHEMBL2105711,allosteric,0.9433,oral,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
 71,NICARDIPINE,CHEMBL1484,allosteric,0.9468,oral+parenteral,0,0,,not_established,,8,,paediatric_study,1,,,1.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-72,RITONAVIR,CHEMBL163,allosteric,0.9462,oral,0,1,,mixed_establishing,0.04,3,established=2;not_established=1,enrolled_children,152,23,,0.0,12705,8817,not reported,not reported,40,0,2026-11-28,2026-11-28,0
-73,DOXYLAMINE,CHEMBL1004,allosteric,0.946,oral,0,0,,not_established,,8,,enrolled_children,1,41,41,2.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-74,LORAZEPAM,CHEMBL580,allosteric,0.9457,oral+parenteral,0,1,,mixed_not_establishing,,8,not_established=7;silent=1,enrolled_children,18,6,,0.003,171,154,59,79,6,2,2026-11-28,2026-11-28,0
-75,EPALRESTAT,CHEMBL56337,flagged,0.9455,oral,0,0,,no_label,,0,,paediatric_study,3,,,2.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-76,TRANDOLAPRIL,CHEMBL1519,allosteric,0.9445,oral,0,1,,mixed_not_establishing,,7,not_established=4;silent=3,paediatric_study,1,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-77,APROCITENTAN,CHEMBL2165326,allosteric,0.9442,oral,0,1,,not_established,,1,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-78,GLYCOPYRRONIUM,CHEMBL1201027,allosteric,0.9441,oral+parenteral+topical,0,0,,established,9.0,1,,enrolled_children,19,292,197,0.003,1061,995,369,332,11,2,2026-11-28,2026-11-28,0
-79,VERALIPRIDE,CHEMBL2105581,allosteric,0.9438,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-80,LORMETAZEPAM,CHEMBL22097,allosteric,0.9436,none recorded,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-81,PIOGLITAZONE,CHEMBL595,allosteric,0.9434,oral,0,1,,not_established,,6,,paediatric_results,25,,,0.083,3253,4736,898,1273,10,4,2026-11-28,2026-11-28,0
-82,TOFOGLIFLOZIN,CHEMBL2105711,allosteric,0.9433,oral,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-83,EZETIMIBE,CHEMBL1138,allosteric,0.9432,oral,0,0,,mixed_establishing,10.0,3,established=2;not_established=1,enrolled_children,22,9,,6.0,522,639,not reported,not reported,8,0,2026-11-28,2026-11-28,0
-84,MAVORIXAFOR,CHEMBL518924,allosteric,0.9429,oral,0,0,,established,12.0,1,,paediatric_study,4,,,12.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-85,CELECOXIB,CHEMBL118,allosteric,0.9427,oral,0,1,,mixed_establishing,2.0,3,established=2;not_established=1,enrolled_children,55,107,,1.0,1510,1703,not reported,not reported,13,0,2026-11-28,2026-11-28,0
-86,DICHLORPHENAMIDE,CHEMBL17,allosteric,0.9427,oral,0,0,,not_established,,1,,paediatric_study,1,,,10.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-87,LEVAMLODIPINE,CHEMBL2111097,allosteric,0.9422,oral,0,0,,established,6.0,1,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-88,AMPRENAVIR,CHEMBL116,allosteric,0.9421,oral,0,0,,no_label,,0,,paediatric_results,21,,,0.5,1113,0,not reported,not reported,1,0,2026-11-28,2026-11-28,0
-89,PALONOSETRON,CHEMBL1720,allosteric,0.942,oral+parenteral,0,0,,mixed_establishing,0.08,4,established=2;not_established=2,paediatric_results,10,,,0.0,608,762,not reported,not reported,4,0,2026-11-28,2026-11-28,0
-90,ENALAPRILAT,CHEMBL577,flagged,0.9416,parenteral,0,1,,mixed_not_establishing,,3,not_established=2;silent=1,enrolled_children,1,12,12,0.167,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-91,ISOCONAZOLE,CHEMBL1571863,allosteric,0.941,none recorded,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-92,RIMONABANT,CHEMBL111,allosteric,0.9409,oral,1,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-93,MELPHALAN FLUFENAMIDE,CHEMBL4297403,allosteric,0.9405,parenteral,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-94,SULCONAZOLE,CHEMBL1221,allosteric,0.9405,topical,0,0,,not_established,,4,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-95,CYCLOPENTOLATE,CHEMBL1200473,allosteric,0.9404,topical,0,0,,mentioned_only,,4,,paediatric_study,10,,,0.005,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-96,BRIVARACETAM,CHEMBL607400,allosteric,0.9395,oral+parenteral,0,0,,established,0.08,1,,enrolled_children,32,422,370,0.003,3027,3089,1497,1566,22,10,2026-11-28,2026-11-28,0
-97,DICUMAROL,CHEMBL1466,allosteric,0.939,oral,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-98,SULFAPHENAZOLE,CHEMBL1109,allosteric,0.9384,oral,0,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-99,ARTICAINE,CHEMBL1093,allosteric,0.9384,parenteral,0,0,,established,4.0,20,,paediatric_results,26,,,3.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
-100,VALDECOXIB,CHEMBL865,allosteric,0.9383,oral,1,1,,no_label,,0,,paediatric_study,3,,,7.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+72,DAPAGLIFLOZIN,CHEMBL429910,allosteric,0.923,oral,0,0,,mixed_establishing,10.0,9,established=7;not_established=2,paediatric_results,27,,,1.5,272,148,not reported,not reported,4,0,2026-12-01,2026-12-01,0
+73,ESOMEPRAZOLE,CHEMBL1200470,allosteric,0.9172,parenteral,0,0,,mixed_establishing,0.08,5,established=1;not_established=1;silent=3,paediatric_results,21,,,0.083,372,447,235,390,5,3,2026-12-01,2026-12-01,0
+74,OMEPRAZOLE,CHEMBL1503,allosteric,0.9172,oral,0,0,,silent,,25,,enrolled_children,34,70,6,0.0,246,338,26,3,9,2,2026-12-01,2026-12-01,0
+75,CAPECITABINE,CHEMBL1773,allosteric,0.9502,oral,0,1,,not_established,,1,,paediatric_results,46,,,0.0,1237,679,15,9,11,1,2026-11-28,2026-11-28,0
+76,CLEVIDIPINE,CHEMBL1237132,allosteric,0.927,parenteral,0,0,,not_established,,2,,enrolled_children,3,68,68,,41,30,41,30,2,2,2026-12-01,2026-12-01,0
+77,EZETIMIBE,CHEMBL1138,allosteric,0.9432,oral,0,0,,mixed_establishing,10.0,3,established=2;not_established=1,enrolled_children,22,9,,6.0,522,639,not reported,not reported,8,0,2026-11-28,2026-11-28,0
+78,BOCEPREVIR,CHEMBL218394,allosteric,0.9156,oral,0,0,,no_label,,0,,paediatric_results,3,,,3.0,7,9,7,9,1,1,2026-12-01,2026-12-01,0
+79,FUROSEMIDE,CHEMBL35,allosteric,0.948,oral+parenteral,0,1,,mixed_establishing,,25,established=23;not_established=1;silent=1,enrolled_children,27,46,,0.0,296,406,not reported,not reported,5,0,2026-11-28,2026-11-28,0
+80,VERALIPRIDE,CHEMBL2105581,allosteric,0.9154,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+81,ATAZANAVIR,CHEMBL1163,flagged,0.9108,oral,0,0,,established,0.25,2,,enrolled_children,25,10,,0.25,2075,2643,2,8,10,1,2026-12-01,2026-12-01,0
+82,DORAVIRINE,CHEMBL2364608,allosteric,0.9092,oral,0,0,,mixed_establishing,,4,established=3;not_established=1,paediatric_results,3,,,0.077,148,36,not reported,not reported,2,0,2026-12-01,2026-12-01,0
+83,DARUNAVIR,CHEMBL1323,allosteric,0.9138,oral,0,0,,mixed_establishing,3.0,4,established=3;not_established=1,enrolled_children,15,17,,0.077,1436,398,not reported,not reported,6,0,2026-12-01,2026-12-01,0
+84,FUSIDIC ACID,CHEMBL374975,allosteric,0.9184,none recorded,0,0,,no_label,,0,,paediatric_study,5,,,2.0,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+85,CLIDINIUM,CHEMBL620,flagged,0.9225,oral,0,0,,mixed_not_establishing,,18,not_established=16;silent=2,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+86,PEFICITINIB,CHEMBL3137308,allosteric,0.9123,oral,0,0,,no_label,,0,,paediatric_study,1,,,,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+87,LAROTRECTINIB,CHEMBL3889654,allosteric,0.9114,oral,0,0,,established,,2,,enrolled_children,12,1251,32,1.0,655,857,14,19,4,1,2026-12-01,2026-12-01,0
+88,CYCLOFENIL,CHEMBL141305,flagged,0.924,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+89,VALGANCICLOVIR,CHEMBL1200454,allosteric,0.9231,oral,0,1,,established,0.08,1,,enrolled_children,34,71,20,0.003,708,1112,78,92,14,5,2026-12-01,2026-12-01,1
+90,VALACYCLOVIR,CHEMBL1349,allosteric,0.9287,oral,0,0,,established,2.0,2,,enrolled_children,21,41,,0.003,110,175,6,18,5,2,2026-12-01,2026-12-01,0
+91,IMIDAPRIL,CHEMBL317094,flagged,0.9557,oral,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+92,TALAZOPARIB,CHEMBL3137320,allosteric,0.9358,oral,0,0,,not_established,,2,,enrolled_children,10,30,,1.0,57,86,not reported,not reported,4,0,2026-12-01,2026-12-01,0
+93,OZANIMOD,CHEMBL3707246,flagged,0.9072,oral,0,0,,not_established,,1,,enrolled_children,4,5,5,2.0,2,3,2,3,1,1,2026-12-01,2026-12-01,0
+94,ARTICAINE,CHEMBL1093,allosteric,0.9384,parenteral,0,0,,established,4.0,20,,paediatric_results,26,,,3.0,not reported,not reported,not reported,not reported,0,0,2026-11-28,2026-11-28,0
+95,MIZOLASTINE,CHEMBL94454,allosteric,0.9068,oral,0,0,,no_label,,0,,adults_only,0,,,,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+96,FAMOTIDINE,CHEMBL902,allosteric,0.9128,oral+parenteral,0,0,,mixed_establishing,1.0,16,established=1;silent=15,enrolled_children,10,12,,0.0,30,47,not reported,not reported,2,0,2026-12-01,2026-12-01,0
+97,CLOMETACIN,CHEMBL13376,allosteric,0.9346,none recorded,1,0,,no_label,,0,,no_registry_record,0,,,,not reported,not reported,not reported,not reported,0,0,2026-12-01,2026-12-01,0
+98,APREPITANT,CHEMBL1471,allosteric,0.9089,oral+parenteral,0,0,,mixed_establishing,0.5,3,established=1;not_established=2,enrolled_children,19,14,,0.5,336,479,not reported,not reported,7,0,2026-12-01,2026-12-01,0
+99,TERCONAZOLE,CHEMBL1714574,allosteric,0.9297,topical,0,0,,not_established,,2,,paediatric_results,2,,,12.0,389,0,not reported,not reported,2,0,2026-12-01,2026-12-01,0
+100,VORTIOXETINE,CHEMBL2104993,flagged,0.9245,oral,0,1,,not_established,,4,,paediatric_results,11,,,7.0,77827,72158,361,301,6,1,2026-12-01,2026-12-01,0

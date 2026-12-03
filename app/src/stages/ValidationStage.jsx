@@ -3,6 +3,7 @@ import * as $3Dmol from '3dmol'
 import Modal from '../components/Modal.jsx'
 import Verdict from '../components/Verdict.jsx'
 import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
+import { ValidationPhase1 } from '../components/Phase1Panel.jsx'
 
 const CRYSTAL = '#1F4E79'   // the deposited answer
 const POSE_OK = '#2A9D8F'   // a pose within the threshold
@@ -986,6 +987,105 @@ function ScoringCompared({ data }) {
   )
 }
 
+function CrossDockPanel({ rows, threshold }) {
+  const passed = rows.filter((r) => r.passed).length
+  const clashRow = rows.find((r) => r.vina != null && r.vina > 0)
+  const fitRow = rows.find((r) => r.vina != null && r.vina < 0)
+
+  return (
+    <div className="card">
+      <div className="k-head">Cross-docking diagnostic · docking into the other drug&rsquo;s pocket</div>
+      <p className="note" style={{ marginTop: 8 }}>
+        Self-redocking places a drug back into the pocket shaped by itself.
+        Cross-docking places each Arg119 sub-pocket inhibitor into the crystal
+        conformation shaped by the <em>other</em> inhibitor, mirroring real
+        virtual screening (ivosidenib is omitted because it binds at the dimer
+        two-fold axis rather than the Arg119 niche). RMSD is reported both in
+        the Stage&nbsp;01 global dimer alignment and after local 44-Cα alignment
+        of the pocket-lining residues.
+      </p>
+      <table style={{ marginTop: 10 }}>
+        <thead>
+          <tr>
+            <th>Ligand (source)</th>
+            <th>Target pocket</th>
+            <th className="num">Top RMSD (global)</th>
+            <th className="num">Top RMSD (pocket-local)</th>
+            <th className="num">Best of 9 (local)</th>
+            <th className="num">Vina (kcal/mol)</th>
+            <th className="num">CNNscore</th>
+            <th className="num">≤ {threshold} Å</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.pair}>
+              <td>
+                <strong>{r.drug}</strong>{' '}
+                <span className="muted">({r.ligand}, {r.sourceEntry} {r.sourceCopy})</span>
+              </td>
+              <td>{r.targetEntry} region {r.targetRegion}</td>
+              <td className="num" style={{ color: r.topRmsdGlobal <= threshold ? POSE_OK : POSE_BAD }}>
+                {r.topRmsdGlobal.toFixed(2)} Å
+              </td>
+              <td className="num" style={{ color: r.topRmsdLocal <= threshold ? POSE_OK : POSE_BAD }}>
+                {r.topRmsdLocal.toFixed(2)} Å
+              </td>
+              <td className="num">{r.bestRmsdLocal.toFixed(2)} Å</td>
+              <td className="num" style={{ color: r.vina > 0 ? POSE_BAD : undefined }}>
+                {r.vina != null ? `${r.vina > 0 ? '+' : ''}${r.vina.toFixed(2)}` : '—'}
+              </td>
+              <td className="num">{r.cnnScore != null ? r.cnnScore.toFixed(3) : '—'}</td>
+              <td className="num" style={{ color: r.passed ? POSE_OK : POSE_BAD }}>
+                {r.passed ? 'PASS' : 'FAIL'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <Verdict
+        kind={passed === rows.length ? undefined : 'limit'}
+        label="Conclusion · asymmetric induced fit justifies the multi-structure ensemble"
+        figures={[
+          { n: `${passed} / ${rows.length}`, k: `cross-docking pairs within ${threshold} Å` },
+          ...(rows[0]?.pocketCaRmsd != null
+            ? [{ n: `${rows[0].pocketCaRmsd.toFixed(2)} Å`, k: '6IO0 vs 6U4J local pocket Cα RMSD' }]
+            : []),
+        ]}>
+        <p>
+          <strong>Neither pair meets the strict {threshold} Å self-redocking cutoff,
+          and the two directions fail for different physical reasons.</strong>{' '}
+          {clashRow && (
+            <>
+              {clashRow.drug} suffers a severe steric clash in the tighter{' '}
+              {clashRow.targetEntry} pocket (Vina{' '}
+              <code>+{clashRow.vina.toFixed(2)} kcal/mol</code>, CNNscore{' '}
+              {clashRow.cnnScore.toFixed(3)}, {clashRow.topRmsdLocal.toFixed(2)} Å
+              local RMSD).{' '}
+            </>
+          )}
+          {fitRow && (
+            <>
+              By contrast, the smaller {fitRow.drug.toLowerCase()} fits favourably
+              into the roomier {fitRow.targetEntry} pocket (Vina{' '}
+              <code>{fitRow.vina.toFixed(2)} kcal/mol</code>, CNNscore{' '}
+              {fitRow.cnnScore.toFixed(3)}, {fitRow.topRmsdLocal.toFixed(2)} Å
+              pocket-local RMSD, rank 1 also best of 9), just outside {threshold} Å.
+            </>
+          )}
+        </p>
+        <p>
+          <strong>Why this matters for the screen:</strong> screening against a
+          single rigid receptor would reject genuine binders whose scaffolds
+          require a slightly wider Arg119 sub-pocket. Retaining three distinct
+          crystal conformations (<code>6IO0</code>, <code>6U4J</code>,{' '}
+          <code>8T7O</code>) directly mitigates this induced-fit blind spot.
+        </p>
+      </Verdict>
+    </div>
+  )
+}
+
 export default function ValidationStage({ stage, onOpen, ready, facts }) {
   const f = facts || {}
   const wp = f.wrongPose
@@ -1378,7 +1478,12 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
         {harder && <MoreSearch r={r} harder={harder} data={data}
           screenTiming={screenTiming} facts={facts} />}
         {pb && <PoseBustersPanel pb={pb} data={data} />}
+        {data.crossDocking?.length > 0 && (
+          <CrossDockPanel rows={data.crossDocking} threshold={data.threshold} />
+        )}
       </div>
+
+      <ValidationPhase1 />
 
       <StepConclusion
         headline={`The method recovers the known answer for ${drugsOk.length} of the ${drugs.length} drugs, and is trusted only that far.`}
@@ -1396,7 +1501,7 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
           }] : []),
         ]}
         onFigure={() => setOpen(true)}
-        next={{ step: '05', slug: 'screening', title: 'Screening',
+        next={{ step: '05', slug: 'screening', title: 'Docking screen',
                 ready: ready?.has('screening') }}
         onOpen={onOpen}>
         <p>

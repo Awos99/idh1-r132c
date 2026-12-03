@@ -363,8 +363,13 @@ controls:
 # 04_screening/05_size_bias.py and recorded here rather than left as a default
 # in a script, so that re-running the ranking cannot quietly change it.
 ranking:
-  primary: cnn_score
-  secondary: cnn_vs
+  # Updated 1 Dec 2026: promoted from cnn_score to consensus_cs_cv (50/50
+  # percentile-rank consensus of CNNscore and CNN_VS) based on the independent
+  # ChEMBL R132C enrichment benchmark (validation_enrichment_metrics.csv:
+  # BEDROC20 = 0.520 vs. 0.481, EF5% = 6.07x vs. 4.85x, AUC = 0.773 vs. 0.726
+  # vs. 496 property-matched library decoys; EF1% = 12.42x combined).
+  primary: consensus_cs_cv
+  secondary: cnn_score
 
   # WHY NOT CNN_VS, which was the first choice.
   #

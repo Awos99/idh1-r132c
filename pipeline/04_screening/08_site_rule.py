@@ -445,7 +445,7 @@ def main() -> None:
                     "axisStraddling": r["_c"]["axisStraddling"],
                     "assignedSubunit": r["_c"]["assignedSubunit"],
                     "scores": {k: float(r[f"valid_{k}"])
-                               for k in ("cnn_score", "cnn_vs",
+                               for k in ("consensus_cs_cv", "cnn_score", "cnn_vs",
                                          "cnn_affinity", "vina_kcal")
                                if r.get(f"valid_{k}")},
                     "control": r["control_role"] or None}

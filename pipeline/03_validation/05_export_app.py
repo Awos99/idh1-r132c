@@ -353,6 +353,30 @@ def main() -> None:
                 float(x["vina_A"]) for x in comp_rows if x.get("vina_A")) or None,
             "screenRegions": screen_regions,
             "siteRegionRuns": placement_runs,
+            "crossDocking": [
+                {
+                    "pair": r["pair"],
+                    "drug": r["drug"],
+                    "ligand": r["ligand"],
+                    "sourceEntry": r["source_entry"],
+                    "sourceCopy": r["source_copy"],
+                    "targetEntry": r["target_entry"],
+                    "targetRegion": r["target_region"],
+                    "pocketCaRmsd": float(r["pocket_ca_rmsd_A"]),
+                    "topRmsdGlobal": float(r["top_pose_rmsd_A"]),
+                    "bestRmsdGlobal": float(r["best_rmsd_A"]),
+                    "topRmsdLocal": float(r["top_pose_rmsd_local_A"]),
+                    "bestRmsdLocal": float(r["best_rmsd_local_A"]),
+                    "firstGoodGlobal": int(r["first_rank_under_threshold"]) if r.get("first_rank_under_threshold") else None,
+                    "firstGoodLocal": int(r["first_rank_under_threshold_local"]) if r.get("first_rank_under_threshold_local") else None,
+                    "vina": float(r["vina_kcal_per_mol"]) if r.get("vina_kcal_per_mol") else None,
+                    "cnnScore": float(r["cnn_score"]) if r.get("cnn_score") else None,
+                    "cnnAffinity": float(r["cnn_affinity"]) if r.get("cnn_affinity") else None,
+                    "nPoses": int(r["n_poses"]),
+                    "passed": r["passed"] == "True",
+                }
+                for r in read_csv(paths.TABLES / "validation_crossdock.csv")
+            ] or None,
         }
         (OUT / "validation.json").write_text(
             json.dumps(payload, indent=2) + "\n", encoding="utf-8")

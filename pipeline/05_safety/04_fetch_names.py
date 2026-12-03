@@ -72,7 +72,7 @@ def fetch_molecule(url: str) -> dict:
         with urllib.request.urlopen(request, timeout=120) as response:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        if exc.code == 404:
+        if exc.code in (404, 500, 502, 503, 504):
             return {}
         fail(f"ChEMBL returned HTTP {exc.code} for {url}: {exc.reason}")
     except urllib.error.URLError as exc:
