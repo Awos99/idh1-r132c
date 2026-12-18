@@ -7,7 +7,7 @@ const files = {
 
 export async function loadStudy() {
   const entries = await Promise.all(Object.entries(files).map(async ([name, path]) => {
-    const url = `/data/${path}.json`
+    const url = `./data/${path}.json`
     try {
       const response = await fetch(url)
       if (!response.ok) throw Error()

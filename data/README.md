@@ -19,6 +19,6 @@ Each source below has a local provenance record. Follow those records for retrie
 
 - `raw/` holds immutable source snapshots. Git tracks their provenance documents. Preserve the originals and verify digests before reproducing a run.
 - `interim/` holds working files, external job packages, returned poses and trajectories. `processed/` holds derived inputs such as the 3D library. Both are excluded from Git.
-- `results/tables/` and `logs/` are tracked. `app/public/data/` contains generated exports for the browser and is excluded. Treat any files placed there as visible to anyone accessing a deployed viewer.
-- The provenance records identify ChEMBL’s CC BY-SA 3.0 and the PDB’s CC0 notices. Preserve original attribution, regulatory disclaimers and source notices. Check the terms for each derived table and any proposed downloadable archive before distributing it.
+- `results/tables/` and `logs/` are tracked. `app/public/data/` contains generated exports excluded from `main`. A reviewed snapshot ships with the website on `gh-pages`. Treat any files placed there as visible to anyone accessing a deployed viewer.
+- The [viewer acknowledgements](../app/public/sources.html) list the data sources and software notices. The provenance records identify ChEMBL’s CC BY-SA 3.0 and the PDB’s CC0 notices. Preserve original attribution, regulatory disclaimers and source notices. Check the terms for each derived table and any proposed downloadable archive before distributing it.
 - Older provenance entries refer to the original script names. The current ChEMBL entry point is [01_fetch.py](../pipeline/02_library/01_fetch.py). The archived mutant PDB download script is absent. See [stage 01](../pipeline/01_receptors/README.md) for the required files.

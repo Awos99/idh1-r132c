@@ -137,6 +137,10 @@ export default function App() {
             </div>
           </>
         )}
+        <footer className="study-footer">
+          <span>Amos Wolf · UOC–UB · Research use only</span>
+          <a href="./sources.html">Data sources and acknowledgements</a>
+        </footer>
       </main>
     </div>
   )

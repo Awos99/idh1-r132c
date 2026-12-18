@@ -118,9 +118,9 @@ function PoseView({ result, shownRanks, threshold, posesFile, showProtein }) {
     }
 
     const entry = result.entry.toLowerCase()
-    const crystalUrl = `/data/validation/${result.files.crystal}`
-    const posesUrl = posesFile ? `/data/validation/${posesFile}` : null
-    const protUrl = showProtein ? `/data/receptors/structures/${entry}.pdb` : null
+    const crystalUrl = `./data/validation/${result.files.crystal}`
+    const posesUrl = posesFile ? `./data/validation/${posesFile}` : null
+    const protUrl = showProtein ? `./data/receptors/structures/${entry}.pdb` : null
     if (!(crystalUrl in textCache.current)) setState('loading')
 
     Promise.all([
@@ -1048,15 +1048,15 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
   const [future, setFuture] = useState(null)
 
   useEffect(() => {
-    fetch('/data/validation/validation.json')
+    fetch('./data/validation/validation.json')
       .then((r) => (r.ok ? r.json() : { results: [] }))
       .then(setData)
       .catch(() => setData({ results: [] }))
-    fetch('/data/validation/scoring.json')
+    fetch('./data/validation/scoring.json')
       .then((r) => (r.ok ? r.json() : null))
       .then(setScoring)
       .catch(() => setScoring(null))
-    fetch('/data/validation/future.json')
+    fetch('./data/validation/future.json')
       .then((r) => (r.ok ? r.json() : null))
       .then(setFuture)
       .catch(() => setFuture(null))

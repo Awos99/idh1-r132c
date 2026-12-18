@@ -189,11 +189,11 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
   const [onlyKnown, setOnlyKnown] = useState(false)
 
   useEffect(() => {
-    fetch('/data/screen/ranking.json').then(r => r.json())
+    fetch('./data/screen/ranking.json').then(r => r.json())
       .then(setData).catch(() => setFailed(true))
-    fetch('/data/screen/size_bias.json').then((r) => (r.ok ? r.json() : null))
+    fetch('./data/screen/size_bias.json').then((r) => (r.ok ? r.json() : null))
       .then(setBias).catch(() => setBias(null))
-    fetch('/data/screen/protonation.json').then((r) => (r.ok ? r.json() : null))
+    fetch('./data/screen/protonation.json').then((r) => (r.ok ? r.json() : null))
       .then(setProto).catch(() => setProto(null))
   }, [])
 

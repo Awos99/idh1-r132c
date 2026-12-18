@@ -14,7 +14,7 @@ import { SafetyPhase1 } from '../components/Phase1Panel.jsx'
   its own two verdicts.
 
   THE PAGE STATES NO NUMBER IT DOES NOT READ. Everything numeric comes from
-  `/data/safety/*.json`, written by `pipeline/05_safety/08_export_app.py`, or
+  `./data/safety/*.json`, written by `pipeline/05_safety/08_export_app.py`, or
   from `facts.json`. The age-12 line in the first panel is derived from the
   approved inhibitors' own labels in the data, not typed in, so if a new
   approval lowers it the figure moves by itself.
@@ -347,11 +347,11 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
   const [onlyEvidence, setOnlyEvidence] = useState(false)
 
   useEffect(() => {
-    fetch('/data/safety/axis.json').then((r) => (r.ok ? r.json() : null))
+    fetch('./data/safety/axis.json').then((r) => (r.ok ? r.json() : null))
       .then(setAxis).catch(() => setAxis(null))
-    fetch('/data/safety/ladder.json').then((r) => (r.ok ? r.json() : null))
+    fetch('./data/safety/ladder.json').then((r) => (r.ok ? r.json() : null))
       .then(setLadder).catch(() => setLadder(null))
-    fetch('/data/safety/studies.json').then((r) => (r.ok ? r.json() : null))
+    fetch('./data/safety/studies.json').then((r) => (r.ok ? r.json() : null))
       .then(setStudies).catch(() => setStudies(null))
   }, [])
 

@@ -6,7 +6,18 @@ The React viewer presents eight steps from protein structures to a two-track res
 
 ## Start with a matching export
 
-A fresh clone omits `app/public/data/`. To explore the study without those files, use the [CSV catalogue](../results/tables/README.md) and [read-only result check](../tools/check_results.py). For the viewer, restore the complete export tree for the same study run, or generate it from the underlying pipeline artefacts. Copying the CSVs into the public directory will not populate the viewer.
+[Open the live viewer](https://awos99.github.io/tfm-idh1-r132c/) in a browser without installing anything.
+
+A fresh checkout of `main` omits `app/public/data/`. To restore the published snapshot in a clean checkout, run these commands from the repository root. The directory check prevents overwriting locally generated results.
+
+```sh
+git fetch origin gh-pages
+test ! -e app/public/data && git archive FETCH_HEAD data | tar -x -C app/public
+```
+
+Use a matching version of the source and exports. The website commit message records the source commit.
+
+To explore the study without those files, use the [CSV catalogue](../results/tables/README.md) and [read-only result check](../tools/check_results.py). For the viewer, restore the complete export tree for the same study run, or generate it from the underlying pipeline artefacts. Copying the CSVs into the public directory will not populate the viewer.
 
 From the repository root, with the [environment prerequisites](../env/README.md) installed and the export tree present, run
 
@@ -18,7 +29,7 @@ npm run verify
 npm run dev -- --host 127.0.0.1
 ```
 
-Open the local address printed by Vite, normally `http://127.0.0.1:5173/`. Keep the server running while changing steps. For a production check, run `npm run build` and then `npm run preview -- --host 127.0.0.1` from `app/`. The build verifies the exports before writing `dist/`. Root-relative `/data/` URLs assume that the site is served from the origin root.
+Open the local address printed by Vite, normally `http://127.0.0.1:5173/`. Keep the server running while changing steps. For a production check, run `npm run build` and then `npm run preview -- --host 127.0.0.1` from `app/`. The build verifies the exports before writing `dist/`. Relative URLs and hash navigation keep all assets inside the project directory on GitHub Pages. See [website releases](../docs/release.md).
 
 ## Where the files come from
 
@@ -42,4 +53,4 @@ The [study loader](src/study.js) reads shared results at start-up. [Navigation](
 | Study data unavailable | Confirm that the reported file exists under `app/public/data/`. Restore all exports from one run. |
 | Empty structure or missing molecules | Confirm the server is reachable, check `receptors/receptors.json` and the corresponding lowercase PDB under `receptors/structures/`, then use Retry. Check WebGL support if the metadata loads. |
 | A build stops during verification | Compare the named CSV with its producer above and regenerate the affected stage. The [supplementary exporter](../pipeline/06_report/04_export_phase1_app.py) alone cannot rebuild the base assets. |
-| A direct link works locally but data requests fail on a subpath | Check the deployment root and asset paths before publishing a hosted instance. |
+| A direct link works locally but data requests fail on a subpath | Keep the trailing slash on the project URL. Confirm that `data/` and `assets/` are siblings of `index.html`. |

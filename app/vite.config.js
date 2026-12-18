@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Data under public/data/ is written by the pipeline, not by hand, and is not
-// tracked by git. Run the stage exporters to populate it.
+// Restore the gh-pages snapshot or run the stage exporters to populate public/data/.
 export default defineConfig({
+  // Hash navigation keeps assets relative to the project directory on GitHub Pages.
+  base: './',
   plugins: [react()],
   server: { port: 5173, open: false },
 })

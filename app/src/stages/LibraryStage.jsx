@@ -316,7 +316,7 @@ function Browser({ index }) {
     let cancelled = false
     setLoading(true)
     setSdf(null)
-    fetch(`/data/library/sdf/${selected.id}.sdf`)
+    fetch(`./data/library/sdf/${selected.id}.sdf`)
       .then((r) => (r.ok ? r.text() : null))
       .then((t) => !cancelled && setSdf(t))
       .catch(() => !cancelled && setSdf(null))
@@ -607,8 +607,8 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
 
   useEffect(() => {
     Promise.all([
-      fetch('/data/library/index.json').then((r) => r.json()),
-      fetch('/data/library/summary.json').then((r) => r.json()),
+      fetch('./data/library/index.json').then((r) => r.json()),
+      fetch('./data/library/summary.json').then((r) => r.json()),
     ])
       .then(([i, s]) => {
         setIndex(i)

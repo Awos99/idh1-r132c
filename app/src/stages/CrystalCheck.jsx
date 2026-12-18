@@ -21,7 +21,7 @@ export default function CrystalCheck() {
   const [show, setShow] = useState({ kept: true, closest: true })
 
   useEffect(() => {
-    fetch('/data/library/crystal_check/crystal_check.json')
+    fetch('./data/library/crystal_check/crystal_check.json')
       .then((r) => (r.ok ? r.json() : []))
       .then((d) => {
         setRows(d)
@@ -36,9 +36,9 @@ export default function CrystalCheck() {
     const getText = (url, required = true) =>
       fetch(url).then((r) => (r.ok ? r.text() : required ? Promise.reject(new Error(`HTTP ${r.status}`)) : null))
     Promise.all([
-      getText(`/data/library/crystal_check/${active}_crystal.sdf`),
-      getText(`/data/library/crystal_check/${active}_generated.sdf`),
-      getText(`/data/library/crystal_check/${active}_closest.sdf`, false),
+      getText(`./data/library/crystal_check/${active}_crystal.sdf`),
+      getText(`./data/library/crystal_check/${active}_generated.sdf`),
+      getText(`./data/library/crystal_check/${active}_closest.sdf`, false),
     ])
       .then(([crystal, generated, closest]) => {
         if (!cancelled) {

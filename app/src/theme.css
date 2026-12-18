@@ -757,3 +757,16 @@ button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
   .main figure { overflow-x: auto; }
   .main figure svg[aria-label*="age per compound"] { min-width: 550px; }
 }
+
+.study-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 40px;
+  border-top: 1px solid var(--rule-strong);
+  padding: 18px 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.study-footer a { color: var(--accent); }

@@ -17,7 +17,7 @@
 
 ## What cannot be regenerated from Git alone
 
-- The raw source snapshots, intermediate pose files, trajectories and browser exports are excluded. [Provenance records](data/README.md) document inputs, but database content can change.
+- The raw source snapshots, intermediate pose files and trajectories are excluded. The [viewer guide](app/README.md) explains how to retrieve the published browser exports from `gh-pages`. [Provenance records](data/README.md) document inputs, but database content can change.
 - The original mutant PDB fetch script is absent. [Stage 01](pipeline/01_receptors/README.md) lists the required files and manifests.
 - The [lockfile](uv.lock) covers the project environment. External executables, GPU environments, model weights and `openmmforcefields` require separate provision. See [environment notes](env/README.md).
 - Clinical tier judgements and the limitations in Table 4.3 include manual review. Updating the cohort requires reviewing those annotations.

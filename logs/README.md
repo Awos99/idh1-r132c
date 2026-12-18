@@ -1,6 +1,6 @@
 # Run records
 
-The [run logger](../src/tfm/run.py) appends records to `YYYY-MM-DD_stage.log` in UTC. Several invocations may share one file. Read from the relevant script heading to its completion marker. Preserve failed attempts and configuration hashes when tracing a result.
+The [run logger](../src/tfm/run.py) appends records to `YYYY-MM-DD_stage.log` in UTC. Several invocations may share one file. Read from the relevant script heading to its completion marker. Published logs use repository-relative paths in place of local home directories. Preserve failed attempts and configuration hashes when tracing a result.
 
 | Evidence | Selected runs |
 | --- | --- |

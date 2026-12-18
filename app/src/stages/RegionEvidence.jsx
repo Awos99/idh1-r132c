@@ -154,7 +154,7 @@ function BySize({ rows, threshold }) {
 export default function RegionEvidence({ facts }) {
   const [d, setD] = useState(null)
   useEffect(() => {
-    fetch('/data/validation/regions.json').then((r) => r.json())
+    fetch('./data/validation/regions.json').then((r) => r.json())
       // Defaults for every field this component reads, so a missing or
       // partial file degrades into an empty panel rather than a crash.
       .then((j) => setD({

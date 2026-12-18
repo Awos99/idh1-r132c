@@ -127,7 +127,7 @@ function StructureView({ entry, regions, markers, visible, selected, onSelect })
       let pdb = pdbCache.current[entry]
       if (!pdb) {
         setState('loading')
-        const response = await fetch(`/data/receptors/structures/${entry}.pdb`)
+        const response = await fetch(`./data/receptors/structures/${entry}.pdb`)
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         pdb = await response.text()
         if (!/^ATOM  /m.test(pdb)) throw new Error('Invalid PDB')
@@ -487,7 +487,7 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
 
   useEffect(() => {
     const controller = new AbortController()
-    fetch('/data/receptors/receptors.json', { signal: controller.signal })
+    fetch('./data/receptors/receptors.json', { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
         return r.json()

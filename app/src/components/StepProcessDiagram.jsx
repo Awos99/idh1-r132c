@@ -20,7 +20,7 @@ export default function StepProcessDiagram({ stage, onOpen, facts }) {
       {next && <button className="backlink" onClick={() => onOpen(next.slug)}>{next.title} →</button>}
       <details className="sources">
         <summary>Data sources</summary>
-        {sources[stage.slug].map(file => <a key={file} href={`/data/${file}.json`} download>
+        {sources[stage.slug].map(file => <a key={file} href={`./data/${file}.json`} download>
           {file}.json
         </a>)}
       </details>

@@ -1,16 +1,20 @@
-# Before making the repository public
+# Website releases
 
-This checklist covers the code repository. Publishing the thesis, a hosted viewer or a data bundle is a separate decision.
+[Live website](https://awos99.github.io/tfm-idh1-r132c/) · [Viewer setup](../app/README.md) · [Data sources](../data/README.md)
 
-## Review what people will see
+The source and result tables live on `main`. GitHub Pages serves the root of `gh-pages`. That branch has a separate history and contains only the compiled viewer, public notices, reviewed data snapshot and an empty `.nojekyll` file. Changes on `main` do not automatically update the website.
 
-- Review the working tree and all published branches, tags and history for secrets and personal information. Dated logs contain local home paths. An earlier version of the GPU notes included rental connection details. Decide which identifiers may remain visible. Moving material to [old folders](old/README.md) preserves it in Git.
-- Review [data provenance](../data/README.md), third-party notices and redistribution terms for each included table, excerpt and asset. Keep the software licence undecided until the author selects one. Check the [citation](../CITATION.cff) and repository description against the release.
-- Check the private reporting route in [SECURITY.md]. Confirm where readers should send sensitive findings.
+## Prepare a snapshot
 
-## Verify the release candidate
+1. Run `uv run --no-project --python 3.13.13 tools/check_results.py` at the project root. Compare the output with the [table catalogue](../results/tables/README.md).
+2. Follow the [viewer guide](../app/README.md) to restore or regenerate matching exports. Check the [acknowledgements](../app/public/sources.html), [software notices](../app/public/notices.txt) and source-specific redistribution terms. Review every added file for credentials, personal information and local paths. Never publish raw downloads or private job settings.
+3. From `app/` run `npm ci` and `npm run build`. The build verifies the stage exports. Serve the resulting `dist/` at the project path and check data links, molecular structures and all eight sections.
+4. Commit the reviewed source changes on `main`. Record that revision in the website commit message so that readers can match the viewer to the analysis.
 
-1. In a clean checkout, run `uv run --no-project --python 3.13.13 tools/check_results.py`. Compare the output with the [overview](../README.md) and [table catalogue](../results/tables/README.md).
-2. For a viewer release, verify a matching export tree with `npm run build` in `app/`. Test the served build at its intended origin, including the three structures and direct links to all eight steps. The Git checkout alone omits these assets.
-3. Check that the [reproducibility limits](../KNOWN_GAPS.md) still describe the distribution. If supplying an export bundle, provide its version, checksum, source acknowledgements and retrieval instructions.
-4. Confirm the owner, visibility and commit to publish before changing access. Add a homepage only after a public site is available.
+## Publish the reviewed build
+
+Use a separate checkout of `gh-pages`. Replace the website contents with the contents of `app/dist/`, preserving the checkout’s Git metadata and `.nojekyll`. Check the staged changes, including removals and any unexpected files. Push the release commit to `gh-pages` and monitor the Pages deployment.
+
+Verify the [overview](https://awos99.github.io/tfm-idh1-r132c/), [receptor deep link](https://awos99.github.io/tfm-idh1-r132c/#receptors) and [final candidates](https://awos99.github.io/tfm-idh1-r132c/#report) on the public site. To roll back a faulty release, revert the release commit on `gh-pages` and verify the replacement deployment.
+
+Publication includes all reachable history on both branches. Review [archived material](old/README.md) as well as current files. The original software licence remains undecided. The thesis PDF is maintained separately.
