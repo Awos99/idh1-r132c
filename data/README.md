@@ -7,6 +7,7 @@ Each source below has a local provenance record. Follow those records for retrie
 | Source | Study use | Local record |
 | --- | --- | --- |
 | RCSB PDB | 6IO0, 6U4J and 8T7O coordinates | [Mutant structures](raw/pdb/PROVENANCE.md) |
+| RCSB PDB | Ligand bond-order templates | [Chemical components](raw/ccd/PROVENANCE.md) |
 | RCSB PDB | 1T0L closed wild-type comparison | [Wild type](raw/pdb_wt/PROVENANCE.md) |
 | ChEMBL 37 | Approved-drug library | [Molecule extract](raw/chembl/PROVENANCE.md) |
 | ChEMBL 37 | IDH1 biochemical activities | [Benchmark](raw/chembl_idh1_actives/PROVENANCE.md) |

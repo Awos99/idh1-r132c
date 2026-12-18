@@ -138,7 +138,8 @@ export default function App() {
           </>
         )}
         <footer className="study-footer">
-          <span>Amos Wolf · UOC–UB · Research use only</span>
+          <span>© 2026 Amos Wolf · UOC–UB · For research, no clinical advice</span>
+          <a href="./LICENSE.txt">MIT software licence</a>
           <a href="./sources.html">Data sources and acknowledgements</a>
         </footer>
       </main>

@@ -13,4 +13,4 @@ Identify the commit, the table or viewer step, and the expected and observed res
 
 Use uv for Python dependencies. Keep generated assets, downloaded datasets, local credentials and remote machine details out of commits. Preserve dated run evidence. Move superseded standalone guides or runs to the nearest `old/` folder and update the [archive index](docs/old/README.md). Keep comparison inputs in place while active scripts read them.
 
-The software licence is undecided. Please discuss proposed code or third-party data contributions with the maintainer before submitting them.
+The original software is distributed under the [MIT licence](LICENSE). Please discuss proposed code or third-party data contributions with the maintainer before submitting them.

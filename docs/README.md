@@ -2,13 +2,15 @@
 
 [Project overview](../README.md) · [Environment](../env/README.md) · [Input sources](../data/README.md) · [Table catalogue](../results/tables/README.md) · [Viewer](../app/README.md)
 
+For copyable commands and checkpoints, use the [replication guide](reproduce.md).
+
 ## Choose a starting point
 
 | Goal | Minimum material | First step |
 | --- | --- | --- |
 | Audit reported counts and cohort membership | Tracked files and Python 3.13.13 | `uv run --no-project --python 3.13.13 tools/check_results.py` |
 | Inspect trial evidence for one molecule | Tracked tables | Start with `report_three_axes.csv`, then match the rank and name in `safety_label_statements.csv` and `safety_trial_studies.csv`. |
-| Run the interactive viewer | Matching viewer exports, project Python environment and Node.js | [Viewer setup](../app/README.md) |
+| Run the interactive viewer | Matching viewer exports, uv, Node.js and npm | [Viewer setup](../app/README.md) |
 | Repeat a computation | Matching source snapshots and the upstream artefacts for that step | [Environment and prerequisites](../env/README.md) |
 
 ## Dependency order

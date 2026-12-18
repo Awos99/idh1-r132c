@@ -5,6 +5,8 @@ name = "tfm-idh1"
 version = "0.1.0"
 description = "In silico screening of approved drugs against the IDH1 R132C mutant"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
     "dimorphite-dl>=2.1.0",

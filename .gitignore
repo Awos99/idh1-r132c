@@ -32,6 +32,7 @@ rclone.conf
 # Viewer
 app/node_modules/
 app/dist/
+app/public/LICENSE.txt
 # Everything under app/public/data/ is written by the stage export steps and is
 # rebuildable from the pipeline, so it is derived data like data/processed/.
 app/public/data/

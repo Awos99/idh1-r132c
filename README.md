@@ -4,7 +4,7 @@
 
 **Which approved drugs merit experimental testing against mutant IDH1, and what evidence exists for their use in children?** This repository contains the computational study, result tables and interactive viewer for Amos Wolf’s master’s thesis in Bioinformatics and Biostatistics at the Universitat Oberta de Catalunya and Universitat de Barcelona.
 
-[Study workflow](docs/README.md) · [Results and data dictionary](results/tables/README.md) · [React viewer](app/README.md) · [Limitations](KNOWN_GAPS.md) · [Citation](CITATION.cff)
+[Reproduce the study](docs/reproduce.md) · [Study workflow](docs/README.md) · [Results and data dictionary](results/tables/README.md) · [React viewer](app/README.md) · [Limitations](KNOWN_GAPS.md) · [Citation](CITATION.cff) · [MIT licence](LICENSE)
 
 ## What the screen found
 
@@ -17,7 +17,7 @@ The study screened **2,066 approved drugs** in three regions of the IDH1 dimer. 
 | Did the predicted poses persist? | 15 of 22 complexes met the stability criteria over the final 15 ns of a 25 ns simulation. Two were controls. | [MD summary](results/tables/phase2_md_summary.csv) |
 | Which results reached the final table? | Track A contains two paediatric research hypotheses. Track B contains eleven oral candidates selected without using the paediatric assessment. | [Limitations for each candidate](results/tables/report_table43_limitations.csv) |
 
-**Research use only.** Amlodipine and valacyclovir were the two Track A hypotheses. For valacyclovir, the childhood indication considered in the study was a five-day course. The chronic use discussed in the thesis concerned adults. These calculations cannot establish inhibition, exposure in cartilage, efficacy or long-term safety in children with enchondromatosis. The study makes no treatment recommendation.
+**Research findings only.** Amlodipine and valacyclovir were the two Track A hypotheses. For valacyclovir, the childhood indication considered in the study was a five-day course. The chronic use discussed in the thesis concerned adults. These calculations cannot establish inhibition, exposure in cartilage, efficacy or long-term safety in children with enchondromatosis. The study makes no treatment recommendation.
 
 ## Check the results from a fresh clone
 
@@ -56,4 +56,10 @@ The [check](tools/check_results.py) compares parent IDs and ranks across the scr
 
 Amos Wolf. *In silico screening of approved drugs against the IDH1 R132C mutant for the treatment of enchondromatosis, assessed by paediatric safety evidence.* Master’s thesis, UOC–UB, Bioinformatics and Biostatistics. Cite the [software](CITATION.cff) with the Git commit used for your analysis. The thesis PDF is maintained separately.
 
-No software licence has been selected. Source data and third-party software have their own [provenance and terms](data/README.md). See the [contribution guide](CONTRIBUTING.md) and [private reporting guidance](SECURITY.md).
+## Licence
+
+Copyright © 2026 Amos Wolf. The original Python pipeline, analysis scripts, React viewer and associated software documentation are available under the [MIT licence](LICENSE). Keep the copyright and permission notices with copies or substantial portions of the software.
+
+The thesis, borrowed figures, datasets, result tables and molecular exports are outside this software licence. Consult the [data provenance records](data/README.md) and [third-party software notices](app/public/notices.txt) for their respective terms.
+
+See the [contribution guide](CONTRIBUTING.md) and [private reporting guidance](SECURITY.md).

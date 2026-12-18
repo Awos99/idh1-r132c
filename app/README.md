@@ -19,17 +19,16 @@ Use a matching version of the source and exports. The website commit message rec
 
 To explore the study without those files, use the [CSV catalogue](../results/tables/README.md) and [read-only result check](../tools/check_results.py). For the viewer, restore the complete export tree for the same study run, or generate it from the underlying pipeline artefacts. Copying the CSVs into the public directory will not populate the viewer.
 
-From the repository root, with the [environment prerequisites](../env/README.md) installed and the export tree present, run
+From the repository root, with [uv, Node.js and npm](../env/README.md) installed and the export tree present, run
 
 ```sh
-uv sync --frozen
 cd app
 npm ci
 npm run verify
 npm run dev -- --host 127.0.0.1
 ```
 
-Open the local address printed by Vite, normally `http://127.0.0.1:5173/`. Keep the server running while changing steps. For a production check, run `npm run build` and then `npm run preview -- --host 127.0.0.1` from `app/`. The build verifies the exports before writing `dist/`. Relative URLs and hash navigation keep all assets inside the project directory on GitHub Pages. See [website releases](../docs/release.md).
+Open the local address printed by Vite, normally `http://127.0.0.1:5173/`. Keep the server running while changing steps. For a production check, run `npm run build` and then `npm run preview -- --host 127.0.0.1` from `app/`. The build verifies the exports before writing `dist/`. Verification uses only the Python standard library. The [replication guide](../docs/reproduce.md) covers the full analysis and independent checks. Relative URLs and hash navigation keep all assets inside the project directory on GitHub Pages. See [website releases](../docs/release.md).
 
 ## Where the files come from
 
