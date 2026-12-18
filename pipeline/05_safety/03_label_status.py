@@ -1,6 +1,6 @@
 """Stage 05, step 3: what does each label say about children? SO3.1.
 
-Chapter 3 §3.8. Reads the labels retrieved in step 2 and places each on a
+Reads the labels retrieved in step 2 and places each on a
 ladder. Retrieves nothing.
 
 **Polarity before age, and the order is load-bearing.** Oxiconazole's
@@ -44,7 +44,7 @@ project convention is to verify anything load-bearing a second, independent
 way; here the second way is the sentence itself, printed beside the verdict.
 The four calibration cases below are checked on every run and the step stops if
 any of them moves, so a later edit to a pattern cannot silently change a
-verdict that chapter 1 already quotes.
+verdict that the benchmark uses.
 
 Usage::
 
@@ -75,7 +75,7 @@ PER_LABEL = paths.TABLES / "safety_label_statements.csv"
 PER_COMPOUND = paths.TABLES / "safety_regulatory_status.csv"
 
 #: Checked on every run. Three are the positive controls, whose label wording
-#: chapter 1 §1.1 already quotes, and the fourth is the polarity trap. If any
+#: the benchmark uses, and the fourth is the polarity trap. If any
 #: of these moves, a pattern edit has changed a published claim and the step
 #: stops rather than writing a table.
 CALIBRATION = {
@@ -85,8 +85,8 @@ CALIBRATION = {
     "OXICONAZOLE": "mixed_not_establishing",
 }
 
-#: Vorasidenib's label establishes paediatric use with an age, and chapter 1
-#: states that age. Amlodipine is the combination-label regression guard: before
+#: Vorasidenib's label establishes paediatric use with an age, which the
+#: benchmark checks. Amlodipine is the combination-label regression guard: before
 #: ``combination_labels`` was honoured this step reported 10, read off Caduet's
 #: statement about atorvastatin, where amlodipine's own labels say 6 to 17.
 CALIBRATION_AGE = {"VORASIDENIB": 12.0, "AMLODIPINE": 6.0}
@@ -491,7 +491,7 @@ def main() -> None:
         if problems:
             fail(
                 "the calibration cases moved, so a pattern edit has changed a "
-                "verdict chapter 1 already quotes:\n  " + "\n  ".join(problems)
+                "verdict the benchmark uses:\n  " + "\n  ".join(problems)
             )
         run.say(f"calibration  {len(CALIBRATION)} cases hold, including the oxiconazole trap")
         run.say("")
@@ -590,7 +590,7 @@ def main() -> None:
         run.count("compounds with at least one label flagged for reading", len(flagged))
 
         run.say("")
-        run.say("the three controls, whose wording chapter 1 quotes")
+        run.say("the three controls, used to check label wording")
         run.say("-" * 72)
         for name in ("OLUTASIDENIB", "IVOSIDENIB", "VORASIDENIB"):
             r = by_name[name]

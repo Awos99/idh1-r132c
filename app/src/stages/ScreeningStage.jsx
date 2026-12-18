@@ -17,16 +17,7 @@ const SORTS = {
   heavy: { label: 'heavy atoms', get: (r) => r.heavy, dir: -1 },
 }
 
-/**
- * Score against molecular size, as a scatter.
- *
- * The correlation coefficient is in the table beside this; the plot is here
- * because a number cannot show that CNNaffinity's dependence is a straight
- * line through the whole library while CNN_VS's is a cloud. Drawn as inline
- * SVG: `pgfplots` is not installed on this project's machine and the thesis
- * figures are hand-drawn for the same reason, so the viewer does the same
- * rather than adding a charting dependency for one panel.
- */
+// Show the shape of the score–size relationship alongside its correlation.
 function SizeScatter({ rows, score, rho, region, width = 330, height = 210 }) {
   // Room above the frame for the caption. Drawn INSIDE the plot it collided
   // with the data: CNNscore's cloud sits in exactly that corner, and a label

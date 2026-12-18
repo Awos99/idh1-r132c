@@ -171,9 +171,9 @@ def main():
     check("Tier 1 cohort", {r["id"] for r in report["sub12"] if r["chronicTier"] == "chronic_plausible"},
           {k for k, r in compounds.items() if r["cohort"] == "secondary_paediatric_sub12"})
     notes = export("report/limitations")
-    check("Table 4.3 annotations", notes,
+    check("Candidate annotations", notes,
           {r["parent_chembl_id"]: r["limitation"] for r in rows("report_table43_limitations")})
-    check("Table 4.3 coverage", set(notes), {k for k, c in compounds.items()
+    check("Candidate limitation coverage", set(notes), {k for k, c in compounds.items()
           if c["stability_tier"] == "stable" and c["cohort"] != "approved_control"})
     print("08 Stable by cohort", dict(Counter(c["cohort"] for c in compounds.values() if c["stability_tier"] == "stable")))
 

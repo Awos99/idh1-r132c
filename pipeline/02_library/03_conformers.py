@@ -1,6 +1,6 @@
 """Stage 02, step 3: build one 3D conformer per library record.
 
-Chapter 3 §3.2.2, the conformer and embedding-failure rows. Reads the
+Reads the
 standardised library and writes 3D structures plus the per-compound geometry
 that later stages need.
 

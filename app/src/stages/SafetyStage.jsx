@@ -34,24 +34,8 @@ function fmt(v, d = 0) {
     { minimumFractionDigits: d, maximumFractionDigits: d })
 }
 
-/**
- * Establishing age against the age at which lesions form.
- *
- * This is the one panel the thesis exists to produce, and it is the viewer's
- * version of chapter 2's Figure 2.8. Each bar runs from the youngest age its
- * label establishes use at to adulthood, so a bar reaching left of the
- * approved inhibitors' line is a compound with paediatric evidence where the
- * approved drugs have none.
- *
- * Drawn as inline SVG, like every other chart here: `pgfplots` is not
- * installed on this project's machine and the thesis figures are hand-drawn
- * for the same reason, so the viewer does not add a charting dependency for
- * one panel.
- *
- * The bar is NOT a claim of safety. It is a claim about what a regulator has
- * already reviewed, which is the only thing a label supports, and the caption
- * says so because the distinction is the whole point of the chapter.
- */
+// Each bar runs from the youngest labelled age to adulthood. Labelled use
+// for another indication cannot establish safety for enchondromatosis.
 function AgeStrip({ rows, gate, width = 640 }) {
   if (!rows.length) return null
   const pad = { l: 186, r: 28, t: 26, b: 34 }
@@ -396,7 +380,7 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
     return (
       <>
         <h1>{stage.title}</h1>
-        <p className="lede">{stage.subtitle} · Chapter {stage.chapter}</p>
+        <p className="lede">{stage.subtitle}</p>
         <div className="card"><p className="muted" style={{ margin: 0 }}>
           Loading the safety axis…
         </p></div>
@@ -507,12 +491,11 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
           { n: s.youngestAge === 0 ? 'birth' : fmt(s.youngestAge, 2), k: 'youngest age established' },
         ]}>
           <p>
-            {fmt(s.withAgeUnder12)} of the ranked compounds carry an FDA label
-            establishing paediatric use below the age at which no approved
-            mutant-IDH1 inhibitor is authorised, and the youngest reaches
-            {' '}{s.youngestAge === 0 ? 'birth' : `${fmt(s.youngestAge, 2)} years`}. That is the gap this thesis set
-            out to find candidates for, and it is a statement about completed
-            regulatory review, not about efficacy against this disease.
+            {fmt(s.withAgeUnder12)} ranked compounds have an FDA-labelled use below
+            age {fmt(gate)}. The youngest labelled age is
+            {' '}{s.youngestAge === 0 ? 'birth' : `${fmt(s.youngestAge, 2)} years`}.
+            These ages apply to the indications reviewed by the FDA. They do
+            not establish efficacy or safety for enchondromatosis.
           </p>
         </Verdict>
         <Verdict kind="limit" figures={[
@@ -584,12 +567,12 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
         <CrossTab axis={axis} onPick={cell => { setPicked(cell); setPageTab('explore') }} picked={picked} />
 
         <div className="k-head" style={{ marginTop: 20 }}>
-          How many compounds a line would hold
+          Cumulative counts by evidence level
         </div>
         <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 10px' }}>
-          Cells in the configured order of evidence strength, accumulating.
-          Where to stop is an authorial decision that belongs in the memoria
-          with its justification, so this page draws no line.
+          Each row adds the compounds in one combination of label and registry
+          evidence. The running total shows how the size of the candidate group
+          changes as the evidence criteria broaden.
         </p>
         <table>
           <thead>

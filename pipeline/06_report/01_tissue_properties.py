@@ -1,6 +1,6 @@
 """Stage 06, step 1: characterise target-tissue properties for the top 100 (SO2.4).
 
-Chapter 3 §3.9. Computes physicochemical and structural descriptors bearing on
+Computes physicochemical and structural descriptors bearing on
 reaching intramedullary growth-plate cartilage for every shortlisted compound:
 
   - Molecular weight (MW), Crippen cLogP, TPSA, HBD, HBA, rotatable bonds

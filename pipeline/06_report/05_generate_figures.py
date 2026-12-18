@@ -1,8 +1,7 @@
-"""Generate 5 publication-grade standalone TikZ vector figures for Chapter 4 from exact CSV results.
+"""Generate five standalone TikZ figures from the study tables.
 
-Writes standalone ``.tex`` sources to ``00 - TFM/figures/src/`` so they compile
-with ``pdflatex`` into ``00 - TFM/figures/*.pdf`` matching the exact typography
-and colour palette of Chapters 1--3.
+The default output directory is results/figures/src/. Use --output-dir to
+select another directory for the generated TeX sources.
 
 Figures produced:
   1. ``fig4_enrichment_and_seeds.tex``  -- ChEMBL R132C benchmark + 3-seed scatter
@@ -13,11 +12,12 @@ Figures produced:
 
 Usage::
 
-    uv run python pipeline/06_report/05_generate_thesis_figures.py
+    uv run python pipeline/06_report/05_generate_figures.py
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import sys
 from pathlib import Path
@@ -28,7 +28,7 @@ from tfm import paths  # noqa: E402
 from tfm.run import Run  # noqa: E402
 
 STAGE = "06_report"
-FIG_SRC = paths.ROOT.parent / "00 - TFM" / "figures" / "src"
+DEFAULT_OUTPUT = paths.FIGURES / "src"
 
 HEADER = r"""\documentclass{article}
 \usepackage[paperwidth=%(w)scm,paperheight=%(h)scm,margin=0pt]{geometry}
@@ -374,7 +374,7 @@ def build_fig4_md_quadrant_and_traces() -> str:
     lines.append(f"\\node[anchor=north,font=\\sffamily\\tiny,text=go2] at ({st(17.5):.2f},{ty0+th-0.08:.2f}) {{10--25 ns analysis window}};")
     lines.append(f"\\draw[black!35,line width=0.6pt] ({tx0:.2f},{ty0:.2f}) rectangle ({tx0+tw:.2f},{ty0+th:.2f});")
     lines.append(f"\\draw[amber,dashed,line width=0.65pt] ({tx0:.2f},{sr(2.5):.2f}) -- ({tx0+tw:.2f},{sr(2.5):.2f});")
-    lines.append(f"\\node[anchor=south west,font=\\sffamily\\tiny,text=amber] at ({tx0+0.08:.2f},{sr(2.5)+0.04:.2f}) {{2.5 \\AA\ guide}};")
+    lines.append(f"\\node[anchor=south west,font=\\sffamily\\tiny,text=amber] at ({tx0+0.08:.2f},{sr(2.5)+0.04:.2f}) {{2.5 \\AA\\ guide}};")
 
     for tv in [0, 5, 10, 15, 20, 25]:
         lines.append(f"\\node[anchor=north,font=\\sffamily\\tiny,text=black!60] at ({st(tv):.2f},{ty0-0.06:.2f}) {{{tv} ns}};")
@@ -492,8 +492,11 @@ def build_fig5_paediatric_age_and_funnel() -> str:
 
 
 def main() -> None:
-    with Run(STAGE, "05_generate_thesis_figures") as run:
-        paths.ensure(FIG_SRC)
+    parser = argparse.ArgumentParser(description="Generate the five IDH1 study figures.")
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
+    output = parser.parse_args().output_dir
+    with Run(STAGE, "05_generate_figures") as run:
+        paths.ensure(output)
         figs = {
             "fig4_enrichment_and_seeds.tex": build_fig1_enrichment_and_seeds(),
             "fig4_screening_funnel_wt.tex": build_fig2_screening_funnel_wt(),
@@ -502,7 +505,7 @@ def main() -> None:
             "fig4_paediatric_age_and_funnel.tex": build_fig5_paediatric_age_and_funnel(),
         }
         for fname, content in figs.items():
-            out = FIG_SRC / fname
+            out = output / fname
             out.write_text(content, encoding="utf-8")
             run.say(f"wrote {out.name} ({len(content):,} bytes)")
 

@@ -1,4 +1,4 @@
-# Stage 05, the paediatric safety assessment. Chapter 3 §3.8.
+# Stage 05, the paediatric safety assessment.
 #
 # GO3 decomposes into three specific objectives and this file carries the
 # parameters of the first two:
@@ -8,7 +8,7 @@
 #   SO3.3  report the candidates across the binding and safety axes SEPARATELY
 #
 # SO3.3 is a reporting rule, not a parameter, and it is the one constraint this
-# stage must not quietly break: chapter 1 commits the work to keeping the axes
+# stage must not quietly break: the study design keeps the axes
 # apart "rather than merged into a single weighted score, since arbitrary
 # weights are the standard failure mode of multi-criteria screening". Nothing
 # in this file produces a combined score, and nothing downstream may invent one.
@@ -35,7 +35,7 @@ candidates:
   exclude: []
 
 regulatory:
-  # SO3.1. Chapter 1 §1.1 already uses this source for the three approved
+  # SO3.1. The study uses this source for the three approved
   # inhibitors and states the consequence: label statements "refer to the
   # versions in effect on the retrieval date, since prescribing information is
   # revised without notice". Every retrieval therefore records effective_time
@@ -326,7 +326,7 @@ exposure:
   # PASS 2, only for confirmed paediatric studies that posted results, fetched
   # by NCT id. Posted baseline characteristics are the only place the registry
   # states who was actually enrolled, as opposed to who the protocol admitted,
-  # and the only source of the sex breakdown chapter 1 §1.8 asks for. About
+  # and the only source of the sex breakdown used here. About
   # 3 kB per study, which is why it is not in pass 1.
   fields_results:
     - NCTId
@@ -342,7 +342,7 @@ exposure:
 
 classification_exposure:
   # THREE KINDS OF SILENCE, kept apart. Collapsing them to a blank would lose
-  # the distinction the memoria has to draw, since a drug never studied in
+  # the distinction the study report has to draw, since a drug never studied in
   # anyone is not in the same position as one studied only in adults.
   tiers:
     - enrolled_children        # posted baseline carrying an under-18 count
@@ -373,14 +373,14 @@ classification_exposure:
   # Two figures are therefore reported and never conflated. The wide one counts
   # participants in studies that INCLUDED the compound, which is a ceiling. The
   # narrow one counts only studies where the compound is the sole registered
-  # intervention, which is a floor. The memoria may quote either, named.
+  # intervention, which is a floor. The study report may quote either, named.
   sole_intervention_figure: true
   # Still an upper bound even then: the registry's band is "<=18 years", which
   # includes 18-year-olds, who are adults. It cannot be tightened.
   under_18_band_includes_18: true
 
 reporting:
-  # SO3.3, and the diversity commitment in chapter 1 §1.8: "where sources
+  # SO3.3, and the reporting rule for diversity: "where sources
   # report exposure without disaggregation that absence is stated rather than
   # passed over". A missing sex breakdown is a recorded value, never a blank.
   sex_disaggregation: report_absence_explicitly

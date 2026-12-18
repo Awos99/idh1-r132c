@@ -1,7 +1,6 @@
 """Search-region geometry: the analytic box rule and its verification.
 
-The rule, settled in Chapter 3 §3.3.2 and implemented here rather than
-redesigned:
+The side length depends on the nearest heavy atom of residue 132.
 
     side = 2 x min over residue-132 heavy atoms (both chains) of ||a_j - c||
 

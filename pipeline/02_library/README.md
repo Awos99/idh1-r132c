@@ -13,7 +13,7 @@ Viewer step 02 distinguishes parent drugs from the forms generated for docking. 
 | [04](04_export_app.py) | Build the viewer index, summary and molecular files. | `app/public/data/library/` |
 | [06](06_crystal_check.py) | Compare identity, stereochemistry and conformations against deposited reference drugs from stage 01. | `library_crystal_check.csv` and viewer overlays |
 
-Run each script with `uv run --frozen python pipeline/02_library/<filename>` in the order above. Use the existing snapshot to reproduce the thesis. Keep refreshes and partial test runs in a separate copy because outputs share filenames.
+Run each script with `uv run --frozen python pipeline/02_library/<filename>` in the order above. Use the existing snapshot to reproduce the published counts. Keep refreshes and partial test runs in a separate copy because outputs share filenames.
 
 ## Reading the counts
 

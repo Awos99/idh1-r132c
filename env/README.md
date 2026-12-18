@@ -27,7 +27,7 @@ The lock covers the project’s Python dependencies. Use `uv add` for deliberate
 | Docking | The [runner](../src/tfm/gnina.py) looks for `GNINA`, then `gnina` on PATH and, where configured, Docker. Record the actual binary version or image digest. The image tag in the configuration is mutable. |
 | Boltz-2 | Separate compute environment, model files and GPU capacity. The [Boltz-2 settings](../config/boltz2.yaml) describe the earlier run and its version constraints. |
 | MD and MM-GBSA | The analysis scripts import `openmmforcefields`, which is absent from the checked-in lock. The local analysis environment reports version 0.15.1. Confirm this dependency and the force-field resources in the execution environment before staging. Production jobs also require a compatible GPU runtime. |
-| Thesis figures | A sibling thesis workspace and a LaTeX installation with TikZ. Neither is required to inspect CSVs. |
+| Results figures | PyYAML for generating the five chart sources and LaTeX with TikZ for compiling them. |
 
 Check the simulation dependency with `uv run --frozen python -c "from openmmforcefields.generators import SMIRNOFFTemplateGenerator"`. A missing import limits simulation work. The CSV check remains available.
 

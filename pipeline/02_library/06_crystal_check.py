@@ -17,9 +17,9 @@ stage, this check earns its place.
 *Conformer similarity is NOT a test.* Our conformer is an MMFF-minimised
 gas-phase geometry; the crystal one is the bound, bioactive conformation. They
 differ, routinely by 1-3 A on a flexible drug, and that is not a failure of
-anything. §3.2.2 is explicit that Vina re-samples every acyclic torsion, so the
+anything. The library protocol is explicit that Vina re-samples every acyclic torsion, so the
 input conformer is not a starting geometry in any meaningful sense. Reporting
-this RMSD with a pass/fail threshold would invent a criterion the chapter
+this RMSD with a pass/fail threshold would invent a criterion the protocol
 deliberately does not have.
 
 *Ring geometry is the part that matters.* Vina does NOT re-sample ring
@@ -407,7 +407,7 @@ def main() -> None:
                  "is wrong, not the crystal.")
         run.say("\nIdentity confirmed for both. The RMSD values above are "
                 "reported for information:\nan MMFF-minimised conformer is not "
-                "expected to reproduce a bound pose, and\n§3.2.2 does not ask "
+                "expected to reproduce a bound pose, and\nthe library protocol does not ask "
                 "it to.")
         run.say(f"\nwritten  {paths.TABLES / 'library_crystal_check.csv'}")
         run.say(f"         {OUT}")

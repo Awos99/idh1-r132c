@@ -1,6 +1,6 @@
 """Stage 01, step 4: reproduce the two known 6IO0 boxes, or stop.
 
-Chapter 3 §3.3.2, and step 8 of the region brief. The A501 and B506 boxes were
+The A501 and B506 boxes were
 computed independently in earlier work and their values are pre-registered in
 ``config/receptors.yaml``. This script rebuilds them from the deposited
 coordinates and compares.

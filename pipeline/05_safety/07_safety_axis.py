@@ -1,9 +1,9 @@
 """Stage 05, step 7: the safety axis, reported beside the binding axis. SO3.3.
 
-Chapter 3 §3.8. Joins steps 1, 3 and 6. Retrieves nothing.
+Joins steps 1, 3 and 6. Retrieves nothing.
 
 **This step deliberately computes no combined score, and that is the
-requirement rather than an omission.** Chapter 1 commits the work to keeping
+requirement rather than an omission.** The study design keeps
 the axes apart "rather than merged into a single weighted score, since
 arbitrary weights are the standard failure mode of multi-criteria screening".
 So the output is a table with a binding column and safety columns, and a
@@ -23,14 +23,13 @@ compounds**: pantoprazole and glycopyrronium with counted under-18 enrolment,
 bosutinib with a label establishing use from age 1, and fosaprepitant with the
 youngest label age of all at 6 months. Note what it does to the comparator.
 Bosutinib dominates **vorasidenib**, establishing from age 1 where the approved
-inhibitor establishes from 12, which is the comparison this thesis exists to
-make. Four compounds is still too narrow to be the shortlist, so the
+inhibitor establishes from 12. Four compounds is still too narrow to be the shortlist, so the
 cross-tabulation below is what the shortlist is drawn from.
 
 **No bands, no strata, no weights.** The step prints the cross-tab and the
 cumulative count of compounds as the cells are taken in order of evidence
 strength. Choosing where to stop is an authorial decision that belongs in the
-memoria with its justification, not a threshold buried in a script.
+study report with its justification, not a threshold buried in a script.
 
 Usage::
 
@@ -265,7 +264,7 @@ def main() -> None:
         run.say("")
         run.say("IF THE SHORTLIST IS DRAWN FROM THE STRONGEST CELLS, how many it holds.")
         run.say("Cells taken in order of evidence strength; where to stop is a decision")
-        run.say("for the memoria to make and justify, not for this script.")
+        run.say("for the study report to make and justify, not for this script.")
         run.say("-" * 72)
         running = 0
         for reg in reg_order:
@@ -279,7 +278,7 @@ def main() -> None:
                 )
 
         run.say("")
-        run.say("sex disaggregation, as chapter 1 section 1.8 requires it be stated")
+        run.say("Availability of sex-disaggregated enrolment data")
         run.say("-" * 72)
         run.count(
             "compounds whose paediatric studies report a sex breakdown",
@@ -296,7 +295,7 @@ def main() -> None:
 
         n_labelled = sum(1 for r in rows if r["regulatory_status"] != "no_label")
         run.say("")
-        run.say("NOT BUILT, and the memoria must say so:")
+        run.say("NOT BUILT, and the study report must say so:")
         run.say("  SO2.4, the properties bearing on reaching the target tissue, is a third")
         run.say("  characterisation this table does not carry. Gap G13 records that the")
         run.say(f"  regulatory axis is US-only and reaches {n_labelled} of {len(rows)}.")

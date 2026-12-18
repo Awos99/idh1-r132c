@@ -385,7 +385,7 @@ def main() -> None:
         update_manifest({
             "slug": SLUG, "order": 3, "title": "Validation",
             "subtitle": "Redocking the deposited ligands",
-            "stage": STAGE, "chapter": "3.4", "ready": True,
+            "stage": STAGE, "ready": True,
         })
         run.count("copies exported", len(results))
         run.count(f"reproduced within {threshold} A", passed)

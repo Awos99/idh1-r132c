@@ -2,7 +2,7 @@
 
 Nothing is docked here. This writes the job list, splits it into shards that
 can be run independently, and says what each will cost. Planning is separate
-from running because the plan is the thing the methods chapter quotes and the
+from running because the plan is the thing the study protocol quotes and the
 thing a half-finished screen is checked against.
 
 **Why shards at all.** The screen is around 125 GPU-hours at the measured

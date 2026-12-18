@@ -6,13 +6,7 @@ const BAD = 'var(--danger)'
 const INK = 'var(--ink-soft)'
 const FAINT = '#cbc8bf'
 
-/**
- * Charts are hand-written SVG rather than a plotting library.
- *
- * These are small, fixed, and must read identically in print, which is what
- * the tutor asked for: white background, no interaction needed to understand
- * them. A charting dependency would add 150 kB to render four panels.
- */
+// Static SVG keeps each comparison legible on screen and in print.
 
 /** Horizontal bars, grouped, with a threshold line. */
 function Bars({ groups, max, unit, rule }) {

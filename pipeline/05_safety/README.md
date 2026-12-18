@@ -2,7 +2,7 @@
 
 [Workflow](../../docs/README.md) · [Settings](../../config/safety.yaml) · [Source records](../../data/README.md) · [Final evidence table](../../results/tables/safety_axis.csv)
 
-Viewer step 06 and thesis §§3.7 and 4.4 cover all 100 shortlisted compounds. The regulatory question concerns the wording of a label. The registry question concerns documented participation in studies. The two are recorded separately.
+Viewer step 06 covers all 100 shortlisted compounds. The regulatory question concerns the wording of a label. The registry question concerns documented participation in studies. The two are recorded separately.
 
 | Order | Work | Evidence |
 | --- | --- | --- |

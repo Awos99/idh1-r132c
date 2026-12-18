@@ -1,17 +1,14 @@
-# Stage 02, the approved-drug library. Chapter 3 §3.2.
+# Stage 02, the approved-drug library.
 #
-# Every parameter that affects the library lives here rather than in a script,
-# so that Materials and Methods can quote one file and a rerun with changed
-# parameters is distinguishable from a rerun without. Values are the ones
-# §3.2.2 fixes; where the chapter gives a reason, it is recorded beside the
-# value, because the reason is what the chapter has to defend.
+# Parameters and the rationale for each choice are kept together so that
+# changes between library builds can be traced.
 
 source:
   database: ChEMBL
   release: "37"
   # ChEMBL's flag for approval in at least one jurisdiction it tracks. NOT the
   # FDA's list and NOT the EMA's: a claim about this field supports a claim
-  # about ChEMBL only. §3.2.1 carries the consequence into §3.8, where a
+  # about ChEMBL only. In the paediatric assessment a
   # compound approved only outside the US has no openFDA label and is reported
   # as "approved elsewhere, no US label" rather than dropped.
   max_phase: 4
@@ -51,10 +48,10 @@ standardisation:
     tool: dimorphite-dl
     # 7.1, and the number is sourced rather than assumed.
     #
-    # The compartment argument is Chapter 3 §3.2.2's and it is right: IDH1 is
+    # The compartment argument is2's and it is right: IDH1 is
     # cytosolic, so binding happens inside the chondrocyte. 7.4 is plasma pH,
-    # which would be convention rather than justification. But §3.2.2 then
-    # states cytosolic pH as "about 7.2", which is the textbook figure for a
+    # which would be convention rather than justification. A cytosolic pH
+    # of about 7.2 is the textbook figure for a
     # generic cell, not a chondrocyte measurement.
     #
     # The measurement: Wilkins RJ & Hall AC (1992), "Measurement of
@@ -77,7 +74,7 @@ standardisation:
     ph: 7.1
     ph_window: 0.5
     # The citation as DATA, not as a comment above it. The viewer and the
-    # methods chapter both have to name this source, and a source kept in a
+    # study protocol both have to name this source, and a source kept in a
     # comment can be read by a person editing the file and by nobody else.
     ph_reference:
       authors: Wilkins RJ, Hall AC
@@ -110,7 +107,7 @@ standardisation:
         The relevant pH is the one inside that cell, not plasma pH and not
         the pH of the surrounding matrix.
     # All states are docked and the best per compound kept, following the same
-    # logic already used for poses in §3.5.1.
+    # logic already used for poses in the screen.
     enumerate_states: true
     max_variants: 8
 
@@ -141,7 +138,7 @@ standardisation:
   deduplicate_on: inchikey
 
   # The ONLY exclusion applied at this stage. No drug-likeness, size, Lipinski,
-  # Veber or PAINS filter, per §3.2.3: the thesis premise is that compounds
+  # Veber or PAINS filter. The premise is that compounds
   # discarded by potency-driven development may suit a benign lesion, and
   # filtering on those descriptors would reintroduce the bias the work exists
   # to escape.
@@ -175,7 +172,7 @@ conformers:
   # recorded as a named failure, exactly like any other embedding failure.
   per_molecule_timeout_s: 120
 
-# Pre-registered check on the reported-charge rules (§3.7.1). These are charges
+# Pre-registered check on the reported-charge rules. These are charges
 # known from the chemistry, not produced by the pipeline. 05_reference_charge.py
 # verifies every one on each run and fails on any mismatch, so a later edit to
 # the rule set cannot quietly change what the library is reported to contain.
@@ -184,7 +181,7 @@ conformers:
 # zwitterion netting to zero, zoledronic acid a bisphosphonate whose second
 # proton must NOT be counted, metformin a biguanide that protonates once
 # despite two carbons, chlorhexidine two of them, and the two approved IDH1
-# inhibitors, whose neutrality §3.7.2's argument depends on.
+# inhibitors, whose neutrality the binding model's argument depends on.
 reference_charge_selftest:
   IVOSIDENIB: 0
   OLUTASIDENIB: 0

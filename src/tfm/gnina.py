@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 #: SD tags gnina writes on each pose. Both scorings are kept: they disagree,
-#: and which one drives the ranking is a decision the results chapter has to
+#: and which one drives the ranking is a decision the analysis has to
 #: defend rather than one to settle silently here.
 SCORE_TAGS = {
     "minimizedAffinity": "vina_kcal_per_mol",

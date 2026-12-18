@@ -1,6 +1,6 @@
 """Stage 02, step 5: the charge each substance is reported as carrying.
 
-Chapter 3 §3.7.1. This answers a different question from §3.2.2, and keeping
+This answers a different question from the library protocol, and keeping
 the two apart is the whole purpose of the script.
 
 **The two questions.** For docking we ask "which forms might bind?", and the
@@ -8,7 +8,7 @@ answer is every plausible one: Dimorphite-DL enumerates them with deliberately
 broad pKa ranges, all are docked, and the best is kept. For the physicochemical
 axis we ask "what charge does this substance carry?", and the answer has to be
 a single predominant form. Using the enumerated set to answer both is what made
-our olutasidenib anionic, which contradicts §3.7.2's argument that the Arg119
+our olutasidenib anionic, which contradicts the binding model's argument that the Arg119
 salt bridge is one binding mode among several rather than a requirement, an
 argument resting on both approved inhibitors being neutral.
 
@@ -22,7 +22,7 @@ guanidines are protonated. Phenols, amides, sulfonamides, alcohols and lactam
 N-H are left neutral, because their pKa values sit two or more units above the
 pH and the deprotonated form is a small minority.
 
-**On the obvious objection.** §3.2.2 rejected SMARTS rules for protonation, on
+**On the obvious objection.** the library protocol rejected SMARTS rules for protonation, on
 the grounds that RDKit has no pKa model so a rule-based assignment "could not
 honestly be written up as pH-resolved". That rejection was about generating
 docking input, where the whole equilibrium matters and missing a form is
@@ -315,7 +315,7 @@ def main() -> None:
 
         # Pre-registered self-test. Fails the run rather than warning: a
         # silently wrong charge column would propagate into the
-        # physicochemical axis and into §3.7.2's argument about the salt
+        # physicochemical axis and into the binding model's argument about the salt
         # bridge, where it would be very hard to notice.
         expected = run.config.get("reference_charge_selftest", {})
         if expected:

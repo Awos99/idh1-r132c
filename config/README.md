@@ -13,6 +13,6 @@
 | [report.yaml](report.yaml) | Tissue properties and reviewed clinical annotations |
 | [md.yaml](md.yaml) | Stability thresholds applied to the production trajectories |
 
-The YAML snapshots retain the comments used at the time of each run. For example, the report header refers to an earlier seven-step viewer. The [current viewer](../app/README.md) places the final report at step 08. Check the [stage 04 scripts](../pipeline/04_screening/README.md) for the later steered experiment and production simulation settings.
+To check a historical file hash, use the configuration from the matching run revision. The wording update after `4fc7f20` changed only YAML comments and preserved every parameter value. The [current viewer](../app/README.md) places the final report at step 08. Check the [stage 04 scripts](../pipeline/04_screening/README.md) for the later steered experiment and production simulation settings.
 
 For a new experiment, record the configuration and code revision alongside the run. Even editing a comment changes the file hash. Keep the published cohort and manual annotations together when comparing results.

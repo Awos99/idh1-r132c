@@ -1,13 +1,12 @@
 """Stage 05, step 2: retrieve the FDA prescribing information. SO3.1.
 
-Chapter 3 §3.8. Writes to ``data/raw/openfda/``, which is immutable, and only
+Writes to ``data/raw/openfda/``, which is immutable, and only
 once per compound.
 
 **This script is a verified no-op once it has run, and that is the point.**
-Prescribing information is revised without notice: chapter 1 §1.1 already
-states that its label claims "refer to the versions in effect on the retrieval
-date". A silent re-fetch would change the regulatory status of a candidate
-underneath a number already reported in the memoria. So the script verifies
+Prescribing information can change without notice. Label findings apply to
+the versions in effect on the retrieval date. A silent re-fetch would change the regulatory status of a candidate
+underneath a number already reported in the study report. So the script verifies
 what is present against the SHA-256 recorded in ``PROVENANCE.md`` and fetches
 only what is absent, unless ``--force`` is given.
 
@@ -27,7 +26,7 @@ disagreement rather than choosing a winner.
 
 **A compound with no label is a result, not a failure.** 16 of the 100 are
 flagged withdrawn in ChEMBL and a withdrawn drug has no current FDA label;
-others are approved only outside the United States, which §3.2.1 anticipated.
+others are approved only outside the United States, which the library definition anticipated.
 Both come back ``no_label`` with the tier that was tried, and the run does not
 stop.
 
@@ -187,7 +186,7 @@ def write_provenance(entries: dict[str, str]) -> None:
         "**By which script.** `pipeline/05_safety/02_fetch_labels.py`, parameters in\n"
         "`config/safety.yaml`.\n\n"
         "**Why these files are never refreshed in place.** Prescribing information is\n"
-        "revised without notice and the memoria states what was true on the\n"
+        "revised without notice and the study report states what was true on the\n"
         "retrieval date. The script verifies these hashes and re-fetches only what\n"
         "is absent.\n\n"
         + history

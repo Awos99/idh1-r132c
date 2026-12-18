@@ -1,6 +1,6 @@
 """Stage 05, step 1: fix the candidate set and recover what is already known.
 
-Chapter 3 §3.8. This step retrieves nothing. It takes the docking top 100 as
+This step retrieves nothing. It takes the docking top 100 as
 stage 04 left it and recovers, from the ChEMBL extract fetched in stage 02, the
 safety-relevant facts the library already carries. Running the retrieval steps
 before this one would mean querying external services for facts sitting in
@@ -28,7 +28,7 @@ compound rather than a gap in the method.
 record that the molecule was withdrawn in at least one jurisdiction it tracks,
 at some time, for some reason, and the field carries none of those three. It is
 reported as a pointer to look, never as a safety conclusion. The same caution
-applies to ``max_phase: 4``, which §3.2.1 already records as approval in at
+applies to ``max_phase: 4``, which the library definition already records as approval in at
 least one jurisdiction ChEMBL tracks, not an FDA approval.
 
 Usage::

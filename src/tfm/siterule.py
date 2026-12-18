@@ -68,7 +68,7 @@ def classify(lig: np.ndarray, rxyz: np.ndarray, who: list, cut: float,
         if (ch, arg) in res or all((ch, t) in res for t in trps):
             labels.append(f"allosteric-{ch}")
 
-    # G2 dual-allosteric tie-break (§3.3.2): when a pose qualifies in both
+    # G2 dual-allosteric tie-break: when a pose qualifies in both
     # subunits, assign to the subunit whose Arg119 is nearer; if neither Arg119
     # is within the cutoff, assign by nearest pocket centroid (computed over
     # that subunit's pocket-lining residues) and flag as axis-straddling (the

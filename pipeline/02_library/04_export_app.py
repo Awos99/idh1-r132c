@@ -71,8 +71,8 @@ def main() -> None:
         attrition = read_csv(paths.TABLES / "library_attrition.csv")
         detail = read_csv(paths.TABLES / "library_attrition_detail.csv")
         failures = read_csv(paths.TABLES / "library_embedding_failures.csv")
-        # The charge a SUBSTANCE is reported as carrying (§3.7.1), which is not
-        # the charge of an individual enumerated docking state (§3.2.2). The
+        # The charge a SUBSTANCE is reported as carrying, which is not
+        # the charge of an individual enumerated docking state. The
         # viewer must show both and label them differently, or it reproduces
         # exactly the conflation 05_reference_charge.py exists to undo.
         reference = {r["parent_chembl_id"]: r
@@ -178,7 +178,7 @@ def main() -> None:
         excluded.sort(key=lambda e: e["name"])
         partial.sort(key=lambda e: e["name"])
 
-        # Written as a table as well as to the viewer: the memoria has to be
+        # Written as a table as well as to the viewer: the study report has to be
         # able to name the drugs it did not screen, and a JSON blob inside
         # the app is not a citable figure.
         paths.ensure(paths.TABLES)
@@ -270,7 +270,6 @@ def main() -> None:
             "title": "Drug library",
             "subtitle": "ChEMBL approved drugs, standardised and built in 3D",
             "stage": STAGE,
-            "chapter": "3.2",
             "ready": True,
         })
 

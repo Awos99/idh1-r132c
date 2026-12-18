@@ -155,11 +155,11 @@ def main() -> None:
             })
             run.say("wrote app/public/data/screen/phase2_boltz.json")
 
-        # Author annotations transcribed from the final thesis, Table 4.3.
+        # Manually reviewed limitations for each candidate.
         limitations = read_csv(T / "report_table43_limitations.csv")
         write_json(APP / "report" / "limitations.json",
                    {r["parent_chembl_id"]: r["limitation"] for r in limitations})
-        run.say(f"wrote {len(limitations)} Table 4.3 limitations")
+        run.say(f"wrote {len(limitations)} candidate limitations")
 
         # Refresh the protocol on existing MD exports without rerunning simulations.
         md_path = APP / "screen" / "phase2_md.json"

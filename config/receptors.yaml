@@ -1,4 +1,4 @@
-# Stage 01, receptors and search regions. Chapter 3 §3.1 and §3.3.2.
+# Stage 01, receptors and search regions.
 #
 # The expected values below are not assumptions the pipeline relies on. They
 # are pre-registered checks: the scripts derive each quantity from the

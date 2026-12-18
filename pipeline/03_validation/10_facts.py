@@ -164,7 +164,7 @@ def main() -> None:
                 "excludedPct": round((len(dims) - fits) / len(dims) * 100, 1),
             })
         # A compound placed in no region at all is not screened by this
-        # design, and that is a coverage statement the memoria has to make.
+        # design, and that is a coverage statement the study report has to make.
         smallest = min(exact_sides, default=None)
         largest = max(exact_sides, default=None)
         f["placement"] = {

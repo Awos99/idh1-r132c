@@ -1,6 +1,6 @@
 """Stage 03, step 3: redock each deposited ligand into its own structure.
 
-Chapter 3 §3.4. The question this answers is the only one worth asking before
+The question this answers is the only one worth asking before
 48,429 screening runs are started: **can this protocol find a pose it already
 knows the answer to?**
 

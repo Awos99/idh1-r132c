@@ -1,5 +1,4 @@
-# Stage 06 (Step 07 in the viewer): the three-axis report and hypothesis set.
-# Chapter 3 §3.9, T7 / SO2.4 + SO3.3.
+# Stage 06 (Step 08 in the viewer): the three-axis report and hypothesis set.
 #
 # Brings together the three axes of the study WITHOUT merging them into a
 # weighted score:
@@ -22,7 +21,7 @@
 tissue_properties:
   # SO2.4: mechanistic heuristics for intramedullary cartilaginous tumour
   # penetration, derived from articular cartilage transport studies and the
-  # 6IO0 pocket analysis (Chapter 2 / Chapter 3 §3.9). Reported as heuristics,
+  # 6IO0 pocket analysis. Reported as heuristics,
   # never as a pharmacokinetic model.
   #
   # Fixed negative charge on aggrecan sulfated glycosaminoglycans (GAGs):

@@ -34,7 +34,7 @@ chain has no pocket to find.
 
 **The sequence is 6IO0's own SEQRES, which already carries R132C.** The model
 is given a sequence rather than a structure and would otherwise fold the wild
-type. Chapter 3 says to substitute R132C into a canonical sequence; taking the
+type. The original protocol says to substitute R132C into a canonical sequence; taking the
 deposited construct instead means the substitution is not something this
 script performs and could get wrong. It is CHECKED rather than assumed: the
 run stops unless SEQRES position 132 is CYS in both chains and agrees with the
@@ -46,10 +46,10 @@ conformation; dropping the cofactor as well would change two things at once
 and leave any disagreement uninterpretable.
 
 **The ligand is submitted in its REFERENCE (predominant) form, not the state
-that won the docking.** This reverses Chapter 3 §3.6.2, which asks for the
+that won the docking.** This reverses the original protocol, which asks for the
 same charged species both tracks used, and the reason is a measurement made
 after that was written: 09_protonation_sensitivity.py found that 15 of the top
-100 won on a state whose ionisable group the §3.7.1 rules do not even
+100 won on a state whose ionisable group the reference-charge rules do not even
 recognise, 14 of them anionic, and 49 of 100 are docked in a state that is not
 their predominant one. Boltz-2 has no pH model and learned from structures
 deposited without explicit hydrogens. Feeding it our enumeration's artefact

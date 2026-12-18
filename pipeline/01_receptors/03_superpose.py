@@ -1,6 +1,6 @@
 """Stage 01, step 3: superpose the three structures on the dimer.
 
-Chapter 3 §3.1.3b, check C7. Superposition is on C-alpha atoms of the **whole
+Superposition is on C-alpha atoms of the **whole
 dimer**, not a single chain, because the target site spans the subunit
 interface and a single-chain fit would optimise the wrong thing.
 
@@ -13,7 +13,7 @@ better one is used and which one is recorded.
 **Pocket-local RMSD is reported separately from the global figure**, because a
 global fit says nothing about the part of the structure being screened. The
 expected result is that the pocket superposes *worse* than the protein
-containing it. That is a finding, not an error: it is the holo bias of §3.1.5
+containing it. That is a finding, not an error: it is the holo bias in the aligned structures
 expressed as a number rather than as a caveat.
 
 The superposition is a plain Kabsch fit written out in NumPy rather than called
@@ -230,7 +230,7 @@ def main() -> None:
             w.writerows(rows)
 
         run.say("The pocket superposes worse than the protein containing it in "
-                "both cases.\nThat is the holo bias of §3.1.5 as a measurement "
+                "both cases.\nThat is the holo bias in the aligned structures as a measurement "
                 "rather than a caveat, and it is\nwhy one receptor "
                 "conformation cannot represent this site.")
         run.count("pairwise fits computed", len(rows))

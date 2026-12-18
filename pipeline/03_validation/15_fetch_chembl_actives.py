@@ -1,6 +1,6 @@
 """Stage 03, step 15: fetch published human IDH1 biochemical activities from ChEMBL.
 
-Supports the M1 enrichment validation (Chapter 3 §3.4.3, closing G6/G7/G10).
+Supports the M1 enrichment validation (closing G6/G7/G10).
 Writes raw API pages to ``data/raw/chembl_idh1_actives/`` with a dated
 ``PROVENANCE.md`` recording the ChEMBL release and SHA-256 of every file.
 

@@ -17,4 +17,4 @@ Use a separate checkout of `gh-pages`. Replace the website contents with the con
 
 Verify the [overview](https://awos99.github.io/tfm-idh1-r132c/), [receptor deep link](https://awos99.github.io/tfm-idh1-r132c/#receptors) and [final candidates](https://awos99.github.io/tfm-idh1-r132c/#report) on the public site. To roll back a faulty release, revert the release commit on `gh-pages` and verify the replacement deployment.
 
-Publication includes all reachable history on both branches. Review [archived material](old/README.md) as well as current files. Vite copies the [MIT licence](../LICENSE) to `LICENSE.txt` in the published site. Check that the two files match. The thesis PDF is maintained separately.
+Publication includes all reachable history on both branches. Review [archived material](old/README.md) as well as current files. Vite copies the [MIT licence](../LICENSE) to `LICENSE.txt` in the published site. Check that the two files match.

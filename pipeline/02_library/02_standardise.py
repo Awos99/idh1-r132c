@@ -1,6 +1,6 @@
 """Stage 02, step 2: standardise the ChEMBL extract into a docking library.
 
-Chapter 3 §3.2.2. Reads ``data/raw/chembl/`` and writes
+Reads ``data/raw/chembl/`` and writes
 ``data/processed/library/library_standardised.csv`` plus the attrition table.
 
 The attrition table is the point of this script as much as the library is. It
@@ -18,7 +18,7 @@ justification. All states in the window are kept and docked, and the best per
 compound is taken later, following the same logic already used for poses.
 
 **Nothing is filtered on drug-likeness.** No Lipinski, Veber, PAINS or size
-cut, per §3.2.3. The only exclusions are structural: things that are not a
+cut, per the inclusion protocol. The only exclusions are structural: things that are not a
 single discrete organic molecule and so cannot be docked at all.
 
 Usage::
@@ -108,7 +108,7 @@ def substance_fragments(mol: Chem.Mol) -> list[Chem.Mol]:
     Used **only** to decide whether a record is a mixture. It must never decide
     whether a record is organic: the size threshold here would otherwise throw
     out hydroxyurea, cysteamine, glycine and DMSO, which are approved drugs,
-    and §3.2.3 forbids excluding anything on size.
+    and the inclusion protocol forbids excluding anything on size.
     """
     return [
         frag
@@ -270,7 +270,7 @@ def main() -> None:
         # one InChIKey. Deduplicating after protonation would therefore discard
         # states this stage exists to generate, and which state survived would
         # depend on iteration order. Here the key identifies the substance,
-        # which is what §3.2.2 means by deduplication, and the enumerated
+        # which is what the library protocol means by deduplication, and the enumerated
         # states are protected from it.
         seen_substance: dict[str, int] = {}  # InChIKey -> index into stage4
         merged: dict[str, list[str]] = {}    # retained id -> ids merged into it

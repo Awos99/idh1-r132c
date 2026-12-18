@@ -8,8 +8,8 @@ Choose the level of reproduction you need. Commands use a POSIX shell in the rep
 | --- | --- | --- |
 | [Verify the published results](#1-check-the-published-results) | Git, [uv](https://docs.astral.sh/uv/) and the source branch | Cohort membership, ranks and final candidates |
 | [Rebuild the website](#2-rebuild-the-website) | Both branches, tar, Node.js and npm | All eight stages with the original viewer exports |
-| [Regenerate the results figures](#3-regenerate-the-results-figures) | Tables, PyYAML and optionally LaTeX | Five Chapter 4 figure sources and PDFs |
-| [Repeat the computations](#4-prepare-an-independent-run) | Source snapshots, analysis environment, external jobs and manual assessments | New results to compare with the thesis |
+| [Regenerate the results figures](#3-regenerate-the-results-figures) | Tables, PyYAML and optionally LaTeX | Five research figure sources and PDFs |
+| [Repeat the computations](#4-prepare-an-independent-run) | Source snapshots, analysis environment, external jobs and manual assessments | New results to compare with the published results |
 
 The first three routes use published files. The full computational route requires additional inputs. The repository excludes the original database downloads, full pose collections, prediction files, model weights and simulation trajectories. Live database queries, different software builds and stochastic calculations can change results. The [limitations](../KNOWN_GAPS.md) explain what a fresh run can establish.
 
@@ -29,14 +29,14 @@ Record the two commit IDs with your analysis. The website commit subject identif
 
 The [checker](../tools/check_results.py) uses only standard-library Python. uv may download the interpreter on first use. A successful check prints the two candidate lists and exits with status 0.
 
-| Checkpoint | Thesis snapshot |
+| Checkpoint | Study snapshot |
 | --- | --- |
 | Library and screen | 2,114 parents, 5,381 forms, 15,190 runs, 2,066 docked parents |
 | Site selection | 369 ranked, 100 shortlisted, 13 flagged |
 | Evidence and dynamics | 20 under-12 reviews, 22 trajectories, 15 stable including two controls |
 | Stable hypotheses | Two in Track A and eleven in Track B |
 
-To reconstruct Table 4.3 independently, open [the MD summary](../results/tables/phase2_md_summary.csv), retain `stability_tier = stable`, exclude `cohort = approved_control` and group by cohort. Map `secondary_paediatric_sub12` to A and `primary_blind_go2` to B. Join [the report](../results/tables/report_three_axes.csv) and [the caveats](../results/tables/report_table43_limitations.csv) by `parent_chembl_id`. The two Track A records should be amlodipine and valacyclovir.
+To reconstruct the final candidate list independently, open [the MD summary](../results/tables/phase2_md_summary.csv), retain `stability_tier = stable`, exclude `cohort = approved_control` and group by cohort. Map `secondary_paediatric_sub12` to A and `primary_blind_go2` to B. Join [the report](../results/tables/report_three_axes.csv) and [the caveats](../results/tables/report_table43_limitations.csv) by `parent_chembl_id`. The two Track A records should be amlodipine and valacyclovir.
 
 ## 2. Rebuild the website
 
@@ -58,32 +58,30 @@ The build runs the viewer check again. It compares exported records with the CSV
 
 ## 3. Regenerate the results figures
 
-Use an isolated parent directory. The [figure generator](../pipeline/06_report/05_generate_thesis_figures.py) writes to a sibling `00 - TFM` directory and can overwrite existing figure sources. The following commands place both the code and outputs in a new temporary directory.
+The [figure generator](../pipeline/06_report/05_generate_figures.py) reads the published CSV tables and writes five standalone TikZ sources. The example uses a temporary output directory so existing figures stay intact.
 
 ```sh
 figure_root=$(mktemp -d)
-mkdir "$figure_root/study"
-git archive HEAD | tar -xf - -C "$figure_root/study"
-uv run --no-project --python 3.13.13 --with pyyaml==6.0.4 "$figure_root/study/pipeline/06_report/05_generate_thesis_figures.py"
-printf '%s\n' "$figure_root/00 - TFM/figures/src"
+uv run --no-project --python 3.13.13 --with pyyaml==6.0.4 pipeline/06_report/05_generate_figures.py --output-dir "$figure_root/src"
+printf '%s\n' "$figure_root"
 ```
 
-With `pdflatex` and TikZ installed, compile the five standalone sources in the same shell.
+With `pdflatex` and TikZ installed, compile the five sources in the same shell.
 
 ```sh
 (
-  cd "$figure_root/00 - TFM/figures/src" || exit 1
+  cd "$figure_root/src" || exit 1
   for source in fig4_*.tex; do
     pdflatex -halt-on-error -interaction=nonstopmode -output-directory=.. "$source" || exit 1
   done
 )
 ```
 
-The PDFs are in `figures/`. The thesis text, university template and borrowed figures are maintained separately. This procedure reproduces the five results figures only.
+The figures in `$figure_root` cover the enrichment benchmark, screening filters, co-folding predictions, simulation results and paediatric evidence. Omitting `--output-dir` writes sources to `results/figures/src/`.
 
 ## 4. Prepare an independent run
 
-Use another clone for analysis. Keep the published checkout for comparison. Scripts can reuse existing poses, overwrite tables and append logs. In the new clone, move the published tables aside before generating replacements. Keep the manually curated Table 4.3 file in reserve until the final review.
+Use another clone for analysis. Keep the published checkout for comparison. Scripts can reuse existing poses, overwrite tables and append logs. In the new clone, move the published tables aside before generating replacements. Keep the manually curated candidate limitations file in reserve until the final review.
 
 ```sh
 git clone https://github.com/Awos99/tfm-idh1-r132c.git tfm-rerun
@@ -286,7 +284,7 @@ With both prediction sets available, run `screen_step 18_analyze_boltz_steered` 
 
 ### Final exports and reconciliation
 
-Reconstruct the stable cohort as in section 1. Review the manually transcribed Table 4.3 caveats. Only reuse the published file when the IDs, evidence and interpretation still match. For a changed study, prepare and review a new table with the same columns.
+Reconstruct the stable cohort as in section 1. Review the candidate-specific caveats. Only reuse the published file when the IDs, evidence and interpretation still match. For a changed study, prepare and review a new table with the same columns.
 
 ```sh
 test -e results/tables/report_table43_limitations.csv || cp results/reference/report_table43_limitations.csv results/tables/
@@ -297,4 +295,4 @@ uv run --no-project --python 3.13.13 tools/check_results.py
 git diff --stat -- results/tables
 ```
 
-Run the website build from section 2 using the newly generated exports. Skip the archive extraction. The snapshot checks intentionally enforce the thesis counts. For a new experiment, investigate differences in the first affected table, record the input or method change and preserve the original comparison. The [table dictionary](../results/tables/README.md) explains the joins and units.
+Run the website build from section 2 using the newly generated exports. Skip the archive extraction. The snapshot checks intentionally enforce the published counts. For a new experiment, investigate differences in the first affected table, record the input or method change and preserve the original comparison. The [table dictionary](../results/tables/README.md) explains the joins and units.

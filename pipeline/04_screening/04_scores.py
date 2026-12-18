@@ -6,9 +6,7 @@ because two decisions have to be taken first and both need this table to
 exist before they can be taken honestly:
 
 * **which score.** gnina writes an empirical Vina affinity and a CNN affinity
-  per pose, and ``config/docking.yaml`` says explicitly that which one drives
-  the ranking "is a decision the results chapter has to defend, not one to
-  bury here". Step 5 settles it on measurement.
+  per pose. Step 5 compares the two scores to determine which drives the ranking.
 * **whether the score can be compared across compounds at all.** A docking
   score is an energy, and energies grow with the number of atoms contributing
   to them. If that dependence is strong, ranking by raw score ranks by size,
@@ -180,7 +178,7 @@ def main() -> None:
 
         # The per-pose table is 136,710 rows and is NOT tracked: it is
         # rebuildable from the poses in one pass, and results/tables holds the
-        # tables the memoria quotes, not the intermediate it quotes them from.
+        # tables the study report quotes, not the intermediate it quotes them from.
         per_pose = WORK / "scores.csv"
         with per_pose.open("w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))

@@ -1,14 +1,14 @@
 """Stage 04, step 9: how much of the ranking rests on minority protonation states?
 
-§3.2.2 enumerates protonation states with deliberately broad pKa windows,
+The library protocol enumerates protonation states with deliberately broad pKa windows,
 docks every one, and keeps the best. That is the right input for docking: a
 minority species can be the bound form, and binding shifts the equilibrium
-toward whatever the pocket holds. §3.7.1 then reports ONE predominant form per
+toward whatever the pocket holds. The reference-charge method then reports ONE predominant form per
 substance, because "what charge does this compound carry" is a different
 question from "which forms might bind".
 
 **The gap between those two is never measured, and it should be.** 15 of the
-top 100 won on a state whose ionisable group the §3.7.1 rules do not even
+top 100 won on a state whose ionisable group the reference-charge rules do not even
 recognise, 14 of them anionic, and the compound at rank 1 is one of them:
 olutasidenib's kept pose is a lactam N-H deprotonated at a pH four units below
 its pKa. That is not obviously wrong, but it is not free either, because 6IO0

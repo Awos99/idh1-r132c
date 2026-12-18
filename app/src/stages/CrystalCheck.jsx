@@ -12,7 +12,7 @@ const CLOSEST = '#2A9D8F'
  * Two comparisons are shown and they are not the same kind of thing. Identity
  * is a pass/fail test of the library pipeline. RMSD is reported without a
  * threshold, because a gas-phase minimised conformer is not expected to
- * reproduce a bound pose and the methods chapter does not ask it to.
+ * reproduce a bound pose.
  */
 export default function CrystalCheck() {
   const [rows, setRows] = useState(null)

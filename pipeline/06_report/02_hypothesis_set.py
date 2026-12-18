@@ -1,6 +1,6 @@
 """Stage 06, step 2: three-axis hypothesis set and chronic paediatric dossier (SO3.3).
 
-Chapter 3 §3.9. Joins Binding (Stage 04), Target-tissue properties (Stage 06
+Joins Binding (Stage 04), Target-tissue properties (Stage 06
 step 1 / SO2.4), and Paediatric safety (Stage 05 / SO3.1-SO3.2) strictly as
 separate axes with NO combined weighted score.
 
@@ -424,7 +424,6 @@ def main() -> None:
             "title": "Report",
             "subtitle": "The three axes, reported separately",
             "stage": STAGE,
-            "chapter": "3.9",
             "ready": True,
         })
 

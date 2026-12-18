@@ -211,7 +211,7 @@ function WhatThisMeans({ data, onClose }) {
   const failed = data.results.filter((r) => !r.passed)
   return (
     <Modal title="What redocking tests, and what it does not"
-      subtitle="Chapter 3.4" onClose={onClose}>
+      subtitle="Redocking against crystal structures" onClose={onClose}>
       <p>
         Every ligand here is one whose answer is already known: it was
         crystallised in this very structure. The protocol is given a{' '}

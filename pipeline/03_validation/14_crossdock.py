@@ -1,7 +1,7 @@
 """Stage 03, step 14: cross-docking diagnostic across the two Arg119 sub-pocket
 crystal structures (6IO0 and 6U4J).
 
-Chapter 3 §3.4. Self-redocking tests whether gnina recovers a crystal pose in
+Self-redocking tests whether gnina recovers a crystal pose in
 the pocket shaped by that same ligand. Cross-docking places each inhibitor into
 the receptor conformation shaped by the OTHER inhibitor, mirroring the real
 virtual-screening problem:

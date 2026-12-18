@@ -208,9 +208,9 @@ function StatDetail({ id, data }) {
     return (
       <>
         <p>
-          The binding site is the allosteric pocket at the <strong>dimer
-          interface</strong>, settled in chapter 2 §2.11 rather than here.
-          What this stage decides is which deposited entries represent it.
+          The screen targets an allosteric pocket at the <strong>dimer
+          interface</strong>. These structures show how the pocket changes
+          with the bound ligand and the IDH1 variant.
         </p>
         <table>
           <thead>
@@ -426,11 +426,10 @@ function StatDetail({ id, data }) {
     return (
       <>
         <p>
-          Residue {res} is the substituted residue: the mutation that causes
-          the disease. Chapter 2 §2.11 argues the allosteric pocket is
-          selective <em>because</em> it lies away from it, so a search region
-          enclosing it would let a pose sit at the catalytic site and still be
-          scored as allosteric. Keeping it out is what the box rule is for.
+          The mutation changes residue {res} near the catalytic site. The focused
+          search regions exclude its heavy atoms to reduce the chance of
+          counting a catalytic-site pose as allosteric. A separate contact
+          check flags poses that still approach the residue.
         </p>
         <h3>The result</h3>
         <p>

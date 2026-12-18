@@ -1,6 +1,6 @@
 """Stage 03, step 1: prepare each receptor for docking, once per region.
 
-Chapter 3 §3.4. Three things happen here, and each is a decision recorded in
+Three things happen here, and each is a decision recorded in
 ``config/docking.yaml`` rather than a default taken silently:
 
 **What is kept.** Waters and crystallisation additives are discarded; the
@@ -263,13 +263,13 @@ def main() -> None:
 
                 # Hydrogens are a different matter, and a real limitation
                 # rather than an error. The box rule is defined on HEAVY
-                # atoms, which is what Chapter 3 §3.3.2 specifies and what the
+                # atoms, which is what the search protocol specifies and what the
                 # pre-registered self-test reproduces. A protonated receptor
                 # carries hydrogens about 1 A beyond those heavy atoms, so
                 # residue 132's hydrogens CAN protrude into a box its heavy
                 # atoms are excluded from. Re-deriving the boxes on protonated
                 # coordinates would invalidate every pre-registered value and
-                # change a rule the chapter states; the guard against a pose
+                # change a rule the protocol states; the guard against a pose
                 # actually reaching residue 132 is the 4.5 A contact rule
                 # applied afterwards, not the box. So this is measured and
                 # reported, never silently accepted.

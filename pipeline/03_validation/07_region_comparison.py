@@ -1,7 +1,6 @@
 """Stage 03, step 7: three small boxes, or one region covering the cleft?
 
-Chapter 3 §3.3.2, and the tutor's first question, settled by running both on
-the same compounds rather than by argument.
+Compare both approaches on the same compounds.
 
 **Why the reference ligands are not enough.** They already say M reproduces
 the crystal pose: 0.26 to 0.63 A against the nearest deposited copy, four of

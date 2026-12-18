@@ -1,6 +1,6 @@
 """Stage 05, step 4: the names under which to search for each compound.
 
-Chapter 3 §3.8. Writes to ``data/raw/chembl_synonyms/``, which is immutable,
+Writes to ``data/raw/chembl_synonyms/``, which is immutable,
 and reuses the openFDA labels already in ``data/raw/openfda/``.
 
 **Why this step exists at all.** ClinicalTrials.gov does not know these

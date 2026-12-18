@@ -3,11 +3,10 @@
 Two things every stage needs and must do identically.
 
 **Configuration** is read from ``config/``, never written into a script body.
-Materials and Methods quotes the YAML file, so the file is the record of what
-was run.
+The YAML file records the settings for the run.
 
 **Logging** appends to ``logs/<date>_<stage>.log``. Every count that reaches the
-memoria has to be findable in a dated run, so a stage writes its counts here as
+study report has to be findable in a dated run, so a stage writes its counts here as
 it goes rather than printing them and forgetting them. The log also records the
 config file used and its SHA-256, so a rerun with changed parameters is
 distinguishable from a rerun without.
@@ -69,7 +68,7 @@ class Run:
         self._fh.flush()
 
     def count(self, label: str, n: int) -> None:
-        """Record a count. These are the numbers the memoria may quote."""
+        """Record a count. These are the numbers the study report may quote."""
         self.counts.append((label, n))
         self.say(f"  {n:>8,}  {label}")
 

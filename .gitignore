@@ -20,7 +20,7 @@ data/processed/**
 !data/processed/**/
 !data/processed/**/.gitkeep
 
-# Run logs ARE tracked, deliberately. Every count the memoria reports must
+# Run logs ARE tracked, deliberately. Every count the study reports must
 # be traceable to a dated run, and ignoring these quietly breaks that claim.
 !logs/*.log
 

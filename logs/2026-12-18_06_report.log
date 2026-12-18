@@ -47,3 +47,15 @@ refreshed phase2_md.json protocol metadata
 wrote app/public/data/safety/phase1.json
 
 finished in 0.0s
+
+========================================================================
+06_report / 05_generate_figures
+started  2026-12-18T16:33:54+00:00
+========================================================================
+wrote fig4_enrichment_and_seeds.tex (8,380 bytes)
+wrote fig4_screening_funnel_wt.tex (5,697 bytes)
+wrote fig4_boltz_vs_md.tex (5,295 bytes)
+wrote fig4_md_quadrant_and_traces.tex (13,414 bytes)
+wrote fig4_paediatric_age_and_funnel.tex (8,833 bytes)
+
+finished in 0.0s

@@ -1,6 +1,6 @@
 """Stage 03, step 16: stage the 50-compound x 3-region x 3-seed variance test (G12).
 
-Chapter 3 §3.4 (run-to-run random scatter) and KNOWN_GAPS.md G12.
+Measure run-to-run variation in docking scores (KNOWN_GAPS.md G12).
 Selects 50 compounds uniformly across the top 100 shortlist (every odd
 ``site_rank`` from 1 to 99, covering the full top-100 score span and including
 all three approved mutant-IDH1 controls: olutasidenib #1, ivosidenib #7,

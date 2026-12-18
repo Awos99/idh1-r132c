@@ -8,9 +8,10 @@ authors:
     given-names: Amos
 repository-code: "https://github.com/Awos99/tfm-idh1-r132c"
 abstract: >-
-  Computational screening of approved drugs against mutant IDH1, with separate
-  assessment of cartilage-related molecular properties and paediatric evidence.
-  Includes a Python pipeline, study tables and a React viewer.
+  This study prioritises approved drugs for experimental testing against mutant
+  IDH1 R132C in enchondromatosis research. It evaluates predicted binding, pose
+  stability, cartilage-related molecular properties and paediatric evidence.
+  The repository includes a Python pipeline, result tables and a React viewer.
 keywords:
   - bioinformatics
   - virtual screening

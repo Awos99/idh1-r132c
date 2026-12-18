@@ -22,7 +22,7 @@ tier, it will have to invent the weights itself, which is the failure the
 design forbids.
 
 **The cumulative column is exported, the threshold is not.** Where to stop is
-an authorial decision for the memoria. The viewer shows how many compounds
+an authorial decision for the study report. The viewer shows how many compounds
 each cell adds, in the configured order of evidence strength, and draws no
 line.
 
@@ -270,7 +270,7 @@ def main() -> None:
         ]
         # THE AGE BELOW WHICH NO APPROVED INHIBITOR IS AUTHORISED, measured
         # from the controls' own labels in this run rather than written down.
-        # Chapter 2 states it as 12 from the three approvals; deriving it here
+        # The three reference approvals give an age of 12. Deriving it here
         # means the figure moves by itself if an approval ever lowers it, and
         # that no view has to type a number the data already contains.
         control_ages = [
@@ -360,7 +360,6 @@ def main() -> None:
                 "title": "Safety",
                 "subtitle": "Paediatric regulatory and exposure evidence",
                 "stage": STAGE,
-                "chapter": "3.8",
                 "ready": True,
             }
         )

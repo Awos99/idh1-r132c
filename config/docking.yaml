@@ -1,7 +1,6 @@
 # Docking: the engine, how the receptor is prepared, and the frames.
 #
-# Stage 03 (validation) and stage 04 (screening) both read this file. Chapter 3
-# §3.4 and §3.5.
+# Stage 03 (validation) and stage 04 (screening) both read this file.
 
 engine:
   name: gnina
@@ -21,7 +20,7 @@ engine:
 scoring:
   # Vina-style empirical scoring plus gnina's CNN rescoring. Both are kept per
   # pose: they disagree, and which one is used for the ranking is a decision
-  # the results chapter has to defend, not one to bury here.
+  # the analysis has to defend, not one to bury here.
   cnn: rescore
   cnn_model: default
   num_modes: 9
@@ -147,8 +146,7 @@ validation:
 
 region_comparison:
   # Three small boxes, or one region covering the whole cleft? Settled by
-  # running both on the same compounds, as the tutor asked, rather than by
-  # argument.
+  # running both on the same compounds.
   #
   # The five reference ligands already say M reproduces the crystal pose: 0.26
   # to 0.63 A against the nearest deposited copy, four of four, and ivosidenib
@@ -358,7 +356,7 @@ controls:
 # Which score orders the screen.
 #
 # `scoring` above deliberately refused to settle this: "which one is used for
-# the ranking is a decision the results chapter has to defend, not one to bury
+# the ranking is a decision the analysis has to defend, not one to bury
 # here". This block is that decision, taken on the measurements in
 # 04_screening/05_size_bias.py and recorded here rather than left as a default
 # in a script, so that re-running the ranking cannot quietly change it.

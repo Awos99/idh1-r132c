@@ -2,7 +2,7 @@
 
 [Workflow](../docs/README.md) · [Table catalogue](../results/tables/README.md) · [Run records](../logs/README.md)
 
-Each source below has a local provenance record. Follow those records for retrieval dates, queries, file digests where recorded, and source-specific notices. They describe the thesis snapshot. A fresh query can give different results.
+Each source below has a local provenance record. Follow those records for retrieval dates, queries, file digests where recorded, and source-specific notices. They describe the study snapshot. A fresh query can give different results.
 
 | Source | Study use | Local record |
 | --- | --- | --- |

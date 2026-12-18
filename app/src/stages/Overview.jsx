@@ -3,9 +3,10 @@ import FlowMap from '../components/FlowMap.jsx'
 export default function Overview({ onOpen, ready, facts: f }) {
   return (
     <>
-      <h1>Repurposing approved drugs for mutant IDH1 R132C</h1>
-      <p className="lede">Which approved drugs merit experimental testing for enchondromatosis?
-        This study compared predicted binding, cartilage-related properties and paediatric evidence separately.</p>
+      <h1>Screening approved drugs for enchondromatosis</h1>
+      <p className="lede">Which drugs merit experimental testing against mutant IDH1 R132C?
+        Explore predicted binding, pose stability, properties relevant to cartilage transport
+        and evidence for use in children.</p>
       <section className="finding">
         <h2>Paediatric research hypotheses</h2>
         <p><strong>{f.trackA.map(c => c.pref_name[0] + c.pref_name.slice(1).toLowerCase()).join(' and ')}</strong> met the Tier 1

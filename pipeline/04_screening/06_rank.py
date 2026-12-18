@@ -119,8 +119,8 @@ def main() -> None:
             fail("no runs in best_per_run.csv")
 
         if args.predominant_only:
-            # §3.2.2 docks every enumerated protonation state and keeps the
-            # best; §3.7.1 reports one predominant form. This restricts the
+            # the library protocol docks every enumerated protonation state and keeps the
+            # best; the reference-charge method reports one predominant form. This restricts the
             # ranking to that one form, so the difference between the two
             # rankings measures how much the result rests on states the pKa
             # rules call minority species. See 09_protonation_sensitivity.py.
@@ -355,7 +355,7 @@ def main() -> None:
         mpath = None if args.tag else update_manifest({
             "slug": SLUG, "order": 5, "title": "Screening",
             "subtitle": "15,190 docking runs, ranked",
-            "stage": STAGE, "chapter": "3.5", "ready": True,
+            "stage": STAGE, "ready": True,
         })
 
         run.say(f"\nwritten  {out_csv}")

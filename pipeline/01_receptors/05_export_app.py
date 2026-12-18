@@ -260,7 +260,7 @@ def main() -> None:
         update_manifest({
             "slug": SLUG, "order": 1, "title": "Search regions",
             "subtitle": "Receptor preparation and the search regions",
-            "stage": STAGE, "chapter": "3.1, 3.3.2", "ready": True,
+            "stage": STAGE, "ready": True,
         })
 
         run.count("regions exported", len(regions))

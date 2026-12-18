@@ -1,4 +1,4 @@
-"""Read-only consistency checks for the thesis snapshot using only tracked CSVs."""
+"""Read-only consistency checks for the study snapshot using only tracked CSVs."""
 from collections import Counter
 import csv
 from pathlib import Path
@@ -83,14 +83,14 @@ def main():
     tracks = {label: sorted((k for k in stable if md[k]["cohort"] == group), key=top.get)
               for label, group in [("A", "secondary_paediatric_sub12"), ("B", "primary_blind_go2")]}
     require(keyed("report_table43_limitations").keys() == set(tracks["A"] + tracks["B"]),
-            "Table 4.3 annotations differ from stable candidates")
+            "Candidate limitations differ from stable candidates")
     print(f"{len(under12)} under-12 reviews, {len(md)} MD trajectories, {len(stable)} stable including controls")
     for label, keys in tracks.items():
         print(f"Track {label} ({len(keys)})  " + ", ".join(report[k]["pref_name"].title() for k in keys))
     snapshot = (len(parents), len(forms), runs, len(ranked), len(pool), len(top), flagged,
                 len(under12), len(md), len(stable), len(tracks["A"]), len(tracks["B"]))
     require(snapshot == (2114, 5381, 15190, 2066, 369, 100, 13, 20, 22, 15, 2, 11),
-            f"Counts differ from the thesis snapshot: {snapshot}")
+            f"Counts differ from the study snapshot: {snapshot}")
 
 
 if __name__ == "__main__":

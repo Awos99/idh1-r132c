@@ -22,5 +22,5 @@ Viewer steps 03 and 04 cover separate questions. Region selection asks where to 
 - Pocket Cα RMSDs were 0.77–1.07 Å within dimers and 1.16–2.66 Å between corresponding chains of different structures. The merged region agreed with the focused pose for 3/20 compounds against the 80% criterion.
 - Rank-one redocking recovered four of five copies within 2 Å. Ivosidenib missed its deposited orientation. Both cross-docking directions failed.
 - [625 benchmark entries](../../results/tables/validation_enrichment_set.csv) yielded [621 scores](../../results/tables/validation_enrichment_scores.csv). Use the scored set for metrics. The three comparisons use 496 matched drugs, 75 measured inactives or all 571 negatives against the same 50 actives.
-- Table 4.1 reports BEDROC20 and ROC AUC to three decimals. Use the full-precision values computed from the score rows for rounding. The metric CSV stores four decimals.
+- The benchmark summary reports BEDROC20 and ROC AUC to three decimals. Use the full-precision values computed from the score rows for rounding. The metric CSV stores four decimals.
 - The [repeatability table](../../results/tables/validation_seed_variance.csv) records the ranks at sampling time. Match it to the final screen by parent ID.

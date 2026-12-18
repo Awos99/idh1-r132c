@@ -3,9 +3,9 @@
 A score says how good a pose looks. It does not say WHERE the pose is. The
 search box is a cube around the site, and a cube large enough to hold a drug
 with room to rotate is also large enough to hold a small molecule anywhere
-inside it, including places that are not the pocket at all. Chapter 2 §2.11
-committed this work to the allosteric site at the dimer interface; a pose that
-is merely inside the box is not evidence for that site.
+inside it, including places that are not the pocket at all. The screen targets
+the allosteric site at the dimer interface. A pose inside the box alone
+does not show that the ligand occupies that site.
 
 **The rule is not invented here.** It was fixed in stage 01, before any
 library compound was docked, and tested on the five deposited ligand copies.

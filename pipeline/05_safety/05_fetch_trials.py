@@ -1,6 +1,6 @@
 """Stage 05, step 5: documented paediatric exposure from the registry. SO3.2.
 
-Chapter 3 §3.8. Writes to ``data/raw/clinicaltrials/``, which is immutable.
+Writes to ``data/raw/clinicaltrials/``, which is immutable.
 
 **The registry search proposes; this pipeline disposes.** Every matching
 strategy was measured on 28 November 2026 before this one was chosen.
@@ -25,7 +25,7 @@ every returned study on a small field list, 367 bytes each. Pass 2 fetches
 posted baseline characteristics by NCT id, about 3 kB each, only for confirmed
 paediatric studies that have results. That second pass is the only place the
 registry says who was actually *enrolled* rather than who the protocol
-*admitted*, and the only source of the sex breakdown chapter 1 §1.8 requires.
+*admitted*, and the only source of the sex breakdown used here.
 
 Usage::
 

@@ -290,7 +290,7 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
 
           <h2>Track B · Stable blind oral candidates ({trackB.length})</h2>
           <p>These compounds entered simulation independently of the paediatric assessment.
-            The table follows the MM-GBSA order in Table 4.3 and includes its clinical limitations. Charge and cLogP are tissue heuristics.</p>
+            The table lists candidates in MM-GBSA order and shows the clinical limitations for each. Charge and cLogP are tissue heuristics.</p>
           <table><thead><tr><th>Drug</th><th>Rank</th><th>RMSD (Å)</th><th>MM-GBSA (kcal/mol)</th>
             <th>Charge</th><th>cLogP</th><th>FDA age</th><th>Trials</th><th>Limitation</th></tr></thead>
             <tbody>{trackB.map(c => {

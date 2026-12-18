@@ -16,7 +16,7 @@ export default function StepProcessDiagram({ stage, onOpen, facts }) {
   return (
     <nav className="stage-nav" aria-label="Stage navigation">
       <button className="backlink" onClick={() => onOpen('overview')}>← Overview</button>
-      <span>Step {stage.step} · §{stage.chapter}</span>
+      <span>Step {stage.step} of {STAGES.length - 1}</span>
       {next && <button className="backlink" onClick={() => onOpen(next.slug)}>{next.title} →</button>}
       <details className="sources">
         <summary>Data sources</summary>

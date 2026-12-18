@@ -1,6 +1,6 @@
 """Stage 05, step 6: what the registry documents about children. SO3.2.
 
-Chapter 3 §3.8. Reads the records retrieved in step 5. Retrieves nothing.
+Reads the records retrieved in step 5. Retrieves nothing.
 
 **Admitted is not enrolled, and the two never share a column.** A protocol
 classified ``StdAge: CHILD`` admitted someone under 18. Whether anyone under 18
@@ -20,11 +20,11 @@ established, so the error is not harmless.
 
 Two figures are therefore kept and never conflated. The **ceiling** counts
 participants in studies that included the compound. The **floor** counts only
-studies where the compound is the sole registered intervention. The memoria may
+studies where the compound is the sole registered intervention. The study report may
 quote either, named as such.
 
 **Four kinds of evidence, three of them kinds of silence.** Collapsing them to
-a blank would lose exactly the distinction the memoria has to draw, since a
+a blank would lose exactly the distinction the study report has to draw, since a
 drug never studied in anyone is not in the same position as one studied only in
 adults:
 
@@ -48,9 +48,7 @@ Male", "Donor Sex" and "Donor/recipient sex", all three as
 donors to busulfan's 38 female participants, and a transplant trial's donors
 are not its subjects.
 
-**Sex disaggregation is a recorded value, never a blank.** Chapter 1 §1.8
-commits the work to stating the absence rather than passing over it, so a
-compound whose studies posted no sex breakdown gets the configured
+**Sex disaggregation is a recorded value, never a blank.** A compound whose studies posted no sex breakdown gets the configured
 ``absent_value`` and a count of how many of its studies were silent.
 
 Usage::

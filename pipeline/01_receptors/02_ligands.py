@@ -1,6 +1,6 @@
 """Stage 01, step 2: identify the reference ligand in each entry.
 
-Chapter 3 §3.1.3b, check C7. **No ligand code is assumed anywhere.** For each
+**No ligand code is assumed anywhere.** For each
 entry every HETATM group is listed, solvent, buffer and cofactor are discarded,
 and what remains is taken as the reference ligand. The code is then confirmed
 against the entry's own title and chemical-component records before anything

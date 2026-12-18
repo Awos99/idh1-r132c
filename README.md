@@ -2,7 +2,9 @@
 
 **[Launch the interactive viewer ↗](https://awos99.github.io/tfm-idh1-r132c/)** · [Explore the protein](https://awos99.github.io/tfm-idh1-r132c/#receptors) · [Compare final candidates](https://awos99.github.io/tfm-idh1-r132c/#report)
 
-**Which approved drugs merit experimental testing against mutant IDH1, and what evidence exists for their use in children?** This repository contains the computational study, result tables and interactive viewer for Amos Wolf’s master’s thesis in Bioinformatics and Biostatistics at the Universitat Oberta de Catalunya and Universitat de Barcelona.
+**Which approved drugs merit experimental testing against IDH1 R132C for enchondromatosis, and what evidence exists for their use in children?**
+
+This project screens approved drugs for predicted binding to an allosteric pocket in mutant IDH1. It then examines whether the predicted poses persist in simulations, which molecular properties may affect transport through cartilage, and what drug labels and clinical studies report about paediatric use. Keeping those questions separate makes it possible to see where a promising prediction still lacks supporting evidence.
 
 [Reproduce the study](docs/reproduce.md) · [Study workflow](docs/README.md) · [Results and data dictionary](results/tables/README.md) · [React viewer](app/README.md) · [Limitations](KNOWN_GAPS.md) · [Citation](CITATION.cff) · [MIT licence](LICENSE)
 
@@ -15,9 +17,9 @@ The study screened **2,066 approved drugs** in three regions of the IDH1 dimer. 
 | How well did the ranking recover known inhibitors? | The selected consensus enriched actives 10.92-fold in the top 1% against 496 matched decoys. | [Enrichment benchmark](results/tables/validation_enrichment_metrics.csv) |
 | What evidence was available for children? | 20 shortlisted drugs had an FDA-labelled use below age 12. Four met the study’s Tier 1 criteria. | [Under-12 review](results/tables/report_paediatric_sub12_clinical.csv) |
 | Did the predicted poses persist? | 15 of 22 complexes met the stability criteria over the final 15 ns of a 25 ns simulation. Two were controls. | [MD summary](results/tables/phase2_md_summary.csv) |
-| Which results reached the final table? | Track A contains two paediatric research hypotheses. Track B contains eleven oral candidates selected without using the paediatric assessment. | [Limitations for each candidate](results/tables/report_table43_limitations.csv) |
+| Which compounds merit follow-up? | Track A contains two paediatric research hypotheses. Track B contains eleven oral candidates selected without using the paediatric assessment. | [Limitations for each candidate](results/tables/report_table43_limitations.csv) |
 
-**Research findings only.** Amlodipine and valacyclovir were the two Track A hypotheses. For valacyclovir, the childhood indication considered in the study was a five-day course. The chronic use discussed in the thesis concerned adults. These calculations cannot establish inhibition, exposure in cartilage, efficacy or long-term safety in children with enchondromatosis. The study makes no treatment recommendation.
+**Research findings only.** Amlodipine and valacyclovir were the two Track A hypotheses. For valacyclovir, the childhood indication considered in the study was a five-day course. The evidence reviewed for chronic use concerned adults. These calculations cannot establish inhibition, exposure in cartilage, efficacy or long-term safety in children with enchondromatosis. The study makes no treatment recommendation.
 
 ## Check the results from a fresh clone
 
@@ -52,14 +54,14 @@ The [check](tools/check_results.py) compares parent IDs and ranks across the scr
 
 [Earlier iterations](docs/old/README.md) are kept in separate `old/` folders. The table catalogue identifies historical comparisons still used by the viewer.
 
-## Citation and reuse
+## Citation
 
-Amos Wolf. *In silico screening of approved drugs against the IDH1 R132C mutant for the treatment of enchondromatosis, assessed by paediatric safety evidence.* Master’s thesis, UOC–UB, Bioinformatics and Biostatistics. Cite the [software](CITATION.cff) with the Git commit used for your analysis. The thesis PDF is maintained separately.
+Wolf, Amos. *IDH1 R132C screening for enchondromatosis*. [Software and research data](https://github.com/Awos99/tfm-idh1-r132c). Include the commit ID you used so readers can recover the same version. [Citation metadata](CITATION.cff) is available in machine-readable form.
 
 ## Licence
 
 Copyright © 2026 Amos Wolf. The original Python pipeline, analysis scripts, React viewer and associated software documentation are available under the [MIT licence](LICENSE). Keep the copyright and permission notices with copies or substantial portions of the software.
 
-The thesis, borrowed figures, datasets, result tables and molecular exports are outside this software licence. Consult the [data provenance records](data/README.md) and [third-party software notices](app/public/notices.txt) for their respective terms.
+This licence covers the original software and its documentation only. Figures, datasets, result tables and molecular exports are excluded. Consult the [data provenance records](data/README.md) and [third-party software notices](app/public/notices.txt) for their respective terms.
 
 See the [contribution guide](CONTRIBUTING.md) and [private reporting guidance](SECURITY.md).

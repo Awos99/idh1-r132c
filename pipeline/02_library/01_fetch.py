@@ -1,6 +1,6 @@
 """Stage 02, step 1: obtain the ChEMBL approved-drug set.
 
-Chapter 3 §3.2.1. Writes to ``data/raw/chembl/``, which is the only tier any
+Writes to ``data/raw/chembl/``, which is the only tier any
 script is allowed to write into, and only once.
 
 **This script is normally a no-op, and that is the point.** ``data/raw/`` is
@@ -8,7 +8,7 @@ immutable. If the extract is already present, the script verifies every file
 against the SHA-256 recorded in ``PROVENANCE.md`` and stops. It re-downloads
 only when the files are absent.
 
-The reason is not tidiness. ChEMBL issues new releases and the memoria states
+The reason is not tidiness. ChEMBL issues new releases and the study report states
 what was true when the work ran, so a silent re-fetch would change the library
 underneath results already reported. A verified no-op is the correct outcome of
 running this script today.
@@ -192,7 +192,7 @@ def main() -> None:
                 run.say(
                     "\nExtract already present and verified. Nothing fetched.\n"
                     "data/raw/ is immutable: ChEMBL issues new releases and the\n"
-                    "memoria states what was true when the work ran. Use --force\n"
+                    "study report states what was true when the work ran. Use --force\n"
                     "only if you intend to work against a different release."
                 )
                 return
