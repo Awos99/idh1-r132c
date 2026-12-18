@@ -1,14 +1,14 @@
-parent_chembl_id,pref_name,limitation
-CHEMBL1491,AMLODIPINE,"Hypotension in normotensive children, +1 charge"
-CHEMBL1349,VALACYCLOVIR,"Rapidly converted to acyclovir in vivo, 5 d label"
-CHEMBL288441,BOSUTINIB,"Oncology TKI toxicity, pose flagged near res. 132"
-CHEMBL595,PIOGLITAZONE,"Adult-only, fluid retention and bone-loss warnings"
-CHEMBL24828,VANDETANIB,"Oncology TKI, QT prolongation boxed warning"
-CHEMBL1422,SITAGLIPTIN,"Adult-only DPP-4 inhibitor, pancreatitis warning"
-CHEMBL3301612,ENCORAFENIB,Adult-only oncology BRAF inhibitor
-CHEMBL1770248,ERTUGLIFLOZIN,"Tightest MD pose (1.14 Å), adult-only SGLT2i"
-CHEMBL1502,PANTOPRAZOLE,"8-week paediatric limit, PPI bone-fracture warning"
-CHEMBL2165326,APROCITENTAN,"Adult hypertension, embryo-fetal boxed warning"
-CHEMBL2146883,COBIMETINIB,Adult-only oncology MEK inhibitor
-CHEMBL65375,TIPIRACIL,Adult-only oncology combination (with trifluridine)
-CHEMBL26,SULPIRIDE,"Non-US antipsychotic, dopamine/prolactin effects"
+parent_chembl_id,pref_name,limitation,plain_language,child_use
+CHEMBL1491,AMLODIPINE,"Hypotension in normotensive children, +1 charge",This medicine lowers blood pressure. Could it block the altered protein without lowering blood pressure too far in children whose blood pressure is normal?,The US label covers daily treatment for high blood pressure in children.
+CHEMBL1349,VALACYCLOVIR,"Rapidly converted to acyclovir in vivo, 5 d label",The body quickly changes this drug into acyclovir. Researchers would need to test both molecules.,The childhood use reviewed was a five-day course for chickenpox. The evidence for longer daily use came from adults.
+CHEMBL288441,BOSUTINIB,"Oncology TKI toxicity, pose flagged near res. 132",This cancer medicine has serious side effects. The predicted pose also came close to the part of IDH1 that changes in the mutant.,
+CHEMBL595,PIOGLITAZONE,"Adult-only, fluid retention and bone-loss warnings",The label reviewed covered adults only and raised concerns about fluid retention and bone health.,
+CHEMBL24828,VANDETANIB,"Oncology TKI, QT prolongation boxed warning",This cancer medicine carries a prominent warning about changes in the heart’s electrical rhythm.,
+CHEMBL1422,SITAGLIPTIN,"Adult-only DPP-4 inhibitor, pancreatitis warning",The label reviewed covered adults only and warned about inflammation of the pancreas.,
+CHEMBL3301612,ENCORAFENIB,Adult-only oncology BRAF inhibitor,The approval reviewed covered cancer treatment in adults only.,
+CHEMBL1770248,ERTUGLIFLOZIN,"Tightest MD pose (1.14 Å), adult-only SGLT2i",This drug moved the least in the simulation. The approval reviewed covered adults only.,
+CHEMBL1502,PANTOPRAZOLE,"8-week paediatric limit, PPI bone-fracture warning",The paediatric use reviewed was limited to eight weeks. The warning about fractures matters for a condition that affects bones.,
+CHEMBL2165326,APROCITENTAN,"Adult hypertension, embryo-fetal boxed warning",The approval reviewed covered high blood pressure in adults. The label carries a prominent warning about harm during pregnancy.,
+CHEMBL2146883,COBIMETINIB,Adult-only oncology MEK inhibitor,The approval reviewed covered cancer treatment in adults only.,
+CHEMBL65375,TIPIRACIL,Adult-only oncology combination (with trifluridine),The approval reviewed covered use with trifluridine to treat cancer in adults.,
+CHEMBL26,SULPIRIDE,"Non-US antipsychotic, dopamine/prolactin effects",The review found no US label. Effects on dopamine and the hormone prolactin need consideration.,

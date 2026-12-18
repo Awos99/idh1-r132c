@@ -9,7 +9,6 @@ const CRYSTAL = '#1F4E79'   // the deposited answer
 const POSE_OK = '#2A9D8F'   // a pose within the threshold
 const POSE_BAD = '#C62828'  // a pose outside it
 
-
 /**
  * Residues of a PDB with any atom within `cut` of any ligand atom.
  *
@@ -1033,11 +1032,11 @@ function CrossDockPanel({ rows, threshold }) {
   )
 }
 
-export default function ValidationStage({ stage, onOpen, ready, facts }) {
+export default function ValidationStage({ part, facts }) {
   const f = facts || {}
   const wp = f.wrongPose
   const [data, setData] = useState(null)
-  const [valTab, setValTab] = useState('benchmark')
+  const valTab = part
   const [selected, setSelected] = useState(0)
   const [shownRanks, setShownRanks] = useState([1])
   const [showProtein, setShowProtein] = useState(true)
@@ -1112,8 +1111,9 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
   // this copy. It answers a question the base run cannot: when a pose is not
   // found, is that because the search did not look hard enough, or because
   // the scoring function cannot recognise it once found?
-  const harder = r.reruns?.find(
-    (x) => x.exhaustiveness > data.settings.exhaustiveness)
+  const missed = data.results.find(row => !row.passed && row.reruns?.some(
+    run => run.exhaustiveness > data.settings.exhaustiveness))
+  const harder = missed?.reruns.find(run => run.exhaustiveness > data.settings.exhaustiveness)
   // Cost is reported PER EXHAUSTIVENESS. Averaging a rerun at a higher
   // setting together with the screen's own setting states a rate that was
   // never measured at either.
@@ -1123,26 +1123,8 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
 
   return (
     <>
-      <h1>{stage.title}</h1>
-      <p className="lede">{stage.subtitle}</p>
 
       {open && <WhatThisMeans data={data} onClose={() => setOpen(false)} />}
-
-      <div className="tabs" style={{ marginBottom: 18 }}>
-        {[
-          ['benchmark', '1 · Benchmark and seeds'],
-          ['redock', '2 · Redocking Known Crystal Drugs (3D)'],
-          ['diagnostics', '3 · Settings, Cross-Docking & Cost'],
-        ].map(([k, label]) => (
-          <button
-            key={k}
-            className={`tab ${valTab === k ? 'active' : ''}`}
-            onClick={() => setValTab(k)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
 
       {valTab === 'benchmark' && <ValidationPhase1 facts={facts} />}
 
@@ -1347,8 +1329,6 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
             </div>
           )}
 
-
-
           <div className="card">
             <div className="k-head">
               {poses.length > 0
@@ -1444,7 +1424,7 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
         {anyCnnOff && <ScoringCompared data={data} />}
         {scoring && <ThirdOpinion s={scoring} />}
         {future && <details className="listing"><summary>Original cost projections before the focused simulations</summary><NextSteps f={future} /></details>}
-        {harder && <MoreSearch r={r} harder={harder} data={data}
+        {harder && <MoreSearch r={missed} harder={harder} data={data}
           screenTiming={screenTiming} facts={facts} />}
         {pb && <PoseBustersPanel pb={pb} data={data} />}
         {data.crossDocking?.length > 0 && (
@@ -1468,10 +1448,7 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
               : `mean per docking run · ~${((f.cost?.runs ?? data.siteRegionRuns) * screenTiming.meanSeconds / 3600).toLocaleString(undefined, { maximumFractionDigits: 0 })} GPU-hours projected`,
           }] : []),
         ]}
-        onFigure={() => setOpen(true)}
-        next={{ step: '05', slug: 'screening', title: 'Docking screen',
-                ready: ready?.has('screening') }}
-        onOpen={onOpen}>
+        onFigure={() => setOpen(true)}>
         <p>
           Both copies of {drugsOk.join(' and ')} come back at rank 1. {drugsBad.join(' and ')}{' '}
           {drugsBad.length === 1 ? 'does' : 'do'} not: the pocket is right, the

@@ -2,7 +2,9 @@
 
 [Study overview](../README.md) · [Data audit](AUDIT.md) · [Pipeline order](../docs/README.md)
 
-The React viewer presents eight steps from protein structures to a two-track research shortlist. The overview opens a step directly. Each stage has a **Data sources** menu for its underlying JSON. The protein, crystal and redocking views also use local PDB or SDF files.
+The React viewer presents eight steps from protein structures to a two-track research shortlist. Each step opens with a question, three numbered substeps and a conclusion. Choose **See the evidence** to explore the measurements behind a substep. **Step guide** returns to the explanation. The URL follows the selection, so you can share a [protein view](https://awos99.github.io/idh1-r132c/#receptors/structure), [review of duration in children](https://awos99.github.io/idh1-r132c/#safety/duration) or [candidate comparison](https://awos99.github.io/idh1-r132c/#report/summary) directly.
+
+The overview explains why the study asks about children under 12. The two candidate tracks separate drugs selected for their paediatric evidence from those selected independently of that evidence. Each stage has a **Data sources** menu for its underlying JSON. The protein, crystal and redocking views also use local PDB or SDF files.
 
 ## Start with a matching export
 
@@ -42,6 +44,8 @@ Open the local address printed by Vite, normally `http://127.0.0.1:5173/`. Keep 
 | `safety/` | [05, step 08](../pipeline/05_safety/08_export_app.py) | Statements, classifications and studies |
 | `report/` | [06, step 02](../pipeline/06_report/02_hypothesis_set.py) | Three-axis report and clinical dossiers |
 | Across directories | [06, step 04](../pipeline/06_report/04_export_phase1_app.py) | Benchmark, wild-type, age, EMA, steered Boltz-2 and limitation exports |
+
+The [guide](src/guide.js) uses the same study exports as the charts. The [protein preview](src/components/ProteinTrace.jsx) draws the primary structure from the deposited coordinates. The [candidate notes](../results/tables/report_table43_limitations.csv) supply both the technical caveats and the plain-language explanations in `report/candidate_context.json`. Regenerate them with `uv run python pipeline/06_report/04_export_phase1_app.py` from the repository root after changing the CSV.
 
 The [study loader](src/study.js) reads shared results at start-up. [Navigation](src/stages.js) defines eight sections from six pipeline stages. [Stage components](src/stages) load detailed files on demand. The verifier checks the joins and key assets, including both protein chains and ligand markers.
 

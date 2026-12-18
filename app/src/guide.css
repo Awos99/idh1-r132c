@@ -1,0 +1,161 @@
+/* Reading path and evidence navigation. The same colours mark the two chains
+   in both versions of the protein preview. */
+.guide, .study-intro, .takeaway, .main .flowmap { max-width: 1030px; }
+.main :is(.guide, .study-intro, .evidence-intro) h1 {
+  font-size: clamp(26px, 2.45vw, 36px);
+  text-wrap: balance;
+  letter-spacing: -.032em;
+  line-height: 1.16;
+}
+.study-intro, .guide-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(255px, 32%);
+  gap: clamp(24px, 3.2vw, 52px);
+  align-items: start;
+}
+.study-intro { align-items: center; margin: 6px 0 30px; }
+.study-intro p, .purpose, .evidence-intro p, .takeaway p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 13px 0;
+}
+.main .purpose { max-width: 76ch; margin-bottom: 24px; }
+.guide-body { margin-bottom: 25px; }
+.main a { text-underline-offset: .2em; }
+.main .continue {
+  display: inline-flex;
+  background: #1d4ed8;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+  margin-top: 6px;
+}
+.main .continue:hover { background: #163ba4; }
+.illustration {
+  display: block;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+}
+a.illustration:hover { border-color: var(--accent); }
+.protein-trace, .comparison { margin: 0; }
+.protein-trace svg { width: 100%; height: 190px; display: block; }
+.protein-trace figcaption, .comparison p {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 14px 0 0;
+}
+.illustration .inspect { margin-top: 10px; }
+.comparison figcaption { font-size: 17px; line-height: 1.35; font-weight: 650; }
+.measure { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; margin: 16px 0; }
+.measure b { font-variant-numeric: tabular-nums; }
+.measure div { grid-column: 1/-1; background: var(--rule); border-radius: 3px; }
+.measure i { display: block; background: var(--accent); height: 9px; border-radius: 3px; }
+.comparison p { border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 19px; }
+.parts { margin: 0; padding: 0; list-style: none; }
+.parts li { border-top: 1px solid var(--rule-strong); }
+.parts li:last-child { border-bottom: 1px solid var(--rule-strong); }
+.parts a {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 8px 14px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.parts a:hover, .parts a:focus-visible { background: var(--surface); }
+.part-no {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 650;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.parts h2, .takeaway h2, .main .map-title {
+  border: 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.32;
+  margin: 0;
+}
+.main .map-title { margin: 32px 0 6px; font-size: 22px; }
+.parts p { margin: 5px 0; font-size: 15px; color: var(--ink-soft); }
+.inspect { display: inline-block; font-size: 14px; color: var(--accent); font-weight: 600; }
+:is(.parts a, a.illustration):hover .inspect { text-decoration: underline; }
+.takeaway {
+  background: var(--good-soft);
+  border-left: 4px solid var(--good);
+  padding: 18px 22px;
+  border-radius: 0 9px 9px 0;
+}
+.takeaway h2 { color: var(--good); }
+.takeaway p { margin: 5px 0 9px; color: var(--ink); }
+.takeaway a, .part-nav a, .part-footer a { color: var(--accent); font-weight: 600; }
+.stage-nav { border-bottom: 1px solid var(--rule-strong); padding-bottom: 12px; }
+.stage-nav > span { font-weight: 600; }
+.part-nav, .part-footer { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.part-nav a, .part-footer a {
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+.part-nav a:hover, .part-footer a:hover { background: var(--surface); text-decoration: underline; }
+.part-nav a:first-child, .part-footer a:first-child { padding-left: 0; }
+.part-nav a[aria-current] { color: white; background: #1d4ed8; }
+.part-footer { margin-top: 24px; justify-content: space-between; }
+.evidence-intro { margin: 24px 0; }
+.main .evidence-intro h1 { font-size: 27px; }
+.evidence-intro .reading {
+  color: var(--ink);
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 6px 6px 0;
+  font-size: 15px;
+}
+.reading strong { display: block; color: var(--accent); }
+@media (max-width: 1050px) {
+  .guide-body, .study-intro { gap: 20px; }
+  .parts a { grid-template-columns: 32px 1fr; gap: 8px; }
+}
+@media (max-width: 740px) {
+  .guide-body, .study-intro { grid-template-columns: 1fr; }
+  .parts a { padding-block: 16px; }
+  .parts p, .purpose { font-size: 15px; }
+  .study-intro { gap: 16px; margin: 0 0 16px; }
+  .illustration, .takeaway { padding: 16px; }
+  .protein-trace svg { height: 148px; }
+  .main .stage-nav { display: grid; grid-template-columns: 1fr auto; }
+  .stage-nav > span { grid-row: 1; grid-column: 1/-1; }
+  .stage-nav .backlink { justify-self: start; }
+  .stage-nav .sources[open] { grid-column: 1/-1; }
+  .part-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .part-nav a { padding: 10px 6px; min-height: 44px; font-size: 13px; }
+  .part-footer a { padding-inline: 0; }
+  .main .evidence-intro h1 { font-size: 23px; }
+}
+
+.condition { color: var(--good); font-weight: 650; font-size: 16px; margin-bottom: 10px; }
+.child-context { background: var(--surface); padding: 18px 22px; border-radius: var(--radius); margin-bottom: 20px; font-size: 15px; }
+.child-context h2 { margin: 0; padding: 0; border: 0; font-size: 18px; }
+.child-context div { border-top: 1px solid var(--rule); padding: 12px 0; margin-top: 6px; }
+.child-context h3 { font-size: 16px; margin: 0; }
+.child-context p { margin: 4px 0; color: var(--ink-soft); }
+.child-context a { color: var(--accent); }
+.main .flownode .fout { font: 500 14px/1.45 var(--sans); color: var(--ink); }
+.main .flownode .fline { font-size: 14px; }
+.main .flownode .ftitle { font-size: 16px; }
+.main .flownode.span { column-gap: 22px; }
+.brand-sub { line-height: 1.4; max-width: 22ch; }
+@media (max-width: 740px) {
+  .child-context { padding: 16px; }
+}

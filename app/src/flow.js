@@ -1,22 +1,22 @@
 import { STAGES } from './stages.js'
 
-export function nodes(f) {
+export function nodes(f, guides) {
   const fmt = n => n.toLocaleString('en-GB')
   const r = f.regions
   const l = f.library
   const m = f.md.counts
   const outputs = {
-    receptors: `${r.entries} dimers · ${r.built} boxes · pH ${f.protonation.ph}`,
-    library: `${fmt(l.substances)} parents · ${fmt(l.with3d)} 3D forms`,
-    regions: r.list.join(' · '),
-    validation: `${f.redock.copiesOk}/${f.redock.copies} poses recovered · ${f.consensus.ef_1pct}× EF1% against matched drugs`,
-    screening: `${fmt(f.screen.substances)} docked · ${f.screen.shortlist} shortlisted`,
-    safety: `${f.safety.withAgeUnder12} with FDA use below age ${f.safety.gateAge} · ${f.report.chronicPlausible} in Tier 1`,
-    md: `${m.stable}/${m.total} stable poses over the assessment window`,
-    report: `Track A · ${f.trackA.length} paediatric hypotheses     /     Track B · ${f.trackB.length} blind oral hypotheses`,
+    receptors: `${r.entries} protein structures · ${r.built} possible search areas`,
+    library: `${fmt(l.substances)} distinct drugs · ${fmt(l.with3d)} 3D forms`,
+    regions: `${r.screened} focused regions selected`,
+    validation: `${f.redock.copiesOk} of ${f.redock.copies} known positions recovered`,
+    screening: `${fmt(f.screen.substances)} drugs tested · ${f.screen.shortlist} shortlisted`,
+    safety: `${f.safety.withAgeUnder12} with labelled use below age ${f.safety.gateAge}`,
+    md: `${m.stable} of ${m.total} positions stayed stable in simulation`,
+    report: `${f.trackA.length} candidates from the paediatric review · ${f.trackB.length} from the independent search`,
   }
   return STAGES.slice(1).map(s => ({
-    ...s, id: s.slug, lines: [s.subtitle], out: outputs[s.slug],
+    ...s, id: s.slug, lines: [guides[s.slug].question], out: outputs[s.slug],
     col: s.order <= 2 ? s.order - 1 : 'span',
     kind: s.slug === 'report' ? 'answer' : undefined,
   }))

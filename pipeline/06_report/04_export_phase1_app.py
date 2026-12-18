@@ -159,7 +159,11 @@ def main() -> None:
         limitations = read_csv(T / "report_table43_limitations.csv")
         write_json(APP / "report" / "limitations.json",
                    {r["parent_chembl_id"]: r["limitation"] for r in limitations})
-        run.say(f"wrote {len(limitations)} candidate limitations")
+        write_json(APP / "report" / "candidate_context.json", {
+            r["parent_chembl_id"]: {"caution": r["plain_language"], "childUse": r["child_use"]}
+            for r in limitations
+        })
+        run.say(f"wrote {len(limitations)} candidate limitations and explanations")
 
         # Refresh the protocol on existing MD exports without rerunning simulations.
         md_path = APP / "screen" / "phase2_md.json"

@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import { StepConclusion } from '../components/StepFrame.jsx'
 import Modal from '../components/Modal.jsx'
 
-
 const KNOWN = 'var(--accent)'
 const GOOD = 'var(--good)'
 const WARN = 'var(--danger)'
@@ -56,11 +55,11 @@ function fmtAge(v) {
   return `${fmt(v, v < 1 ? 2 : 0)} y`
 }
 
-function Sub12DossierModal({ drug, mdEntry, onClose }) {
+function Sub12DossierModal({ drug, mdEntry, onClose, facts }) {
   const fda = drug.fda || {}
   return (
     <Modal
-      title={`${drug.name} — Paediatric & Binding Dossier`}
+      title={`${drug.name} · Evidence in children and predicted binding`}
       subtitle={`${drug.id} · shortlist #${drug.rank} · ${drug.therapeuticClass} · FDA from ${fmtAge(drug.minAge)}`}
       onClose={onClose}
     >
@@ -110,7 +109,7 @@ function Sub12DossierModal({ drug, mdEntry, onClose }) {
         </p>
         {mdEntry && (
           <p className="muted" style={{ margin: '0 0 10px', fontSize: 12 }}>
-            <b>25 ns explicit-solvent MD:</b> {mdEntry.lig_rmsd_10_25ns_mean.toFixed(2)} &plusmn;{' '}
+            <b>{facts.md.protocol.production_ns} ns explicit-solvent MD:</b> {mdEntry.lig_rmsd_10_25ns_mean.toFixed(2)} &plusmn;{' '}
             {mdEntry.lig_rmsd_10_25ns_sd.toFixed(2)} Å (max {mdEntry.lig_rmsd_10_25ns_max.toFixed(2)} Å),{' '}
             MM-GBSA {mdEntry.mmgbsa_10_25ns_mean_kcal.toFixed(1)} &plusmn; {mdEntry.mmgbsa_10_25ns_sd_kcal.toFixed(1)} kcal/mol,{' '}
             closest to residue 132 = {mdEntry.min_dist_cys132_10_25ns_A.toFixed(2)} Å.
@@ -157,10 +156,10 @@ function Sub12DossierModal({ drug, mdEntry, onClose }) {
   )
 }
 
-export default function ReportStage({ stage, onOpen, ready, facts }) {
+export default function ReportStage({ part, onOpen, facts }) {
   const { reportData: data, md: mdData, trackA, trackB } = facts
   const mdById = useMemo(() => Object.fromEntries(mdData.compounds.map(c => [c.parent_chembl_id,c])), [mdData])
-  const [pageTab, setPageTab] = useState('summary')
+  const pageTab = part
   const [tierFilter, setTierFilter] = useState('all')
   const [openDrug, setOpenDrug] = useState(null)
   const [q, setQ] = useState('')
@@ -177,7 +176,6 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
     return list.filter((d) => d.chronicTier === tierFilter)
   }, [data, tierFilter, mdById])
 
-
   const allRows = useMemo(() => {
     let list = data?.compounds || []
     if (chargeFilter !== 'all') list = list.filter((c) => c.chargeClass === chargeFilter)
@@ -190,8 +188,6 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
   if (!data) {
     return (
       <>
-        <h1>{stage.title}</h1>
-        <p className="lede">{stage.subtitle}</p>
         <div className="card">
           <p className="muted" style={{ margin: 0 }}>Loading the final candidates…</p>
         </div>
@@ -205,27 +201,7 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
 
   return (
     <>
-      <h1>{stage.title}</h1>
-      <p className="lede">{stage.subtitle}</p>
 
-      {/* Clean 3-tab page organiser */}
-      <div className="tabs" style={{ marginBottom: 18 }}>
-        {[
-          ['summary', '1 · Tracks A and B'],
-          ['paed', `2 · Paediatric <12 y Review (${s.sub12Total})`],
-          ['all100', `3 · Cartilage & All ${s.compounds} Drugs`],
-        ].map(([k, label]) => (
-          <button
-            key={k}
-            className={`tab ${pageTab === k ? 'active' : ''}`}
-            onClick={() => setPageTab(k)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {/* TAB 1: SUMMARY & TOP PICKS */}
       {pageTab === 'summary' && (
         <>
           <p className="note">These hypotheses require experimental validation. Stability refers to
@@ -236,14 +212,14 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
                 Track A · Tier 1 with stable simulated poses ({trackA.length})
               </div>
               <p className="muted" style={{ fontSize: 12, margin: '4px 0 12px' }}>
-                Select a card to open its exported FDA prescribing &amp; 25 ns MD dossier in a popup.
+                Choose a drug to read its prescribing information and simulation results.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
                 {trackA.map(c => data.sub12.find(row => row.id === c.parent_chembl_id)).map((d) => {
                   const md = mdById[d.id]
                   return (
                     <div
-                      key={d.name} tabIndex={0} role="button" onKeyDown={e => { if (e.key === "Enter") setOpenDrug(d.name) }}
+                      key={d.name} tabIndex={0} role="button" onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpenDrug(d.name) } }}
                       onClick={() => setOpenDrug(d.name)}
                       style={{
                         cursor: 'pointer',
@@ -276,10 +252,10 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
                         <b>Duration and route</b> {d.dosingPattern}
                       </div>
                       <div className="note">
-                        <b>Limitation</b> {facts.limitations[d.id]}
+                        {facts.candidateContext[d.id].caution}
                       </div>
                       <div style={{ fontSize: 11.5, color: 'var(--accent)', fontWeight: 600, marginTop: 8 }}>
-                        Open full FDA &amp; MD dossier →
+                        Read the evidence →
                       </div>
                     </div>
                   )
@@ -288,9 +264,9 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
             </div>
           )}
 
-          <h2>Track B · Stable blind oral candidates ({trackB.length})</h2>
+          <h2>Track B · Oral candidates selected independently of paediatric evidence ({trackB.length})</h2>
           <p>These compounds entered simulation independently of the paediatric assessment.
-            The table lists candidates in MM-GBSA order and shows the clinical limitations for each. Charge and cLogP are tissue heuristics.</p>
+            The table orders them by an estimate of binding energy (MM-GBSA). Charge and fat solubility (cLogP) give clues about transport through tissue. The last column explains the limitation for each drug.</p>
           <table><thead><tr><th>Drug</th><th>Rank</th><th>RMSD (Å)</th><th>MM-GBSA (kcal/mol)</th>
             <th>Charge</th><th>cLogP</th><th>FDA age</th><th>Trials</th><th>Limitation</th></tr></thead>
             <tbody>{trackB.map(c => {
@@ -299,9 +275,9 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
                 <td>{c.lig_rmsd_10_25ns_mean.toFixed(2)}</td><td>{c.mmgbsa_10_25ns_mean_kcal.toFixed(1)}</td>
                 <td>{d.refCharge}</td><td>{fmt(d.clogp,2)}</td>
                 <td>{d.minAge == null ? d.regulatory.replaceAll('_',' ') : fmtAge(d.minAge)}</td>
-                <td>{d.paedStudies}</td><td>{facts.limitations[d.id]}</td></tr>
+                <td>{d.paedStudies}</td><td>{facts.candidateContext[d.id].caution}</td></tr>
             })}</tbody></table>
-          <button className="backlink" onClick={() => onOpen('md')}>Inspect the trajectories in Step 07</button>
+          <button className="backlink" onClick={() => onOpen('md/movement')}>Explore how the drugs moved in step 7</button>
           <StepConclusion
             headline={`${mdData.counts.stable} of ${mdData.counts.total} simulated poses met the stability criteria, including ${facts.groups.approved_control.filter(c => c.stability_tier === 'stable').length} approved controls.`}
           >
@@ -316,15 +292,13 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
         </>
       )}
 
-      {/* TAB 2: PAEDIATRIC <12 Y REVIEW TABLE */}
-      {pageTab === 'paed' && (
+      {pageTab === 'ages' && (
         <div className="card">
           <div className="k-head">
             All {fmt(s.sub12Total)} shortlisted drugs FDA-approved below age {fmt(s.ageCutoff)}
           </div>
           <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 12px' }}>
-            Click any row to open its exported FDA prescribing information, contraindications, and 25 ns MD
-            results in an instant popup.
+            Choose a drug to see the approved use, warnings and any available simulation results.
           </p>
 
           <div className="tabs" style={{ marginBottom: 12 }}>
@@ -351,7 +325,7 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
                   <th className="num">Trials</th>
                   <th>Route</th>
                   <th>Approved paediatric use</th>
-                  <th>25 ns MD check</th>
+                  <th>{facts.md.protocol.production_ns} ns MD check</th>
                   <th>Evidence tier</th>
                   <th></th>
                 </tr>
@@ -362,7 +336,7 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
                   const isTopPick = d.chronicTier === 'chronic_plausible' && md?.stability_tier === 'stable'
                   return (
                     <tr
-                      key={d.name} tabIndex={0} onKeyDown={e => { if (e.key === "Enter") setOpenDrug(d.name) }}
+                      key={d.name} tabIndex={0} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpenDrug(d.name) } }}
                       style={{
                         cursor: 'pointer',
                         background: isTopPick ? 'rgba(42, 157, 143, 0.10)' : undefined,
@@ -403,8 +377,7 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
         </div>
       )}
 
-      {/* TAB 3: CARTILAGE PROPERTIES & FULL 100 TABLE */}
-      {pageTab === 'all100' && (
+      {pageTab === 'cartilage' && (
         <>
           <div className="card" style={{ marginBottom: 16 }}>
             <div className="k-head">Cartilage-penetration properties (physicochemical heuristics)</div>
@@ -439,7 +412,7 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
           <div className="card">
             <div className="k-head">All {fmt(s.compounds)} shortlisted drugs across all three axes</div>
             <p className="muted" style={{ fontSize: 12, margin: '4px 0 10px' }}>
-              Click any paediatric &lt;12 y row to open its full FDA &amp; MD dossier popup.
+              Select a drug with a labelled use below age {s.ageCutoff} to read its evidence.
             </p>
             <input className="search" value={q} onChange={(e) => setQ(e.target.value)}
               placeholder="Search drug by name…" />
@@ -468,7 +441,7 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
                     <th className="num">Rank</th>
                     <th>Compound</th>
                     <th className="num">CNNscore</th>
-                    <th>25 ns MD</th>
+                    <th>{facts.md.protocol.production_ns} ns MD</th>
                     <th className="num">MW</th>
                     <th>Charge</th>
                     <th>Route</th>
@@ -515,7 +488,7 @@ export default function ReportStage({ stage, onOpen, ready, facts }) {
 
       {/* Instant popup modal — works from ANY tab without scrolling */}
       {detail && (
-        <Sub12DossierModal
+        <Sub12DossierModal facts={facts}
           drug={detail}
           mdEntry={mdById[detail.id]}
           onClose={() => setOpenDrug(null)}

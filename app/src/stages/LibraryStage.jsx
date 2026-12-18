@@ -1,5 +1,5 @@
 import Verdict from '../components/Verdict.jsx'
-import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
+import { Inputs, StepConclusion } from '../components/StepFrame.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import MoleculeViewer from '../components/MoleculeViewer.jsx'
 import CrystalCheck from './CrystalCheck.jsx'
@@ -191,7 +191,7 @@ function LibDetail({ id, summary, facts }) {
           than worrying: docking re-searches every one of them, so the
           conformer&rsquo;s own torsion angles are discarded before scoring.
           What has to be right is what docking <em>keeps</em>, and that is
-          what the Crystal check tab shows.
+          what the shape check in step 2.3 shows.
         </p>
       </>
     )
@@ -491,7 +491,6 @@ function Attrition({ summary }) {
           </p>
         </Verdict>
 
-
         <h3 style={{ fontSize: 13, textTransform: 'uppercase',
           letterSpacing: '0.04em', color: 'var(--ink-faint)',
           margin: '20px 0 8px' }}>
@@ -599,10 +598,10 @@ function Attrition({ summary }) {
   )
 }
 
-export default function LibraryStage({ stage, onOpen, ready, facts }) {
+export default function LibraryStage({ part, facts }) {
   const [index, setIndex] = useState(null)
   const [summary, setSummary] = useState(null)
-  const [tab, setTab] = useState('attrition')
+  const tab = part
   const [open, setOpen] = useState(null)
 
   useEffect(() => {
@@ -621,10 +620,6 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
 
   return (
     <>
-      <h1>{stage.title}</h1>
-      <p className="lede">
-        {stage.subtitle}
-      </p>
 
       {open && summary && (
         <Modal title={LIB_STATS[open].title} subtitle={LIB_STATS[open].subtitle}
@@ -633,7 +628,7 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
         </Modal>
       )}
 
-      <Band hint="what this step was given">Input</Band>
+      <details className="listing"><summary>Which molecules did we include?</summary>
       <Inputs items={[
         { n: facts.library.raw.toLocaleString(), k: 'ChEMBL records at max_phase 4' },
         { n: 'approved', k: 'somewhere in the world, not only EU or US' },
@@ -648,19 +643,7 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
       </p>
       </Inputs>
 
-      <Band hint="standardised, then built in 3D">Analysis</Band>
-
-      <div className="tabs">
-        <button className={`tab ${tab === 'attrition' ? 'active' : ''}`} onClick={() => setTab('attrition')}>
-          1 · Library preparation
-        </button>
-        <button className={`tab ${tab === 'crystal' ? 'active' : ''}`} onClick={() => setTab('crystal')}>
-          2 · 3D Geometry Check
-        </button>
-        <button className={`tab ${tab === 'browse' ? 'active' : ''}`} onClick={() => setTab('browse')}>
-          3 · Browse all records ({index.length.toLocaleString()})
-        </button>
-      </div>
+      </details>
 
       {tab === 'browse' && <Browser index={index} />}
       {tab === 'attrition' && summary && <Attrition summary={summary} />}
@@ -679,10 +662,7 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
             { n: String(summary.embeddingFailures),
               k: 'embedding failures', open: 'failures' },
           ]}
-          onFigure={setOpen}
-          next={{ step: '03', slug: 'regions', title: 'Where to search',
-                  ready: ready?.has('regions') }}
-          onOpen={onOpen}>
+          onFigure={setOpen}>
           <p>
             Nothing was filtered on size or drug-likeness, so the library is
             not pre-shaped by the assumptions it is meant to test. The only

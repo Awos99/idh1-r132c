@@ -1,5 +1,5 @@
 import Verdict from '../components/Verdict.jsx'
-import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
+import { Inputs, StepConclusion } from '../components/StepFrame.jsx'
 import { useEffect, useRef, useState } from 'react'
 import * as $3Dmol from '3dmol'
 import Modal from '../components/Modal.jsx'
@@ -475,12 +475,13 @@ function StatDetail({ id, data }) {
   return null
 }
 
-export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
+export default function ReceptorsStage({ part, facts }) {
   const [data, setData] = useState(null)
   const [entry, setEntry] = useState(null)
   const [attempt, setAttempt] = useState(0)
   const [failed, setFailed] = useState(false)
   const [visible, setVisible] = useState({})
+  const [boxes, setBoxes] = useState({})
   const [selected, setSelected] = useState(null)
   const [open, setOpen] = useState(null)
 
@@ -495,10 +496,8 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
         if (controller.signal.aborted) return
         const initial = d.entries.find(e => e.role === 'primary') || d.entries[0]
         if (!initial || !d.regions?.length || !d.markers?.[initial.id]) throw new Error('Invalid receptor export')
-        const v = {}
-        d.regions.forEach((r) => { v[r.region] = true })
         setEntry(initial.id)
-        setVisible(v)
+        setBoxes(Object.fromEntries(d.regions.map(r => [r.region, r.region !== 'M'])))
         setData(d)
       })
       .catch(() => { if (!controller.signal.aborted) setFailed(true) })
@@ -506,7 +505,6 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
   }, [attempt])
 
   if (failed) return <div className="card" role="alert">
-    <h1>{stage.title}</h1>
     <p>Could not load the receptor data. Check that the local server is running and the receptor export is available.</p>
     <button className="tab" onClick={() => { setFailed(false); setAttempt(n => n + 1) }}>Retry loading receptors</button>
   </div>
@@ -520,14 +518,13 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
   const screened = new Set(
     (data.screenRegions || []).map((x) => `${x.entry}:${x.region}`))
   const isScreened = (e, region) => screened.has(`${e}:${region}`)
+  const [shown, changeShown] = part === 'boxes' ? [boxes, setBoxes] : [visible, setVisible]
   const info = data.entries.find((e) => e.id === entry)
 
   return (
     <>
-      <h1>{stage.title}</h1>
-      <p className="lede">{stage.subtitle}</p>
 
-      <Band hint="what this step was given">Input</Band>
+      <details className="listing"><summary>How we prepared the protein</summary>
       <Inputs items={[
         { n: data.entries.length, k: 'PDB entries, fetched and hashed' },
         { n: data.entries.filter(e => e.variant === 'R132C').length, k: 'carrying R132C, the target variant' },
@@ -542,7 +539,7 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
       </p>
       </Inputs>
 
-      <Band hint="three per structure, plus their union">Analysis</Band>
+      </details>
 
       {open && (
         <Modal title={STATS.find((s) => s.id === open).title}
@@ -552,7 +549,7 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
         </Modal>
       )}
 
-      <div className="tabs" style={{ marginBottom: 16 }}>
+      {part !== 'alignment' && <div className="tabs" style={{ marginBottom: 16 }}>
         {data.entries.map((e) => (
           <button key={e.id}
             className={`tab ${e.id === entry ? 'active' : ''}`}
@@ -560,12 +557,12 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
             {e.id.toUpperCase()} · {e.variant}
           </button>
         ))}
-      </div>
+      </div>}
 
-      <div className="browser" style={{ gridTemplateColumns: '1fr 340px' }}>
+      {part !== 'alignment' && <div className="browser" style={{ gridTemplateColumns: '1fr 340px' }}>
         <div>
           <StructureView entry={entry} regions={regions}
-            markers={data.markers?.[entry]} visible={visible}
+            markers={data.markers?.[entry]} visible={shown}
             selected={selected} onSelect={setSelected} />
           <div className="legend">
             <span><i style={{ background: CHAIN_A }} />chain A</span>
@@ -576,15 +573,14 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
             <span><i style={{ background: RES132 }} />residue {data.excludedResidue}</span>
           </div>
           <p className="note" style={{ marginTop: 6 }}>
-            Click any molecule to see what it is and which regions hold it.
+            Select a molecule to see its name. Use the checkboxes to show or hide search areas.
           </p>
           {regions.length > 0 && (
             <div className="toggles">
               {regions.map((r) => (
                 <label key={r.region}>
-                  <input type="checkbox" checked={!!visible[r.region]}
-                    onChange={(e) =>
-                      setVisible({ ...visible, [r.region]: e.target.checked })} />
+                  <input type="checkbox" checked={!!shown[r.region]}
+                    onChange={e => changeShown({ ...shown, [r.region]: e.target.checked })} />
                   <i style={{
                     display: 'inline-block', width: 11, height: 11,
                     borderRadius: 3, background: BOX_COLOUR[r.region],
@@ -597,23 +593,7 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
           {regions.length === 0 && (
             <p className="note">No regions built for this structure yet.</p>
           )}
-          <p className="note">
-            Region <strong>M</strong> is the union of A, B and X: the smallest
-            axis-aligned box containing all three, and nothing more. It is
-            rectangular, not cubic. A, B and X have to be cubes, because their
-            rule maximises over rotations and only a cube makes
-            &ldquo;largest box excluding this atom&rdquo; a well-posed problem
-            with a single free number. M is a union rather than an
-            optimisation, so nothing forces its three sides to agree, and
-            gnina takes them independently. It
-            encloses residue {data.excludedResidue}, and that is forced rather
-            than chosen. A and B are each the largest cube on their own centre
-            that keeps residue {data.excludedResidue} out, so each touches it
-            on a face, and they lie on opposite sides of it. Any single region
-            covering both must therefore contain it. A, B and X stay the site
-            definitions; a pose found in M is classified afterwards by the
-            contact rule, not by the box.
-          </p>
+          {part === 'structure' && <a className="backlink" href="#receptors/boxes">How the boxes were drawn →</a>}
         </div>
 
         <div style={{ display: 'grid', gap: 14 }}>
@@ -707,8 +687,9 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
           )}
 
         </div>
-      </div>
+      </div>}
 
+      {part === 'boxes' && <>
       {info && (
         <h2 style={{ fontSize: 15, margin: '26px 0 2px' }}>
           The four regions built on {info.id.toUpperCase()}
@@ -783,7 +764,8 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
         any region covering both must enclose it.
       </p>
 
-      {data.superpositionRows?.length > 0 && (
+      </>}
+      {part === 'alignment' && data.superpositionRows?.length > 0 && (
         <div className="card">
               <div className="k-head">Superposition onto 6IO0</div>
               <table style={{ marginTop: 6 }}>
@@ -821,10 +803,7 @@ export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
         figures={STATS.map((st) => ({
           n: st.value(data), k: st.label(data), open: st.id,
         }))}
-        onFigure={setOpen}
-        next={{ step: '02', slug: 'library', title: 'The drug library',
-                ready: ready?.has('library') }}
-        onOpen={onOpen}>
+        onFigure={setOpen}>
         <p>
           Each structure gives two copies of the Arg119 sub-pocket, the
           position ivosidenib occupies on the two-fold axis, and a fourth

@@ -59,3 +59,16 @@ wrote fig4_md_quadrant_and_traces.tex (13,414 bytes)
 wrote fig4_paediatric_age_and_funnel.tex (8,833 bytes)
 
 finished in 0.0s
+
+========================================================================
+06_report / 04_export_phase1_app
+started  2026-12-18T16:55:18+00:00
+========================================================================
+wrote app/public/data/validation/phase1.json
+wrote app/public/data/screen/phase1.json
+wrote app/public/data/screen/phase2_boltz.json
+wrote 13 candidate limitations and explanations
+refreshed phase2_md.json protocol metadata
+wrote app/public/data/safety/phase1.json
+
+finished in 0.0s

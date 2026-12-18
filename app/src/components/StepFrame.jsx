@@ -42,21 +42,11 @@ export function Inputs({ items, children }) {
   )
 }
 
-/**
- * The box a step ends on.
- *
- * `headline` is one sentence and should survive being read alone, with no
- * numbers the reader has to hold in their head. `figures` carries the numbers.
- * `next` names the step this one feeds, which is what turns a list of pages
- * back into the flow the map draws.
- */
-export function StepConclusion({ headline, children, figures, next, onOpen,
-                                onFigure }) {
+// Technical summaries retain the drill-down figures. Evidence owns navigation.
+export function StepConclusion({ headline, children, figures, onFigure }) {
   return (
     <>
-      <Band hint={next ? `what this hands to step ${next.step}` : undefined}>
-        Conclusion
-      </Band>
+      <Band>Step summary</Band>
       <div className="stepend">
         <p className="seheadline">{headline}</p>
         {children && <div className="sebody">{children}</div>}
@@ -78,17 +68,6 @@ export function StepConclusion({ headline, children, figures, next, onOpen,
                 <div key={f.k}><b>{f.n}</b>{f.k}</div>
               )
             ))}
-          </div>
-        )}
-        {next && (
-          <div className="senext">
-            {next.ready && onOpen ? (
-              <button onClick={() => onOpen(next.slug)}>
-                Next · {next.title} →
-              </button>
-            ) : (
-              <span className="muted">Next · {next.title} (not built yet)</span>
-            )}
           </div>
         )}
       </div>

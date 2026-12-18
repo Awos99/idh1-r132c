@@ -10,8 +10,8 @@ import { nodes as buildNodes, EDGES } from '../flow.js'
   changes size. The boxes are laid out by CSS grid, the browser decides where
   they land, and the arrows are then drawn to where they actually are.
 */
-export default function FlowMap({ onOpen, ready, facts }) {
-  const NODES = buildNodes(facts || {})
+export default function FlowMap({ onOpen, ready, facts, guides }) {
+  const NODES = buildNodes(facts, guides)
   const wrap = useRef(null)
   const boxes = useRef({})
   const [paths, setPaths] = useState([])

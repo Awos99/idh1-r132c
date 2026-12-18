@@ -1,6 +1,6 @@
 // Use a single snapshot throughout navigation. Never substitute example results.
 const files = {
-  limitations: 'report/limitations', facts: 'facts', manifest: 'manifest', sites: 'screen/sites', plaus: 'screen/shortlist',
+  candidateContext: 'report/candidate_context', limitations: 'report/limitations', facts: 'facts', manifest: 'manifest', sites: 'screen/sites', plaus: 'screen/shortlist',
   screenAudit: 'screen/phase1', validationAudit: 'validation/phase1', safetyAudit: 'safety/phase1',
   md: 'screen/phase2_md', boltz: 'screen/phase2_boltz', reportData: 'report/report',
 }

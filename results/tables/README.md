@@ -96,7 +96,7 @@ Start with [the three-axis report](report_three_axes.csv) for the 100 shortliste
 | [report_tissue_properties](report_tissue_properties.csv) | 100 | Calculated descriptors, routes and tissue-related classifications |
 | [report_three_axes](report_three_axes.csv) | 100 | Docking, tissue properties and paediatric evidence side by side |
 | [report_paediatric_sub12_clinical](report_paediatric_sub12_clinical.csv) | 20 | Review of labelled uses below age 12 and chronic-use tiers |
-| [report_table43_limitations](report_table43_limitations.csv) | 13 | Manually transcribed caveats for the 13 final hypotheses |
+| [report_table43_limitations](report_table43_limitations.csv) | 13 | Original caveats, plain-language explanations and Track A child-use context from the clinical review |
 
 ## Boltz-2
 

@@ -173,6 +173,16 @@ def main():
     notes = export("report/limitations")
     check("Candidate annotations", notes,
           {r["parent_chembl_id"]: r["limitation"] for r in rows("report_table43_limitations")})
+    context = export("report/candidate_context")
+    check("Candidate explanations", context, {
+        r["parent_chembl_id"]: {"caution": r["plain_language"], "childUse": r["child_use"]}
+        for r in rows("report_table43_limitations")
+    })
+    check("Plain-language caveats", {k for k, v in context.items() if v["caution"]}, set(notes))
+    check("Child-use context", {k for k, v in context.items() if v["childUse"]}, {
+        k for k, c in compounds.items()
+        if c["stability_tier"] == "stable" and c["cohort"] == "secondary_paediatric_sub12"
+    })
     check("Candidate limitation coverage", set(notes), {k for k, c in compounds.items()
           if c["stability_tier"] == "stable" and c["cohort"] != "approved_control"})
     print("08 Stable by cohort", dict(Counter(c["cohort"] for c in compounds.values() if c["stability_tier"] == "stable")))

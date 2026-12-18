@@ -1,6 +1,6 @@
 import RegionEvidence from './RegionEvidence.jsx'
 import Verdict from '../components/Verdict.jsx'
-import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
+import { Inputs, StepConclusion } from '../components/StepFrame.jsx'
 
 /*
   Step 3: choosing where to search.
@@ -13,16 +13,14 @@ import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
 
   The evidence itself is unchanged; only where it lives and how it is framed.
 */
-export default function RegionsStage({ stage, onOpen, ready, facts }) {
+export default function RegionsStage({ part, facts }) {
   const f = facts || {}
   const num = (v, d = 0) => v == null ? '…' : Number(v).toFixed(d)
   const axis = (f.axisRegions || []).filter((a) => !a.native)
   return (
     <>
-      <h1>{stage.title}</h1>
-      <p className="lede">{stage.subtitle}</p>
 
-      <Band hint="what this step was given">Input</Band>
+      <details className="listing"><summary>Which structures and drugs did we compare?</summary>
       <Inputs items={[
         { n: num(f.regions?.built), k: 'candidate regions, from step 01' },
         { n: num(f.regions?.entries), k: 'structures they were built on' },
@@ -38,11 +36,11 @@ export default function RegionsStage({ stage, onOpen, ready, facts }) {
         </p>
       </Inputs>
 
-      <Band hint="two questions, each settled by measurement">Analysis</Band>
+      </details>
 
-      <RegionEvidence facts={facts} />
+      {part !== 'fit' && <RegionEvidence facts={facts} part={part} />}
 
-      {f.placement && (
+      {part === 'fit' && f.placement && (
         <div className="card">
           <div className="k-head">How many docking runs that is</div>
           <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 10px' }}>
@@ -114,7 +112,7 @@ export default function RegionsStage({ stage, onOpen, ready, facts }) {
         </div>
       )}
 
-      <Verdict kind="limit" label="What this decision leaves uncovered">
+      {part === 'fit' && <Verdict kind="limit" label="What this decision leaves uncovered">
         <p>
           The axis site is sampled in <strong>one receptor conformation
             only</strong>, and that conformation carries R132H rather than the
@@ -127,7 +125,7 @@ export default function RegionsStage({ stage, onOpen, ready, facts }) {
             `${a.entry} at ${num(a.side, 2)} Å`).join(', ')}). A region that
           excludes a third of the library is a sieve, not a search region.
         </p>
-      </Verdict>
+      </Verdict>}
 
       <StepConclusion
         headline={`The screen searches ${num(f.regions?.screened)} regions, `
@@ -139,10 +137,7 @@ export default function RegionsStage({ stage, onOpen, ready, facts }) {
             k: `docking runs, down from ${f.cost?.runsIfAllRegions?.toLocaleString() ?? '…'}` },
           { n: `${f.cost.measuredGpuHours.toLocaleString()} h`,
             k: 'GPU time recorded across the screen' },
-        ]}
-        next={{ step: '04', slug: 'validation', title: 'Accuracy check',
-                ready: ready?.has('validation') }}
-        onOpen={onOpen}>
+        ]}>
         <p>
           <strong>{(f.regions?.list || []).join(' · ')}.</strong> Within each dimer, the difference between pocket copies was comparable
           to the redocking error. Differences across structures were larger,
@@ -155,7 +150,7 @@ export default function RegionsStage({ stage, onOpen, ready, facts }) {
           compounds against a threshold of{' '}
           {num((f.merged?.threshold ?? 0) * 100)}%.
         </p>
-        {f.placement && (
+        {part === 'fit' && f.placement && (
           <p>
             <strong>That makes the screen{' '}
               {f.placement.runs.toLocaleString()} docking runs</strong>, not{' '}

@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { StudyGuide, Evidence } from './components/StudyGuide.jsx'
+import { studyGuide } from './guide.js'
 import { loadStudy } from './study.js'
 import { STAGES } from './stages.js'
 import LibraryStage from './stages/LibraryStage.jsx'
@@ -33,8 +35,11 @@ const NEEDS = { regions: 'validation', md: 'screening' }
 export default function App() {
   const [facts, setFacts] = useState(null)
   const [error, setError] = useState(null)
-  const fromHash = () => STAGES.find(s => s.slug === location.hash.slice(1))?.slug || 'overview'
-  const [active, select] = useState(fromHash)
+  const fromHash = () => location.hash.slice(1)
+  const [route, select] = useState(fromHash)
+  const [slug, detail] = route.split('/')
+  const stage = STAGES.find(s => s.slug === slug) || STAGES[0]
+  const active = stage.slug
   const setActive = slug => { location.hash = slug }
   useEffect(() => {
     const sync = () => select(fromHash())
@@ -50,10 +55,10 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     mainRef.current?.focus({ preventScroll: true })
     mainRef.current?.scrollTo({ top: 0, behavior: 'instant' })
-  }, [active])
+  }, [route, facts])
 
   useEffect(() => {
     loadStudy().then(setFacts).catch(e => setError(e.message))
@@ -67,7 +72,9 @@ export default function App() {
   const available = (slug) =>
     slug === 'overview' ? true : has(slug) && SECTIONS[slug]
   const Section = available(active) ? SECTIONS[active] : null
-  const stage = STAGES.find((s) => s.slug === active)
+  const guides = studyGuide(facts)
+  const guide = guides[active]
+  const part = guide?.parts.find(p => p.id === detail)
 
   // The map's own readiness set, in the slugs the map names.
   const mapReady = new Set(
@@ -78,8 +85,8 @@ export default function App() {
     <div className="shell">
       <aside className="sidebar">
         <div className="brand">IDH1 R132C</div>
-        <div className="brand-sub">in silico screening of approved drugs</div>
-        <p className="nav-label">Pipeline</p>
+        <div className="brand-sub">Drug screening for childhood Ollier disease</div>
+        <p className="nav-label">Study steps</p>
         {STAGES.map((s) => (
           <button
             key={s.slug}
@@ -106,7 +113,7 @@ export default function App() {
       </aside>
 
       <div className="mobile-nav">
-        <select aria-label="Pipeline stage" value={active} onChange={e => setActive(e.target.value)}>
+        <select aria-label="Study step" value={active} onChange={e => setActive(e.target.value)}>
           {STAGES.map(s => <option key={s.slug} value={s.slug} disabled={!available(s.slug)}>{s.step} {s.title}</option>)}
         </select>
         <button className="tab" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
@@ -115,12 +122,15 @@ export default function App() {
       </div>
       <main className="main" ref={mainRef} tabIndex={-1}>
         {active === 'overview' ? (
-          <Overview onOpen={setActive} ready={mapReady} facts={facts} />
+          <Overview onOpen={setActive} ready={mapReady} facts={facts} guides={guides} />
         ) : Section ? (
           <>
-            <StepProcessDiagram stage={stage} onOpen={setActive} facts={facts} />
-            <Section stage={stage} onOpen={setActive}
-              ready={mapReady} facts={facts} />
+            <StepProcessDiagram key={route} stage={stage} onOpen={setActive} />
+            {part ? (
+              <Evidence guide={guide} stage={stage} part={part} ready={mapReady}>
+                <Section onOpen={setActive} part={part.id} facts={facts} />
+              </Evidence>
+            ) : <StudyGuide guide={guide} stage={stage} ready={mapReady} facts={facts} />}
           </>
         ) : (
           <>

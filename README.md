@@ -2,9 +2,9 @@
 
 **[Launch the interactive viewer ↗](https://awos99.github.io/idh1-r132c/)** · [Explore the protein](https://awos99.github.io/idh1-r132c/#receptors) · [Compare final candidates](https://awos99.github.io/idh1-r132c/#report)
 
-**Which approved drugs merit experimental testing against IDH1 R132C for enchondromatosis, and what evidence exists for their use in children?**
+**Which approved drugs might bind to IDH1 R132C, and what do we know about their safety in children under 12?**
 
-This project screens approved drugs for predicted binding to an allosteric pocket in mutant IDH1. It then examines whether the predicted poses persist in simulations, which molecular properties may affect transport through cartilage, and what drug labels and clinical studies report about paediatric use. Keeping those questions separate makes it possible to see where a promising prediction still lacks supporting evidence.
+In enchondromatosis (Ollier disease), cartilage growths often appear in the first decade of life. None of the three mutant-IDH1 inhibitors reviewed had a US-labelled use below age 12. This project screens approved drugs for predicted binding to an allosteric pocket in mutant IDH1. It then examines whether the predicted poses persist in simulations, which molecular properties may affect transport through cartilage, and what drug labels and clinical studies report about paediatric use. Keeping those questions separate makes it possible to see where a promising prediction still lacks supporting evidence.
 
 [Reproduce the study](docs/reproduce.md) · [Study workflow](docs/README.md) · [Results and data dictionary](results/tables/README.md) · [React viewer](app/README.md) · [Limitations](KNOWN_GAPS.md) · [Citation](CITATION.cff) · [MIT licence](LICENSE)
 

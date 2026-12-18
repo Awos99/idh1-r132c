@@ -36,6 +36,8 @@ These commands assume the individual stage exports already exist. Changes to sta
 
 ## Interface checks
 
+- Checked the eight guides and 24 substeps at 1340 × 950 and 390 × 844. Tested deep links, browser history, the candidate dialog, search-box controls and dark mode. The original measurements and candidate caveats match the earlier snapshot. The additional explanations use the same parent IDs.
+
 - Walked all eight stages at 1366 × 900 and 390 × 844. Main content stayed within the phone viewport across the main tabs, with wide tables scrolling locally.
 - Tested the stage selector, the 13-row proximity filter, the evidence search, the expanded screening diagnostics and the amlodipine, valacyclovir and bosutinib detail panels. Inspected the protein viewer and dark mode.
 - The production build passed. Vite still warns about the 3Dmol dependency's use of `eval` and the JavaScript bundle size.

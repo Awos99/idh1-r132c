@@ -160,7 +160,7 @@ function PoseTable({ rows, limit, showRank, showDepth }) {
   )
 }
 
-export default function ScreeningStage({ stage, onOpen, ready, facts }) {
+export default function ScreeningStage({ part, facts }) {
   const { sites, plaus } = facts
   const [data, setData] = useState(null)
   const [bias, setBias] = useState(null)
@@ -170,7 +170,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
     key: r.entry.toLowerCase() + '_' + r.region, label: r.entry + ' ' + r.region,
   }))
   const allosteric = sites.counts.allosteric + sites.counts.flagged
-  const [sectionTab, setSectionTab] = useState('overview')
+  const sectionTab = part
   const [list, setList] = useState('top')
   const [listLimit, setListLimit] = useState(100)
   const [flaggedOnly, setFlaggedOnly] = useState(false)
@@ -207,8 +207,6 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
   if (!data) {
     return (
       <>
-        <h1>{stage.title}</h1>
-        <p className="lede">{stage.subtitle}</p>
         <p>{failed ? 'Ranking export unavailable. Check screen/ranking.json.' : 'Loading ranking…'}</p>
       </>
     )
@@ -221,24 +219,6 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
         : sites.rows
   return (
     <>
-      <h1>{stage.title}</h1>
-      <p className="lede">{stage.subtitle}</p>
-
-      <div className="tabs" style={{ marginBottom: 18 }}>
-        {[
-          ['overview', '1 · Screening funnel'],
-          ['shortlist', '2 · Shortlist and wild type'],
-          ['diagnostics', '3 · Ranking and diagnostics'],
-        ].map(([k, label]) => (
-          <button
-            key={k}
-            className={`tab ${sectionTab === k ? 'active' : ''}`}
-            onClick={() => setSectionTab(k)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
 
       {sectionTab === 'overview' && <>
         <AttritionFunnel title="From docked parents to the review pool"
@@ -280,7 +260,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
         <p>These are the winning poses of a pooled screen. The receptor giving the best score
           does not by itself establish variant selectivity.</p>
       </details>
-      <details className="listing"><summary>Size bias and charge sensitivity</summary>
+      <details className="listing"><summary>Size and charge check</summary>
       {bias && (
         <>
           <h2>Does the score just measure size?</h2>
@@ -475,8 +455,7 @@ export default function ScreeningStage({ stage, onOpen, ready, facts }) {
           )}
 
       </>}
-      <StepConclusion headline={`All ${sites.rows.length} shortlisted drugs entered the evidence review.`}
-        next={{step:'06', slug:'safety', title:'Paediatric evidence', ready:ready.has('safety')}} onOpen={onOpen} />
+      <StepConclusion headline={`All ${sites.rows.length} shortlisted drugs entered the evidence review.`} />
     </>
   )
 }

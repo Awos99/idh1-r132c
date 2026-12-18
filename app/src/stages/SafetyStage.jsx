@@ -319,11 +319,11 @@ function StudyEvidence({ rows }) {
   )
 }
 
-export default function SafetyStage({ stage, onOpen, ready, facts }) {
+export default function SafetyStage({ part, onOpen, facts }) {
   const [axis, setAxis] = useState(null)
   const [ladder, setLadder] = useState(null)
   const [studies, setStudies] = useState(null)
-  const [pageTab, setPageTab] = useState('story')
+  const pageTab = part
   const [picked, setPicked] = useState(null)
   const [open, setOpen] = useState(null)
   const [q, setQ] = useState('')
@@ -379,8 +379,6 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
   if (!axis) {
     return (
       <>
-        <h1>{stage.title}</h1>
-        <p className="lede">{stage.subtitle}</p>
         <div className="card"><p className="muted" style={{ margin: 0 }}>
           Loading the safety axis…
         </p></div>
@@ -392,26 +390,8 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
 
   return (
     <>
-      <h1>{stage.title}</h1>
-      <p className="lede">{stage.subtitle}</p>
 
-      <div className="tabs" style={{ marginBottom: 18 }}>
-        {[
-          ['story', '1 · Evidence summary'],
-          ['explore', `2 · Browse all ${fmt(s.compounds)} Drugs`],
-          ['audits', '3 · FDA, trials and EMA'],
-        ].map(([k, label]) => (
-          <button
-            key={k}
-            className={`tab ${pageTab === k ? 'active' : ''}`}
-            onClick={() => setPageTab(k)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {pageTab === 'story' && (
+      {pageTab === 'duration' && (
         <>
           <Band hint="what enters Step 06 from Step 05">Input</Band>
           <Inputs items={[
@@ -421,11 +401,8 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
             { n: f.report.chronicPlausible, k: 'Tier 1, longer-term use plausible' },
           ]}>
             <p>
-              These <b>{fmt(s.compounds)} drugs</b> are the exact output of{' '}
-              <b>Step 05 (Docking screen)</b>. Because Step 04 showed that
-              individual ranks inside the top {fmt(s.compounds)} carry random search
-              noise, <b>all {fmt(s.compounds)} enter Step 06 as an equal pool</b> —
-              nothing here ever deletes or alters the binding ranking.
+              We gave all {fmt(s.compounds)} shortlisted drugs the same review.
+              A high docking score could never cancel a serious safety warning.
             </p>
           </Inputs>
 
@@ -516,7 +493,7 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
 
       {/* ---- SO3.2 ---------------------------------------------------- */}
       <div className="card">
-        <div className="k-head">What the registry documents · SO3.2</div>
+        <div className="k-head">What trial records tell us</div>
         <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 12px' }}>
           Admitted is not enrolled. A protocol that accepts children proves
           what it was allowed to do; only posted baseline characteristics show
@@ -542,8 +519,10 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
         </Verdict>
         <Verdict kind="limit">
           <p>
-            Sex disaggregation is a recorded value and never a blank:
-            {' '}{fmt(s.sexReported)} compounds report a breakdown,
+            Of {fmt(s.paediatricStudies)} trial records linked to drugs, only{' '}
+            {fmt(axis.compounds.reduce((total, c) => total + c.sexStudies, 0))} report separate
+            female and male counts. A study can appear under more than one drug.
+            For {fmt(s.sexReported)} drugs at least one study reported a breakdown,
             {' '}{fmt(s.sexSilent)} have paediatric studies that posted none,
             and {fmt(s.noPaedStudy)} have no paediatric study to disaggregate.
             Separately, {fmt(s.exposure.paediatric_results)} compounds have posted results without counts in the standard under-18 category. Those{' '}
@@ -557,14 +536,13 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
 
       {/* ---- SO3.3 ---------------------------------------------------- */}
       <div className="card">
-        <div className="k-head">The two axes together · SO3.3</div>
+        <div className="k-head">What the labels and studies show together</div>
         <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 12px' }}>
-          Crossed, not combined. There is no weighted total in this table and
-          no column to sort the shortlist by, because arbitrary weights are the
-          standard failure of multi-criteria screening and the objective this
-          stage answers forbids them. Pick a cell to filter the list below it.
+          A label can establish a use in children even when the registry has no
+          matching study. Each cell counts drugs with one combination of label
+          and trial evidence. Select a cell to see the matching drugs.
         </p>
-        <CrossTab axis={axis} onPick={cell => { setPicked(cell); setPageTab('explore') }} picked={picked} />
+        <CrossTab axis={axis} onPick={cell => { setPicked(cell); onOpen('safety/explore') }} picked={picked} />
 
         <div className="k-head" style={{ marginTop: 20 }}>
           Cumulative counts by evidence level
@@ -747,12 +725,11 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
       </div>
       )}
 
-      {pageTab === 'story' && <StepConclusion
-        headline={`${f.report.chronicPlausible} Tier 1 drugs entered the MD cohort through the paediatric review.`}
-        next={{step: '07', slug: 'md', title: 'Boltz-2 and MD', ready: ready.has('md')}} onOpen={onOpen}>
+      {pageTab === 'duration' && <StepConclusion
+        headline={`${f.report.chronicPlausible} Tier 1 drugs entered the MD cohort through the paediatric review.`}>
         <p>In total, {f.reportData.sub12.filter(d => f.md.compounds.some(c => c.parent_chembl_id === d.id)).length}
           {' '}of the {s.withAgeUnder12} drugs with an indication below age {gate} underwent MD.
-          Additional drugs entered through the independent blind oral selection.</p>
+          The other oral drugs entered on the strength of the docking results, independently of this review.</p>
       </StepConclusion>}
     </>
   )

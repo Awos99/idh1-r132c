@@ -145,7 +145,7 @@ function BySize({ rows, threshold }) {
   )
 }
 
-export default function RegionEvidence({ facts }) {
+export default function RegionEvidence({ facts, part }) {
   const [d, setD] = useState(null)
   useEffect(() => {
     fetch('./data/validation/regions.json').then((r) => r.json())
@@ -187,7 +187,7 @@ export default function RegionEvidence({ facts }) {
 
   return (
     <div style={{ display: 'grid', gap: 18 }}>
-      <div className="card">
+      {part === 'symmetry' && <div className="card">
         <h2 style={{ margin: '0 0 4px', fontSize: 15 }}>
           Is region A the same as region B?
         </h2>
@@ -224,8 +224,9 @@ export default function RegionEvidence({ facts }) {
             regions where there were twelve.
           </p>
         </Verdict>
-      </div>
+      </div>}
 
+      {part === 'merged' && <>
       {d.mReference?.length > 0 && (
         <div className="card">
           <h2 style={{ margin: '0 0 4px', fontSize: 15 }}>
@@ -394,6 +395,7 @@ export default function RegionEvidence({ facts }) {
           </tbody>
         </table>
       </div>
+      </>}
     </div>
   )
 }
