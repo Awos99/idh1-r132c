@@ -279,10 +279,8 @@ export default function CrystalCheck() {
                     it starts further away than it needed to.
                   </p>
                   <p>
-                    <strong>This is the same compound that redocking fails
-                      to reproduce.</strong> The two findings are connected:
-                    see Validation, where more search does eventually reach a
-                    1.87 Å pose but ranks it fifth.
+                    See the accuracy check for the effect of additional sampling
+                    on pose recovery and ranking.
                   </p>
                 </Verdict>
               )}

@@ -16,8 +16,8 @@ Reads downloaded MD outputs from ``data/interim/md_production/out/<CHEMBL_ID>/``
    10–25 ns (confirming zero catalytic-site drift).
 5. **Protein–ligand H-bond occupancy** across all 300 equilibrated frames
    (10–25 ns; D...A <= 3.5 A, D-H...A >= 120 deg), plus top persistent residues.
-6. **Equilibrated single-trajectory MM-GBSA (10–25 ns, 60 frames strided every
-   250 ps)** using the exact same force field as production MD (Amber14 +
+6. **Equilibrated single-trajectory MM-GBSA (10–25 ns, 30 frames strided every
+   500 ps)** using the exact same force field as production MD (Amber14 +
    OpenFF 2.2.1 + NAGL AM1-BCC + GBn2 implicit solvent, 0.15 M salt) and
    MM-GBSA Ligand Efficiency (``-dG / n_heavy``).
 
@@ -54,9 +54,10 @@ from openff.toolkit import Molecule  # noqa: E402
 from openmmforcefields.generators import SMIRNOFFTemplateGenerator  # noqa: E402
 
 from tfm import paths  # noqa: E402
-from tfm.run import Run, fail  # noqa: E402
+from tfm.run import Run, fail, load_config  # noqa: E402
 
 STAGE = "04_screening"
+STABILITY = load_config("md")["stability"]
 COHORT_CSV = paths.TABLES / "phase2_cohort.csv"
 MD_ROOT = paths.INTERIM / "md_production"
 OUT_ROOT = MD_ROOT / "out"
@@ -331,9 +332,9 @@ def compute_trajectory_mmgbsa(
 
 
 def classify_stability(mean_rmsd: float, max_rmsd: float) -> str:
-    if mean_rmsd <= 2.5 and max_rmsd <= 3.5:
+    if mean_rmsd <= STABILITY["stable_mean"] and max_rmsd <= STABILITY["stable_max"]:
         return "stable"
-    if mean_rmsd <= 4.0:
+    if mean_rmsd <= STABILITY["drift_mean"]:
         return "moderate_drift"
     return "unstable"
 
@@ -487,7 +488,7 @@ def main() -> None:
                 if cnt / n_eq_frames >= 0.10
             ]
 
-            # Trajectory MM-GBSA on 60 equilibrated snapshots (every 250 ps in 10–25 ns)
+            # Trajectory MM-GBSA on equilibrated snapshots at MMGBSA_STRIDE intervals
             mm_frames = unwrapped_coords[EQ_START_FRAME::MMGBSA_STRIDE]
             mm_mean, mm_sd, mm_sem = compute_trajectory_mmgbsa(top_path, lig_sdf, mm_frames, n_protein)
             le_mmgbsa = -mm_mean / len(lig_heavy_idx)
@@ -580,7 +581,8 @@ def main() -> None:
                 "equilibration": "2,000-step minimisation + 100 ps NVT (2 fs, 5 kcal/mol/A^2) + 400 ps NPT (4 fs, 1 kcal/mol/A^2)",
                 "production_ns": 25.0,
                 "analysis_window_ns": [10.0, 25.0],
-                "mmgbsa_model": "GBn2 (0.15 M salt), 60 snapshots (every 250 ps in 10-25 ns)",
+                "stability": STABILITY,
+                "mmgbsa_model": "GBn2 (0.15 M salt)",
                 "continuation_ready": True,
             },
             "counts": {

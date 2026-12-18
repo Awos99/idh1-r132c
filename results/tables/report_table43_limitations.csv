@@ -1,0 +1,14 @@
+parent_chembl_id,pref_name,limitation
+CHEMBL1491,AMLODIPINE,"Hypotension in normotensive children, +1 charge"
+CHEMBL1349,VALACYCLOVIR,"Rapidly converted to acyclovir in vivo, 5 d label"
+CHEMBL288441,BOSUTINIB,"Oncology TKI toxicity, pose flagged near res. 132"
+CHEMBL595,PIOGLITAZONE,"Adult-only, fluid retention and bone-loss warnings"
+CHEMBL24828,VANDETANIB,"Oncology TKI, QT prolongation boxed warning"
+CHEMBL1422,SITAGLIPTIN,"Adult-only DPP-4 inhibitor, pancreatitis warning"
+CHEMBL3301612,ENCORAFENIB,Adult-only oncology BRAF inhibitor
+CHEMBL1770248,ERTUGLIFLOZIN,"Tightest MD pose (1.14 Å), adult-only SGLT2i"
+CHEMBL1502,PANTOPRAZOLE,"8-week paediatric limit, PPI bone-fracture warning"
+CHEMBL2165326,APROCITENTAN,"Adult hypertension, embryo-fetal boxed warning"
+CHEMBL2146883,COBIMETINIB,Adult-only oncology MEK inhibitor
+CHEMBL65375,TIPIRACIL,Adult-only oncology combination (with trifluridine)
+CHEMBL26,SULPIRIDE,"Non-US antipsychotic, dopamine/prolactin effects"

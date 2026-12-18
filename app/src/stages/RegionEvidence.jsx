@@ -1,9 +1,9 @@
 import Verdict from '../components/Verdict.jsx'
 import { useEffect, useState } from 'react'
 
-const OK = '#2A9D8F'
-const BAD = '#C62828'
-const INK = '#5d5c57'
+const OK = 'var(--good)'
+const BAD = 'var(--danger)'
+const INK = 'var(--ink-soft)'
 const FAINT = '#cbc8bf'
 
 /**
@@ -200,7 +200,7 @@ export default function RegionEvidence({ facts }) {
         <p className="muted" style={{ fontSize: 12.5, margin: '0 0 12px' }}>
           Measured, not assumed. Each pair is superposed on all shared Cα, then
           compared over the {d.pocketResidues} pocket-lining residues defined
-          once on 6IO0 (with {d.sharedPocketResidues || 46} residues resolved
+          once on 6IO0 (with {d.sharedPocketResidues} residues resolved
           in every chain because 8T7O chain B lacks the disordered 276–286 loop).
         </p>
         <Bars unit=" Å" max={3}
@@ -220,8 +220,7 @@ export default function RegionEvidence({ facts }) {
               k: 'what redocking can resolve' },
           ]}>
           <p>
-            <strong>Within a dimer the two copies differ by less than the
-              method can resolve; across structures they differ by more.</strong>{' '}
+            <strong>Within-dimer differences are comparable to the redocking error. Differences across structures are larger.</strong>{' '}
             Docking both copies therefore asks the same question twice, while
             the three structures are genuinely different questions.
           </p>
@@ -243,7 +242,7 @@ export default function RegionEvidence({ facts }) {
             encloses both copies simultaneously. In the homodimers 6IO0 and
             6U4J, a top pose that lands in the opposite equivalent sub-pocket
             reports a large RMSD against its own copy label while reproducing
-            the other deposited copy within 0.63 Å.
+            the symmetry-related site.
           </p>
           <table>
             <thead>
@@ -266,21 +265,10 @@ export default function RegionEvidence({ facts }) {
               ))}
             </tbody>
           </table>
-          <Verdict label="Conclusion · confirmed by docking, not only geometry"
-            figures={[{ n: '0.26–0.63 Å', k: 'to the nearest equivalent copy, 4 of 4 dimer copies' }]}>
-            <p>
-              <strong>Given both copies at once, the search reproduces the
-                crystal pose in whichever copy it lands in.</strong> The
-              scoring function cannot tell the copies apart either, which is
-              the same conclusion the Cα geometry reaches, reached by an
-              independent route.
-            </p>
-            <p>
-              The two apparent failures in 6IO0 A501 and 6U4J B504 are not
-              failures of geometry: they land in the symmetry-equivalent copy
-              of the pocket. That is why a pose rule is needed when one large
-              region is used, and not when the sub-pocket boxes are separate.
-            </p>
+          <Verdict label="Reading the merged-box test">
+            <p>These RMSDs use each ligand’s own deposited copy. A pose in the
+            symmetry-related copy can have a large RMSD against that reference.
+            The library comparison below tests the effect of merging the boxes.</p>
           </Verdict>
         </div>
       )}
@@ -304,14 +292,14 @@ export default function RegionEvidence({ facts }) {
             </div>
             <div className="k">
               same top pose · threshold{' '}
-              {((d.accept?.fraction_within_pose_rmsd ?? 0.8) * 100).toFixed(0)}%
+              {((d.accept.fraction_within_pose_rmsd) * 100).toFixed(0)}%
             </div>
           </div>
           <div className="card stat">
             <div className="n" style={{ color: BAD }}>{median.toFixed(2)}</div>
             <div className="k">
               median |Δ Vina| kcal/mol · threshold{' '}
-              {d.accept?.median_abs_delta_vina_kcal ?? 0.5}
+              {d.accept.median_abs_delta_vina_kcal}
             </div>
           </div>
           <div className="card stat">
@@ -343,13 +331,13 @@ export default function RegionEvidence({ facts }) {
           </div>
           <div>
             <div className="k-head">Agreement against compound size</div>
-            <BySize rows={d.comparison} threshold={d.accept?.pose_rmsd_A ?? 2} />
+            <BySize rows={d.comparison} threshold={d.accept.pose_rmsd_A} />
             <Verdict label="What this chart says">
               <p>
                 Green agrees, red does not. <strong>The few that agree sit at
                   the large end.</strong> A compound big enough to fill the
                 box is constrained by it; a small one is free to settle
-                anywhere in six times the volume, which is most of the
+                anywhere in the larger volume, which is most of the
                 library.
               </p>
             </Verdict>
@@ -359,7 +347,7 @@ export default function RegionEvidence({ facts }) {
         <Verdict label="Conclusion · one big region cannot replace the boxes"
           figures={[
             { n: `${(frac * 100).toFixed(0)}%`,
-              k: `same top pose · threshold ${((d.accept?.fraction_within_pose_rmsd ?? 0.8) * 100).toFixed(0)}%` },
+              k: `same top pose · threshold ${((d.accept.fraction_within_pose_rmsd) * 100).toFixed(0)}%` },
             { n: String(d.comparison.length), k: 'library compounds tested' },
             ...(haveTimings
               ? [{ n: `${((timeM / timeA - 1) * 100).toFixed(0)}%`,
@@ -367,18 +355,9 @@ export default function RegionEvidence({ facts }) {
               : []),
           ]}>
           <p>
-            <strong>M does not replace the boxes, and it fails the test it was
-              given before the numbers existed.</strong> The five reference
-            ligands suggested it might, reproducing their crystal poses in M.
-            Twenty library compounds say otherwise.
-          </p>
-          <p>
-            The difference between those two answers is the finding: the
-            reference ligands <em>bind</em>, so they find the same place in
-            either region. A library compound mostly does not bind, has no
-            strongly preferred site, and in six times the volume it settles
-            wherever the search takes it. <strong>M discriminates well exactly
-              where discrimination is not needed, and poorly where it is.</strong>
+            The merged box reproduced the focused pose for {same} of {n} drugs.
+            The agreement fell below the prespecified threshold. A change of predicted
+            pose does not establish whether the compound binds.
           </p>
           <p>
             Cost does not rescue it either way. Paired on the same machine M

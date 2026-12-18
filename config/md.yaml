@@ -1,0 +1,5 @@
+# Stage 04 stability classification, ligand RMSD in angstroms (TFM §3.8).
+stability:
+  stable_mean: 2.5
+  stable_max: 3.5
+  drift_mean: 4.0

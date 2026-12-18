@@ -6,6 +6,8 @@
   "description": "Result viewer for the IDH1 R132C screening pipeline. One app, one section per pipeline stage.",
   "scripts": {
     "dev": "vite",
+    "verify": "cd .. && uv run --no-sync python pipeline/06_report/06_check_viewer.py",
+    "prebuild": "npm run verify",
     "build": "vite build",
     "preview": "vite preview"
   },

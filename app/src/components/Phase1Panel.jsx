@@ -1,14 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Band } from './StepFrame.jsx'
 import Verdict from './Verdict.jsx'
-import AttritionFunnel from './AttritionFunnel.jsx'
 import Modal from './Modal.jsx'
 
-const KNOWN = '#1F4E79'
-const GOOD = '#2A9D8F'
-const AMBER = '#B26A00'
-const WARN = '#C62828'
-const MUTED = '#8c897f'
+const KNOWN = 'var(--accent)'
+const GOOD = 'var(--good)'
+const AMBER = 'var(--warn)'
+const WARN = 'var(--danger)'
+const MUTED = 'var(--ink-faint)'
 
 const TIER_META = {
   stable: { label: 'Stable', color: GOOD },
@@ -17,34 +16,25 @@ const TIER_META = {
 }
 
 const COHORT_LABEL = {
+  weak_control_idh2: 'IDH2 comparator',
   approved_control: 'Approved control',
   primary_blind_go2: 'Top oral candidate',
   secondary_paediatric_sub12: 'Paediatric <12 y',
 }
 
-function useJson(path) {
-  const [data, setData] = useState(null)
-  useEffect(() => {
-    let alive = true
-    fetch(path)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (alive) setData(d) })
-      .catch(() => {})
-    return () => { alive = false }
-  }, [path])
-  return data
-}
 
 /**
  * Simple inline SVG chart of ligand movement (RMSD, in Å) over 0–25 ns.
  * Drawn without external chart libraries to match the rest of the viewer.
  */
-function RmsdChart({ compound, width = 620, height = 185 }) {
+function RmsdChart({ compound, protocol, width = 620, height = 185 }) {
+  const [start, end] = protocol.analysis_window_ns
+  const { stable_mean: guide, drift_mean: upper } = protocol.stability
   const pts = compound?.timeseries || []
   if (!pts.length) return null
   const pad = { l: 44, r: 16, t: 18, b: 30 }
-  const maxY = Math.max(4.0, Math.ceil(Math.max(...pts.map((p) => p.lig_rmsd)) + 0.5))
-  const sx = (t) => pad.l + (t / 25.0) * (width - pad.l - pad.r)
+  const maxY = Math.max(upper, Math.ceil(Math.max(...pts.map((p) => p.lig_rmsd)) + 0.5))
+  const sx = (t) => pad.l + (t / protocol.production_ns) * (width - pad.l - pad.r)
   const sy = (v) => height - pad.b - (v / maxY) * (height - pad.t - pad.b)
 
   const ligPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.t).toFixed(1)},${sy(p.lig_rmsd).toFixed(1)}`).join(' ')
@@ -57,33 +47,33 @@ function RmsdChart({ compound, width = 620, height = 185 }) {
       width="100%"
       style={{ maxWidth: width, display: 'block', marginTop: 8 }}
       role="img"
-      aria-label={`25 ns movement curve for ${compound.pref_name}`}
+      aria-label={`${protocol.production_ns} ns movement curve for ${compound.pref_name}`}
     >
       {/* Equilibrated 10–25 ns measurement window */}
       <rect
-        x={sx(10)}
+        x={sx(start)}
         y={pad.t}
-        width={sx(25) - sx(10)}
+        width={sx(end) - sx(start)}
         height={height - pad.t - pad.b}
         fill={GOOD}
         fillOpacity={0.07}
       />
-      <text x={sx(17.5)} y={pad.t + 11} textAnchor="middle" fontSize="9.5" fill={GOOD}>
-        equilibrated window (10–25 ns)
+      <text x={sx((start + end) / 2)} y={pad.t + 11} textAnchor="middle" fontSize="9.5" fill={GOOD}>
+        equilibrated window ({start}–{end} ns)
       </text>
 
       {/* 2.5 Å stability guide line */}
       <line
         x1={pad.l}
-        y1={sy(2.5)}
+        y1={sy(guide)}
         x2={width - pad.r}
-        y2={sy(2.5)}
+        y2={sy(guide)}
         stroke={AMBER}
         strokeDasharray="4 3"
         strokeWidth="1"
       />
-      <text x={width - pad.r - 2} y={sy(2.5) - 4} textAnchor="end" fontSize="9" fill={AMBER}>
-        2.5 Å stability guide
+      <text x={width - pad.r - 2} y={sy(guide) - 4} textAnchor="end" fontSize="9" fill={AMBER}>
+        {guide} Å mean limit
       </text>
 
       {/* Axes */}
@@ -102,7 +92,7 @@ function RmsdChart({ compound, width = 620, height = 185 }) {
         </text>
       ))}
       {/* X ticks */}
-      {[0, 5, 10, 15, 20, 25].map((t) => (
+      {Array.from({ length: 6 }, (_, i) => protocol.production_ns * i / 5).map((t) => (
         <text key={t} x={sx(t)} y={height - pad.b + 13} textAnchor="middle" fontSize="9.5" fill="#8d8b84">
           {t} ns
         </text>
@@ -124,29 +114,13 @@ const SCORE_LABELS = {
 }
 
 const BENCH_META = {
-  vs_library_decoys: {
-    label: '1 · vs. 496 Approved Drugs (Primary)',
-    explain: '50 real IDH1-R132C inhibitors hidden inside 496 size-matched approved drugs from our screening library — directly mimics our real drug-repurposing task.',
-  },
-  vs_all_negatives: {
-    label: '2 · vs. All 571 Negatives (Combined)',
-    explain: 'The same 50 real inhibitors hidden inside all 571 negatives combined (the 496 approved-drug decoys plus the 75 lab-proven inactives).',
-  },
-  vs_measured_inactives: {
-    label: '3 · vs. 75 Lab-Proven Inactives',
-    explain: 'The hardest chemistry test: 50 real inhibitors (≤200 nM) vs. 75 compounds experimentally tested in a lab against mutant IDH1 and confirmed inactive (≥10 µM).',
-  },
+  vs_library_decoys: { label: 'Matched drugs', explain: 'Property-matched approved drugs, the primary benchmark.' },
+  vs_all_negatives: { label: 'All negatives', explain: 'Matched drugs combined with experimentally measured inactives.' },
+  vs_measured_inactives: { label: 'Measured inactives', explain: 'Compounds with measured inactivity against mutant IDH1.' },
 }
 
-const DELIV_LABELS = {
-  systemic_approved: 'Systemic oral/IV',
-  topical_only: 'Topical only',
-  withdrawn: 'Withdrawn',
-  route_unrecorded: 'Route unrecorded',
-}
-
-export function ValidationPhase1() {
-  const d = useJson('/data/validation/phase1.json')
+export function ValidationPhase1({ facts }) {
+  const d = facts.validationAudit
   const [bench, setBench] = useState('vs_library_decoys')
   if (!d) return null
   const enr = d.enrichment
@@ -165,11 +139,11 @@ export function ValidationPhase1() {
 
   return (
     <>
-      <Band hint="testing our scoring method on 50 unseen real IDH1-R132C inhibitors">
+      <Band hint="Independent ChEMBL benchmark">
         Independent accuracy benchmark
       </Band>
       <div className="card">
-        <div className="k-head">Which scoring method best separates 50 real IDH1-R132C inhibitors from inactive drugs?</div>
+        <div className="k-head">Which score best recovers known R132C inhibitors?</div>
         <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 12px' }}>
           To avoid judging our scoring method only on the three approved drugs, we built an independent test set
           of <b>{enr.activesR132C} diverse experimental IDH1-R132C inhibitors</b> (from ChEMBL, all &le;200 nM)
@@ -180,35 +154,27 @@ export function ValidationPhase1() {
         </p>
 
         <details className="listing" style={{ margin: '0 0 14px' }}>
-          <summary>How we built this 625-compound benchmark dataset (from ChEMBL 37)</summary>
-          <div style={{ fontSize: 12.5, lineHeight: 1.55, marginTop: 8, color: 'var(--ink-soft)' }}>
-            <p style={{ margin: '0 0 6px' }}>
-              <b>Source:</b> All <b>13,790</b> published human IDH1 (<code>CHEMBL2007625</code>) IC50/Ki
-              bioactivity records were downloaded from <b>ChEMBL 37</b> and archived with SHA-256 hashes.
-            </p>
-            <ul style={{ margin: '0 0 6px', paddingLeft: 18 }}>
+          <summary>How the {enr.activesR132C + enr.measuredInactives + enr.matchedLibraryDecoys} scored compounds were selected</summary>
+          <div>
+            <ul>
               <li>
-                <b>50 Real IDH1-R132C Actives:</b> Exact IC50/Ki &le; 200 nM in R132C assays, excluding the
+                <b>{enr.activesR132C} R132C actives</b> Exact IC50/Ki &le; 200 nM in R132C assays, excluding the
                 3 approved drugs (strictly unseen controls) and diversity-clustered (Morgan ECFP4 Tanimoto &lt; 0.45)
                 so no single chemical series is double-counted.
               </li>
               <li>
-                <b>75 Lab-Proven Inactives:</b> Experimentally tested in mutant-IDH1 assays with IC50/Ki &ge; 10 &micro;M,
+                <b>{enr.measuredInactives} measured inactives</b> Experimentally tested in mutant-IDH1 assays with IC50/Ki &ge; 10 &micro;M,
                 never active (&le; 5 &micro;M) in any other mutant-IDH1 assay, structurally distinct from all actives
                 (Tanimoto &lt; 0.50) and diversity-clustered (&lt; 0.45).
               </li>
               <li>
-                <b>496 Matched Approved-Drug Decoys:</b> Up to 10 per active drawn from our screened approved-drug
+                <b>{enr.matchedLibraryDecoys} matched decoys</b> Up to 10 per active drawn from our screened approved-drug
                 library (excluding any ChEMBL IDH1 record, Tanimoto &lt; 0.35 to actives), matched on molecular weight,
                 cLogP, H-bond donors/acceptors, rotatable bonds, and formal charge.
               </li>
             </ul>
-            <p style={{ margin: 0 }}>
-              <b>Identical 3D preparation &amp; docking:</b> Every active and inactive was standardised to its largest
-              organic fragment (MW 180–650 Da), protonated at cytosolic pH 7.1 (Dimorphite-DL), 3D-embedded
-              (RDKit ETKDGv3 + MMFF94), and docked with GNINA across the exact same 3 pockets (<code>6io0_A</code>,{' '}
-              <code>6u4j_A</code>, <code>8t7o_X</code>).
-            </p>
+            <p>Actives and measured inactives were prepared at pH {facts.protonation.ph}
+              and docked in {facts.regions.list.join(', ')}.</p>
           </div>
         </details>
 
@@ -274,7 +240,7 @@ export function ValidationPhase1() {
                     </td>
                     <td className="num"><b>{Number(m.ef_1pct).toFixed(2)}×</b></td>
                     <td className="num">{Number(m.ef_5pct).toFixed(2)}×</td>
-                    <td className="num">{Number(m.roc_auc).toFixed(3)}</td>
+                    <td className="num">{Number(m.roc_auc).toFixed(4)}</td>
                   </tr>
                 )
               })}
@@ -282,25 +248,21 @@ export function ValidationPhase1() {
           </table>
         </div>
 
-        <Verdict label="What this benchmark proved" figures={[
-          { n: '10.9× – 12.4×', k: 'better than random in the top 1% (consensus)' },
-          { n: '0.520', k: 'highest early-enrichment BEDROC20 vs. matched drugs' },
-          { n: '0.00×', k: 'top-1% lift for classical Vina alone' },
+        <Verdict label="Selected screen score" figures={[
+          { n: facts.consensus.ef_1pct + '×', k: 'EF1% against matched drugs' },
+          { n: Number(facts.consensus.bedroc_20).toFixed(3), k: 'BEDROC20 against matched drugs' },
+          { n: enr.metrics.find(m => m.score === 'consensus_cs_cv' && m.benchmark === 'vs_all_negatives').ef_1pct + '×', k: 'EF1% against all negatives' },
         ]}>
-          <p>
-            Combining two complementary neural-network scores in a 50/50 rank consensus (<b>Consensus: CNNscore + CNN_VS</b>)
-            ranked #1 on early enrichment against matched approved drugs (BEDROC20 = 0.520, EF 1% = 10.92×;
-            12.42× combined), while classical Vina found zero real actives in the top 1%. We therefore promoted
-            this validated consensus score as the official ranking across the entire screen.
-          </p>
+          <p>The equal-weight percentile consensus of CNNscore and CNN_VS was chosen for early enrichment
+            against matched drugs. The order can differ for other benchmarks and metrics.</p>
         </Verdict>
       </div>
 
       <Band hint="checking how sensitive the ranking is to random starting seeds">
-        Repeatability check (3 random seeds × 450 runs)
+        Repeatability check ({s.nRuns} runs in total)
       </Band>
       <div className="card">
-        <div className="k-head">Why we treat the top 100 as a candidate pool, not a strict 1-to-100 ladder</div>
+        <div className="k-head">Why we treat the shortlist as an unordered pool</div>
         <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 12px' }}>
           Docking uses Monte Carlo random starting points, so re-running the exact same molecule with a different
           random seed can shift its pose and score. To measure how big that wobble is, we re-docked{' '}
@@ -360,51 +322,10 @@ export function ValidationPhase1() {
             </div>
           </details>
         )}
-
-        <div className="tbl-wrap" style={{ marginBottom: 14 }}>
-          <table className="tbl">
-            <thead>
-              <tr>
-                <th>Pipeline step</th>
-                <th>Sampling / seeds</th>
-                <th>Role in the study</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="highlight">
-                <td><b>Repeatability check (this card)</b></td>
-                <td><b>3 independent random seeds</b> (50 drugs × 3 pockets = 450 runs)</td>
-                <td>Quantifies Monte Carlo search noise on GNINA docking</td>
-              </tr>
-              <tr>
-                <td><b>Steered Boltz-2 AI check (Step 05)</b></td>
-                <td><b>5 stochastic diffusion samples</b> per complex (23 drugs)</td>
-                <td>Tests AI structural agreement across 5 independent draws</td>
-              </tr>
-              <tr>
-                <td>Full 2,066-drug docking screen (Step 05)</td>
-                <td className="muted">1 fixed seed per run (15,190 runs)</td>
-                <td className="muted">Reproducible baseline; 3× seeds would require 45,570 runs</td>
-              </tr>
-              <tr>
-                <td>25 ns water MD simulations (Step 05)</td>
-                <td className="muted">1 trajectory × 25 ns per drug (22 drugs)</td>
-                <td className="muted">Single-replica stability filter; portable 25 ns checkpoints saved</td>
-              </tr>
-              <tr>
-                <td>3D library build &amp; ChEMBL benchmark</td>
-                <td className="muted">1 fixed seed per molecule / run</td>
-                <td className="muted">Deterministic, hash-verified build and enrichment test</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
         <Verdict kind="limit" label="What this means for reading our shortlist">
           <p>
-            Being #12 vs. #18 in docking is within random search noise. That is why we never pick a single &ldquo;#1
-            winner&rdquo; from docking alone — instead, we carry the full <b>top 100 as an unordered candidate pool</b>{' '}
-            and test our 22 focus drugs with independent 25 ns water simulations (MD).
+            Search noise can exceed the separation between adjacent ranks. The {facts.screen.shortlist}
+            shortlisted drugs form an unordered pool for review. Membership near the cut may vary with the seed.
           </p>
         </Verdict>
       </div>
@@ -412,159 +333,46 @@ export function ValidationPhase1() {
   )
 }
 
-export function ScreeningPhase1() {
-  const d = useJson('/data/screen/phase1.json')
-  if (!d) return null
-  const { consensus: c, orthogonal: o, wtCounterdock: wt } = d
-
-  return (
-    <>
-      <Band hint="how the validated consensus score refined the shortlist and checked healthy-enzyme selectivity">
-        Consensus re-ranking &amp; selectivity check
-      </Band>
-
-      <div className="card" style={{ marginBottom: 16 }}>
-        <div className="k-head">Top 20 under the ChEMBL-validated consensus score (CNNscore + CNN_VS)</div>
-        <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 12px' }}>
-          Applying the benchmark-winning consensus score across all {c.nTotal.toLocaleString()} screened drugs
-          replaced {c.top100Swapped} of the original top 100, dropping weak-affinity topical antifungals and lifting
-          stronger oral drugs with directional pocket contacts.
-        </p>
-        <div className="tbl-wrap">
-          <table className="tbl">
-            <thead>
-              <tr>
-                <th className="num">New #</th>
-                <th className="num">Old #</th>
-                <th>Drug</th>
-                <th className="num">Consensus</th>
-                <th className="num">CNNscore</th>
-                <th className="num">Vina (kcal/mol)</th>
-                <th>Route / status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {c.top25.slice(0, 20).map((r) => (
-                <tr key={r.parent_chembl_id}>
-                  <td className="num"><b>{r.consensus_rank}</b></td>
-                  <td className="num muted">{r.old_cnn_rank}</td>
-                  <td>
-                    {r.pref_name}
-                    {r.control_role && <span className="tag" style={{ marginLeft: 6 }}>{r.control_role}</span>}
-                  </td>
-                  <td className="num">{Number(r.consensus_score).toFixed(4)}</td>
-                  <td className="num">{Number(r.cnn_score).toFixed(4)}</td>
-                  <td className="num">{Number(r.vina_kcal).toFixed(2)}</td>
-                  <td><span className="muted" style={{ fontSize: 12 }}>{DELIV_LABELS[r.deliverability_tier] || r.deliverability_tier || '—'}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div className="card">
-        <div className="k-head">Do these drugs spare the healthy (wild-type) IDH1 enzyme?</div>
-        <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 12px' }}>
-          A safe drug should block mutant IDH1 without shutting down the normal, healthy IDH1 enzyme in healthy cells.
-          We counter-docked our shortlisted drugs into the closed wild-type IDH1 crystal structure (<code>1T0L</code>):
-          across {wt.nAssessed} tested drugs, the healthy pocket was strongly disfavoured (median score drop{' '}
-          <b>&Delta;CNN = +{wt.medianDeltaCnn.toFixed(3)}</b>, steric penalty <b>&Delta;Vina = +{wt.medianDeltaVina.toFixed(1)} kcal/mol</b>).
-          All three approved mutant-IDH1 drugs are sterically rejected by the healthy enzyme (positive Vina energy):
-        </p>
-
-        <div className="stats" style={{ marginBottom: 12 }}>
-          <div className="stat">
-            <div className="n" style={{ color: GOOD }}>{o.deliverability.systemic_approved ?? 0}</div>
-            <div className="k">systemic approved drugs in top 100</div>
-          </div>
-          <div className="stat">
-            <div className="n">{o.deliverability.topical_only ?? 0}</div>
-            <div className="k">topical-only (cream/drops)</div>
-          </div>
-          <div className="stat">
-            <div className="n">{o.deliverability.withdrawn ?? 0}</div>
-            <div className="k">withdrawn from market</div>
-          </div>
-          <div className="stat">
-            <div className="n">{o.painsCount}</div>
-            <div className="k">reactive / assay-interference alerts (PAINS)</div>
-          </div>
-        </div>
-
-        <div className="tbl-wrap">
-          <table className="tbl">
-            <thead>
-              <tr>
-                <th>Approved IDH1 drug</th>
-                <th className="num">Mutant CNN</th>
-                <th className="num">Healthy WT CNN</th>
-                <th className="num">Mutant Vina</th>
-                <th className="num">Healthy WT Vina (clash)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {wt.controls.map((r) => (
-                <tr key={r.parent_chembl_id}>
-                  <td><b>{r.pref_name}</b></td>
-                  <td className="num">{Number(r.mut_cnn_score).toFixed(3)}</td>
-                  <td className="num muted">{Number(r.wt_cnn_score).toFixed(3)}</td>
-                  <td className="num">{Number(r.mut_vina_kcal).toFixed(2)}</td>
-                  <td className="num" style={{ color: GOOD, fontWeight: 600 }}>+{Number(r.wt_vina_kcal).toFixed(2)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </>
-  )
+export function ScreeningPhase1({ facts }) {
+  const { wtCounterdock: wt, orthogonal: o } = facts.screenAudit
+  return <section className="card">
+    <h2>Closed wild-type IDH1 (1T0L)</h2>
+    <p>Positive Vina scores indicate a clash with the closed conformation.
+      This test cannot establish biological selectivity against wild-type IDH1.</p>
+    <div className="inputs">
+      <div className="ii"><b>{wt.positiveClashes} / {wt.nAssessed}</b>positive Vina scores</div>
+      <div className="ii"><b>{wt.medianDeltaCnn}</b>median ΔCNNscore (mutant minus wild type)</div>
+      <div className="ii"><b>{wt.medianDeltaVina} kcal/mol</b>median ΔVina (wild type minus mutant)</div>
+    </div>
+    <p>Approved controls · {wt.controls.map(r => `${r.pref_name} ${Number(r.wt_vina_kcal).toFixed(2)}`).join(' · ')} kcal/mol</p>
+    <details className="listing"><summary>Inspect all {wt.nAssessed} counter-docking results</summary>
+      <table><thead><tr><th>Rank</th><th>Drug</th><th>WT Vina (kcal/mol)</th><th>ΔVina</th><th>ΔCNNscore</th></tr></thead>
+        <tbody>{wt.rows.map(r => <tr key={r.parent_chembl_id}><td>{r.site_rank}</td><td>{r.pref_name}</td>
+          <td>{r.wt_vina_kcal}</td><td>{r.delta_vina_wt_minus_mut}</td><td>{r.delta_cnn_mut_minus_wt}</td></tr>)}</tbody>
+      </table>
+    </details>
+    <p>Route and alert checks found {o.deliverability.systemic_approved} systemic approvals,
+      {' '}{o.painsCount} PAINS alerts and {o.mdEligible} eligible systemic candidates before oral selection.</p>
+  </section>
 }
 
-export function ScreeningBoltzSteered() {
-  const d = useJson('/data/screen/phase2_boltz.json')
+export function ScreeningBoltzSteered({ facts }) {
+  const d = facts.boltz
+  const controls = d.rows.filter(r => ['approved_control', 'weak_control_idh2'].includes(r.cohort))
+  const shifts = d.rows.map(r => Number(r.relax_lig_rmsd_A)).filter(x => x > 0)
   const [expanded, setExpanded] = useState(false)
-  if (!d) return null
+  const finalIds = new Set(facts.sites.rows.map(r => r.id))
+  const overlap = ids => ids.filter(id => finalIds.has(id)).length
+  const paired = d.rows.filter(r => r.unsteered_p_binder)
   const shown = expanded ? d.rows : d.rows.slice(0, 10)
 
   return (
     <>
-      <Band hint="second opinion from an AI structure-prediction model on our 22-drug focus cohort">
-        Independent AI check (Boltz-2 co-folding)
-      </Band>
+      <Band hint="Matched sub-pocket steering">Boltz-2 co-folding</Band>
       <div className="card">
-        <div className="k-head">Does an AI folding model agree when guided to the same allosteric sub-pocket?</div>
-        <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 12px' }}>
-          We took a locked, objective <b>22-drug cohort</b> (3 approved controls, the top 15 clean oral candidates,
-          and the 4 paediatric &lt;12 y chronic-daily drugs) plus enasidenib, and asked <b>Boltz-2</b> (an independent
-          AI structure-prediction model) to fold the mutant R132C dimer directly around each drug inside its matching
-          sub-pocket.
-        </p>
-
-        <details className="listing" style={{ margin: '0 0 14px' }}>
-          <summary>How the 22-drug focus cohort &amp; matched-subpocket Boltz-2 protocol were built</summary>
-          <div style={{ fontSize: 12.5, lineHeight: 1.55, marginTop: 8, color: 'var(--ink-soft)' }}>
-            <ul style={{ margin: 0, paddingLeft: 18 }}>
-              <li>
-                <b>Objective 22-drug cohort (locked before GPU runs):</b> 3 approved mutant-IDH1 controls
-                (olutasidenib, ivosidenib, vorasidenib) + the top 15 blind oral consensus candidates (non-withdrawn,
-                non-depot ester, 0 PAINS alerts, &ge;1 H-bond, chosen strictly blind to paediatric safety) + the 4
-                paediatric &lt;12 y chronic-daily drugs without a black-box warning (amlodipine, ezetimibe,
-                valacyclovir, famotidine), plus IDH2-selective comparator enasidenib (23 total).
-              </li>
-              <li>
-                <b>Matched sub-pocket steering:</b> Run on the R132C dimer sequence (5 diffusion samples, 6.0 Å pocket
-                constraint) using <code>6io0.cif</code> + <code>A119/A124/A267/B277/B280</code> for the 14 Arg119-subpocket
-                drugs, and <code>8t7o.cif</code> + <code>A124/A267/B124/B267</code> for the 9 central-axis drugs.
-              </li>
-              <li>
-                <b>Geometry relaxation:</b> Raw Boltz-2 poses were relaxed with 300 steps of local OpenMM energy
-                minimisation (Amber14 + OpenFF 2.2.1/NAGL + GBn2, 1.0 nm mobile radius), raising PoseBusters validity
-                from 7/23 to 23/23 with only 0.23–0.63 Å ligand shift.
-              </li>
-            </ul>
-          </div>
-        </details>
+        <p>The {facts.md.counts.total} MD compounds and an additional IDH2 comparator were assessed
+          with {d.diffusionSamples} diffusion samples per complex and a {d.maxDistanceA} Å pocket constraint.
+          Local relaxation shifted the {shifts.length} adjusted ligands by {Math.min(...shifts).toFixed(2)}–{Math.max(...shifts).toFixed(2)} Å.</p>
 
         <div className="stats" style={{ marginBottom: 12 }}>
           <div className="stat">
@@ -576,8 +384,8 @@ export function ScreeningBoltzSteered() {
             <div className="k">valid geometry after brief energy relaxation</div>
           </div>
           <div className="stat">
-            <div className="n" style={{ color: AMBER }}>#23 / 23</div>
-            <div className="k">ivosidenib rank (missed by AI even when steered)</div>
+            <div className="n">{d.rows.filter(r => Number(r.steered_atoms_near_132) > 0).length}</div>
+            <div className="k">poses contacting residue 132</div>
           </div>
         </div>
 
@@ -585,11 +393,11 @@ export function ScreeningBoltzSteered() {
           <table className="tbl">
             <thead>
               <tr>
-                <th className="num">AI #</th>
+                <th className="num">Steered rank</th>
                 <th>Drug</th>
                 <th>Group</th>
                 <th>Sub-pocket</th>
-                <th className="num">AI binder prob.</th>
+                <th className="num">Steered binder probability</th>
                 <th>Geometry (relaxed)</th>
               </tr>
             </thead>
@@ -599,7 +407,7 @@ export function ScreeningBoltzSteered() {
                   <td className="num">{r.steered_boltz_rank}</td>
                   <td><b>{r.pref_name}</b></td>
                   <td className="muted" style={{ fontSize: 12 }}>{COHORT_LABEL[r.cohort] || r.cohort}</td>
-                  <td><code style={{ fontSize: 11 }}>{r.steered_pocket || '6io0_A'}</code></td>
+                  <td><code style={{ fontSize: 11 }}>{r.steered_pocket || 'Unavailable'}</code></td>
                   <td className="num">{r.steered_p_binder ? Number(r.steered_p_binder).toFixed(3) : '—'}</td>
                   <td>
                     <span className="tag" style={{ color: GOOD }}>
@@ -617,12 +425,29 @@ export function ScreeningBoltzSteered() {
           </button>
         )}
 
+        <details className="listing">
+          <summary>Compare with the earlier unsteered run ({paired.length} matched compounds)</summary>
+          <p>The earlier run used a different shortlist. Of the {finalIds.size} drugs on the final
+            shortlist, {overlap(d.unsteered.submitted)} were submitted and {overlap(d.unsteered.scored)} returned
+            results. The table compares only compounds present in both runs, including the additional comparator.
+            Both geometry columns show the raw PoseBusters verdict before relaxation.</p>
+          <div className="tbl-wrap">
+            <table className="tbl">
+              <thead><tr><th>Compound</th><th>Unsteered probability</th><th>Steered probability</th>
+                <th>Unsteered geometry</th><th>Steered geometry</th></tr></thead>
+              <tbody>{paired.map(r => <tr key={r.parent_chembl_id}>
+                <td>{r.pref_name}</td><td>{Number(r.unsteered_p_binder).toFixed(3)}</td>
+                <td>{Number(r.steered_p_binder).toFixed(3)}</td>
+                <td>{r.unsteered_posebusters}</td><td>{r.steered_posebusters_raw}</td>
+              </tr>)}</tbody>
+            </table>
+          </div>
+        </details>
+
         <Verdict kind="limit" label="Why AI co-folding was not enough on its own">
           <p>
-            Even when steered into its own crystal pocket (<code>8T7O</code>), Boltz-2 scored the FDA-approved
-            drug <b>ivosidenib</b> dead last (<code>p = 0.035</code>). That proves a single-point AI score cannot
-            be trusted as a final gate — which is why we next tested all 22 complexes with full physics-based
-            Molecular Dynamics in water.
+            {controls.map(r => `${r.pref_name} #${r.steered_boltz_rank} (p = ${Number(r.steered_p_binder).toFixed(3)})`).join(' · ')}.
+            The control ordering limits confidence in the affinity predictions. These scores did not filter the shortlist.
           </p>
         </Verdict>
       </div>
@@ -634,61 +459,45 @@ export function ScreeningBoltzSteered() {
  * High-level 22-drug scatter plot: Movement (RMSD, Å) vs. Binding Energy (MM-GBSA).
  * Top-left quadrant = tightly bound AND stable in water. Clicking any dot selects that drug.
  */
-function MdQuadrantPlot({ compounds, selectedId, onSelect, width = 620, height = 240 }) {
+function MdQuadrantPlot({ protocol, compounds, selectedId, onSelect, width = 620, height = 240 }) {
   if (!compounds?.length) return null
   const pad = { l: 54, r: 22, t: 22, b: 36 }
-  const maxX = Math.max(5.5, Math.ceil(Math.max(...compounds.map((c) => c.lig_rmsd_10_25ns_mean)) + 0.5))
+  const { stable_mean: guide, drift_mean: upper } = protocol.stability
+  const maxX = Math.max(upper + 1.5, Math.ceil(Math.max(...compounds.map((c) => c.lig_rmsd_10_25ns_mean)) + 0.5))
   const minY = Math.floor(Math.min(...compounds.map((c) => c.mmgbsa_10_25ns_mean_kcal)) / 5) * 5 - 3
   const maxY = -15
   const sx = (x) => pad.l + (x / maxX) * (width - pad.l - pad.r)
   // Stronger (more negative) binding energy at the TOP so "up-left = best"
   const sy = (y) => pad.t + ((y - minY) / (maxY - minY || 1)) * (height - pad.t - pad.b)
 
-  const highlightNames = new Set([
-    'OLUTASIDENIB', 'IVOSIDENIB', 'BOSUTINIB', 'ERTUGLIFLOZIN',
-    'PANTOPRAZOLE', 'AMLODIPINE', 'VALACYCLOVIR', 'PRIMAQUINE', 'FAMOTIDINE',
-  ])
 
   return (
     <div style={{ margin: '10px 0 14px' }}>
       <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 4 }}>
-        Overview of all 22 drugs: stability vs. binding strength (click any dot to inspect its motion curve)
+        {compounds.length} simulations · mean ligand RMSD and MM-GBSA energy. Select a point or table row for its trajectory.
       </div>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         width="100%"
         style={{ maxWidth: width, display: 'block', background: 'var(--paper)', borderRadius: 8, border: '1px solid var(--rule)' }}
         role="img"
-        aria-label="Scatter plot of 25 ns ligand movement versus equilibrated binding energy for all 22 drugs"
+        aria-label="Scatter plot of ligand movement versus equilibrated binding energy for the MD cohort"
       >
-        {/* Sweet spot (top-left: RMSD <= 2.5 Å and MM-GBSA <= -30 kcal/mol) */}
-        <rect
-          x={pad.l}
-          y={pad.t}
-          width={sx(2.5) - pad.l}
-          height={sy(-30) - pad.t}
-          fill={GOOD}
-          fillOpacity={0.08}
-        />
-        <text x={pad.l + 6} y={pad.t + 13} fontSize="9.5" fontWeight="600" fill={GOOD}>
-          Sweet spot: stable &amp; tightly bound
-        </text>
-
         {/* Unstable zone (>4.0 Å) */}
         <rect
-          x={sx(4.0)}
+          x={sx(upper)}
           y={pad.t}
-          width={width - pad.r - sx(4.0)}
+          width={width - pad.r - sx(upper)}
           height={height - pad.t - pad.b}
           fill={WARN}
           fillOpacity={0.06}
         />
         <text x={width - pad.r - 4} y={pad.t + 13} textAnchor="end" fontSize="9.5" fill={WARN}>
-          Unstable (&gt;4 Å)
+          Unstable (&gt;{upper} Å)
         </text>
 
         {/* Stability cutoff line at 2.5 Å */}
-        <line x1={sx(2.5)} y1={pad.t} x2={sx(2.5)} y2={height - pad.b} stroke={AMBER} strokeDasharray="4 3" strokeWidth="1" />
+        <line x1={sx(guide)} y1={pad.t} x2={sx(guide)} y2={height - pad.b} stroke={AMBER} strokeDasharray="4 3" strokeWidth="1" />
         {/* Axes */}
         <line x1={pad.l} y1={height - pad.b} x2={width - pad.r} y2={height - pad.b} stroke="#cbc8bf" />
         <line x1={pad.l} y1={pad.t} x2={pad.l} y2={height - pad.b} stroke="#cbc8bf" />
@@ -703,7 +512,7 @@ function MdQuadrantPlot({ compounds, selectedId, onSelect, width = 620, height =
           </g>
         ))}
         {/* X ticks */}
-        {[0, 1, 2, 2.5, 4, 6, 8].filter((v) => v <= maxX).map((v) => (
+        {[0, 1, 2, guide, upper, 6, 8].filter((v) => v <= maxX).map((v) => (
           <text key={v} x={sx(v)} y={height - pad.b + 13} textAnchor="middle" fontSize="9.5" fill="#8d8b84">
             {v} Å
           </text>
@@ -711,7 +520,7 @@ function MdQuadrantPlot({ compounds, selectedId, onSelect, width = 620, height =
 
         {/* Axis titles */}
         <text x={(width + pad.l) / 2} y={height - 4} textAnchor="middle" fontSize="9.5" fill="#8d8b84">
-          Average drug movement in water (RMSD, 10–25 ns) — further left is more stable
+          Mean ligand RMSD (Å) · {protocol.analysis_window_ns.join("–")} ns
         </text>
         <text
           x={14}
@@ -734,7 +543,7 @@ function MdQuadrantPlot({ compounds, selectedId, onSelect, width = 620, height =
               ? KNOWN
               : c.cohort === 'secondary_paediatric_sub12'
                 ? AMBER
-                : TIER_META[c.stability_tier]?.color || GOOD
+                : GOOD
           return (
             <g key={c.parent_chembl_id} style={{ cursor: 'pointer' }} onClick={() => onSelect(c.parent_chembl_id)}>
               <circle
@@ -746,7 +555,8 @@ function MdQuadrantPlot({ compounds, selectedId, onSelect, width = 620, height =
                 stroke={isSel ? 'var(--ink)' : '#fff'}
                 strokeWidth={isSel ? 2 : 1}
               />
-              {(isSel || highlightNames.has(c.pref_name)) && (
+              <title>{c.pref_name} · {TIER_META[c.stability_tier].label}</title>
+              {isSel && (
                 <text
                   x={cx + (cx > width - 110 ? -8 : 7)}
                   y={cy + 3}
@@ -763,16 +573,18 @@ function MdQuadrantPlot({ compounds, selectedId, onSelect, width = 620, height =
         })}
       </svg>
       <div className="muted" style={{ fontSize: 11, marginTop: 5, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-        <span><b style={{ color: KNOWN }}>●</b> Approved control (3)</span>
-        <span><b style={{ color: GOOD }}>●</b> Top oral candidate (15)</span>
-        <span><b style={{ color: AMBER }}>●</b> Paediatric &lt;12 y chronic-daily (4)</span>
+        <span style={{color: KNOWN}}>● Approved control</span>
+        <span style={{color: GOOD}}>● Blind oral</span>
+        <span style={{color: AMBER}}>● Paediatric Tier 1</span>
       </div>
     </div>
   )
 }
 
-export function ScreeningMDProduction() {
-  const d = useJson('/data/screen/phase2_md.json')
+export function ScreeningMDProduction({ facts }) {
+  const d = facts.md
+  const controls = facts.groups.approved_control
+  const { stable_mean: guide, stable_max: peak, drift_mean: upper } = d.protocol.stability
   const [cohortFilter, setCohortFilter] = useState('all')
   const [mdSort, setMdSort] = useState('tier_energy')
   const [selectedId, setSelectedId] = useState(null)
@@ -799,97 +611,38 @@ export function ScreeningMDProduction() {
 
   return (
     <>
-      <Band hint="testing whether each drug stays locked in the pocket when the protein moves in warm salty water">
-        Physics simulation in water: 25 ns Molecular Dynamics (22 drugs)
-      </Band>
-
+      <Band hint="Single trajectory per compound">Pose stability in water</Band>
       <div className="card">
-        <div className="k-head">Docking is a frozen snapshot — Molecular Dynamics tests whether the drug actually stays put</div>
-        <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 14px' }}>
-          We placed each of our <b>{d.counts.total} focus drugs</b> inside the full mutant IDH1 dimer surrounded by
-          explicit water and physiological salt (~165,000–191,000 atoms at 300 K) and simulated real atomic motion
-          for <b>25 nanoseconds</b> (OpenMM, Amber14 + OpenFF 2.2.1).
-          We measured how far the drug moved from its docked pose (<b>RMSD</b>, where <b>&le;2.5 Å</b> means locked in
-          place), how strongly it interacted over the stable 10–25 ns window (<b>MM-GBSA binding energy</b>, more
-          negative = tighter), and which pocket amino acids held onto it via hydrogen bonds.
-          Click any drug below to inspect its 0–25 ns motion curve.
-        </p>
-
-        <details className="listing" style={{ margin: '0 0 14px' }}>
-          <summary>Full 25 ns explicit-solvent MD &amp; trajectory MM-GBSA protocol</summary>
-          <div style={{ fontSize: 12.5, lineHeight: 1.55, marginTop: 8, color: 'var(--ink-soft)' }}>
-            <ul style={{ margin: 0, paddingLeft: 18 }}>
-              <li>
-                <b>System preparation:</b> Each of the 22 locked drugs started from its winning GNINA pose in its
-                matching receptor dimer (<code>6u4j_A</code>, <code>6io0_A</code>, or <code>8t7o_X</code>), parameterised
-                with Amber14 (protein, pH 7.1) + OpenFF 2.2.1 with NAGL AM1-BCC charges (ligand), and solvated in a
-                TIP3P-FB explicit water box (1.0 nm padding, 0.15 M NaCl; 162,779–191,295 total atoms).
-              </li>
-              <li>
-                <b>Equilibration &amp; 25 ns production (OpenMM 8.6 CUDA, 8× RTX 4090):</b> 2,000-step energy minimisation
-                &rarr; 100 ps NVT warmup (2 fs, 300 K, 5 kcal/mol/Å² heavy-atom restraints) &rarr; 400 ps NPT
-                equilibration (4 fs HMR, 300 K / 1 bar, 1 kcal/mol/Å²) &rarr; 25.0 ns unrestrained NPT production
-                (4 fs HMR, PME 1.0 nm cutoff, mixed precision; 500 solute frames saved every 50 ps, plus portable{' '}
-                <code>system.xml.gz</code> and <code>state_25ns.xml.gz</code> checkpoints for optional 50 ns continuation).
-              </li>
-              <li>
-                <b>Analysis &amp; pre-specified tiers (10–25 ns equilibrated window):</b> Connected molecular fragments
-                were unwrapped across periodic boundaries and aligned on pocket C&alpha; atoms (&le;8 Å). Pre-specified
-                stability rules: <b>Stable</b> (&le;2.5 Å mean &amp; &le;3.5 Å max), <b>Moderate drift</b> (&le;4.0 Å),
-                <b>Unstable</b> (&gt;4.0 Å). Binding energy was averaged over 30 equilibrated snapshots (every 500 ps)
-                via single-trajectory GBn2 MM-GBSA (1.6 nm cutoff).
-              </li>
-            </ul>
-          </div>
+        <p>Stability requires a mean ligand RMSD ≤{guide} Å and a maximum ≤{peak} Å over
+          the {d.protocol.analysis_window_ns.join('–')} ns window. A mean above {upper} Å is unstable.
+          Other poses show moderate drift, including transient excursions above the maximum.
+          These classifications describe movement relative to the docked pose.</p>
+        <details className="listing"><summary>Simulation and energy protocol</summary>
+          <p>{d.protocol.engine} · {d.protocol.forcefield}</p>
+          <p>{d.protocol.equilibration}. Production ran for {d.protocol.production_ns} ns.</p>
+          <p>Single-trajectory MM-GBSA used {compounds[0].mmgbsa_n_frames} equilibrated snapshots per complex.
+            The estimates support comparisons within this study and do not measure affinity.</p>
         </details>
 
         <div className="stats" style={{ marginBottom: 14 }}>
           <div className="stat">
             <div className="n" style={{ color: GOOD }}>{d.counts.stable} / {d.counts.total}</div>
-            <div className="k">stable in pocket (&le;2.5 Å mean, &le;3.5 Å max)</div>
+            <div className="k">stable in pocket (&le;{guide} Å mean, &le;{peak} Å max)</div>
           </div>
           <div className="stat">
             <div className="n" style={{ color: AMBER }}>{d.counts.moderate_drift}</div>
-            <div className="k">moderate drift (2.5–4.0 Å)</div>
+            <div className="k">moderate drift or transient excursion</div>
           </div>
           <div className="stat">
             <div className="n" style={{ color: WARN }}>{d.counts.unstable}</div>
-            <div className="k">unstable (&gt;4.0 Å — false positives caught)</div>
+            <div className="k">unstable (mean &gt;{upper} Å)</div>
           </div>
           <div className="stat">
-            <div className="n" style={{ color: KNOWN }}>2 / 2</div>
-            <div className="k">major controls stable (olutasidenib 1.28 Å, ivosidenib 2.12 Å)</div>
+            <div className="n">{controls.filter(c => c.stability_tier === 'stable').length} / {controls.length}</div>
+            <div className="k">approved controls with stable poses</div>
           </div>
         </div>
-
-        <AttritionFunnel
-          title="25 ns Molecular Dynamics funnel (22 simulated → 15 stable)"
-          steps={[
-            {
-              label: 'Simulated in explicit water (25 ns)',
-              note: '3 approved controls + 15 top clean oral + 4 paediatric <12 y',
-              n: d.counts.total,
-              reason: 'locked focus cohort (all 22 completed, 0 crashes)',
-            },
-            {
-              label: 'Retained inside pocket (≤4.0 Å)',
-              note: 'Did not eject or reorient far from docked pose',
-              n: d.counts.stable + d.counts.moderate_drift,
-              dropped: d.counts.unstable,
-              reason: 'unstable >4.0 Å (primaquine 7.30 Å, famotidine 4.82 Å)',
-            },
-            {
-              label: 'Tightly locked & stable (≤2.5 Å mean, ≤3.5 Å max)',
-              note: 'Includes olutasidenib, ivosidenib, ertugliflozin, bosutinib, pantoprazole, amlodipine, valacyclovir',
-              n: d.counts.stable,
-              dropped: d.counts.moderate_drift,
-              reason: 'moderate drift 2.5–4.0 Å (ritonavir, acetophenazine, halofantrine, ezetimibe, vorasidenib)',
-              highlight: true,
-            },
-          ]}
-        />
-
-        <MdQuadrantPlot
+        <MdQuadrantPlot protocol={d.protocol}
           compounds={compounds}
           selectedId={selected?.parent_chembl_id}
           onSelect={setSelectedId}
@@ -899,9 +652,7 @@ export function ScreeningMDProduction() {
           <div className="tabs" style={{ marginBottom: 0 }}>
             {[
               ['all', `All (${compounds.length})`],
-              ['approved_control', 'Controls (3)'],
-              ['primary_blind_go2', 'Top oral (15)'],
-              ['secondary_paediatric_sub12', 'Paediatric <12 y (4)'],
+              ...Object.entries(facts.groups).map(([k, rows]) => [k, `${COHORT_LABEL[k]} (${rows.length})`]),
               ['stable', `Stable only (${d.counts.stable})`],
             ].map(([k, label]) => (
               <button
@@ -948,7 +699,7 @@ export function ScreeningMDProduction() {
                 <th>Drug</th>
                 <th>Group</th>
                 <th>Stability</th>
-                <th className="num">Movement (10–25 ns)</th>
+                <th className="num">Movement ({d.protocol.analysis_window_ns.join("–")} ns)</th>
                 <th className="num">Binding energy (MM-GBSA)</th>
                 <th className="num">Avg H-bonds</th>
                 <th>Main pocket contacts</th>
@@ -961,6 +712,7 @@ export function ScreeningMDProduction() {
                 return (
                   <tr
                     key={c.parent_chembl_id}
+                    tabIndex={0} onKeyDown={e => { if (e.key === "Enter") setSelectedId(c.parent_chembl_id) }}
                     onClick={() => setSelectedId(c.parent_chembl_id)}
                     style={{
                       cursor: 'pointer',
@@ -1007,7 +759,7 @@ export function ScreeningMDProduction() {
 
         {selected && (
           <Modal
-            title={`${selected.pref_name} — 25 ns Molecular Dynamics`}
+            title={`${selected.pref_name} · ${d.protocol.production_ns} ns molecular dynamics`}
             subtitle={`${COHORT_LABEL[selected.cohort]} · shortlist #${selected.consensus_site_rank} · docked in ${selected.region} · ${selected.n_total_atoms.toLocaleString()} atoms`}
             onClose={() => setSelectedId(null)}
           >
@@ -1032,57 +784,39 @@ export function ScreeningMDProduction() {
                 <div className="n" style={{ fontSize: 16 }}>
                   {selected.mean_hbonds_10_25ns.toFixed(2)}
                 </div>
-                <div className="k">average H-bonds per frame (10–25 ns)</div>
+                <div className="k">average H-bonds per frame ({d.protocol.analysis_window_ns.join("–")} ns)</div>
               </div>
               <div className="stat">
                 <div className="n" style={{ fontSize: 16, color: GOOD }}>
                   {selected.min_dist_cys132_10_25ns_A.toFixed(2)} Å
                 </div>
-                <div className="k">closest approach to Cys132 (allosteric)</div>
+                <div className="k">closest approach to residue 132</div>
               </div>
             </div>
 
-            <RmsdChart compound={selected} width={640} height={210} />
+            <RmsdChart protocol={d.protocol} compound={selected} width={640} height={210} />
 
             <p style={{ fontSize: 12.5, margin: '12px 0 6px' }}>
-              <b>Persistent pocket contacts (&ge;10% of 10–25 ns):</b> {selected.persistent_hbonds}
+              <b>Persistent pocket contacts (&ge;10% of {d.protocol.analysis_window_ns.join("–")} ns):</b> {selected.persistent_hbonds}
             </p>
             <p className="muted" style={{ fontSize: 12, margin: 0 }}>
-              Solid coloured line: drug movement inside the pocket (below the 2.5 Å dashed line = stably locked).
+              Solid coloured line: drug movement inside the pocket (the dashed line marks the mean RMSD threshold).
               Faint dashed grey line: overall protein backbone movement ({selected.prot_ca_rmsd_10_25ns_mean.toFixed(2)} Å mean).
-              Simulation speed: {selected.ns_per_day.toFixed(0)} ns/day on RTX 4090; portable 25 ns continuation checkpoint archived.
+              Simulation speed: {selected.ns_per_day.toFixed(0)} ns/day.
             </p>
           </Modal>
         )}
 
-        <Verdict label="What 25 ns Molecular Dynamics proved">
-          <p>
-            <b>1. Physics rescued ivosidenib where AI failed:</b> both major FDA-approved drugs stayed stably bound —{' '}
-            <b>olutasidenib</b> at 1.28 Å (−45.6 kcal/mol, 100% H-bonds to Arg109 and Ile128) and{' '}
-            <b>ivosidenib</b> at 2.12 Å (−47.6 kcal/mol, bridging Gln277/Asn271 across the dimer interface).
-          </p>
-          <p>
-            <b>2. Clear winners and caught false positives:</b> 11 of 15 top blind oral candidates stayed locked in
-            the pocket — led by <b>ertugliflozin</b> (1.14 Å, tightest in the entire cohort), <b>bosutinib</b>{' '}
-            (1.74 Å, −59.8 kcal/mol), <b>pantoprazole</b> (1.47 Å, −36.9 kcal/mol, 3.1 H-bonds),{' '}
-            <b>pioglitazone</b> (2.26 Å, −44.2 kcal/mol, LE 1.77), <b>vandetanib</b> (1.70 Å, −41.9 kcal/mol), and{' '}
-            <b>sitagliptin</b> (2.15 Å, −41.1 kcal/mol) — while <b>primaquine</b> (7.30 Å) and <b>famotidine</b>{' '}
-            (4.82 Å) drifted away from their docked poses and were cleanly flagged as unstable.
-          </p>
-          <p>
-            <b>3. Paediatric &lt;12 y chronic-daily survivors:</b> two of the four chronic-daily paediatric drugs —{' '}
-            <b>amlodipine</b> (2.26 Å, −37.7 kcal/mol, approved from age 6) and <b>valacyclovir</b> (2.17 Å,
-            −30.7 kcal/mol, 4.15 persistent H-bonds, approved from age 2) — remained cleanly stable through 25 ns.
-            Full simulation checkpoints are archived locally so any subset can be seamlessly extended to 50 ns.
-          </p>
+        <Verdict label="Approved controls">
+          <p>{controls.map(c => `${c.pref_name} · ${TIER_META[c.stability_tier].label} (${c.lig_rmsd_10_25ns_mean.toFixed(2)} Å)`).join(' / ')}</p>
         </Verdict>
       </div>
     </>
   )
 }
 
-export function SafetyPhase1() {
-  const d = useJson('/data/safety/phase1.json')
+export function SafetyPhase1({ facts }) {
+  const d = facts.safetyAudit
   if (!d) return null
   const { ema, g14 } = d
 
@@ -1092,14 +826,13 @@ export function SafetyPhase1() {
         European (EMA) check &amp; trial age audit
       </Band>
       <div className="card">
-        <div className="k-head">Checking beyond US FDA labels so no paediatric evidence is missed</div>
+        <div className="k-head">Evidence beyond US labels</div>
         <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 12px' }}>
           Because our primary safety tables use US FDA labels and ClinicalTrials.gov standard age buckets, we ran
-          two extra cross-checks: (1) matching all 100 drugs against the <b>European Medicines Agency (EMA)</b>{' '}
-          central medicines register ({ema.totalMatched}/100 matched, {ema.paediatricTextHits} with paediatric
+          two extra cross-checks: (1) matching all {facts.screen.shortlist} drugs against the <b>European Medicines Agency (EMA)</b>{' '}
+          central medicines register ({ema.totalMatched}/{facts.screen.shortlist} matched, {ema.paediatricTextHits} with paediatric
           indication text, resolving {ema.noFdaRescued.length} drugs that had no US FDA label), and (2) auditing{' '}
-          <b>{g14.nCompounds} drugs</b> whose paediatric clinical trials reported custom age bands or mean/median ages
-          rather than standard &lt;18 counts ({g14.rescuedByCustomBand} recovered countable under-18 bands and{' '}
+          <b>{g14.nCompounds} drugs</b> without standard under-18 counts. {g14.rows.length} had additional evidence ({g14.rescuedByCustomBand} recovered countable under-18 bands and{' '}
           {g14.rescuedByContinuousAge} had mean/median participant age below 18 years).
         </p>
         <details className="listing" style={{ margin: '0 0 12px' }}>
@@ -1108,14 +841,14 @@ export function SafetyPhase1() {
             <ul style={{ margin: 0, paddingLeft: 18 }}>
               <li>
                 <b>European Medicines Agency (EMA) reconciliation:</b> Downloaded the official EMA human medicines
-                EPAR table (archived with SHA-256 hash) and matched all 100 shortlisted drugs by active substance / INN
+                EPAR table (archived with SHA-256 hash) and matched all {facts.screen.shortlist} shortlisted drugs by active substance / INN
                 to capture EU paediatric indications and resolve drugs missing from US FDA labels.
               </li>
               <li>
                 <b>Paediatric clinical-trial age audit:</b> ClinicalTrials.gov records that report non-standard custom
                 age bands (e.g. &ldquo;2 to 11 years&rdquo;) or continuous mean/median ages are not captured by standard
                 under-18 buckets. We parsed every custom band and mean/median age field directly from the archived
-                ClinicalTrials.gov JSON for all {g14.nCompounds} affected drugs so no paediatric trial evidence is missed.
+                ClinicalTrials.gov JSON for all {g14.nCompounds} affected drugs for the secondary audit.
               </li>
             </ul>
           </div>

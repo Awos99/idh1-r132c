@@ -40,6 +40,7 @@ function StructureView({ entry, regions, markers, visible, selected, onSelect })
   const pdbCache = useRef({})
   const lastEntry = useRef(null)
   const [state, setState] = useState('loading')
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     return () => {
@@ -122,22 +123,28 @@ function StructureView({ entry, regions, markers, visible, selected, onSelect })
       setState('ready')
     }
 
-    if (pdbCache.current[entry]) {
-      draw(pdbCache.current[entry])
-    } else {
-      setState('loading')
-      fetch(`/data/receptors/structures/${entry}.pdb`)
-        .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text() })
-        .then((pdb) => {
-          pdbCache.current[entry] = pdb
-          draw(pdb)
-        })
-        .catch(() => { if (!cancelled) setState('error') })
+    const load = async () => {
+      let pdb = pdbCache.current[entry]
+      if (!pdb) {
+        setState('loading')
+        const response = await fetch(`/data/receptors/structures/${entry}.pdb`)
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        pdb = await response.text()
+        if (!/^ATOM  /m.test(pdb)) throw new Error('Invalid PDB')
+        pdbCache.current[entry] = pdb
+      }
+      draw(pdb)
     }
+    load().catch(() => {
+      if (cancelled) return
+      delete pdbCache.current[entry]
+      lastEntry.current = null
+      setState('error')
+    })
 
     return () => { cancelled = true }
   }, [entry, JSON.stringify(visible), regions.length,
-      selected?.label, markers])
+      selected?.label, markers, attempt])
 
   useEffect(() => {
     if (!host.current) return
@@ -152,7 +159,11 @@ function StructureView({ entry, regions, markers, visible, selected, onSelect })
     <div className="viewer" style={{ height: 460 }}>
       <div ref={host} style={{ position: 'absolute', inset: 0 }} />
       {state === 'loading' && <div className="viewer-empty">Loading structure…</div>}
-      {state === 'error' && <div className="viewer-empty">Could not load structure.</div>}
+      {state === 'error' && <div className="viewer-empty" role="alert">
+        <div><p>Could not display {entry.toUpperCase()}. Check that the local server is running.</p>
+          <button className="tab" onClick={() => setAttempt(n => n + 1)}>Retry structure</button>
+        </div>
+      </div>}
     </div>
   )
 }
@@ -163,21 +174,21 @@ const STATS = [
     id: 'structures',
     value: (d) => d.entries.length,
     label: () => 'structures prepared',
-    title: 'Three deposited structures',
+    title: 'Deposited structures',
     subtitle: 'Which entries, and why these',
   },
   {
     id: 'regions',
-    value: (d) => `${d.regions.length} / 12`,
+    value: (d) => d.regions.length,
     label: () => 'search regions built',
-    title: 'Twelve search regions',
+    title: 'Candidate search regions',
     subtitle: 'Four positions per structure, and how each is sized',
   },
   {
     id: 'transplanted',
     value: (d) => d.regions.filter((r) => r.provenance === 'transplanted').length,
     label: () => 'centres transplanted by superposition',
-    title: 'Four transplanted centres',
+    title: 'Transplanted centres',
     subtitle: 'How a centre moves from one structure to another',
   },
   {
@@ -238,15 +249,14 @@ function StatDetail({ id, data }) {
           Glycerol, citrate and chloride are crystallisation additives and
           are removed. The <strong>cofactor stays</strong>: NADP is part of
           the working enzyme and occupies real volume. <strong>Waters are
-          discarded</strong>: although five waters bridge ligand to protein in
-          6IO0 (three recurring in both subunits), a conserved water reflects
+          discarded</strong>: a conserved water reflects
           the hydration shell of its co-crystallised ligand and would impose
           that hydration pattern on unrelated library compounds.
         </p>
         <h3>Why 6VEI is deliberately withheld</h3>
         <p>
           A fourth high-resolution structure exists: <strong>6VEI</strong>{' '}
-          (2.10 Å, vorasidenib bound to IDH1 R132H). It is deliberately held
+          (vorasidenib bound to IDH1 R132H). It is deliberately held
           out of the receptor set so that vorasidenib remains a genuine
           out-of-structure prediction rather than co-crystal recall.
         </p>
@@ -380,9 +390,7 @@ function StatDetail({ id, data }) {
         <p>
           A homodimer admits <strong>two</strong> chain assignments, and the
           choice propagates into every distance measured afterwards, so both
-          are computed and reported. For 6U4J they differ by only 0.25 Å, so
-          the choice is close to arbitrary and saying so is part of the
-          result. A <em>pocket-local</em> RMSD is reported beside the global
+          are computed and reported. A <em>pocket-local</em> RMSD is reported beside the global
           one, because a centroid offset means little against a whole-protein
           fit.
         </p>
@@ -442,14 +450,13 @@ function StatDetail({ id, data }) {
         </p>
         <p>
           Because the box rule is defined on heavy atoms, hydrogens added to
-          His132 during protonation can protrude slightly (up to 0.90 Å in the
-          R132H proxies; 0 in 6IO0). The guard against a docked pose reaching
-          residue {res} is therefore the post-docking 4.5 Å heavy-atom contact
+          His132 during protonation can protrude slightly. The guard against a docked pose reaching
+          residue {res} is therefore the post-docking {data.contactCutoff} Å heavy-atom contact
           rule, not the search box alone.
         </p>
         <h3>Why M is not counted here</h3>
         <p>
-          The three M regions <em>do</em> contain residue {res} ({m.map(
+          The {m.length} M regions <em>do</em> contain residue {res} ({m.map(
             (r) => r.contents.residue132).join(', ')} atoms), and that is
           forced rather than chosen. A and B are each the largest cube on
           their centre that keeps residue {res} out, so each touches it on a
@@ -459,7 +466,7 @@ function StatDetail({ id, data }) {
         <p>
           So for M, residue {res} is kept out of the ranking by the{' '}
           <strong>pose rule</strong> and not by the box: a pose is classified
-          by its contacts after docking, and anything within 4.5 Å of residue
+          by its contacts after docking, and anything within {data.contactCutoff} Å of residue
           {' '}{res} is catalytic. A pose qualifying as both allosteric and
           catalytic is flagged for inspection, never silently assigned.
         </p>
@@ -469,25 +476,41 @@ function StatDetail({ id, data }) {
   return null
 }
 
-export default function ReceptorsStage({ stage, onOpen, ready }) {
+export default function ReceptorsStage({ stage, onOpen, ready, facts }) {
   const [data, setData] = useState(null)
-  const [entry, setEntry] = useState('6io0')
+  const [entry, setEntry] = useState(null)
+  const [attempt, setAttempt] = useState(0)
+  const [failed, setFailed] = useState(false)
   const [visible, setVisible] = useState({})
   const [selected, setSelected] = useState(null)
   const [open, setOpen] = useState(null)
 
   useEffect(() => {
-    fetch('/data/receptors/receptors.json')
-      .then((r) => r.json())
+    const controller = new AbortController()
+    fetch('/data/receptors/receptors.json', { signal: controller.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return r.json()
+      })
       .then((d) => {
-        setData(d)
+        if (controller.signal.aborted) return
+        const initial = d.entries.find(e => e.role === 'primary') || d.entries[0]
+        if (!initial || !d.regions?.length || !d.markers?.[initial.id]) throw new Error('Invalid receptor export')
         const v = {}
         d.regions.forEach((r) => { v[r.region] = true })
+        setEntry(initial.id)
         setVisible(v)
+        setData(d)
       })
-      .catch(() => setData({ entries: [], regions: [] }))
-  }, [])
+      .catch(() => { if (!controller.signal.aborted) setFailed(true) })
+    return () => controller.abort()
+  }, [attempt])
 
+  if (failed) return <div className="card" role="alert">
+    <h1>{stage.title}</h1>
+    <p>Could not load the receptor data. Check that the local server is running and the receptor export is available.</p>
+    <button className="tab" onClick={() => { setFailed(false); setAttempt(n => n + 1) }}>Retry loading receptors</button>
+  </div>
   if (!data) return <p className="muted">Loading…</p>
 
   const regions = data.regions.filter((r) => r.entry === entry)
@@ -503,18 +526,18 @@ export default function ReceptorsStage({ stage, onOpen, ready }) {
   return (
     <>
       <h1>{stage.title}</h1>
-      <p className="lede">{stage.subtitle} · Chapter {stage.chapter}</p>
+      <p className="lede">{stage.subtitle}</p>
 
       <Band hint="what this step was given">Input</Band>
       <Inputs items={[
-        { n: '3', k: 'PDB entries, fetched and hashed' },
-        { n: '1', k: 'carrying R132C, the target variant' },
-        { n: '2', k: 'carrying R132H, used as proxies' },
-        { n: 'pH 7.1', k: 'intracellular chondrocyte, PROPKA' },
+        { n: data.entries.length, k: 'PDB entries, fetched and hashed' },
+        { n: data.entries.filter(e => e.variant === 'R132C').length, k: 'carrying R132C, the target variant' },
+        { n: data.entries.filter(e => e.variant === 'R132H').length, k: 'carrying R132H, used as proxies' },
+        { n: `pH ${facts.protonation.ph}`, k: 'intracellular chondrocyte, PROPKA' },
       ]}>
       <p>
         Waters are discarded and buffers stripped; the NADPH cofactor is kept,
-        because it occupies real volume next to the site. Each region is the
+        because it occupies real volume next to the site. Each focused region is the
         largest box on its centre, in any orientation, that keeps residue 132
         outside.
       </p>
@@ -795,7 +818,7 @@ export default function ReceptorsStage({ stage, onOpen, ready }) {
           )}
 
       <StepConclusion
-        headline="Three receptors prepared, and twelve candidate regions built on them."
+        headline={`${data.entries.length} receptors prepared and ${data.regions.length} candidate regions built.`}
         figures={STATS.map((st) => ({
           n: st.value(data), k: st.label(data), open: st.id,
         }))}
@@ -807,7 +830,7 @@ export default function ReceptorsStage({ stage, onOpen, ready }) {
           Each structure gives two copies of the Arg119 sub-pocket, the
           position ivosidenib occupies on the two-fold axis, and a fourth
           region covering all three. Which of them the screen actually needs
-          is the next step&rsquo;s question.
+          is assessed in Step 03.
         </p>
       </StepConclusion>
     </>

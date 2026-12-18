@@ -1,0 +1,12 @@
+
+========================================================================
+04_screening / 14_collect_wt_counterdock
+started  2026-12-09T21:22:55+00:00
+========================================================================
+wrote ./results/tables/screen_wt_counterdock.csv (100 compounds)
+median selectivity (mutant better > 0): delta_CNN=+0.3442, delta_Vina=+22.64 kcal/mol
+  CONTROL # 1 OLUTASIDENIB   mut_CNN=0.9956 wt_CNN=0.5754 (d=+0.4202) mut_Vina=-11.36 wt_Vina=6.22
+  CONTROL # 3 IVOSIDENIB     mut_CNN=0.9813 wt_CNN=0.5367 (d=+0.4446) mut_Vina=-9.82 wt_Vina=41.08
+  CONTROL #31 VORASIDENIB    mut_CNN=0.9663 wt_CNN=0.6768 (d=+0.2895) mut_Vina=-7.05 wt_Vina=8.70
+
+finished in 0.0s

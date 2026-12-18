@@ -259,30 +259,9 @@ function WhatThisMeans({ data, onClose }) {
             the screen may claim: a compound binding the way ivosidenib binds
             could be missed, and would be missed silently.
           </p>
-          <h3>More sampling moved the problem, it did not solve it</h3>
-          <p>
-            At exhaustiveness 64 the search <em>does</em> find a near-native
-            pose, 1.87 Å, where at 8 the best of nine was 3.49 Å. So the
-            original diagnosis was right as far as it went: 8 was
-            undersampling.
-          </p>
-          <p>
-            But that pose is ranked <strong>fifth</strong>. The scoring puts a
-            4.15 Å pose first, by 0.21 kcal/mol of Vina score and 0.025 of CNN
-            score. The failure is therefore not sampling but{' '}
-            <strong>discrimination</strong>: the correct answer is in the list
-            and the scoring function cannot tell it from four wrong ones.
-            Spending more search does not fix that, and the top pose is
-            identical at both settings, so this is a stable preference rather
-            than noise.
-          </p>
-          <p>
-            What it means for the screen: ranking on the top pose alone will
-            miss compounds that bind the way ivosidenib binds. Carrying
-            several poses per compound into the pose rule costs nothing extra
-            in docking, since they are already computed, and is the obvious
-            response.
-          </p>
+          <h3>Search and scoring</h3>
+          <p>Extra sampling can improve the best pose without improving the top-ranked pose.
+            Compare runs in the settings panel to distinguish these effects.</p>
         </>
       )}
       <h3>Settings</h3>
@@ -473,11 +452,8 @@ function PoseBustersPanel({ pb, data }) {
           {pb.topWrongButValid} that are wrong by RMSD.
         </p>
         <p>
-          So applying this as a filter before ranking would not have corrected
-          a single top-ranked answer in this validation. The pose that is
-          4.15 Å from ivosidenib&rsquo;s crystal position, and the ones that
-          land in the wrong subunit 13.9 and 16.6 Å away, are all perfectly
-          sound pieces of chemistry sitting in the wrong place.
+          A geometrically plausible pose can still have the wrong orientation or occupy
+          the other subunit. PoseBusters alone cannot identify such errors.
         </p>
       </Verdict>
 
@@ -602,11 +578,11 @@ function ThirdOpinion({ s }) {
         (#n) is where that scorer ranked the best pose available. Colour is
         pass or fail against the {t} Å threshold. Only the three screened
         regions are counted; the other {extra.length} redocked copies sit in
-        region B, which step 03 showed differs from region A by less than
-        redocking can resolve, so they would be pseudo-replicates.
+        region B. The two copies within a dimer are similar enough that
+        counting both as independent tests would overstate the evidence.
       </p>
 
-      <Verdict label="Conclusion · the CNN is good enough, so MM-GBSA stays a future refinement"
+      <Verdict label="Pose rescoring in the pilot study"
         figures={[
           { n: `${s.summary.cnn.meanChosenRmsd.toFixed(2)} Å`,
             k: `CNN mean chosen RMSD, against ${s.summary.mmgbsa.meanChosenRmsd.toFixed(2)} Å for MM-GBSA` },
@@ -642,16 +618,8 @@ function ThirdOpinion({ s }) {
           </p>
         )}
         <p>
-          <strong>So the screen ranks with the CNN, and MM-GBSA is recorded
-          as a declared next step rather than dropped.</strong> It is
-          deferred on evidence, not on principle: it buys no measured
-          improvement in the one thing this validation set can test, at a
-          price the screen cannot absorb. On a shortlist it is affordable,
-          about {c.shortlistHours?.toFixed(0)} hours for{' '}
-          {c.shortlistSize} compounds, and that is where it belongs, as a
-          refinement applied after ranking rather than as the ranking itself.
-          The settings it would use are already fixed and recorded in{' '}
-          <code>config/mmgbsa.yaml</code>.
+          The screen used the consensus ranking. Step 07 reports a separate
+          trajectory MM-GBSA assessment on the simulation cohort.
         </p>
       </Verdict>
 
@@ -823,29 +791,8 @@ function NextSteps({ f }) {
 
       <Verdict label="Conclusion · why neither replaces the docking screen">
         <p>
-          <strong>MM-GBSA is deferred on measurement.</strong> It was run on
-          all validation poses, and on the screened copies it picked poses no
-          better than the CNN already does
-          {mc.timesDocking ? ` at ${mc.timesDocking} times the cost per run` : ''}.
-          It remains available as a refinement on a shortlist, where{' '}
-          {h(mc.shortlistHours)} is affordable, with its settings fixed in{' '}
-          <code>config/mmgbsa.yaml</code>.
-        </p>
-        <p>
-          <strong>Boltz-2 cannot replace the screen, and serves as an
-          orthogonal shortlist check instead.</strong> It predicts complexes
-          from sequence without search boxes, requires at least{' '}
-          {b.minGpuMemoryGb} GB of GPU memory (confirmed by a measured peak of{' '}
-          {bm?.peak_gpu_mib ? `${bm.peak_gpu_mib.toLocaleString()} MiB` : `${b.minGpuMemoryGb} GB`}),
-          and cannot be independently validated against deposited PDB
-          structures because all three approved IDH1 inhibitors were published
-          before its training cutoff.
-          {boltzRan && (
-            <> When run on the shortlisted compounds on a rented {bm.hardware}{' '}
-            ({bm.wall_clock_hours} h), its affinity head spanned ranks 1 to 100
-            on the approved inhibitors, so it is reported in step 05 as a
-            concordance check rather than a ranking.</>
-          )}
+          This pilot compared the cost of rescoring every docked pose against
+          a focused follow-up. Step 07 reports the completed Boltz-2 and MD analyses.
         </p>
       </Verdict>
 
@@ -1001,7 +948,7 @@ function CrossDockPanel({ rows, threshold }) {
         conformation shaped by the <em>other</em> inhibitor, mirroring real
         virtual screening (ivosidenib is omitted because it binds at the dimer
         two-fold axis rather than the Arg119 niche). RMSD is reported both in
-        the Stage&nbsp;01 global dimer alignment and after local 44-Cα alignment
+        the Stage&nbsp;01 global dimer alignment and after local pocket Cα alignment
         of the pocket-lining residues.
       </p>
       <table style={{ marginTop: 10 }}>
@@ -1070,7 +1017,7 @@ function CrossDockPanel({ rows, threshold }) {
               into the roomier {fitRow.targetEntry} pocket (Vina{' '}
               <code>{fitRow.vina.toFixed(2)} kcal/mol</code>, CNNscore{' '}
               {fitRow.cnnScore.toFixed(3)}, {fitRow.topRmsdLocal.toFixed(2)} Å
-              pocket-local RMSD, rank 1 also best of 9), just outside {threshold} Å.
+              pocket-local RMSD, rank 1 also best of {fitRow.nPoses}), just outside {threshold} Å.
             </>
           )}
         </p>
@@ -1090,6 +1037,7 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
   const f = facts || {}
   const wp = f.wrongPose
   const [data, setData] = useState(null)
+  const [valTab, setValTab] = useState('benchmark')
   const [selected, setSelected] = useState(0)
   const [shownRanks, setShownRanks] = useState([1])
   const [showProtein, setShowProtein] = useState(true)
@@ -1176,15 +1124,35 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
   return (
     <>
       <h1>{stage.title}</h1>
-      <p className="lede">Redocking the deposited ligands · Chapter {stage.chapter}</p>
+      <p className="lede">{stage.subtitle}</p>
 
       {open && <WhatThisMeans data={data} onClose={() => setOpen(false)} />}
 
+      <div className="tabs" style={{ marginBottom: 18 }}>
+        {[
+          ['benchmark', '1 · Benchmark and seeds'],
+          ['redock', '2 · Redocking Known Crystal Drugs (3D)'],
+          ['diagnostics', '3 · Settings, Cross-Docking & Cost'],
+        ].map(([k, label]) => (
+          <button
+            key={k}
+            className={`tab ${valTab === k ? 'active' : ''}`}
+            onClick={() => setValTab(k)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {valTab === 'benchmark' && <ValidationPhase1 facts={facts} />}
+
+      {valTab === 'redock' && (
+        <>
       <Band hint="what this step was given">Input</Band>
       <Inputs items={[
-        { n: '5', k: 'site regions redocked (3 screened + 2 symmetric B copies)' },
-        { n: '5', k: 'deposited ligand copies with a known answer' },
-        { n: '3', k: 'drugs they belong to' },
+        { n: data.screenRegions.length, k: 'screened regions' },
+        { n: data.results.length, k: 'deposited ligand copies with a known answer' },
+        { n: drugs.length, k: 'drugs they belong to' },
         { n: `${data.settings.exhaustiveness}`, k: 'exhaustiveness' },
         { n: data.settings.cnn, k: 'CNN scoring' },
       ]}>
@@ -1197,7 +1165,6 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
       </Inputs>
 
       <Band hint="the measurement, then what it bounds">Analysis</Band>
-      <>
       <table style={{ marginBottom: 18 }}>
         <thead>
           <tr>
@@ -1290,7 +1257,7 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
         <Verdict label="Conclusion · the ranking would still retain it"
           figures={[
             { n: `${worstRefVina.toFixed(2)}`, k: 'weakest of the three known binders' },
-            { n: `${libBest.toFixed(2)}`, k: 'best of the 20 library compounds' },
+            { n: `${libBest.toFixed(2)}`, k: 'best of the comparison compounds' },
             { n: `${libMedian.toFixed(2)}`, k: 'library median, kcal/mol' },
           ]}>
           <p>
@@ -1309,11 +1276,11 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
             affinity-like output is CNNaffinity. And in
             ivosidenib&rsquo;s case <strong>the score was earned by the wrong
               pose</strong>. The screen reaches the right verdict about the
-            compound through a pose that is 4.15 Å out, which is detectable
+            compound through a pose outside the RMSD threshold, which is detectable
             here only because the answer is known.
           </p>
           <p className="muted" style={{ fontSize: 12, marginTop: 7 }}>
-            The 20 were docked into 6IO0 region A, so the comparison is exact
+            The comparison compounds were docked into 6IO0 region A, so the comparison is exact
             for the 6IO0 ligands and indicative across regions.
           </p>
         </Verdict>
@@ -1468,13 +1435,15 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
         </div>
       </div>
 
-      {/* Full width, below the viewer. Both of these are arguments rather
-          than labels on the picture, and a 320px column turns their tables
-          into two words per line. */}
-      <div style={{ display: 'grid', gap: 14, marginTop: 14 }}>
+      {/* Full width, below the viewer. */}
+        </>
+      )}
+
+      {valTab === 'diagnostics' && (
+      <div style={{ display: 'grid', gap: 14, marginTop: 6 }}>
         {anyCnnOff && <ScoringCompared data={data} />}
         {scoring && <ThirdOpinion s={scoring} />}
-        {future && <NextSteps f={future} />}
+        {future && <details className="listing"><summary>Original cost projections before the focused simulations</summary><NextSteps f={future} /></details>}
         {harder && <MoreSearch r={r} harder={harder} data={data}
           screenTiming={screenTiming} facts={facts} />}
         {pb && <PoseBustersPanel pb={pb} data={data} />}
@@ -1482,8 +1451,7 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
           <CrossDockPanel rows={data.crossDocking} threshold={data.threshold} />
         )}
       </div>
-
-      <ValidationPhase1 />
+      )}
 
       <StepConclusion
         headline={`The method recovers the known answer for ${drugsOk.length} of the ${drugs.length} drugs, and is trusted only that far.`}
@@ -1509,31 +1477,10 @@ export default function ValidationStage({ stage, onOpen, ready, facts }) {
           {drugsBad.length === 1 ? 'does' : 'do'} not: the pocket is right, the
           orientation is wrong, and the score cannot tell.
         </p>
-        <p>
-          <strong>What the screen may claim, therefore:</strong> that a
-          compound is worth looking at, not where exactly it sits. Ranking is
-          sound, poses of large flexible compounds are not.
-        </p>
-        {scoring?.summary && (
-          <p>
-            <strong>Which scorer the screen uses, and what is left for
-            later.</strong> Three scorers were put to the same nine poses.
-            The CNN picks closest ({scoring.summary.cnn.meanChosenRmsd.toFixed(2)} Å
-            mean, against {scoring.summary.mmgbsa.meanChosenRmsd.toFixed(2)} Å
-            for MM-GBSA and {scoring.summary.vina.meanChosenRmsd.toFixed(2)} Å
-            for Vina alone), so the screen ranks with it.{' '}
-            <strong>MM-GBSA is kept as a future refinement on a
-            shortlist</strong>, not part of the screen: on this evidence it
-            picks no better
-            {scoring.cost?.timesDocking
-              ? ` at ${scoring.cost.timesDocking} times the cost per run`
-              : ''}, and the question it is genuinely good at, ranking
-            compounds against each other, needs known non-binders that this
-            validation set does not have.
-          </p>
-        )}
+        <p>Pose recovery and ranking assess different questions. The independent enrichment
+          benchmark guided the choice of CNNscore and CNN_VS consensus. The later
+          MD analysis used trajectory MM-GBSA for a focused subset only.</p>
       </StepConclusion>
-      </>
     </>
   )
 }

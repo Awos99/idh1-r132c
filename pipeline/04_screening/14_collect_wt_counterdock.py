@@ -23,7 +23,8 @@ from tfm import paths  # noqa: E402
 from tfm.run import Run, fail  # noqa: E402
 
 STAGE = "04_screening"
-SITE_RULE = paths.TABLES / "screen_site_rule.csv"
+SAFETY_AXIS = paths.TABLES / "safety_axis.csv"
+SHORTLIST = paths.TABLES / "screen_shortlist.csv"
 POSES_DIR = paths.INTERIM / "docking" / "wt_counterdock" / "poses"
 OUT_CSV = paths.TABLES / "screen_wt_counterdock.csv"
 
@@ -66,30 +67,37 @@ def top_scores(sdf_path: Path) -> dict[str, float] | None:
 
 def main() -> None:
     with Run(STAGE, "14_collect_wt_counterdock") as run:
+        top100 = {
+            r["parent_chembl_id"]: int(r["rank"])
+            for r in csv.DictReader(SAFETY_AXIS.open(encoding="utf-8"))
+        }
+        sl = {}
+        for r in csv.DictReader(SHORTLIST.open(encoding="utf-8")):
+            cid = r["parent_chembl_id"]
+            if cid in top100 and cid not in sl:
+                sl[cid] = r
+
         rows = []
-        with SITE_RULE.open(encoding="utf-8") as fh:
-            for r in csv.DictReader(fh):
-                sr = r.get("site_rank", "").strip()
-                if not sr or not sr.isdigit() or int(sr) > 100:
-                    continue
-                lid = r["valid_library_id"]
-                sc = top_scores(POSES_DIR / f"{lid}_1t0l_WT.sdf")
-                if sc is None:
-                    continue
-                mut_cs = float(r["valid_cnn_score"])
-                mut_vn = float(r["valid_vina_kcal"])
-                rows.append({
-                    "site_rank": int(sr),
-                    "parent_chembl_id": r["parent_chembl_id"],
-                    "pref_name": r["pref_name"],
-                    "control_role": r["control_role"],
-                    "mut_cnn_score": round(mut_cs, 5),
-                    "wt_cnn_score": round(sc["wt_cnn_score"], 5),
-                    "delta_cnn_mut_minus_wt": round(mut_cs - sc["wt_cnn_score"], 5),
-                    "mut_vina_kcal": round(mut_vn, 4),
-                    "wt_vina_kcal": round(sc["wt_vina_kcal"], 4),
-                    "delta_vina_wt_minus_mut": round(sc["wt_vina_kcal"] - mut_vn, 4),
-                })
+        for cid, rk in sorted(top100.items(), key=lambda x: x[1]):
+            r = sl[cid]
+            lid = r["valid_library_id"]
+            sc = top_scores(POSES_DIR / f"{lid}_1t0l_WT.sdf")
+            if sc is None:
+                continue
+            mut_cs = float(r["valid_cnn_score"])
+            mut_vn = float(r["valid_vina_kcal"])
+            rows.append({
+                "site_rank": rk,
+                "parent_chembl_id": cid,
+                "pref_name": r["pref_name"],
+                "control_role": r["control_role"],
+                "mut_cnn_score": round(mut_cs, 5),
+                "wt_cnn_score": round(sc["wt_cnn_score"], 5),
+                "delta_cnn_mut_minus_wt": round(mut_cs - sc["wt_cnn_score"], 5),
+                "mut_vina_kcal": round(mut_vn, 4),
+                "wt_vina_kcal": round(sc["wt_vina_kcal"], 4),
+                "delta_vina_wt_minus_mut": round(sc["wt_vina_kcal"] - mut_vn, 4),
+            })
 
         if not rows:
             fail("no WT counter-docking poses found; unpack phase1_poses.tar.gz first.")

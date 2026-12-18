@@ -1,0 +1,37 @@
+
+========================================================================
+03_validation / 10_facts
+started  2026-12-18T11:18:12+00:00
+config   docking.yaml  sha256 0d657823175ed97a
+========================================================================
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+  pocket, within a dimer   0.77 to 1.07 A
+  pocket, across structures 1.16 to 2.66 A
+  ivosidenib's wrong pose: centroid 1.68 A, 18 of 21 contacts kept
+
+  6IO0 A  side 19.18 A  5,036 placeable,  345 too long (6.4%)
+  6U4J A  side 18.39 A  4,970 placeable,  411 too long (7.6%)
+  8T7O X  side 21.32 A  5,184 placeable,  197 too long (3.7%)
+
+  docking runs in the screen       15,190
+  if every record went everywhere  16,143   (953 avoided)
+  records placeable in all three    4,970
+  records placeable in none           197
+
+  axis region 6IO0 X  side 16.23 A  excludes 15.0% of the library
+  axis region 8T7O X  side 21.32 A  excludes 3.7% of the library  (native)
+  axis region 6U4J X  side 13.53 A  excludes 31.7% of the library
+
+written  ./app/public/data/facts.json
+
+summary
+        12  regions built
+         3  regions screened
+     5,381  library records with 3D
+         4  copies reproduced
+
+finished in 0.8s

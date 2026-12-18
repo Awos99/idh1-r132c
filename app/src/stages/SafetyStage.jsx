@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Verdict from '../components/Verdict.jsx'
 import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
+import Modal from '../components/Modal.jsx'
 import { SafetyPhase1 } from '../components/Phase1Panel.jsx'
 
 /*
@@ -19,9 +20,9 @@ import { SafetyPhase1 } from '../components/Phase1Panel.jsx'
   approval lowers it the figure moves by itself.
 */
 
-const KNOWN = '#1F4E79'   // an approved mutant-IDH1 inhibitor, the comparator
-const WARN = '#C62828'    // a positive statement against paediatric use
-const GOOD = '#2A9D8F'    // establishes paediatric use
+const KNOWN = 'var(--accent)'   // an approved mutant-IDH1 inhibitor, the comparator
+const WARN = 'var(--danger)'    // a positive statement against paediatric use
+const GOOD = 'var(--good)'    // establishes paediatric use
 
 // Which regulatory positions amount to "something establishes use". Used only
 // to colour and group; the ladder itself lives in config/safety.yaml and
@@ -338,6 +339,7 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
   const [axis, setAxis] = useState(null)
   const [ladder, setLadder] = useState(null)
   const [studies, setStudies] = useState(null)
+  const [pageTab, setPageTab] = useState('story')
   const [picked, setPicked] = useState(null)
   const [open, setOpen] = useState(null)
   const [q, setQ] = useState('')
@@ -407,26 +409,78 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
   return (
     <>
       <h1>{stage.title}</h1>
-      <p className="lede">{stage.subtitle} · Chapter {stage.chapter}</p>
+      <p className="lede">{stage.subtitle}</p>
 
-      <Band hint="what this step was given">Input</Band>
-      <Inputs items={[
-        { n: fmt(s.compounds), k: 'ranked compounds, from step 05' },
-        { n: fmt(s.labelStatements), k: 'FDA label sections classified' },
-        { n: fmt(s.paediatricStudies), k: 'paediatric study records read' },
-        { n: fmt(s.regulatoryReaches), k: `of ${fmt(s.compounds)} have any FDA label` },
-      ]}>
-        <p>
-          Every compound the screen ranked enters this stage, including the
-          three approved inhibitors, which are kept in as the test of the
-          method: a filter that drops them is a filter that would have dropped
-          the answer. Nothing is excluded here, and the two sources are asked
-          independently, because a compound with no US label can still have a
-          registered paediatric trial and the reverse.
-        </p>
-      </Inputs>
+      <div className="tabs" style={{ marginBottom: 18 }}>
+        {[
+          ['story', '1 · Evidence summary'],
+          ['explore', `2 · Browse all ${fmt(s.compounds)} Drugs`],
+          ['audits', '3 · FDA, trials and EMA'],
+        ].map(([k, label]) => (
+          <button
+            key={k}
+            className={`tab ${pageTab === k ? 'active' : ''}`}
+            onClick={() => setPageTab(k)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
-      <Band hint="three questions, each answered from one source">Analysis</Band>
+      {pageTab === 'story' && (
+        <>
+          <Band hint="what enters Step 06 from Step 05">Input</Band>
+          <Inputs items={[
+            { n: fmt(s.compounds), k: 'shortlisted drugs from Step 05' },
+            { n: fmt(s.regulatoryReaches), k: 'matched to US FDA labels' },
+            { n: fmt(s.withAgeUnder12), k: `FDA-approved below age ${fmt(gate)}` },
+            { n: f.report.chronicPlausible, k: 'Tier 1, longer-term use plausible' },
+          ]}>
+            <p>
+              These <b>{fmt(s.compounds)} drugs</b> are the exact output of{' '}
+              <b>Step 05 (Docking screen)</b>. Because Step 04 showed that
+              individual ranks inside the top {fmt(s.compounds)} carry random search
+              noise, <b>all {fmt(s.compounds)} enter Step 06 as an equal pool</b> —
+              nothing here ever deletes or alters the binding ranking.
+            </p>
+          </Inputs>
+
+          <Band>FDA age thresholds</Band>
+          <div className="card" style={{ marginBottom: 18 }}>
+            <div className="k-head">Minimum FDA-approved age and the age-{gate} gap</div>
+            <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 10px' }}>
+              The dashed line marks age {fmt(gate)}, the lowest age in the inhibitor labels.
+              {' '}{s.withAgeUnder12} of {s.compounds} drugs have an indication below that age.
+              An age threshold applies to a particular indication and course of treatment.
+            </p>
+            <AgeStrip rows={aged} gate={gate} />
+          </div>
+
+          <h2>Evidence for longer-term use</h2>
+          <p>Tier 1 indicates that longer-term use merits investigation. A short paediatric
+            course may be the only labelled use in children. The review does not establish
+            safety for chronic treatment of enchondromatosis.</p>
+          {Object.entries({
+            chronic_plausible: 'Tier 1 · Oral use with a plausible longer-term rationale',
+            chronic_major_caveats: 'Tier 2 · Major safety, duration or route caveats',
+            acute_or_procedural_only: 'Tier 3 · Acute or procedural use',
+            no_registry_studies: 'No corroborating paediatric registry study',
+          }).map(([tier, label]) => {
+            const drugs = f.reportData.sub12.filter(d => d.chronicTier === tier)
+            return <details key={tier} className="listing" open={tier === 'chronic_plausible'}>
+              <summary>{label} ({drugs.length})</summary>
+              {drugs.map(d => <p key={d.id}><strong>#{d.rank} {d.name}</strong> · {d.dosingPattern}
+                {f.md.compounds.some(c => c.parent_chembl_id === d.id) && <span className="tag">In MD cohort</span>}</p>)}
+            </details>
+          })}
+        </>
+      )}
+
+      {pageTab === 'audits' && (
+        <>
+          <Band hint="detailed FDA label ladder, ClinicalTrials.gov exposure ladder, cross-tab & EMA audit">
+            Technical safety audits (SO3.1 – SO3.3 &amp; EMA)
+          </Band>
 
       {/* ---- SO3.1 ---------------------------------------------------- */}
       <div className="card">
@@ -466,12 +520,13 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
           { n: fmt(s.regulatoryReaches), k: 'the real denominator' },
         ]}>
           <p>
-            This axis is US-only. Any statement of the form &ldquo;n of the
-            ranked compounds have paediatric authorisation&rdquo; has a
-            denominator of {fmt(s.regulatoryReaches)}, not {fmt(s.compounds)},
-            because the rest are withdrawn drugs or approved only outside the
-            United States. The EMA tables would close it and were not built.
-            Recorded as gap G13.
+            This primary label table is US-only (denominator{' '}
+            {fmt(s.regulatoryReaches)} of {fmt(s.compounds)}, because the
+            remaining {fmt(s.compounds - s.regulatoryReaches)} are withdrawn or
+            approved only outside the United States). To cross-check European
+            status, we reconciled all {fmt(s.compounds)} drugs against the
+            official EMA central register. It matched {f.safetyAudit.ema.totalMatched} drugs,
+            including {f.safetyAudit.ema.paediatricTextHits} with paediatric indication text.
           </p>
         </Verdict>
       </div>
@@ -508,11 +563,11 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
             {' '}{fmt(s.sexReported)} compounds report a breakdown,
             {' '}{fmt(s.sexSilent)} have paediatric studies that posted none,
             and {fmt(s.noPaedStudy)} have no paediatric study to disaggregate.
-            Separately, {fmt(s.exposure.paediatric_results)} compounds post
-            paediatric results in a form this pipeline cannot count, reporting
-            age as a continuous mean or in their own custom bands. Children
-            were almost certainly enrolled in those and are not counted here.
-            Recorded as gap G14.
+            Separately, {fmt(s.exposure.paediatric_results)} compounds have posted results without counts in the standard under-18 category. Those{' '}
+            {fmt(s.exposure.paediatric_results)} drugs were audited separately
+            in the <b>trial age audit</b> table below, recovering countable
+            under-18 bands and continuous ages &lt;18 years directly from the
+            archived ClinicalTrials.gov records.
           </p>
         </Verdict>
       </div>
@@ -526,7 +581,7 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
           standard failure of multi-criteria screening and the objective this
           stage answers forbids them. Pick a cell to filter the list below it.
         </p>
-        <CrossTab axis={axis} onPick={setPicked} picked={picked} />
+        <CrossTab axis={axis} onPick={cell => { setPicked(cell); setPageTab('explore') }} picked={picked} />
 
         <div className="k-head" style={{ marginTop: 20 }}>
           How many compounds a line would hold
@@ -562,19 +617,17 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
           { n: fmt(s.noEvidenceEither), k: 'with no paediatric evidence from either source' },
         ]}>
           <p>
-            Strict dominance on the safety axis alone leaves
-            {' '}{fmt(s.notDominated)} {s.notDominated === 1 ? 'compound' : 'compounds'}
-            {s.notDominated === 1
-              ? ' (remifentanil, an ultra-short-acting parenteral opioid anaesthetic established from birth with a black-box warning), which sits at the extreme of an evidence-of-review axis rather than representing a chronic oral repurposing candidate. Strict dominance is therefore too narrow to guide selection, and the cross-tabulation does all the real narrowing work.'
-              : ', which is a true statement about the set and too narrow to be the shortlist, so the cross-tabulation is what the shortlist is drawn from.'}
-            {' '}At the other end, {fmt(s.noEvidenceEither)} compounds have nothing from either
-            source: no US label and either never studied or studied only in
-            adults.
+            The cross-tabulation describes evidence coverage independently of predicted binding.
+            {fmt(s.noEvidenceEither)} drugs lack paediatric evidence in both sources.
           </p>
         </Verdict>
       </div>
 
-      {/* ---- the compounds, with their evidence ----------------------- */}
+      <SafetyPhase1 facts={facts} />
+        </>
+      )}
+
+      {pageTab === 'explore' && (
       <div className="card">
         <div className="k-head">
           Every compound, with the evidence behind both verdicts
@@ -614,12 +667,12 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
               <th className="num">Rank</th><th>Compound</th>
               <th>Label says</th><th className="num">From age</th>
               <th>Registry documents</th><th className="num">Paed studies</th>
-              <th className="num">&le;18 ceiling</th><th className="num">floor</th>
+              <th className="num">&lt;18 ceiling</th><th className="num">floor</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((c) => (
-              <tr key={c.name} style={{ cursor: 'pointer' }}
+              <tr key={c.name} tabIndex={0} onKeyDown={e => { if (e.key === "Enter") setOpen(c.name) }} style={{ cursor: 'pointer' }}
                 onClick={() => setOpen(open === c.name ? null : c.name)}>
                 <td className="num">{c.rank}</td>
                 <td>
@@ -647,7 +700,7 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
         )}
 
         {detail && (
-          <div className="detail" style={{ marginTop: 16 }}>
+          <Modal title={detail.name} onClose={() => setOpen(null)}>
             <div style={{ display: 'flex', justifyContent: 'space-between',
               alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
               <div>
@@ -656,7 +709,6 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
                   {detail.chembl} · binding rank {detail.rank} · {detail.routes || 'route not recorded'}
                 </span>
               </div>
-              <button className="tab" onClick={() => setOpen(null)}>close</button>
             </div>
             <div className="stats" style={{ marginTop: 12 }}>
               <div className="stat">
@@ -707,38 +759,18 @@ export default function SafetyStage({ stage, onOpen, ready, facts }) {
               The paediatric studies behind the tier
             </div>
             <StudyEvidence rows={studies?.compounds?.[detail.name]} />
-          </div>
+          </Modal>
         )}
       </div>
+      )}
 
-      <SafetyPhase1 />
-
-      <StepConclusion
-        headline={
-          `Of the ${fmt(s.compounds)} ranked compounds, ${fmt(s.withAgeUnder12)} ` +
-          `carry an FDA label establishing paediatric use below the age at which ` +
-          `no approved mutant-IDH1 inhibitor is authorised, and ` +
-          `${fmt(s.noEvidenceEither)} have no paediatric evidence from either source.`
-        }
-        figures={[
-          { n: fmt(s.withAgeUnder12), k: `labels establishing use below ${fmt(gate)} years` },
-          { n: fmt(s.exposure.enrolled_children), k: 'with children counted in a posted baseline' },
-          { n: fmt(s.noEvidenceEither), k: 'with nothing from either source' },
-          { n: fmt(s.notDominated), k: 'not dominated on the safety axis' },
-        ]}
-        next={{ step: '07', slug: 'md', title: 'AI & 25 ns MD',
-          ready: ready?.has('md') }}
-        onOpen={onOpen}
-      >
-        <p>
-          What goes forward is a cross-tabulation and not a ranking. The
-          binding axis and the safety axis are reported beside each other, as
-          the objective requires, and the compound that a reader would reach
-          for first is the one that is strong on both rather than the one with
-          the highest total, because there is no total. The output is a
-          hypothesis set and never a treatment.
-        </p>
-      </StepConclusion>
+      {pageTab === 'story' && <StepConclusion
+        headline={`${f.report.chronicPlausible} Tier 1 drugs entered the MD cohort through the paediatric review.`}
+        next={{step: '07', slug: 'md', title: 'Boltz-2 and MD', ready: ready.has('md')}} onOpen={onOpen}>
+        <p>In total, {f.reportData.sub12.filter(d => f.md.compounds.some(c => c.parent_chembl_id === d.id)).length}
+          {' '}of the {s.withAgeUnder12} drugs with an indication below age {gate} underwent MD.
+          Additional drugs entered through the independent blind oral selection.</p>
+      </StepConclusion>}
     </>
   )
 }

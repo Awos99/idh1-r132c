@@ -1,0 +1,49 @@
+
+========================================================================
+06_report / 04_export_phase1_app
+started  2026-12-18T11:18:12+00:00
+========================================================================
+wrote app/public/data/validation/phase1.json
+wrote app/public/data/screen/phase1.json
+wrote app/public/data/screen/phase2_boltz.json
+wrote app/public/data/safety/phase1.json
+
+finished in 0.0s
+
+========================================================================
+06_report / 04_export_phase1_app
+started  2026-12-18T11:27:07+00:00
+========================================================================
+wrote app/public/data/validation/phase1.json
+wrote app/public/data/screen/phase1.json
+wrote app/public/data/screen/phase2_boltz.json
+refreshed phase2_md.json protocol metadata
+wrote app/public/data/safety/phase1.json
+
+finished in 0.0s
+
+========================================================================
+06_report / 04_export_phase1_app
+started  2026-12-18T11:29:11+00:00
+========================================================================
+wrote app/public/data/validation/phase1.json
+wrote app/public/data/screen/phase1.json
+wrote app/public/data/screen/phase2_boltz.json
+wrote 13 Table 4.3 limitations
+refreshed phase2_md.json protocol metadata
+wrote app/public/data/safety/phase1.json
+
+finished in 0.0s
+
+========================================================================
+06_report / 04_export_phase1_app
+started  2026-12-18T11:37:06+00:00
+========================================================================
+wrote app/public/data/validation/phase1.json
+wrote app/public/data/screen/phase1.json
+wrote app/public/data/screen/phase2_boltz.json
+wrote 13 Table 4.3 limitations
+refreshed phase2_md.json protocol metadata
+wrote app/public/data/safety/phase1.json
+
+finished in 0.0s

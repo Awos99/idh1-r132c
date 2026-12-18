@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { loadStudy } from './study.js'
 import { STAGES } from './stages.js'
 import LibraryStage from './stages/LibraryStage.jsx'
 import ValidationStage from './stages/ValidationStage.jsx'
@@ -30,12 +31,16 @@ const SECTIONS = {
 const NEEDS = { regions: 'validation', md: 'screening' }
 
 export default function App() {
-  const [ready, setReady] = useState(null)
-  // Every figure the prose asserts, computed by
-  // pipeline/03_validation/10_facts.py. Nothing in the interface may state a
-  // measured number that is not read from here.
-  const [facts, setFacts] = useState({})
-  const [active, setActive] = useState('overview')
+  const [facts, setFacts] = useState(null)
+  const [error, setError] = useState(null)
+  const fromHash = () => STAGES.find(s => s.slug === location.hash.slice(1))?.slug || 'overview'
+  const [active, select] = useState(fromHash)
+  const setActive = slug => { location.hash = slug }
+  useEffect(() => {
+    const sync = () => select(fromHash())
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
   const [theme, setTheme] = useState(() =>
     window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   )
@@ -46,20 +51,18 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
+    mainRef.current?.focus({ preventScroll: true })
     mainRef.current?.scrollTo({ top: 0, behavior: 'instant' })
   }, [active])
 
   useEffect(() => {
-    fetch('/data/manifest.json')
-      .then((r) => (r.ok ? r.json() : { stages: [] }))
-      .then((m) => setReady(new Set((m.stages || []).filter((s) => s.ready).map((s) => s.slug))))
-      .catch(() => setReady(new Set()))
-    fetch('/data/facts.json')
-      .then((r) => (r.ok ? r.json() : {}))
-      .then(setFacts)
-      .catch(() => setFacts({}))
+    loadStudy().then(setFacts).catch(e => setError(e.message))
   }, [])
 
+  if (error) return <main className="main" role="alert"><h1>Study data unavailable</h1>
+    <p>{error}</p><button className="tab" onClick={() => location.reload()}>Retry</button></main>
+  if (!facts) return <main className="main" role="status">Loading study exports…</main>
+  const ready = new Set(facts.manifest.stages.filter(s => s.ready).map(s => s.slug))
   const has = (slug) => ready?.has(NEEDS[slug] || slug)
   const available = (slug) =>
     slug === 'overview' ? true : has(slug) && SECTIONS[slug]
@@ -83,9 +86,10 @@ export default function App() {
             className={`nav-item ${s.slug === active ? 'active' : ''}`}
             disabled={!available(s.slug)}
             onClick={() => setActive(s.slug)}
+            aria-current={s.slug === active ? "page" : undefined}
             title={available(s.slug) ? s.subtitle : 'Not built yet'}
           >
-            <span className="step">{s.step || '—'}</span>
+            <span className="step">{s.step || '·'}</span>
             {s.title}
           </button>
         ))}
@@ -101,55 +105,20 @@ export default function App() {
         </div>
       </aside>
 
-      <main className="main" ref={mainRef}>
-        {ready === null ? (
-          <p className="muted">Loading…</p>
-        ) : active === 'overview' ? (
+      <div className="mobile-nav">
+        <select aria-label="Pipeline stage" value={active} onChange={e => setActive(e.target.value)}>
+          {STAGES.map(s => <option key={s.slug} value={s.slug} disabled={!available(s.slug)}>{s.step} {s.title}</option>)}
+        </select>
+        <button className="tab" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+          {theme === 'dark' ? 'Light' : 'Dark'}
+        </button>
+      </div>
+      <main className="main" ref={mainRef} tabIndex={-1}>
+        {active === 'overview' ? (
           <Overview onOpen={setActive} ready={mapReady} facts={facts} />
         ) : Section ? (
           <>
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: 8,
-              marginBottom: 14,
-              paddingBottom: 10,
-              borderBottom: '1px solid var(--rule)',
-            }}>
-              <button className="backlink" style={{ margin: 0 }} onClick={() => setActive('overview')}>
-                ← Overview map
-              </button>
-              <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}>
-                {STAGES.filter((s) => s.step).map((s) => {
-                  const isCurr = s.slug === active
-                  const ok = available(s.slug)
-                  return (
-                    <button
-                      key={s.slug}
-                      disabled={!ok}
-                      onClick={() => setActive(s.slug)}
-                      title={`${s.step} · ${s.title}`}
-                      style={{
-                        border: '1px solid ' + (isCurr ? 'var(--accent)' : 'var(--rule)'),
-                        background: isCurr ? 'var(--accent-soft)' : 'transparent',
-                        color: isCurr ? 'var(--accent)' : 'var(--ink-soft)',
-                        fontWeight: isCurr ? 600 : 400,
-                        fontSize: 11,
-                        padding: '3px 8px',
-                        borderRadius: 999,
-                        cursor: ok ? 'pointer' : 'default',
-                        opacity: ok ? 1 : 0.45,
-                      }}
-                    >
-                      {s.step} {s.title}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-            <StepProcessDiagram slug={active} stepNumber={stage?.step} />
+            <StepProcessDiagram stage={stage} onOpen={setActive} facts={facts} />
             <Section stage={stage} onOpen={setActive}
               ready={mapReady} facts={facts} />
           </>

@@ -1,20 +1,13 @@
-import { useEffect, useMemo, useState } from 'react'
-import Verdict from '../components/Verdict.jsx'
-import { Band, Inputs, StepConclusion } from '../components/StepFrame.jsx'
-import AttritionFunnel from '../components/AttritionFunnel.jsx'
+import { useMemo, useState } from 'react'
+import { StepConclusion } from '../components/StepFrame.jsx'
 import Modal from '../components/Modal.jsx'
 
-/*
-  Step 7: Final candidates — organised into 3 clean tabs with instant Modals
-  so clicking any drug immediately opens its full FDA + 25 ns MD dossier
-  without ever having to scroll down the page.
-*/
 
-const KNOWN = '#1F4E79'
-const GOOD = '#2A9D8F'
-const WARN = '#C62828'
-const AMBER = '#B26A00'
-const MUTED = '#8c897f'
+const KNOWN = 'var(--accent)'
+const GOOD = 'var(--good)'
+const WARN = 'var(--danger)'
+const AMBER = 'var(--warn)'
+const MUTED = 'var(--ink-faint)'
 
 const TIER_COLOUR = {
   chronic_plausible: GOOD,
@@ -24,7 +17,7 @@ const TIER_COLOUR = {
 }
 
 const TIER_SHORT = {
-  chronic_plausible: 'plausible chronic daily',
+  chronic_plausible: 'Tier 1 · plausible longer-term use',
   chronic_major_caveats: 'chronic, major caveats',
   acute_or_procedural_only: 'acute / procedural only',
   no_registry_studies: '0 registry studies',
@@ -76,11 +69,11 @@ function Sub12DossierModal({ drug, mdEntry, onClose }) {
           <div className="n" style={{ fontSize: 14, color: TIER_COLOUR[drug.chronicTier] || MUTED }}>
             {TIER_SHORT[drug.chronicTier] || drug.chronicTier}
           </div>
-          <div className="k">10+ year daily dosing fit</div>
+          <div className="k">Longer-term evidence tier</div>
         </div>
         <div className="stat">
           <div className="n" style={{ fontSize: 14, color: mdEntry ? MD_COLOUR[mdEntry.stability_tier] : MUTED }}>
-            {mdEntry ? `${MD_LABEL[mdEntry.stability_tier]} (${mdEntry.lig_rmsd_10_25ns_mean.toFixed(2)} Å)` : 'Not in 22-drug MD'}
+            {mdEntry ? `${MD_LABEL[mdEntry.stability_tier]} (${mdEntry.lig_rmsd_10_25ns_mean.toFixed(2)} Å)` : 'Not simulated'}
           </div>
           <div className="k">
             {mdEntry
@@ -120,7 +113,7 @@ function Sub12DossierModal({ drug, mdEntry, onClose }) {
             <b>25 ns explicit-solvent MD:</b> {mdEntry.lig_rmsd_10_25ns_mean.toFixed(2)} &plusmn;{' '}
             {mdEntry.lig_rmsd_10_25ns_sd.toFixed(2)} Å (max {mdEntry.lig_rmsd_10_25ns_max.toFixed(2)} Å),{' '}
             MM-GBSA {mdEntry.mmgbsa_10_25ns_mean_kcal.toFixed(1)} &plusmn; {mdEntry.mmgbsa_10_25ns_sd_kcal.toFixed(1)} kcal/mol,{' '}
-            closest to Cys132 = {mdEntry.min_dist_cys132_10_25ns_A.toFixed(2)} Å.
+            closest to residue 132 = {mdEntry.min_dist_cys132_10_25ns_A.toFixed(2)} Å.
             Persistent H-bonds: {mdEntry.persistent_hbonds}.
           </p>
         )}
@@ -164,57 +157,26 @@ function Sub12DossierModal({ drug, mdEntry, onClose }) {
   )
 }
 
-export default function ReportStage({ stage, onOpen, ready }) {
-  const [data, setData] = useState(null)
-  const [mdData, setMdData] = useState(null)
-  const [mdByName, setMdByName] = useState({})
+export default function ReportStage({ stage, onOpen, ready, facts }) {
+  const { reportData: data, md: mdData, trackA, trackB } = facts
+  const mdById = useMemo(() => Object.fromEntries(mdData.compounds.map(c => [c.parent_chembl_id,c])), [mdData])
   const [pageTab, setPageTab] = useState('summary')
-  const [tierFilter, setTierFilter] = useState('with_studies')
+  const [tierFilter, setTierFilter] = useState('all')
   const [openDrug, setOpenDrug] = useState(null)
   const [q, setQ] = useState('')
   const [chargeFilter, setChargeFilter] = useState('all')
   const [onlySub12, setOnlySub12] = useState(false)
 
-  useEffect(() => {
-    fetch('/data/report/report.json')
-      .then((r) => (r.ok ? r.json() : null))
-      .then(setData)
-      .catch(() => setData(null))
-    fetch('/data/screen/phase2_md.json')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        setMdData(d)
-        if (!d?.compounds) return
-        const m = {}
-        d.compounds.forEach((c) => { m[c.pref_name.toUpperCase()] = c })
-        setMdByName(m)
-      })
-      .catch(() => {})
-  }, [])
-
   const sub12Rows = useMemo(() => {
     const list = data?.sub12 || []
     if (tierFilter === 'md_stable_chronic') {
-      return list.filter((d) => d.chronicTier === 'chronic_plausible' && mdByName[d.name.toUpperCase()]?.stability_tier === 'stable')
+      return list.filter((d) => d.chronicTier === 'chronic_plausible' && mdById[d.id]?.stability_tier === 'stable')
     }
     if (tierFilter === 'with_studies') return list.filter((d) => d.paedStudies > 0)
     if (tierFilter === 'all') return list
     return list.filter((d) => d.chronicTier === tierFilter)
-  }, [data, tierFilter, mdByName])
+  }, [data, tierFilter, mdById])
 
-  const topTwoPaed = useMemo(() => {
-    const list = data?.sub12 || []
-    return list.filter(
-      (d) => d.chronicTier === 'chronic_plausible' && mdByName[d.name.toUpperCase()]?.stability_tier === 'stable'
-    )
-  }, [data, mdByName])
-
-  const topBlindOralMd = useMemo(() => {
-    const list = mdData?.compounds || []
-    return list
-      .filter((c) => c.cohort === 'primary_blind_go2' && c.stability_tier === 'stable')
-      .slice(0, 6)
-  }, [mdData])
 
   const allRows = useMemo(() => {
     let list = data?.compounds || []
@@ -249,7 +211,7 @@ export default function ReportStage({ stage, onOpen, ready }) {
       {/* Clean 3-tab page organiser */}
       <div className="tabs" style={{ marginBottom: 18 }}>
         {[
-          ['summary', '1 · Summary & Top Picks'],
+          ['summary', '1 · Tracks A and B'],
           ['paed', `2 · Paediatric <12 y Review (${s.sub12Total})`],
           ['all100', `3 · Cartilage & All ${s.compounds} Drugs`],
         ].map(([k, label]) => (
@@ -266,70 +228,22 @@ export default function ReportStage({ stage, onOpen, ready }) {
       {/* TAB 1: SUMMARY & TOP PICKS */}
       {pageTab === 'summary' && (
         <>
-          <AttritionFunnel
-            title="How the 100 shortlisted drugs narrow to 2 chronic-daily paediatric MD-stable candidates"
-            subtitle="Every row shows what remains and the exact reason the rest were not selected."
-            steps={[
-              {
-                label: '1 · Shortlisted allosteric binders (Step 05)',
-                note: 'Passed consensus docking, PoseBusters, allosteric site & ≥12 contacts',
-                n: s.compounds,
-                reason: 'starting shortlist entering independent child-safety review',
-              },
-              {
-                label: '2 · FDA-approved below age 12',
-                note: 'Enchondromas form during childhood skeletal growth (<12 y)',
-                n: s.sub12Total,
-                dropped: s.compounds - s.sub12Total,
-                reason: 'not FDA-approved for children under 12 (adult-only, 12+ only, or no FDA label)',
-              },
-              {
-                label: '3 · Confirmed paediatric clinical-trial evidence',
-                note: 'Documented paediatric studies on ClinicalTrials.gov',
-                n: s.sub12WithStudies,
-                dropped: s.sub12NoStudies,
-                reason: 'zero paediatric clinical-trial records on ClinicalTrials.gov',
-              },
-              {
-                label: '4 · Chronic / repeated dosing precedent',
-                note: 'Excludes single-dose surgical, anaesthetic, or local drugs',
-                n: s.chronicPlausible + s.chronicMajorCaveats,
-                dropped: s.acuteOrProceduralOnly,
-                reason: 'acute, surgical, anaesthetic, or short-term local use only',
-              },
-              {
-                label: '5 · Chronic daily <12 y with NO FDA black-box warning',
-                note: 'Amlodipine, Ezetimibe, Valacyclovir, Famotidine',
-                n: s.chronicPlausible,
-                dropped: s.chronicMajorCaveats,
-                reason: 'FDA black-box warning, severe organ/oncology toxicity, or short duration limit',
-                accent: true,
-              },
-              {
-                label: '6 · Confirmed STABLE in 25 ns water MD (≤2.5 Å)',
-                note: 'AMLODIPINE (#46, 2.26 Å) & VALACYCLOVIR (#90, 2.17 Å)',
-                n: topTwoPaed.length || 2,
-                dropped: s.chronicPlausible - (topTwoPaed.length || 2),
-                reason: 'ezetimibe showed moderate MD drift (max 3.89 Å); famotidine was MD unstable (4.82 Å)',
-                highlight: true,
-              },
-            ]}
-          />
-
-          {topTwoPaed.length > 0 && (
+          <p className="note">These hypotheses require experimental validation. Stability refers to
+            a simulated pose. Paediatric authorisation applies only to the labelled indication and duration.</p>
+          {trackA.length > 0 && (
             <div className="card" style={{ marginBottom: 18, borderColor: GOOD, background: 'rgba(42, 157, 143, 0.05)' }}>
               <div className="k-head" style={{ color: GOOD }}>
-                ★ Highlighted Final 2 — Chronic daily paediatric &lt;12 y (no black-box warning) + 25 ns MD stable
+                Track A · Tier 1 with stable simulated poses ({trackA.length})
               </div>
               <p className="muted" style={{ fontSize: 12, margin: '4px 0 12px' }}>
-                Click either card to open its full FDA prescribing &amp; 25 ns MD dossier in a popup.
+                Select a card to open its exported FDA prescribing &amp; 25 ns MD dossier in a popup.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
-                {topTwoPaed.map((d) => {
-                  const md = mdByName[d.name.toUpperCase()]
+                {trackA.map(c => data.sub12.find(row => row.id === c.parent_chembl_id)).map((d) => {
+                  const md = mdById[d.id]
                   return (
                     <div
-                      key={d.name}
+                      key={d.name} tabIndex={0} role="button" onKeyDown={e => { if (e.key === "Enter") setOpenDrug(d.name) }}
                       onClick={() => setOpenDrug(d.name)}
                       style={{
                         cursor: 'pointer',
@@ -346,11 +260,11 @@ export default function ReportStage({ stage, onOpen, ready }) {
                         </span>
                       </div>
                       <div className="muted" style={{ fontSize: 11.5, margin: '2px 0 8px' }}>
-                        {d.therapeuticClass} · FDA from <b>{fmtAge(d.minAge)}</b> · {d.paedStudies} trials · {d.routes}
+                        {d.therapeuticClass} · FDA from <b>{fmtAge(d.minAge)}</b> · {d.paedStudies} trials · {d.routes} · charge {d.refCharge} · cLogP {fmt(d.clogp,2)}
                       </div>
                       {md && (
                         <div className="mono" style={{ fontSize: 11.5, marginBottom: 8, color: GOOD }}>
-                          25 ns MD: <b>{md.lig_rmsd_10_25ns_mean.toFixed(2)} ± {md.lig_rmsd_10_25ns_sd.toFixed(2)} Å</b> ·
+                          {mdData.protocol.production_ns} ns MD · <b>{md.lig_rmsd_10_25ns_mean.toFixed(2)} ± {md.lig_rmsd_10_25ns_sd.toFixed(2)} Å</b> ·
                           MM-GBSA <b>{md.mmgbsa_10_25ns_mean_kcal.toFixed(1)} kcal/mol</b> ·
                           {md.mean_hbonds_10_25ns.toFixed(2)} H-bonds
                         </div>
@@ -359,7 +273,10 @@ export default function ReportStage({ stage, onOpen, ready }) {
                         <b>Approved use:</b> {d.paediatricIndication}
                       </div>
                       <div className="muted" style={{ fontSize: 11.5, marginTop: 6 }}>
-                        <b>Key caveat:</b> {d.contraindicationsSummary}
+                        <b>Duration and route</b> {d.dosingPattern}
+                      </div>
+                      <div className="note">
+                        <b>Limitation</b> {facts.limitations[d.id]}
                       </div>
                       <div style={{ fontSize: 11.5, color: 'var(--accent)', fontWeight: 600, marginTop: 8 }}>
                         Open full FDA &amp; MD dossier →
@@ -371,57 +288,22 @@ export default function ReportStage({ stage, onOpen, ready }) {
             </div>
           )}
 
-          {topBlindOralMd.length > 0 && (
-            <div className="card" style={{ marginBottom: 18 }}>
-              <div className="k-head">
-                Separately: strongest oral binding-physics hits (25 ns MD stable, blind to paediatric safety)
-              </div>
-              <p className="muted" style={{ fontSize: 12, margin: '4px 0 12px' }}>
-                These oral drugs ranked highest on pure binding stability and energy in 25 ns water MD (Step 05),
-                independent of childhood approval. Click <b>07 AI &amp; 25 ns MD</b> to inspect their full motion curves.
-              </p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
-                {topBlindOralMd.map((c) => (
-                  <div
-                    key={c.parent_chembl_id}
-                    onClick={() => onOpen('md')}
-                    style={{
-                      cursor: 'pointer',
-                      background: 'var(--paper)',
-                      border: '1px solid var(--rule)',
-                      borderRadius: 8,
-                      padding: '10px 12px',
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                      <b style={{ fontSize: 13 }}>{c.pref_name}</b>
-                      <span className="muted mono" style={{ fontSize: 11 }}>#{c.consensus_site_rank}</span>
-                    </div>
-                    <div className="mono" style={{ fontSize: 11.5, color: KNOWN, marginTop: 4 }}>
-                      {c.lig_rmsd_10_25ns_mean.toFixed(2)} Å · {c.mmgbsa_10_25ns_mean_kcal.toFixed(1)} kcal/mol
-                    </div>
-                    <div className="muted" style={{ fontSize: 11, marginTop: 3 }}>
-                      {c.mean_hbonds_10_25ns.toFixed(1)} H-bonds · LE {c.mmgbsa_le_kcal_per_ha.toFixed(2)}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
+          <h2>Track B · Stable blind oral candidates ({trackB.length})</h2>
+          <p>These compounds entered simulation independently of the paediatric assessment.
+            The table follows the MM-GBSA order in Table 4.3 and includes its clinical limitations. Charge and cLogP are tissue heuristics.</p>
+          <table><thead><tr><th>Drug</th><th>Rank</th><th>RMSD (Å)</th><th>MM-GBSA (kcal/mol)</th>
+            <th>Charge</th><th>cLogP</th><th>FDA age</th><th>Trials</th><th>Limitation</th></tr></thead>
+            <tbody>{trackB.map(c => {
+              const d = data.compounds.find(row => row.id === c.parent_chembl_id)
+              return <tr key={d.id}><td>{d.name}</td><td>{d.rank}</td>
+                <td>{c.lig_rmsd_10_25ns_mean.toFixed(2)}</td><td>{c.mmgbsa_10_25ns_mean_kcal.toFixed(1)}</td>
+                <td>{d.refCharge}</td><td>{fmt(d.clogp,2)}</td>
+                <td>{d.minAge == null ? d.regulatory.replaceAll('_',' ') : fmtAge(d.minAge)}</td>
+                <td>{d.paedStudies}</td><td>{facts.limitations[d.id]}</td></tr>
+            })}</tbody></table>
+          <button className="backlink" onClick={() => onOpen('md')}>Inspect the trajectories in Step 07</button>
           <StepConclusion
-            headline={
-              `Across ${fmt(s.compounds)} shortlisted drugs evaluated on binding physics, ` +
-              `cartilage transport, and childhood safety separately, 15 of 22 MD-tested drugs ` +
-              `stayed locked in the allosteric pocket, and 2 chronic-daily <12 y drugs with no ` +
-              `black-box warning (amlodipine and valacyclovir) passed 25 ns MD stability.`
-            }
-            figures={[
-              { n: '15 / 22', k: 'confirmed stable in 25 ns water MD' },
-              { n: fmt(s.chronicPlausible), k: 'chronic daily <12 y (no BBW)' },
-              { n: '2', k: 'chronic daily <12 y + MD stable' },
-              { n: fmt(s.chargeClasses.neutral || 0), k: 'neutral at pH 7.1 (cartilage class)' },
-            ]}
+            headline={`${mdData.counts.stable} of ${mdData.counts.total} simulated poses met the stability criteria, including ${facts.groups.approved_control.filter(c => c.stability_tier === 'stable').length} approved controls.`}
           >
             <p>
               Nothing reported here is a treatment recommendation. Every candidate requires
@@ -441,15 +323,15 @@ export default function ReportStage({ stage, onOpen, ready }) {
             All {fmt(s.sub12Total)} shortlisted drugs FDA-approved below age {fmt(s.ageCutoff)}
           </div>
           <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 12px' }}>
-            Click any row to open its full FDA prescribing information, contraindications, and 25 ns MD
+            Click any row to open its exported FDA prescribing information, contraindications, and 25 ns MD
             results in an instant popup.
           </p>
 
           <div className="tabs" style={{ marginBottom: 12 }}>
             {[
-              ['md_stable_chronic', `★ MD-stable chronic daily (${topTwoPaed.length || 2})`],
+              ['md_stable_chronic', `Track A (${trackA.length})`],
               ['with_studies', `all with studies (${s.sub12WithStudies})`],
-              ['chronic_plausible', `plausible chronic daily (${s.chronicPlausible})`],
+              ['chronic_plausible', `Tier 1 · plausible longer-term use (${s.chronicPlausible})`],
               ['chronic_major_caveats', `chronic, major caveats (${s.chronicMajorCaveats})`],
               ['acute_or_procedural_only', `acute / procedural only (${s.acuteOrProceduralOnly})`],
               ['all', `include 0-study labels (${s.sub12Total})`],
@@ -470,17 +352,17 @@ export default function ReportStage({ stage, onOpen, ready }) {
                   <th>Route</th>
                   <th>Approved paediatric use</th>
                   <th>25 ns MD check</th>
-                  <th>10+ yr daily fit</th>
+                  <th>Evidence tier</th>
                   <th></th>
                 </tr>
               </thead>
               <tbody>
                 {sub12Rows.map((d) => {
-                  const md = mdByName[d.name.toUpperCase()]
+                  const md = mdById[d.id]
                   const isTopPick = d.chronicTier === 'chronic_plausible' && md?.stability_tier === 'stable'
                   return (
                     <tr
-                      key={d.name}
+                      key={d.name} tabIndex={0} onKeyDown={e => { if (e.key === "Enter") setOpenDrug(d.name) }}
                       style={{
                         cursor: 'pointer',
                         background: isTopPick ? 'rgba(42, 157, 143, 0.10)' : undefined,
@@ -493,7 +375,7 @@ export default function ReportStage({ stage, onOpen, ready }) {
                         <div className="muted" style={{ fontSize: 11 }}>{d.therapeuticClass}</div>
                         {isTopPick && (
                           <span className="tag" style={{ background: 'rgba(42, 157, 143, 0.16)', color: GOOD, fontWeight: 700, marginRight: 4 }}>
-                            ★ top pick
+                            Track A
                           </span>
                         )}
                         {d.blackBox && <span className="tag warn" style={{ marginRight: 4 }}>black box</span>}
@@ -527,14 +409,13 @@ export default function ReportStage({ stage, onOpen, ready }) {
           <div className="card" style={{ marginBottom: 16 }}>
             <div className="k-head">Cartilage-penetration properties (physicochemical heuristics)</div>
             <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 12px' }}>
-              Growth-plate cartilage is 70–80% water and carries a dense fixed negative charge.
-              Neutral molecules pass freely without repulsion (like ivosidenib and olutasidenib),
-              monovalent cations (+1) are drawn in, while negatively charged anions are repelled.
+              Growth-plate cartilage carries a dense fixed negative charge.
+              Charge may influence partitioning into cartilage. Neither charge nor cLogP measures penetration.
             </p>
             <div className="stats" style={{ marginBottom: 0 }}>
               <div className="stat">
                 <div className="n" style={{ color: GOOD }}>{fmt(s.chargeClasses.neutral || 0)}</div>
-                <div className="k">neutral at pH 7.1 (priority class)</div>
+                <div className="k">neutral at pH {facts.protonation.ph} (priority class)</div>
               </div>
               <div className="stat">
                 <div className="n" style={{ color: KNOWN }}>{fmt(s.chargeClasses.cationic || 0)}</div>
@@ -542,8 +423,12 @@ export default function ReportStage({ stage, onOpen, ready }) {
               </div>
               <div className="stat">
                 <div className="n" style={{ color: WARN }}>{fmt(s.chargeClasses.anionic || 0)}</div>
-                <div className="k">anionic (charge-excluded)</div>
+                <div className="k">anionic (potential exclusion)</div>
               </div>
+              <div className="stat"><div className="n">{s.chargeClasses.strong_cationic}</div>
+                <div className="k">strong cations</div></div>
+              <div className="stat"><div className="n">{s.chargeClasses.zwitterionic}</div>
+                <div className="k">zwitterions</div></div>
               <div className="stat">
                 <div className="n">{fmt(s.clogpBands.moderate || 0)}</div>
                 <div className="k">moderate cLogP ({rules.clogp_moderate_min}–{rules.clogp_moderate_max})</div>
@@ -593,10 +478,10 @@ export default function ReportStage({ stage, onOpen, ready }) {
                 </thead>
                 <tbody>
                   {allRows.map((c) => {
-                    const md = mdByName[c.name.toUpperCase()]
+                    const md = mdById[c.id]
                     return (
                       <tr
-                        key={c.name}
+                        key={c.name} tabIndex={c.sub12 ? 0 : undefined} onKeyDown={e => { if (c.sub12 && e.key === 'Enter') setOpenDrug(c.name) }}
                         style={{ cursor: c.sub12 ? 'pointer' : 'default' }}
                         onClick={() => c.sub12 && setOpenDrug(c.name)}
                       >
@@ -632,7 +517,7 @@ export default function ReportStage({ stage, onOpen, ready }) {
       {detail && (
         <Sub12DossierModal
           drug={detail}
-          mdEntry={mdByName[detail.name.toUpperCase()]}
+          mdEntry={mdById[detail.id]}
           onClose={() => setOpenDrug(null)}
         />
       )}

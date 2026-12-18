@@ -41,7 +41,7 @@ function LibDetail({ id, summary, facts }) {
           and the downloaded extract is hash-checked on every run rather than
           refetched, so the library cannot drift under the results.
         </p>
-        <h3>From 4,225 to {summary.substances.toLocaleString()}</h3>
+        <h3>From {facts.library.raw.toLocaleString()} to {summary.substances.toLocaleString()}</h3>
         <p>
           The reductions are <strong>structural only</strong>. Things that are
           not a single discrete organic molecule cannot be docked: mixtures,
@@ -183,12 +183,8 @@ function LibDetail({ id, summary, facts }) {
         </p>
         <h3>Does the preparation actually work?</h3>
         <p>
-          Tested, not assumed. The pipeline rebuilds ivosidenib and
-          olutasidenib from their names alone and compares them with the
-          molecules in the deposited crystal structures. Identity matches
-          exactly. Ring puckers agree to within 0.25 Å and rigid amide bonds
-          held fixed during docking agree to within 9° (0.0° for olutasidenib,
-          8.7° for ivosidenib).
+          The geometry check compares rebuilt ligands with the deposited structures.
+          It reports molecular identity, ring pucker and deviations of bonds held fixed during docking.
         </p>
         <p>
           The rotatable torsions differ more, and that is expected rather
@@ -210,13 +206,8 @@ function LibDetail({ id, summary, facts }) {
         </p>
         <h3>Why this is reported rather than buried</h3>
         <p>
-          They are <strong>not a random sample</strong>, so their omission is
-          structured rather than uniform. Every failed record exceeded the
-          120-second per-molecule embedding budget: bridged polycyclics
-          (quinuclidines such as quinine, quinidine, solifenacin, palonosetron,
-          dolasetron, umeclidinium and aclidinium, the bridged morphinan
-          buprenorphine, prajmalium and maprotiline) plus the macrocyclic
-          streptogramin quinupristin.
+          Failed records include {summary.failures.slice(0, 3).map(r => r.name || r.id).join(', ')}.
+          The full list below reports each failed form separately.
         </p>
         <p>
           Because bridged polycyclics sit near the centre of the size
@@ -469,18 +460,14 @@ function Attrition({ summary }) {
         </table>
         <Verdict label="Conclusion · what is actually screened"
           figures={[
-            { n: summary.with3d.toLocaleString(), k: 'records entering the screen' },
-            { n: summary.substances.toLocaleString(), k: 'distinct substances' },
+            { n: summary.with3d.toLocaleString(), k: 'forms with 3D coordinates' },
+            { n: summary.substances.toLocaleString(), k: 'parent drugs before embedding' },
             { n: String(summary.excludedSubstances?.length ?? 0),
               k: 'substances with no 3D structure at all' },
           ]}>
           <p>
-            <strong>{summary.with3d.toLocaleString()} records is the library
-              the screen runs on</strong>, not the{' '}
-            {summary.records.toLocaleString()} that standardisation ends with.
-            The {summary.embeddingFailures} between them produced no 3D
-            conformer and cannot be docked. Every later count refers to the
-            smaller figure.
+            <strong>{summary.with3d.toLocaleString()} forms have 3D coordinates.</strong>
+            Step 03 applies the size rule separately to each region.
           </p>
           <p>
             The difference is <strong>not a filter</strong>: nothing was
@@ -494,11 +481,8 @@ function Attrition({ summary }) {
         </Verdict>
         <Verdict kind="limit" label="What the missing records mean for coverage">
           <p>
-            Those {summary.embeddingFailures} records are <em>not</em> a random
-            sample: they consist of compact bridged polycyclics (quinuclidines,
-            buprenorphine, prajmalium, maprotiline) plus the macrocycle
-            quinupristin, all of which exceeded the 120-second distance-geometry
-            budget.
+            The {summary.embeddingFailures} failures include rigid polycycles and macrocycles.
+            The tables below distinguish missing forms from entirely absent substances.
           </p>
           <p>
             Because they are absent from the 3D library, every excluded
@@ -639,7 +623,7 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
     <>
       <h1>{stage.title}</h1>
       <p className="lede">
-        {stage.subtitle} · Chapter {stage.chapter}
+        {stage.subtitle}
       </p>
 
       {open && summary && (
@@ -651,9 +635,9 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
 
       <Band hint="what this step was given">Input</Band>
       <Inputs items={[
-        { n: '4,225', k: 'ChEMBL records at max_phase 4' },
+        { n: facts.library.raw.toLocaleString(), k: 'ChEMBL records at max_phase 4' },
         { n: 'approved', k: 'somewhere in the world, not only EU or US' },
-        { n: 'pH 7.1', k: 'protonation states enumerated' },
+        { n: `pH ${facts.protonation.ph}`, k: 'protonation states enumerated' },
         { n: 'no filter', k: 'on size, Lipinski or drug-likeness' },
       ]}>
       <p>
@@ -668,13 +652,13 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
 
       <div className="tabs">
         <button className={`tab ${tab === 'attrition' ? 'active' : ''}`} onClick={() => setTab('attrition')}>
-          1 · How 4,225 became 2,066 (Attrition)
+          1 · Library preparation
         </button>
         <button className={`tab ${tab === 'crystal' ? 'active' : ''}`} onClick={() => setTab('crystal')}>
           2 · 3D Geometry Check
         </button>
         <button className={`tab ${tab === 'browse' ? 'active' : ''}`} onClick={() => setTab('browse')}>
-          3 · Explore All 3D Forms ({index.length.toLocaleString()})
+          3 · Browse all records ({index.length.toLocaleString()})
         </button>
       </div>
 
@@ -684,14 +668,14 @@ export default function LibraryStage({ stage, onOpen, ready, facts }) {
 
       {summary && (
         <StepConclusion
-          headline={`${summary.with3d.toLocaleString()} drug records are ready to dock, covering ${summary.substances.toLocaleString()} distinct substances.`}
+          headline={`${summary.with3d.toLocaleString()} 3D forms cover ${(summary.substances - summary.excludedSubstances.length).toLocaleString()} parents. ${facts.screen.substances.toLocaleString()} fit at least one region.`}
           figures={[
             { n: summary.with3d.toLocaleString(), k: 'dockable records',
               open: 'with3d' },
             { n: summary.records.toLocaleString(),
               k: 'library records (states × isomers)', open: 'records' },
             { n: summary.substances.toLocaleString(),
-              k: 'distinct substances', open: 'substances' },
+              k: 'parent drugs before embedding', open: 'substances' },
             { n: String(summary.embeddingFailures),
               k: 'embedding failures', open: 'failures' },
           ]}

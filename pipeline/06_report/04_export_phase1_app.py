@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from scipy.stats import kendalltau, spearmanr  # noqa: E402
 
 from tfm import paths  # noqa: E402
-from tfm.run import Run  # noqa: E402
+from tfm.run import Run, load_config  # noqa: E402
 
 STAGE = "06_report"
 T = paths.TABLES
@@ -45,6 +45,7 @@ def main() -> None:
     with Run(STAGE, "04_export_phase1_app") as run:
         # 1. Validation: enrichment + G12 seed variance
         enr_metrics = read_csv(T / "validation_enrichment_metrics.csv")
+        negatives = {r["benchmark"]: int(r["n_negatives"]) for r in enr_metrics}
         sv_rows = read_csv(T / "validation_seed_variance.csv")
         s0 = [float(r["cnn_s0"]) for r in sv_rows]
         s1 = [float(r["cnn_s1"]) for r in sv_rows]
@@ -63,9 +64,9 @@ def main() -> None:
         sv_top_scatter = sorted(sv_rows, key=lambda r: -float(r["cnn_sd"]))[:12]
         write_json(APP / "validation" / "phase1.json", {
             "enrichment": {
-                "activesR132C": 50,
-                "measuredInactives": 75,
-                "matchedLibraryDecoys": 496,
+                "activesR132C": int(enr_metrics[0]["n_actives"]),
+                "measuredInactives": negatives["vs_measured_inactives"],
+                "matchedLibraryDecoys": negatives["vs_library_decoys"],
                 "metrics": enr_metrics,
             },
             "seedVariance": {
@@ -100,6 +101,8 @@ def main() -> None:
             },
             "wtCounterdock": {
                 "nAssessed": len(wt_rows),
+                "positiveClashes": sum(float(r["wt_vina_kcal"]) > 0 for r in wt_rows),
+                "rows": wt_rows,
                 "medianDeltaCnn": round(statistics.median(float(r["delta_cnn_mut_minus_wt"]) for r in wt_rows), 4),
                 "medianDeltaVina": round(statistics.median(float(r["delta_vina_wt_minus_mut"]) for r in wt_rows), 2),
                 "controls": [r for r in wt_rows if r["control_role"] == "positive"],
@@ -135,7 +138,11 @@ def main() -> None:
             bs_rows = read_csv(boltz_steered_csv)
             write_json(APP / "screen" / "phase2_boltz.json", {
                 "n": len(bs_rows),
-                "template": "matched sub-pocket (6io0.cif for 14 Arg119 compounds; 8t7o.cif for 9 central-axis compounds)",
+                "unsteered": {
+                    "submitted": [r["parent_chembl_id"] for r in read_csv(T / "boltz_inputs.csv")],
+                    "scored": [r["parent_chembl_id"] for r in read_csv(T / "boltz_results.csv")],
+                },
+                "template": "matched sub-pocket",
                 "pocketContacts": ["6io0_A: A119/A124/A267/B277/B280", "8t7o_X: A124/A267/B124/B267"],
                 "maxDistanceA": 6.0,
                 "diffusionSamples": 5,
@@ -147,6 +154,22 @@ def main() -> None:
                 "rows": bs_rows,
             })
             run.say("wrote app/public/data/screen/phase2_boltz.json")
+
+        # Author annotations transcribed from the final thesis, Table 4.3.
+        limitations = read_csv(T / "report_table43_limitations.csv")
+        write_json(APP / "report" / "limitations.json",
+                   {r["parent_chembl_id"]: r["limitation"] for r in limitations})
+        run.say(f"wrote {len(limitations)} Table 4.3 limitations")
+
+        # Refresh the protocol on existing MD exports without rerunning simulations.
+        md_path = APP / "screen" / "phase2_md.json"
+        if md_path.exists():
+            md = json.loads(md_path.read_text(encoding="utf-8"))
+            md["protocol"]["stability"] = load_config("md")["stability"]
+            # Snapshot counts are reported per compound in phase2_md_summary.csv.
+            md["protocol"]["mmgbsa_model"] = "GBn2 (0.15 M salt)"
+            write_json(md_path, md)
+            run.say("refreshed phase2_md.json protocol metadata")
 
         run.say("wrote app/public/data/safety/phase1.json")
 

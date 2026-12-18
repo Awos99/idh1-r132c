@@ -20,7 +20,7 @@ export default function RegionsStage({ stage, onOpen, ready, facts }) {
   return (
     <>
       <h1>{stage.title}</h1>
-      <p className="lede">{stage.subtitle} · Chapter {stage.chapter}</p>
+      <p className="lede">{stage.subtitle}</p>
 
       <Band hint="what this step was given">Input</Band>
       <Inputs items={[
@@ -31,10 +31,10 @@ export default function RegionsStage({ stage, onOpen, ready, facts }) {
         { n: num(f.redock?.copies), k: 'deposited ligands with a known answer' },
       ]}>
         <p>
-          The twelve regions are three per structure (two copies of the
+          Each structure has three focused regions (two copies of the
           Arg119 sub-pocket, plus the position ivosidenib occupies on the
           two-fold axis) and a fourth, M, that is their union. Keeping all of
-          them costs twelve docking runs per compound.
+          them would require {f.regions.built} runs per form before size checks.
         </p>
       </Inputs>
 
@@ -46,9 +46,7 @@ export default function RegionsStage({ stage, onOpen, ready, facts }) {
         <div className="card">
           <div className="k-head">How many docking runs that is</div>
           <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 10px' }}>
-            Not three runs per record. A molecule longer than a region&rsquo;s
-            side cannot be enclosed by it in any orientation that leaves the
-            search anything to do, so it is skipped for that region. The rule
+            Not three runs per record. The protocol skips a form if its longest dimension exceeds the box side. The rule
             is applied at docking, not to the library: a compound excluded
             from one region is still screened in the others.
           </p>
@@ -139,17 +137,16 @@ export default function RegionsStage({ stage, onOpen, ready, facts }) {
             k: 'regions built, regions screened' },
           { n: f.placement?.runs?.toLocaleString() ?? '…',
             k: `docking runs, down from ${f.cost?.runsIfAllRegions?.toLocaleString() ?? '…'}` },
-          { n: `~${f.cost?.gpuHours?.toLocaleString() ?? '…'} h`,
-            k: 'GPU time that implies' },
+          { n: `${f.cost.measuredGpuHours.toLocaleString()} h`,
+            k: 'GPU time recorded across the screen' },
         ]}
         next={{ step: '04', slug: 'validation', title: 'Accuracy check',
                 ready: ready?.has('validation') }}
         onOpen={onOpen}>
         <p>
-          <strong>{(f.regions?.list || []).join(' · ')}.</strong> The two copies of the
-          pocket inside one structure are closer to each other than redocking
-          can resolve, so only one of them is needed. The same pocket in two
-          different structures is not, so all three structures are kept.
+          <strong>{(f.regions?.list || []).join(' · ')}.</strong> Within each dimer, the difference between pocket copies was comparable
+          to the redocking error. Differences across structures were larger,
+          so the screen retained one region per structure.
         </p>
         <p>
           One region covering the whole cleft was built as the alternative and

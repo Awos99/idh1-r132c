@@ -6,9 +6,9 @@
   guessing why drugs were left out.
 */
 
-const KNOWN = '#1d4ed8'
-const GOOD = '#0f766e'
-const WARN = '#b91c1c'
+const KNOWN = 'var(--accent)'
+const GOOD = 'var(--good)'
+const WARN = 'var(--danger)'
 
 export default function AttritionFunnel({ title, subtitle, steps, onOpen }) {
   if (!steps?.length) return null
@@ -33,7 +33,7 @@ export default function AttritionFunnel({ title, subtitle, steps, onOpen }) {
 
           return (
             <div
-              key={idx}
+              key={idx} className="funnel-row"
               onClick={clickable ? () => onOpen(s.slug) : undefined}
               style={{
                 display: 'grid',
