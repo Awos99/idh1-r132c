@@ -1,0 +1,54 @@
+{
+  "CHEMBL1491": {
+    "caution": "This medicine lowers blood pressure. Could it block the altered protein without lowering blood pressure too far in children whose blood pressure is normal?",
+    "childUse": "The US label covers daily treatment for high blood pressure in children."
+  },
+  "CHEMBL1349": {
+    "caution": "The body quickly changes this drug into acyclovir. Researchers would need to test both molecules.",
+    "childUse": "The childhood use reviewed was a five-day course for chickenpox. The evidence for longer daily use came from adults."
+  },
+  "CHEMBL288441": {
+    "caution": "This cancer medicine has serious side effects. The predicted pose also came close to the part of IDH1 that changes in the mutant.",
+    "childUse": ""
+  },
+  "CHEMBL595": {
+    "caution": "The label reviewed covered adults only and raised concerns about fluid retention and bone health.",
+    "childUse": ""
+  },
+  "CHEMBL24828": {
+    "caution": "This cancer medicine carries a prominent warning about changes in the heart\u2019s electrical rhythm.",
+    "childUse": ""
+  },
+  "CHEMBL1422": {
+    "caution": "The label reviewed covered adults only and warned about inflammation of the pancreas.",
+    "childUse": ""
+  },
+  "CHEMBL3301612": {
+    "caution": "The approval reviewed covered cancer treatment in adults only.",
+    "childUse": ""
+  },
+  "CHEMBL1770248": {
+    "caution": "This drug moved the least in the simulation. The approval reviewed covered adults only.",
+    "childUse": ""
+  },
+  "CHEMBL1502": {
+    "caution": "The paediatric use reviewed was limited to eight weeks. The warning about fractures matters for a condition that affects bones.",
+    "childUse": ""
+  },
+  "CHEMBL2165326": {
+    "caution": "The approval reviewed covered high blood pressure in adults. The label carries a prominent warning about harm during pregnancy.",
+    "childUse": ""
+  },
+  "CHEMBL2146883": {
+    "caution": "The approval reviewed covered cancer treatment in adults only.",
+    "childUse": ""
+  },
+  "CHEMBL65375": {
+    "caution": "The approval reviewed covered use with trifluridine to treat cancer in adults.",
+    "childUse": ""
+  },
+  "CHEMBL26": {
+    "caution": "The review found no US label. Effects on dopamine and the hormone prolactin need consideration.",
+    "childUse": ""
+  }
+}
