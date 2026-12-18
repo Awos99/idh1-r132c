@@ -1,3 +1,5 @@
+> **Historical record.** This file describes an earlier iteration. See the [current guide](../README.md) before interpreting counts or using commands.
+
 # The screen searches three regions, not twelve
 
 **Decided 25 November 2026, on measurement.** Twelve candidate regions were

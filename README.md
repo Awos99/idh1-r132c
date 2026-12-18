@@ -1,49 +1,57 @@
-# tfm-idh1-r132c
+# IDH1 R132C screening for enchondromatosis
 
-Computational pipeline for *In silico screening of approved drugs against the
-IDH1 R132C mutant for the treatment of enchondromatosis, assessed by paediatric
-safety evidence* (UOC/UB MSc in Bioinformatics and Biostatistics).
+**Which approved drugs merit experimental testing against mutant IDH1, and what evidence exists for their use in children?** This repository contains the computational study, result tables and interactive viewer for Amos Wolf’s master’s thesis in Bioinformatics and Biostatistics at the Universitat Oberta de Catalunya and Universitat de Barcelona.
 
-Work in progress. The methodology is specified in Chapter 3 of the memoria.
+[Study workflow](docs/README.md) · [Results and data dictionary](results/tables/README.md) · [React viewer](app/README.md) · [Limitations](KNOWN_GAPS.md) · [Citation](CITATION.cff)
 
-## The shape of the study
+## What the screen found
 
-Two independent inputs converge: three crystal structures of the enzyme, and
-the approved-drug library. From them, **twelve candidate search regions were
-built and three are screened**, one sub-pocket per structure. That reduction
-is a measured result rather than a choice, and it is what makes the screen
-affordable: 16,143 site-region runs instead of 64,572.
+The study screened **2,066 approved drugs** in three regions of the IDH1 dimer. It assessed predicted binding, properties relevant to cartilage transport and paediatric evidence separately. The shortlist contains 100 compounds. Variation across repeated docking runs makes small differences in rank unreliable.
 
-The decision, its evidence and its accepted limitations are written in
-[docs/decisions/2026-11-25-three-search-regions.md](docs/decisions/2026-11-25-three-search-regions.md).
-The version the pipeline actually reads is `config/docking.yaml` under
-`screen:`.
+| Question | Finding | Inspect the evidence |
+| --- | --- | --- |
+| How well did the ranking recover known inhibitors? | The selected consensus enriched actives 10.92-fold in the top 1% against 496 matched decoys. | [Enrichment benchmark](results/tables/validation_enrichment_metrics.csv) |
+| What evidence was available for children? | 20 shortlisted drugs had an FDA-labelled use below age 12. Four met the study’s Tier 1 criteria. | [Under-12 review](results/tables/report_paediatric_sub12_clinical.csv) |
+| Did the predicted poses persist? | 15 of 22 complexes met the stability criteria over the final 15 ns of a 25 ns simulation. Two were controls. | [MD summary](results/tables/phase2_md_summary.csv) |
+| Which results reached the final table? | Track A contains two paediatric research hypotheses. Track B contains eleven oral candidates selected without using the paediatric assessment. | [Limitations for each candidate](results/tables/report_table43_limitations.csv) |
 
-```
-  the protein ──┐                    the drug library ──┐
-                ▼                                       │
-     12 candidate regions ──────────────────────────────┤
-                                                        ▼
-                               which regions do we need?
-                                            │
-                                            ▼
-                                  THREE SEARCH REGIONS
-                                            │
-                                            ▼
-                                does the method work?
-                                            │
-                                            ▼
-                      screen → rank → safety → hypothesis set
+**Research use only.** Amlodipine and valacyclovir were the two Track A hypotheses. For valacyclovir, the childhood indication considered in the study was a five-day course. The chronic use discussed in the thesis concerned adults. These calculations cannot establish inhibition, exposure in cartilage, efficacy or long-term safety in children with enchondromatosis. The study makes no treatment recommendation.
+
+## Check the results from a fresh clone
+
+The [62 CSV tables](results/tables/README.md) can be read directly on GitHub. To check how the cohorts fit together, run the following with [uv](https://docs.astral.sh/uv/). Only the pinned Python interpreter and its standard library are needed.
+
+```sh
+git clone https://github.com/Awos99/tfm-idh1-r132c.git
+cd tfm-idh1-r132c
+uv run --no-project --python 3.13.13 tools/check_results.py
 ```
 
-The viewer in `app/` draws this as a clickable map; each step opens on its
-inputs, its analysis and what it concluded.
+The [check](tools/check_results.py) compares parent IDs and ranks across the screen, safety review, simulation cohort and final tables. It prints both tracks and exits with an error on inconsistent joins or changed headline counts. It reads local files only. The first run of uv may download Python.
 
-## Running
+## Follow the study
 
-Package management is [uv](https://docs.astral.sh/uv/).
+| Viewer step | What to inspect | Pipeline guide |
+| --- | --- | --- |
+| 01 · Protein | Mutant structures, proxy structures and the 12 candidate boxes | [01 Receptors](pipeline/01_receptors/README.md) |
+| 02 · Drug library | ChEMBL 37 records, parent compounds and 3D forms | [02 Library](pipeline/02_library/README.md) |
+| 03 · Search regions | Dimer symmetry, the merged-box test and 15,190 runs after size checks | [03 Validation](pipeline/03_validation/README.md) |
+| 04 · Accuracy | Pose recovery, negative sets and repeatability | [03 Validation](pipeline/03_validation/README.md) |
+| 05 · Docking | Consensus scoring, plausibility, contacts and the closed wild-type comparison | [04 Screening](pipeline/04_screening/README.md) |
+| 06 · Paediatric evidence | Label statements, trial records and age evidence | [05 Safety](pipeline/05_safety/README.md) |
+| 07 · Boltz-2 and MD | Matched comparisons and explicit-solvent simulations | [04 Screening](pipeline/04_screening/README.md) |
+| 08 · Final candidates | Three evidence axes and the two research tracks | [06 Report](pipeline/06_report/README.md) |
 
-```bash
-uv sync                        # create .venv from the lock
-uv run python pipeline/...     # run inside it
-```
+## What a clone contains
+
+- [Source code](src/tfm), [pipeline scripts](pipeline), [configuration](config), [locked dependencies](uv.lock), [run logs](logs) and [input provenance](data/README.md).
+- The [React and 3Dmol viewer](app/README.md) requires generated JSON, PDB and SDF files under `app/public/data/`. These are excluded from Git along with raw downloads, docking poses, trajectories and model weights. A clone alone supports the CSV checks above.
+- For a computational rerun, read the [environment notes](env/README.md) and [execution order](docs/README.md) first. Some stages depend on archived inputs, external executables and GPU outputs. New database queries may return different records.
+
+[Earlier iterations](docs/old/README.md) are kept in separate `old/` folders. The table catalogue identifies historical comparisons still used by the viewer.
+
+## Citation and reuse
+
+Amos Wolf. *In silico screening of approved drugs against the IDH1 R132C mutant for the treatment of enchondromatosis, assessed by paediatric safety evidence.* Master’s thesis, UOC–UB, Bioinformatics and Biostatistics. Cite the [software](CITATION.cff) with the Git commit used for your analysis. The thesis PDF is maintained separately.
+
+No software licence has been selected. Source data and third-party software have their own [provenance and terms](data/README.md). See the [contribution guide](CONTRIBUTING.md) and [private reporting guidance](SECURITY.md).

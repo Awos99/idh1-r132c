@@ -1,3 +1,5 @@
+> **Historical record.** This file describes an earlier iteration. See the [current guide](../README.md) before interpreting counts or using commands.
+
 # Renting a GPU on vast.ai: the runbook
 
 Written 30 November 2026, from the two rentals this project actually did: the
@@ -169,7 +171,7 @@ scp -P ${SSH_PORT} -o StrictHostKeyChecking=accept-new -q \
     data/interim/boltz/inputs/*.yaml root@proxy.example.org:/root/boltz/inputs/
 
 # or, for a directory tree
-rsync -az --info=stats2 -e "ssh -p ${SSH_PORT} -o StrictHostKeyChecking=no -o BatchMode=yes" \
+rsync -az --info=stats2 -e "ssh -p ${SSH_PORT} -o StrictHostKeyChecking=yes -o BatchMode=yes" \
     data/interim/colab_upload_screen/shard_all/ root@compute.example.org:/root/screen/
 ```
 
@@ -200,7 +202,7 @@ real commands.
 $SSH 'cat > /root/boltz/runall.sh <<"EOS"
 #!/bin/bash
 cd /root/boltz
-rm -rf out_all gpumem_all.log
+test ! -e out_all && test ! -e gpumem_all.log || exit 1
 ( while true; do nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits >> gpumem_all.log; sleep 30; done ) &
 S=$!
 T0=$(date +%s)

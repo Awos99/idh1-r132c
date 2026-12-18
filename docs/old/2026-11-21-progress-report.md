@@ -1,3 +1,5 @@
+> **Historical record.** This file describes an earlier iteration. See the [current guide](../README.md) before interpreting counts or using commands.
+
 # What was built on 21 November 2026, and why
 
 A plain account of the session: what exists in this repository now, what each

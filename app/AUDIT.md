@@ -1,22 +1,6 @@
 # TFM viewer audit, 18 December 2026
 
-I compared the eight viewer stages with the 17 December final PDF, `00 - TFM/build/TFM_Amos_Wolf.pdf`, and the local pipeline outputs. The two Track A hypotheses and eleven Track B hypotheses agree with Table 4.3. All three findings below were corrected in the 18 December submission PDF at the same path. The original scientific results are unchanged. Only the pages containing §3.8.1, §4.1, Table 4.1 and Appendix Table A.3 changed.
-
-## Resolved differences from the 17 December PDF
-
-1. **Section 3.8.1, unsteered Boltz-2 cohort.** The 101 inputs cover an earlier shortlist plus enasidenib. Joining `boltz_inputs.csv` and `boltz_results.csv` to the final shortlist by parent ChEMBL ID gives 56 submitted and 55 scored from that final 100. Palonosetron had no returned score. Of the 23 steered compounds, 20 have unsteered results, including the comparator. The viewer separates the runs and shows the paired records. The steered and MD cohorts match the thesis.
-2. **Table 4.1, printed page 51.** Recomputing BEDROC20, EF1% and ROC AUC with the pipeline's metric functions on `validation_enrichment_scores.csv` reproduced all 18 rows of `validation_enrichment_metrics.csv` to export precision. The viewer uses the export. The selected consensus and conclusions are unchanged. The largest differences concern the combined negatives benchmark below. Minor last-decimal AUC differences also occur for CNNscore and CNN VS.
-3. **Section 4.1, dimer symmetry.** The largest exported within-dimer pocket Cα RMSD is 1.066 Å for 6IO0, slightly above the largest successful redocking RMSD of 1.05 Å. These metrics measure different objects. The revised text compares pocket Cα RMSDs within dimers (0.77–1.07 Å) with those across structures (1.16–2.66 Å).
-
-| Combined benchmark, 571 negatives | 17 Dec PDF | CSV | 18 Dec PDF |
-| --- | ---: | ---: | ---: |
-| CNNaffinity EF1% | 2.07× | 4.14× | 4.14× |
-| CNNaffinity BEDROC20 | 0.273 | 0.2745 | 0.274 |
-| CNN VS BEDROC20 | 0.436 | 0.4489 | 0.449 |
-| CNNscore + minimizedAffinity BEDROC20 | 0.369 | 0.3577 | 0.358 |
-| Vina minimizedAffinity BEDROC20 | 0.145 | 0.1496 | 0.150 |
-
-Table 4.1 was rounded directly from the recomputed values. All 36 numerical cells were verified. Matched CNN VS AUC is 0.796 and combined CNNscore AUC is 0.717.
+The final 18 December PDF and viewer agree on the two Track A and eleven Track B research hypotheses. The [earlier comparison](old/2026-12-17-comparison.md) records the three corrections to the preceding PDF. See [viewer setup](README.md) for export requirements.
 
 ## Eight-stage comparison
 
@@ -33,13 +17,13 @@ Principal inputs below are CSV files in `results/tables`. The viewer exposes the
 | 07 · Boltz-2 and MD, §§3.8, 4.5 | Steered geometry passed for 7/23 before relaxation and 23/23 afterwards. The 22 simulations yielded 15 stable, 5 moderate drift and 2 unstable. Verified 2,200 displayed time points. MM-GBSA used 30 snapshots per compound. | `boltz_steered_ablation`, `phase2_cohort`, `phase2_md_summary`, `phase2_md_timeseries` |
 | 08 · Candidates, §§3.6, 3.9, 4.6 | The stable set comprises two controls, amlodipine and valacyclovir in Track A and eleven blind oral candidates in Track B. All 13 candidates show the limitations from Table 4.3. These remain research hypotheses. | `report_three_axes`, `report_paediatric_sub12_clinical`, `report_table43_limitations`, `phase2_md_summary` |
 
-I compared all 22 rows of Table 4.2 and 13 rows of Table 4.3. The ranks, RMSD and energy values agreed within rounding, as did the checked ligand efficiencies and H-bond counts in Table 4.2 and charges, cLogP and study counts in Table 4.3.
+The comparison covered all 22 rows of Table 4.2 and all 13 rows of Table 4.3. The ranks, RMSD and energy values agreed within rounding, as did the checked ligand efficiencies and H-bond counts in Table 4.2 and charges, cLogP and study counts in Table 4.3.
 
 ## Data flow and repeatable checks
 
 The React app reads generated files in `app/public/data`, including molecular structures for the 3D views. Its stage summaries, candidate lists, trial records and plotted results use those exports. UI labels, explanatory text and descriptions of fixed study methods remain in source. The limitation notes were transcribed from the thesis source into `report_table43_limitations.csv` and linked by parent ChEMBL ID. If Table 4.3 is edited, update that CSV as well.
 
-From `02 - Code/app`, run `npm run verify` to compare key fields, counts and joins with the CSVs. The same check runs before `npm run build`. To refresh the shared facts and supplementary viewer exports from the existing stage outputs, run the following from `02 - Code`.
+From `app/`, run `npm run verify` to compare key fields, counts and joins with the CSVs. The same check runs before `npm run build`. To refresh the shared facts and supplementary viewer exports from the existing stage outputs, run the following from the repository root.
 
 ```sh
 uv run python pipeline/03_validation/10_facts.py

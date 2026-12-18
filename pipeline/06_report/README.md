@@ -1,62 +1,23 @@
-# Stage 06 (Step 07 in the viewer): the three-axis report and hypothesis set
+# 06 · Three-axis report and final hypotheses
 
-T7 / SO2.4 and SO3.3. Written for chapter 3 §3.9. All parameters and clinical
-annotations live in `config/report.yaml`.
+[Workflow](../../docs/README.md) · [Report settings](../../config/report.yaml) · [Viewer setup](../../app/README.md) · [Earlier report design](old/2026-12-03.md)
 
-Run order, two steps:
+Viewer step 08 covers thesis §§3.6, 3.9 and 4.6. Binding predictions, tissue descriptors and paediatric evidence remain distinct. The stage also supplies inputs to the simulation cohort, so it runs in two passes.
 
-| Step | What it does | Writes |
-|---|---|---|
-| `01_tissue_properties.py` | Computes SO2.4 cartilage-transport heuristics and Cys269 proximity for the top 100 | `report_tissue_properties.csv` |
-| `02_hypothesis_set.py` | Joins all three axes without combining them, extracts verbatim FDA sections for all sub-12 compounds, and exports Step 07 | `report_three_axes.csv`, `report_paediatric_sub12_clinical.csv`, `app/public/data/report/report.json` |
+## Before selecting the MD cohort
 
-## Three axes, kept strictly separate
+1. [01_tissue_properties.py](01_tissue_properties.py) derives physicochemical descriptors, charge classes and Cys269 proximity for the shortlisted poses. The [tissue table](../../results/tables/report_tissue_properties.csv) describes properties relevant to transport. It cannot establish cartilage exposure.
+2. [02_hypothesis_set.py](02_hypothesis_set.py) joins site, tissue, regulatory, trial and available earlier Boltz-2 results. It reads cached FDA records and the clinical annotations in `config/report.yaml`. Outputs include [100 joined records](../../results/tables/report_three_axes.csv), [20 under-12 reviews](../../results/tables/report_paediatric_sub12_clinical.csv) and `report/report.json`.
+3. Return to [stage 04](../04_screening/README.md) for orthogonal signals, selection and simulation. The under-12 review groups four as chronic use plausible under the study criteria, ten with major caveats, five as acute or procedural, and one without corroborating registry studies.
 
-No combined or weighted score is computed anywhere in this stage:
+## After simulation
 
-1. **Binding (SO2.3):** docking rank (`site_rank`), CNNscore, Vina affinity,
-   winning structure and region, site verdict (clean allosteric vs flagged),
-   and Boltz-2 concordance.
-2. **Target tissue (SO2.4):** molecular weight, Crippen cLogP, TPSA, H-bond
-   counts, rotatable bonds, net charge at cytosolic pH 7.1, docked charge,
-   cartilage-matrix charge class (`neutral`, `cationic`, `strong_cationic`,
-   `anionic`, `zwitterionic`), anionic-Arg119 conflict flag, and heavy-atom
-   distance to Cys269 SG in the docked pose. These are mechanistic heuristics
-   drawn from articular-cartilage transport studies and the 6IO0 pocket
-   analysis, not a pharmacokinetic model.
-3. **Paediatric safety and chronic daily suitability (SO3.1 to SO3.3):**
-   regulatory status, establishing age, ClinicalTrials.gov exposure, and a
-   clinical review of every top-100 compound approved below age 12 against the
-   specific clinical requirement of Ollier disease: daily administration for 10
-   or more years during childhood skeletal growth. Route (oral, parenteral,
-   topical) is reported as an attribute, not applied as an exclusion filter.
+- [04_export_phase1_app.py](04_export_phase1_app.py) writes supplementary benchmark, screening, safety, Boltz-2 and limitation data. It updates protocol metadata on an existing MD export. Generate the trajectory data with stage 04 step 22 first.
+- [05_generate_thesis_figures.py](05_generate_thesis_figures.py) writes TikZ sources to the sibling thesis directory `00 - TFM/figures/src/`. It assumes the author's workspace layout. This is optional for the viewer.
+- [06_check_viewer.py](06_check_viewer.py) checks exported records against the CSVs, including ChEMBL IDs, ordering, trajectories, receptor assets and clinical annotations. Run `npm run verify` from `app/`.
 
-## Clinical lens: daily therapy for 10+ years
+## Reconstruct Table 4.3
 
-Paediatric establishment below age 12 is necessary to bridge the gap below
-vorasidenib's age-12 label, but it is not sufficient. Many drugs approved in
-young children are acute surgical anaesthetics, single-dose chemotherapy
-antiemetics, procedural dental local anaesthetics, short-term therapies (8
-weeks or 6 months), or oncology/antiretroviral agents carrying black-box
-warnings or severe systemic toxicity. Route is reported beside each compound
-rather than used as a filter.
+Filter [MD summaries](../../results/tables/phase2_md_summary.csv) to `stability_tier = stable` and exclude `approved_control`. Group `secondary_paediatric_sub12` as Track A (two) and `primary_blind_go2` as Track B (eleven). Join [limitations](../../results/tables/report_table43_limitations.csv) by `parent_chembl_id`. These short annotations were transcribed from the thesis and require editorial review if the candidate set changes.
 
-`02_hypothesis_set.py` separates the sub-12 cohort into transparent tiers
-defined in `config/report.yaml` and carries the verbatim FDA label sections
-(`indications_and_usage`, `contraindications`, `boxed_warning`,
-`dosage_and_administration`, `warnings_and_cautions`, `pediatric_use`) beside
-every clinical summary so every judgement can be audited against the primary
-regulatory text.
-
-## Scope and limits
-
-- Nothing in this stage is a treatment recommendation. The output is a
-  hypothesis set for experimental follow-up (biochemical mutant-IDH1 R132C
-  inhibition assays, cellular D-2-HG suppression, and cartilage exposure/PK
-  evaluation).
-- `SO2.4` descriptors are physicochemical heuristics, not a PK/PD model;
-  important ADME barriers (such as rapid intestinal glucuronidation of
-  ezetimibe or intracellular prodrug cleavage of tenofovir alafenamide) are
-  reported explicitly in the clinical dossier.
-- All upstream gaps recorded in `KNOWN_GAPS.md` (G4 through G14) remain in
-  force.
+The [CSV check](../../tools/check_results.py) verifies this membership without any viewer exports. The [viewer audit](../../app/AUDIT.md) records the table comparison.

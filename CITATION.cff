@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software and include the commit identifier used in your analysis."
+type: software
+title: "IDH1 R132C screening for enchondromatosis"
+authors:
+  - family-names: Wolf
+    given-names: Amos
+repository-code: "https://github.com/Awos99/tfm-idh1-r132c"
+abstract: >-
+  Computational screening of approved drugs against mutant IDH1, with separate
+  assessment of cartilage-related molecular properties and paediatric evidence.
+  Includes a Python pipeline, study tables and a React viewer.
+keywords:
+  - bioinformatics
+  - virtual screening
+  - IDH1
+  - enchondromatosis
+  - drug repurposing
+  - molecular dynamics

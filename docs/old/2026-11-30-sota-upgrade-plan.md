@@ -1,3 +1,5 @@
+> **Historical record.** This file describes an earlier iteration. See the [current guide](../README.md) before interpreting counts or using commands.
+
 # SOTA Upgrade Plan (Phases 1 to 3)
 
 **Date:** 30 November 2026

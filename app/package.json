@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Result viewer for the IDH1 R132C screening pipeline. One app, one section per pipeline stage.",
+  "description": "Eight-step viewer for the IDH1 R132C screen, paediatric evidence and molecular dynamics results.",
   "scripts": {
     "dev": "vite",
     "verify": "cd .. && uv run --no-sync python pipeline/06_report/06_check_viewer.py",
