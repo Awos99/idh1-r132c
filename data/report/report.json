@@ -33,8 +33,8 @@
  "tiers": [
   {
    "id": "chronic_plausible",
-   "label": "Chronic daily paediatric precedent, no black-box warning",
-   "meaning": "Approved for chronic daily paediatric use below age 12, with confirmed paediatric studies and no FDA black-box warning. Route is reported beside each compound rather than used to exclude it. Still carries real pharmacological, PK, or age-floor caveats that require experimental and clinical scrutiny."
+   "label": "Tier 1 \u00b7 Oral medicines with a plausible basis for longer-term use",
+   "meaning": "The FDA has approved the medicine for at least one use below age 12. We found paediatric trials and evidence of chronic or repeated oral use in children or adults. We found no FDA boxed warning or warning of severe systemic or bone toxicity. The approved use in children may be a short course. This evidence does not establish long-term safety in children with enchondromatosis."
   },
   {
    "id": "chronic_major_caveats",
@@ -49,7 +49,7 @@
   {
    "id": "no_registry_studies",
    "label": "Approved below age 12, zero confirmed paediatric registry studies",
-   "meaning": "FDA label establishes paediatric use below age 12, but ClinicalTrials.gov holds zero confirmed paediatric studies under this molecule's own name (shown transparently beside the primary 17-drug cohort)."
+   "meaning": "FDA label establishes paediatric use below age 12, but ClinicalTrials.gov holds zero confirmed paediatric studies under this molecule's own name."
   }
  ],
  "tissueRules": {
