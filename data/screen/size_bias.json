@@ -1,0 +1,926 @@
+{
+  "regions": {
+    "6io0_A": {
+      "vina_kcal": {
+        "n_heavy_atoms": {
+          "n": 5036,
+          "pearson": 0.392,
+          "spearman": -0.33,
+          "spearman_p": 1.8912522260080612e-128,
+          "spearman_signed": 0.33,
+          "pearson_signed": -0.392
+        },
+        "molecular_weight": {
+          "n": 5036,
+          "pearson": 0.381,
+          "spearman": -0.287,
+          "spearman_p": 4.112532360808509e-96,
+          "spearman_signed": 0.287,
+          "pearson_signed": -0.381
+        },
+        "longest_dimension_A": {
+          "n": 5036,
+          "pearson": 0.06,
+          "spearman": -0.358,
+          "spearman_p": 7.778780593660991e-152,
+          "spearman_signed": 0.358,
+          "pearson_signed": -0.06
+        }
+      },
+      "cnn_score": {
+        "n_heavy_atoms": {
+          "n": 5036,
+          "pearson": -0.527,
+          "spearman": -0.538,
+          "spearman_p": 0.0,
+          "spearman_signed": -0.538,
+          "pearson_signed": -0.527
+        },
+        "molecular_weight": {
+          "n": 5036,
+          "pearson": -0.491,
+          "spearman": -0.505,
+          "spearman_p": 0.0,
+          "spearman_signed": -0.505,
+          "pearson_signed": -0.491
+        },
+        "longest_dimension_A": {
+          "n": 5036,
+          "pearson": -0.507,
+          "spearman": -0.502,
+          "spearman_p": 0.0,
+          "spearman_signed": -0.502,
+          "pearson_signed": -0.507
+        }
+      },
+      "cnn_affinity": {
+        "n_heavy_atoms": {
+          "n": 5036,
+          "pearson": 0.779,
+          "spearman": 0.837,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.837,
+          "pearson_signed": 0.779
+        },
+        "molecular_weight": {
+          "n": 5036,
+          "pearson": 0.78,
+          "spearman": 0.844,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.844,
+          "pearson_signed": 0.78
+        },
+        "longest_dimension_A": {
+          "n": 5036,
+          "pearson": 0.726,
+          "spearman": 0.726,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.726,
+          "pearson_signed": 0.726
+        }
+      },
+      "cnn_vs": {
+        "n_heavy_atoms": {
+          "n": 5036,
+          "pearson": -0.022,
+          "spearman": 0.034,
+          "spearman_p": 0.01532690301165834,
+          "spearman_signed": 0.034,
+          "pearson_signed": -0.022
+        },
+        "molecular_weight": {
+          "n": 5036,
+          "pearson": 0.015,
+          "spearman": 0.064,
+          "spearman_p": 5.913043583925537e-06,
+          "spearman_signed": 0.064,
+          "pearson_signed": 0.015
+        },
+        "longest_dimension_A": {
+          "n": 5036,
+          "pearson": -0.019,
+          "spearman": -0.002,
+          "spearman_p": 0.8776083048264689,
+          "spearman_signed": -0.002,
+          "pearson_signed": -0.019
+        }
+      }
+    },
+    "6u4j_A": {
+      "vina_kcal": {
+        "n_heavy_atoms": {
+          "n": 4970,
+          "pearson": 0.561,
+          "spearman": 0.089,
+          "spearman_p": 2.615062427515358e-10,
+          "spearman_signed": -0.089,
+          "pearson_signed": -0.561
+        },
+        "molecular_weight": {
+          "n": 4970,
+          "pearson": 0.543,
+          "spearman": 0.119,
+          "spearman_p": 3.845362661438055e-17,
+          "spearman_signed": -0.119,
+          "pearson_signed": -0.543
+        },
+        "longest_dimension_A": {
+          "n": 4970,
+          "pearson": 0.203,
+          "spearman": -0.114,
+          "spearman_p": 6.831336545724227e-16,
+          "spearman_signed": 0.114,
+          "pearson_signed": -0.203
+        }
+      },
+      "cnn_score": {
+        "n_heavy_atoms": {
+          "n": 4970,
+          "pearson": -0.502,
+          "spearman": -0.49,
+          "spearman_p": 4.261833561040923e-298,
+          "spearman_signed": -0.49,
+          "pearson_signed": -0.502
+        },
+        "molecular_weight": {
+          "n": 4970,
+          "pearson": -0.493,
+          "spearman": -0.477,
+          "spearman_p": 3.222476031174932e-280,
+          "spearman_signed": -0.477,
+          "pearson_signed": -0.493
+        },
+        "longest_dimension_A": {
+          "n": 4970,
+          "pearson": -0.339,
+          "spearman": -0.355,
+          "spearman_p": 1.3102327292569695e-147,
+          "spearman_signed": -0.355,
+          "pearson_signed": -0.339
+        }
+      },
+      "cnn_affinity": {
+        "n_heavy_atoms": {
+          "n": 4970,
+          "pearson": 0.749,
+          "spearman": 0.817,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.817,
+          "pearson_signed": 0.749
+        },
+        "molecular_weight": {
+          "n": 4970,
+          "pearson": 0.74,
+          "spearman": 0.818,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.818,
+          "pearson_signed": 0.74
+        },
+        "longest_dimension_A": {
+          "n": 4970,
+          "pearson": 0.748,
+          "spearman": 0.739,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.739,
+          "pearson_signed": 0.748
+        }
+      },
+      "cnn_vs": {
+        "n_heavy_atoms": {
+          "n": 4970,
+          "pearson": 0.001,
+          "spearman": 0.078,
+          "spearman_p": 3.319572819696454e-08,
+          "spearman_signed": 0.078,
+          "pearson_signed": 0.001
+        },
+        "molecular_weight": {
+          "n": 4970,
+          "pearson": 0.004,
+          "spearman": 0.086,
+          "spearman_p": 1.5339855696064063e-09,
+          "spearman_signed": 0.086,
+          "pearson_signed": 0.004
+        },
+        "longest_dimension_A": {
+          "n": 4970,
+          "pearson": 0.159,
+          "spearman": 0.149,
+          "spearman_p": 5.703828980025054e-26,
+          "spearman_signed": 0.149,
+          "pearson_signed": 0.159
+        }
+      }
+    },
+    "8t7o_X": {
+      "vina_kcal": {
+        "n_heavy_atoms": {
+          "n": 5184,
+          "pearson": -0.497,
+          "spearman": -0.765,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.765,
+          "pearson_signed": 0.497
+        },
+        "molecular_weight": {
+          "n": 5184,
+          "pearson": -0.444,
+          "spearman": -0.706,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.706,
+          "pearson_signed": 0.444
+        },
+        "longest_dimension_A": {
+          "n": 5184,
+          "pearson": -0.568,
+          "spearman": -0.638,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.638,
+          "pearson_signed": 0.568
+        }
+      },
+      "cnn_score": {
+        "n_heavy_atoms": {
+          "n": 5184,
+          "pearson": -0.411,
+          "spearman": -0.349,
+          "spearman_p": 2.3347099164834994e-148,
+          "spearman_signed": -0.349,
+          "pearson_signed": -0.411
+        },
+        "molecular_weight": {
+          "n": 5184,
+          "pearson": -0.415,
+          "spearman": -0.347,
+          "spearman_p": 2.5660166701039676e-146,
+          "spearman_signed": -0.347,
+          "pearson_signed": -0.415
+        },
+        "longest_dimension_A": {
+          "n": 5184,
+          "pearson": -0.295,
+          "spearman": -0.26,
+          "spearman_p": 4.880258385204706e-81,
+          "spearman_signed": -0.26,
+          "pearson_signed": -0.295
+        }
+      },
+      "cnn_affinity": {
+        "n_heavy_atoms": {
+          "n": 5184,
+          "pearson": 0.749,
+          "spearman": 0.781,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.781,
+          "pearson_signed": 0.749
+        },
+        "molecular_weight": {
+          "n": 5184,
+          "pearson": 0.738,
+          "spearman": 0.776,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.776,
+          "pearson_signed": 0.738
+        },
+        "longest_dimension_A": {
+          "n": 5184,
+          "pearson": 0.703,
+          "spearman": 0.714,
+          "spearman_p": 0.0,
+          "spearman_signed": 0.714,
+          "pearson_signed": 0.703
+        }
+      },
+      "cnn_vs": {
+        "n_heavy_atoms": {
+          "n": 5184,
+          "pearson": 0.158,
+          "spearman": 0.245,
+          "spearman_p": 9.498244495842155e-72,
+          "spearman_signed": 0.245,
+          "pearson_signed": 0.158
+        },
+        "molecular_weight": {
+          "n": 5184,
+          "pearson": 0.145,
+          "spearman": 0.237,
+          "spearman_p": 2.944534521090877e-67,
+          "spearman_signed": 0.237,
+          "pearson_signed": 0.145
+        },
+        "longest_dimension_A": {
+          "n": 5184,
+          "pearson": 0.238,
+          "spearman": 0.273,
+          "spearman_p": 3.0009186522188256e-89,
+          "spearman_signed": 0.273,
+          "pearson_signed": 0.238
+        }
+      }
+    }
+  },
+  "controls": {
+    "vina_kcal": {
+      "OLUTASIDENIB": {
+        "rank": 50,
+        "percentile": 0.33,
+        "value": -11.44405,
+        "entry": "6u4j",
+        "region": "A",
+        "heavy": 25.0
+      },
+      "IVOSIDENIB": {
+        "rank": 726,
+        "percentile": 4.78,
+        "value": -9.82056,
+        "entry": "8t7o",
+        "region": "X",
+        "heavy": 41.0
+      },
+      "ENASIDENIB": {
+        "rank": 1526,
+        "percentile": 10.05,
+        "value": -9.18702,
+        "entry": "6io0",
+        "region": "A",
+        "heavy": 33.0
+      },
+      "VORASIDENIB": {
+        "rank": 3965,
+        "percentile": 26.1,
+        "value": -8.15796,
+        "entry": "6io0",
+        "region": "A",
+        "heavy": 27.0
+      }
+    },
+    "cnn_score": {
+      "OLUTASIDENIB": {
+        "rank": 1,
+        "percentile": 0.01,
+        "value": 0.9956008792,
+        "entry": "6u4j",
+        "region": "A",
+        "heavy": 25.0
+      },
+      "IVOSIDENIB": {
+        "rank": 9,
+        "percentile": 0.06,
+        "value": 0.9812672138,
+        "entry": "8t7o",
+        "region": "X",
+        "heavy": 41.0
+      },
+      "VORASIDENIB": {
+        "rank": 11,
+        "percentile": 0.07,
+        "value": 0.9764428139,
+        "entry": "8t7o",
+        "region": "X",
+        "heavy": 27.0
+      },
+      "ENASIDENIB": {
+        "rank": 554,
+        "percentile": 3.65,
+        "value": 0.9100705981,
+        "entry": "8t7o",
+        "region": "X",
+        "heavy": 33.0
+      }
+    },
+    "cnn_affinity": {
+      "IVOSIDENIB": {
+        "rank": 67,
+        "percentile": 0.44,
+        "value": 8.4510202408,
+        "entry": "8t7o",
+        "region": "X",
+        "heavy": 41.0
+      },
+      "ENASIDENIB": {
+        "rank": 400,
+        "percentile": 2.63,
+        "value": 7.9040474892,
+        "entry": "6u4j",
+        "region": "A",
+        "heavy": 33.0
+      },
+      "OLUTASIDENIB": {
+        "rank": 412,
+        "percentile": 2.71,
+        "value": 7.8940577507,
+        "entry": "6u4j",
+        "region": "A",
+        "heavy": 25.0
+      },
+      "VORASIDENIB": {
+        "rank": 1443,
+        "percentile": 9.5,
+        "value": 7.4153571129,
+        "entry": "6u4j",
+        "region": "A",
+        "heavy": 27.0
+      }
+    },
+    "cnn_vs": {
+      "OLUTASIDENIB": {
+        "rank": 6,
+        "percentile": 0.04,
+        "value": 7.8593306541,
+        "entry": "6u4j",
+        "region": "A",
+        "heavy": 25.0
+      },
+      "IVOSIDENIB": {
+        "rank": 8,
+        "percentile": 0.05,
+        "value": 7.7790708542,
+        "entry": "8t7o",
+        "region": "X",
+        "heavy": 41.0
+      },
+      "VORASIDENIB": {
+        "rank": 184,
+        "percentile": 1.21,
+        "value": 6.5406951904,
+        "entry": "8t7o",
+        "region": "X",
+        "heavy": 27.0
+      },
+      "ENASIDENIB": {
+        "rank": 417,
+        "percentile": 2.75,
+        "value": 6.1426343918,
+        "entry": "8t7o",
+        "region": "X",
+        "heavy": 33.0
+      }
+    }
+  },
+  "corrections": {
+    "vina_kcal": {
+      "raw": {
+        "rhoVsHeavy": 0.305,
+        "top100MedianHeavy": 32.5,
+        "bestPositiveControlRank": 50
+      },
+      "ligand_efficiency": {
+        "rhoVsHeavy": -0.864,
+        "top100MedianHeavy": 7.0,
+        "bestPositiveControlRank": 1245
+      },
+      "sile_0.3": {
+        "rhoVsHeavy": -0.075,
+        "top100MedianHeavy": 22.0,
+        "bestPositiveControlRank": 18
+      },
+      "residual_linear": {
+        "rhoVsHeavy": 0.678,
+        "top100MedianHeavy": 58.0,
+        "bestPositiveControlRank": 449
+      },
+      "fit": {
+        "slope": -0.2222131629857024,
+        "intercept": 11.859893665548494
+      }
+    },
+    "cnn_score": {
+      "raw": {
+        "rhoVsHeavy": -0.432,
+        "top100MedianHeavy": 23.0,
+        "bestPositiveControlRank": 1
+      },
+      "ligand_efficiency": {
+        "rhoVsHeavy": -0.902,
+        "top100MedianHeavy": 5.0,
+        "bestPositiveControlRank": 3808
+      },
+      "sile_0.3": {
+        "rhoVsHeavy": -0.717,
+        "top100MedianHeavy": 5.0,
+        "bestPositiveControlRank": 1057
+      },
+      "residual_linear": {
+        "rhoVsHeavy": -0.022,
+        "top100MedianHeavy": 40.0,
+        "bestPositiveControlRank": 14
+      },
+      "fit": {
+        "slope": -0.00676416851266846,
+        "intercept": 0.8469667975374741
+      }
+    },
+    "cnn_affinity": {
+      "raw": {
+        "rhoVsHeavy": 0.786,
+        "top100MedianHeavy": 51.0,
+        "bestPositiveControlRank": 67
+      },
+      "ligand_efficiency": {
+        "rhoVsHeavy": -0.923,
+        "top100MedianHeavy": 5.0,
+        "bestPositiveControlRank": 2524
+      },
+      "sile_0.3": {
+        "rhoVsHeavy": 0.207,
+        "top100MedianHeavy": 16.0,
+        "bestPositiveControlRank": 68
+      },
+      "residual_linear": {
+        "rhoVsHeavy": 0.189,
+        "top100MedianHeavy": 24.0,
+        "bestPositiveControlRank": 35
+      },
+      "fit": {
+        "slope": 0.07025282895711735,
+        "intercept": 4.192646593197822
+      }
+    },
+    "cnn_vs": {
+      "raw": {
+        "rhoVsHeavy": 0.118,
+        "top100MedianHeavy": 31.0,
+        "bestPositiveControlRank": 6
+      },
+      "ligand_efficiency": {
+        "rhoVsHeavy": -0.78,
+        "top100MedianHeavy": 5.0,
+        "bestPositiveControlRank": 646
+      },
+      "sile_0.3": {
+        "rhoVsHeavy": -0.264,
+        "top100MedianHeavy": 20.0,
+        "bestPositiveControlRank": 16
+      },
+      "residual_linear": {
+        "rhoVsHeavy": 0.075,
+        "top100MedianHeavy": 30.5,
+        "bestPositiveControlRank": 6
+      },
+      "fit": {
+        "slope": 0.005189186413659703,
+        "intercept": 3.75528676917009
+      }
+    }
+  },
+  "top100": {
+    "libraryMedianHeavy": 25.0,
+    "topDecileThreshold": 40.0,
+    "byScore": {
+      "vina_kcal": {
+        "medianHeavy": 32.5,
+        "fractionTopDecile": 0.2,
+        "maxHeavy": 64.0,
+        "minHeavy": 21.0
+      },
+      "cnn_score": {
+        "medianHeavy": 23.0,
+        "fractionTopDecile": 0.01,
+        "maxHeavy": 41.0,
+        "minHeavy": 4.0
+      },
+      "cnn_affinity": {
+        "medianHeavy": 51.0,
+        "fractionTopDecile": 0.85,
+        "maxHeavy": 125.0,
+        "minHeavy": 30.0
+      },
+      "cnn_vs": {
+        "medianHeavy": 31.0,
+        "fractionTopDecile": 0.19,
+        "maxHeavy": 64.0,
+        "minHeavy": 16.0
+      }
+    }
+  },
+  "controlsPerRegion": {
+    "vina_kcal": {
+      "IVOSIDENIB": {
+        "6io0_A": {
+          "rank": 2261,
+          "of": 5036,
+          "percentile": 44.9,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 4711,
+          "of": 4970,
+          "percentile": 94.79,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 115,
+          "of": 5184,
+          "percentile": 2.22,
+          "ownStructure": true
+        }
+      },
+      "OLUTASIDENIB": {
+        "6io0_A": {
+          "rank": 1321,
+          "of": 5036,
+          "percentile": 26.23,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 39,
+          "of": 4970,
+          "percentile": 0.78,
+          "ownStructure": true
+        },
+        "8t7o_X": {
+          "rank": 1906,
+          "of": 5184,
+          "percentile": 36.77,
+          "ownStructure": false
+        }
+      },
+      "VORASIDENIB": {
+        "6io0_A": {
+          "rank": 1205,
+          "of": 5036,
+          "percentile": 23.93,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 1622,
+          "of": 4970,
+          "percentile": 32.64,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 1379,
+          "of": 5184,
+          "percentile": 26.6,
+          "ownStructure": false
+        }
+      },
+      "ENASIDENIB": {
+        "6io0_A": {
+          "rank": 375,
+          "of": 5036,
+          "percentile": 7.45,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 1176,
+          "of": 4970,
+          "percentile": 23.66,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 376,
+          "of": 5184,
+          "percentile": 7.25,
+          "ownStructure": false
+        }
+      }
+    },
+    "cnn_score": {
+      "IVOSIDENIB": {
+        "6io0_A": {
+          "rank": 1302,
+          "of": 5036,
+          "percentile": 25.85,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 3664,
+          "of": 4970,
+          "percentile": 73.72,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 5,
+          "of": 5184,
+          "percentile": 0.1,
+          "ownStructure": true
+        }
+      },
+      "OLUTASIDENIB": {
+        "6io0_A": {
+          "rank": 2126,
+          "of": 5036,
+          "percentile": 42.22,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 1,
+          "of": 4970,
+          "percentile": 0.02,
+          "ownStructure": true
+        },
+        "8t7o_X": {
+          "rank": 122,
+          "of": 5184,
+          "percentile": 2.35,
+          "ownStructure": false
+        }
+      },
+      "VORASIDENIB": {
+        "6io0_A": {
+          "rank": 981,
+          "of": 5036,
+          "percentile": 19.48,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 2579,
+          "of": 4970,
+          "percentile": 51.89,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 6,
+          "of": 5184,
+          "percentile": 0.12,
+          "ownStructure": false
+        }
+      },
+      "ENASIDENIB": {
+        "6io0_A": {
+          "rank": 1265,
+          "of": 5036,
+          "percentile": 25.12,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 2097,
+          "of": 4970,
+          "percentile": 42.19,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 400,
+          "of": 5184,
+          "percentile": 7.72,
+          "ownStructure": false
+        }
+      }
+    },
+    "cnn_affinity": {
+      "IVOSIDENIB": {
+        "6io0_A": {
+          "rank": 18,
+          "of": 5036,
+          "percentile": 0.36,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 104,
+          "of": 4970,
+          "percentile": 2.09,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 16,
+          "of": 5184,
+          "percentile": 0.31,
+          "ownStructure": true
+        }
+      },
+      "OLUTASIDENIB": {
+        "6io0_A": {
+          "rank": 980,
+          "of": 5036,
+          "percentile": 19.46,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 255,
+          "of": 4970,
+          "percentile": 5.13,
+          "ownStructure": true
+        },
+        "8t7o_X": {
+          "rank": 417,
+          "of": 5184,
+          "percentile": 8.04,
+          "ownStructure": false
+        }
+      },
+      "VORASIDENIB": {
+        "6io0_A": {
+          "rank": 812,
+          "of": 5036,
+          "percentile": 16.12,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 851,
+          "of": 4970,
+          "percentile": 17.12,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 768,
+          "of": 5184,
+          "percentile": 14.81,
+          "ownStructure": false
+        }
+      },
+      "ENASIDENIB": {
+        "6io0_A": {
+          "rank": 264,
+          "of": 5036,
+          "percentile": 5.24,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 246,
+          "of": 4970,
+          "percentile": 4.95,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 321,
+          "of": 5184,
+          "percentile": 6.19,
+          "ownStructure": false
+        }
+      }
+    },
+    "cnn_vs": {
+      "IVOSIDENIB": {
+        "6io0_A": {
+          "rank": 46,
+          "of": 5036,
+          "percentile": 0.91,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 1766,
+          "of": 4970,
+          "percentile": 35.53,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 1,
+          "of": 5184,
+          "percentile": 0.02,
+          "ownStructure": true
+        }
+      },
+      "OLUTASIDENIB": {
+        "6io0_A": {
+          "rank": 755,
+          "of": 5036,
+          "percentile": 14.99,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 6,
+          "of": 4970,
+          "percentile": 0.12,
+          "ownStructure": true
+        },
+        "8t7o_X": {
+          "rank": 131,
+          "of": 5184,
+          "percentile": 2.53,
+          "ownStructure": false
+        }
+      },
+      "VORASIDENIB": {
+        "6io0_A": {
+          "rank": 187,
+          "of": 5036,
+          "percentile": 3.71,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 1372,
+          "of": 4970,
+          "percentile": 27.61,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 63,
+          "of": 5184,
+          "percentile": 1.22,
+          "ownStructure": false
+        }
+      },
+      "ENASIDENIB": {
+        "6io0_A": {
+          "rank": 111,
+          "of": 5036,
+          "percentile": 2.2,
+          "ownStructure": false
+        },
+        "6u4j_A": {
+          "rank": 1126,
+          "of": 4970,
+          "percentile": 22.66,
+          "ownStructure": false
+        },
+        "8t7o_X": {
+          "rank": 151,
+          "of": 5184,
+          "percentile": 2.91,
+          "ownStructure": false
+        }
+      }
+    }
+  }
+}

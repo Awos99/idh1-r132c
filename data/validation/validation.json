@@ -1,0 +1,2440 @@
+{
+  "threshold": 2.0,
+  "settings": {
+    "exhaustiveness": 8,
+    "numModes": 9,
+    "cnn": "rescore",
+    "ph": 7.1,
+    "watersKept": false,
+    "cofactorKept": true
+  },
+  "results": [
+    {
+      "entry": "6IO0",
+      "copy": "A501",
+      "region": "A",
+      "ligand": "AOU",
+      "drug": "compound A (DS-1001B precursor chemotype)",
+      "inputShapeRmsd": 0.79,
+      "topPoseRmsd": 1.048,
+      "bestRmsd": 0.942,
+      "firstRank": 1,
+      "vina": -9.82378,
+      "cnnScore": 0.9511457682,
+      "cnnAffinity": 7.8208498955,
+      "nPoses": 9,
+      "passed": true,
+      "files": {
+        "crystal": "sdf/6io0_A501_crystal.sdf",
+        "input": "sdf/6io0_A501_input.sdf",
+        "poses": "sdf/6io0_A501_poses_deposited.sdf"
+      },
+      "allPoses": [
+        {
+          "rank": 1.0,
+          "rmsd_A": 1.0479852775876464,
+          "vina_kcal_per_mol": -9.82378,
+          "cnn_score": 0.9511457682,
+          "cnn_affinity": 7.8208498955
+        },
+        {
+          "rank": 2.0,
+          "rmsd_A": 0.9419820284388277,
+          "vina_kcal_per_mol": -9.78134,
+          "cnn_score": 0.9436343908,
+          "cnn_affinity": 7.8432769775
+        },
+        {
+          "rank": 3.0,
+          "rmsd_A": 2.1055442627509695,
+          "vina_kcal_per_mol": -10.50166,
+          "cnn_score": 0.9249966741,
+          "cnn_affinity": 7.9078383446
+        },
+        {
+          "rank": 4.0,
+          "rmsd_A": 4.566368438003156,
+          "vina_kcal_per_mol": -9.37696,
+          "cnn_score": 0.8156620264,
+          "cnn_affinity": 7.5536971092
+        },
+        {
+          "rank": 5.0,
+          "rmsd_A": 4.611764155053568,
+          "vina_kcal_per_mol": -9.14506,
+          "cnn_score": 0.7958644629,
+          "cnn_affinity": 7.6435394287
+        },
+        {
+          "rank": 6.0,
+          "rmsd_A": 4.051371866208083,
+          "vina_kcal_per_mol": -8.76572,
+          "cnn_score": 0.7427513599,
+          "cnn_affinity": 7.5092806816
+        },
+        {
+          "rank": 7.0,
+          "rmsd_A": 2.05850939394316,
+          "vina_kcal_per_mol": -7.72405,
+          "cnn_score": 0.7382852435,
+          "cnn_affinity": 7.6117320061
+        },
+        {
+          "rank": 8.0,
+          "rmsd_A": 2.529265402924744,
+          "vina_kcal_per_mol": -7.91287,
+          "cnn_score": 0.7047637701,
+          "cnn_affinity": 7.4731450081
+        },
+        {
+          "rank": 9.0,
+          "rmsd_A": 2.660860414495765,
+          "vina_kcal_per_mol": -5.86934,
+          "cnn_score": 0.6941334605,
+          "cnn_affinity": 7.4982085228
+        }
+      ],
+      "poseBusters": [
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": false,
+          "failed": [
+            "internal_steric_clash"
+          ]
+        },
+        {
+          "valid": false,
+          "failed": [
+            "internal_steric_clash"
+          ]
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        }
+      ],
+      "seconds": 128.2,
+      "reruns": [
+        {
+          "tag": "cnnnone",
+          "label": "cnn none",
+          "exhaustiveness": 8,
+          "cnn": "none",
+          "poses": "sdf/6io0_A501_cnnnone_poses_deposited.sdf",
+          "topPoseRmsd": 2.106,
+          "bestRmsd": 0.942,
+          "firstRank": 2,
+          "allPoses": [
+            {
+              "rank": 1.0,
+              "rmsd_A": 2.1055442627509695,
+              "vina_kcal_per_mol": -10.50166
+            },
+            {
+              "rank": 2.0,
+              "rmsd_A": 1.0479852775876464,
+              "vina_kcal_per_mol": -9.82378
+            },
+            {
+              "rank": 3.0,
+              "rmsd_A": 0.9419820284388277,
+              "vina_kcal_per_mol": -9.78134
+            },
+            {
+              "rank": 4.0,
+              "rmsd_A": 4.566368438003156,
+              "vina_kcal_per_mol": -9.37696
+            },
+            {
+              "rank": 5.0,
+              "rmsd_A": 4.611764155053568,
+              "vina_kcal_per_mol": -9.14506
+            },
+            {
+              "rank": 6.0,
+              "rmsd_A": 2.9701953651634083,
+              "vina_kcal_per_mol": -9.05697
+            },
+            {
+              "rank": 7.0,
+              "rmsd_A": 5.253264961961785,
+              "vina_kcal_per_mol": -9.03812
+            },
+            {
+              "rank": 8.0,
+              "rmsd_A": 7.80313255264647,
+              "vina_kcal_per_mol": -8.88251
+            },
+            {
+              "rank": 9.0,
+              "rmsd_A": 5.028716775797461,
+              "vina_kcal_per_mol": -8.85115
+            }
+          ],
+          "poseBusters": [
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": false,
+              "failed": [
+                "internal_steric_clash"
+              ]
+            },
+            {
+              "valid": false,
+              "failed": [
+                "internal_steric_clash"
+              ]
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            }
+          ],
+          "seconds": null
+        },
+        {
+          "tag": "regionM",
+          "label": "region M",
+          "exhaustiveness": 8,
+          "cnn": "rescore",
+          "poses": "sdf/6io0_A501_regionM_poses_deposited.sdf",
+          "topPoseRmsd": 13.881,
+          "bestRmsd": 12.87,
+          "firstRank": null,
+          "allPoses": [
+            {
+              "rank": 1.0,
+              "rmsd_A": 13.880812107267815,
+              "vina_kcal_per_mol": -11.05346,
+              "cnn_score": 0.9826108813,
+              "cnn_affinity": 8.2149848938
+            },
+            {
+              "rank": 2.0,
+              "rmsd_A": 14.148960242663943,
+              "vina_kcal_per_mol": -10.69649,
+              "cnn_score": 0.9490996599,
+              "cnn_affinity": 7.9625964165
+            },
+            {
+              "rank": 3.0,
+              "rmsd_A": 14.26035109374835,
+              "vina_kcal_per_mol": -11.39048,
+              "cnn_score": 0.9471234679,
+              "cnn_affinity": 8.0244426727
+            },
+            {
+              "rank": 4.0,
+              "rmsd_A": 14.077869408347448,
+              "vina_kcal_per_mol": -9.95762,
+              "cnn_score": 0.8424761891,
+              "cnn_affinity": 7.7638106346
+            },
+            {
+              "rank": 5.0,
+              "rmsd_A": 12.870050035597682,
+              "vina_kcal_per_mol": -9.36695,
+              "cnn_score": 0.7829742432,
+              "cnn_affinity": 7.5935921669
+            },
+            {
+              "rank": 6.0,
+              "rmsd_A": 12.996182143509406,
+              "vina_kcal_per_mol": -10.43971,
+              "cnn_score": 0.7649360299,
+              "cnn_affinity": 7.9352765083
+            },
+            {
+              "rank": 7.0,
+              "rmsd_A": 14.054327378437684,
+              "vina_kcal_per_mol": -10.84866,
+              "cnn_score": 0.7530780435,
+              "cnn_affinity": 7.6932396889
+            },
+            {
+              "rank": 8.0,
+              "rmsd_A": 13.25453621166594,
+              "vina_kcal_per_mol": -8.52777,
+              "cnn_score": 0.6963361502,
+              "cnn_affinity": 7.3611063957
+            },
+            {
+              "rank": 9.0,
+              "rmsd_A": 13.227827214820715,
+              "vina_kcal_per_mol": -10.00801,
+              "cnn_score": 0.6246264577,
+              "cnn_affinity": 7.3489699364
+            }
+          ],
+          "poseBusters": [
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": false,
+              "failed": [
+                "internal_steric_clash"
+              ]
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            }
+          ],
+          "seconds": 28.6
+        }
+      ]
+    },
+    {
+      "entry": "6IO0",
+      "copy": "B506",
+      "region": "B",
+      "ligand": "AOU",
+      "drug": "compound A (DS-1001B precursor chemotype)",
+      "inputShapeRmsd": 0.807,
+      "topPoseRmsd": 0.668,
+      "bestRmsd": 0.621,
+      "firstRank": 1,
+      "vina": -11.00397,
+      "cnnScore": 0.972428143,
+      "cnnAffinity": 7.9984135628,
+      "nPoses": 9,
+      "passed": true,
+      "files": {
+        "crystal": "sdf/6io0_B506_crystal.sdf",
+        "input": "sdf/6io0_B506_input.sdf",
+        "poses": "sdf/6io0_B506_poses_deposited.sdf"
+      },
+      "allPoses": [
+        {
+          "rank": 1.0,
+          "rmsd_A": 0.6684381398547207,
+          "vina_kcal_per_mol": -11.00397,
+          "cnn_score": 0.972428143,
+          "cnn_affinity": 7.9984135628
+        },
+        {
+          "rank": 2.0,
+          "rmsd_A": 0.6209257509953018,
+          "vina_kcal_per_mol": -11.01218,
+          "cnn_score": 0.9708552957,
+          "cnn_affinity": 7.9897589684
+        },
+        {
+          "rank": 3.0,
+          "rmsd_A": 2.107880992847448,
+          "vina_kcal_per_mol": -11.41613,
+          "cnn_score": 0.9683215022,
+          "cnn_affinity": 7.9830727577
+        },
+        {
+          "rank": 4.0,
+          "rmsd_A": 2.114554605037328,
+          "vina_kcal_per_mol": -11.40653,
+          "cnn_score": 0.9677829742,
+          "cnn_affinity": 7.9706749916
+        },
+        {
+          "rank": 5.0,
+          "rmsd_A": 2.607862713540612,
+          "vina_kcal_per_mol": -10.53042,
+          "cnn_score": 0.816609621,
+          "cnn_affinity": 7.7797760963
+        },
+        {
+          "rank": 6.0,
+          "rmsd_A": 4.233728996974962,
+          "vina_kcal_per_mol": -10.10317,
+          "cnn_score": 0.8153035045,
+          "cnn_affinity": 7.7858462334
+        },
+        {
+          "rank": 7.0,
+          "rmsd_A": 4.507229842858484,
+          "vina_kcal_per_mol": -9.91319,
+          "cnn_score": 0.7439782023,
+          "cnn_affinity": 7.5335273743
+        },
+        {
+          "rank": 8.0,
+          "rmsd_A": 3.0955046608568217,
+          "vina_kcal_per_mol": -9.36193,
+          "cnn_score": 0.7438497543,
+          "cnn_affinity": 7.6332039833
+        },
+        {
+          "rank": 9.0,
+          "rmsd_A": 4.870283285140046,
+          "vina_kcal_per_mol": -9.69501,
+          "cnn_score": 0.7375798821,
+          "cnn_affinity": 7.735086441
+        }
+      ],
+      "poseBusters": [
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": false,
+          "failed": [
+            "internal_steric_clash"
+          ]
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        }
+      ],
+      "seconds": 106.0,
+      "reruns": [
+        {
+          "tag": "cnnnone",
+          "label": "cnn none",
+          "exhaustiveness": 8,
+          "cnn": "none",
+          "poses": "sdf/6io0_B506_cnnnone_poses_deposited.sdf",
+          "topPoseRmsd": 2.108,
+          "bestRmsd": 0.621,
+          "firstRank": 3,
+          "allPoses": [
+            {
+              "rank": 1.0,
+              "rmsd_A": 2.107880992847448,
+              "vina_kcal_per_mol": -11.41613
+            },
+            {
+              "rank": 2.0,
+              "rmsd_A": 2.114554605037328,
+              "vina_kcal_per_mol": -11.40653
+            },
+            {
+              "rank": 3.0,
+              "rmsd_A": 0.6209257509953018,
+              "vina_kcal_per_mol": -11.01218
+            },
+            {
+              "rank": 4.0,
+              "rmsd_A": 0.6684381398547207,
+              "vina_kcal_per_mol": -11.00397
+            },
+            {
+              "rank": 5.0,
+              "rmsd_A": 4.308147443114047,
+              "vina_kcal_per_mol": -10.79672
+            },
+            {
+              "rank": 6.0,
+              "rmsd_A": 4.3023296628966445,
+              "vina_kcal_per_mol": -10.71357
+            },
+            {
+              "rank": 7.0,
+              "rmsd_A": 4.607183526155435,
+              "vina_kcal_per_mol": -10.63947
+            },
+            {
+              "rank": 8.0,
+              "rmsd_A": 4.6148848376492575,
+              "vina_kcal_per_mol": -10.62986
+            },
+            {
+              "rank": 9.0,
+              "rmsd_A": 4.758699545561337,
+              "vina_kcal_per_mol": -10.57809
+            }
+          ],
+          "poseBusters": [
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            }
+          ],
+          "seconds": null
+        },
+        {
+          "tag": "regionM",
+          "label": "region M",
+          "exhaustiveness": 8,
+          "cnn": "rescore",
+          "poses": "sdf/6io0_B506_regionM_poses_deposited.sdf",
+          "topPoseRmsd": 0.596,
+          "bestRmsd": 0.596,
+          "firstRank": 1,
+          "allPoses": [
+            {
+              "rank": 1.0,
+              "rmsd_A": 0.5955468380938944,
+              "vina_kcal_per_mol": -11.02033,
+              "cnn_score": 0.975399673,
+              "cnn_affinity": 8.1501836777
+            },
+            {
+              "rank": 2.0,
+              "rmsd_A": 0.9697553696524166,
+              "vina_kcal_per_mol": -10.82926,
+              "cnn_score": 0.968208909,
+              "cnn_affinity": 8.1458883286
+            },
+            {
+              "rank": 3.0,
+              "rmsd_A": 2.2285601901023657,
+              "vina_kcal_per_mol": -11.45372,
+              "cnn_score": 0.9559131861,
+              "cnn_affinity": 8.0365753174
+            },
+            {
+              "rank": 4.0,
+              "rmsd_A": 2.240559794026051,
+              "vina_kcal_per_mol": -11.38728,
+              "cnn_score": 0.9453819394,
+              "cnn_affinity": 8.0221643448
+            },
+            {
+              "rank": 5.0,
+              "rmsd_A": 3.1737636926793544,
+              "vina_kcal_per_mol": -9.31953,
+              "cnn_score": 0.8249589205,
+              "cnn_affinity": 7.5735812187
+            },
+            {
+              "rank": 6.0,
+              "rmsd_A": 2.611473436471054,
+              "vina_kcal_per_mol": -10.42642,
+              "cnn_score": 0.773745656,
+              "cnn_affinity": 7.8826947212
+            },
+            {
+              "rank": 7.0,
+              "rmsd_A": 2.2839498164895007,
+              "vina_kcal_per_mol": -8.61052,
+              "cnn_score": 0.6742707491,
+              "cnn_affinity": 7.3249144554
+            },
+            {
+              "rank": 8.0,
+              "rmsd_A": 2.1961741707990394,
+              "vina_kcal_per_mol": -8.45057,
+              "cnn_score": 0.6567819118,
+              "cnn_affinity": 7.3033695221
+            },
+            {
+              "rank": 9.0,
+              "rmsd_A": 4.528014112804595,
+              "vina_kcal_per_mol": -9.55479,
+              "cnn_score": 0.6356493235,
+              "cnn_affinity": 7.5586967468
+            }
+          ],
+          "poseBusters": [
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            }
+          ],
+          "seconds": 31.5
+        }
+      ]
+    },
+    {
+      "entry": "6U4J",
+      "copy": "A503",
+      "region": "A",
+      "ligand": "PWV",
+      "drug": "olutasidenib",
+      "inputShapeRmsd": 0.56,
+      "topPoseRmsd": 0.234,
+      "bestRmsd": 0.234,
+      "firstRank": 1,
+      "vina": -11.49739,
+      "cnnScore": 0.9939621687,
+      "cnnAffinity": 7.7358665466,
+      "nPoses": 9,
+      "passed": true,
+      "files": {
+        "crystal": "sdf/6u4j_A503_crystal.sdf",
+        "input": "sdf/6u4j_A503_input.sdf",
+        "poses": "sdf/6u4j_A503_poses_deposited.sdf"
+      },
+      "allPoses": [
+        {
+          "rank": 1.0,
+          "rmsd_A": 0.23360817036996798,
+          "vina_kcal_per_mol": -11.49739,
+          "cnn_score": 0.9939621687,
+          "cnn_affinity": 7.7358665466
+        },
+        {
+          "rank": 2.0,
+          "rmsd_A": 2.296106781198363,
+          "vina_kcal_per_mol": -6.00682,
+          "cnn_score": 0.6578922868,
+          "cnn_affinity": 7.1577811241
+        },
+        {
+          "rank": 3.0,
+          "rmsd_A": 1.6013541003797647,
+          "vina_kcal_per_mol": -10.24269,
+          "cnn_score": 0.6539541483,
+          "cnn_affinity": 7.3856506348
+        },
+        {
+          "rank": 4.0,
+          "rmsd_A": 2.0157693092774576,
+          "vina_kcal_per_mol": -9.21042,
+          "cnn_score": 0.6091731787,
+          "cnn_affinity": 7.068113327
+        },
+        {
+          "rank": 5.0,
+          "rmsd_A": 6.685438512490371,
+          "vina_kcal_per_mol": -10.62979,
+          "cnn_score": 0.5879390836,
+          "cnn_affinity": 7.1130423546
+        },
+        {
+          "rank": 6.0,
+          "rmsd_A": 6.765712370085295,
+          "vina_kcal_per_mol": -10.57034,
+          "cnn_score": 0.5075867772,
+          "cnn_affinity": 7.1746959686
+        },
+        {
+          "rank": 7.0,
+          "rmsd_A": 6.5195547460402175,
+          "vina_kcal_per_mol": -8.99727,
+          "cnn_score": 0.3429636657,
+          "cnn_affinity": 6.5163521767
+        },
+        {
+          "rank": 8.0,
+          "rmsd_A": 5.82926834610074,
+          "vina_kcal_per_mol": 8.02462,
+          "cnn_score": 0.2634693086,
+          "cnn_affinity": 5.7099614143
+        },
+        {
+          "rank": 9.0,
+          "rmsd_A": 6.851579783233571,
+          "vina_kcal_per_mol": -7.95728,
+          "cnn_score": 0.2591254711,
+          "cnn_affinity": 6.6550269127
+        }
+      ],
+      "poseBusters": [
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": false,
+          "failed": [
+            "minimum_distance_to_protein"
+          ]
+        },
+        {
+          "valid": true,
+          "failed": []
+        }
+      ],
+      "seconds": 68.0,
+      "reruns": [
+        {
+          "tag": "cnnnone",
+          "label": "cnn none",
+          "exhaustiveness": 8,
+          "cnn": "none",
+          "poses": "sdf/6u4j_A503_cnnnone_poses_deposited.sdf",
+          "topPoseRmsd": 0.234,
+          "bestRmsd": 0.234,
+          "firstRank": 1,
+          "allPoses": [
+            {
+              "rank": 1.0,
+              "rmsd_A": 0.23360817036996798,
+              "vina_kcal_per_mol": -11.49739
+            },
+            {
+              "rank": 2.0,
+              "rmsd_A": 6.746048910402976,
+              "vina_kcal_per_mol": -10.91619
+            },
+            {
+              "rank": 3.0,
+              "rmsd_A": 6.685438512490371,
+              "vina_kcal_per_mol": -10.62979
+            },
+            {
+              "rank": 4.0,
+              "rmsd_A": 1.6013541003797647,
+              "vina_kcal_per_mol": -10.24269
+            },
+            {
+              "rank": 5.0,
+              "rmsd_A": 3.046605076709506,
+              "vina_kcal_per_mol": -9.22075
+            },
+            {
+              "rank": 6.0,
+              "rmsd_A": 2.0157693092774576,
+              "vina_kcal_per_mol": -9.21042
+            },
+            {
+              "rank": 7.0,
+              "rmsd_A": 6.5195547460402175,
+              "vina_kcal_per_mol": -8.99727
+            },
+            {
+              "rank": 8.0,
+              "rmsd_A": 6.717826700023861,
+              "vina_kcal_per_mol": -8.80925
+            },
+            {
+              "rank": 9.0,
+              "rmsd_A": 9.599701990378238,
+              "vina_kcal_per_mol": -8.72073
+            }
+          ],
+          "poseBusters": [
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": false,
+              "failed": [
+                "minimum_distance_to_protein"
+              ]
+            },
+            {
+              "valid": true,
+              "failed": []
+            }
+          ],
+          "seconds": null
+        },
+        {
+          "tag": "regionM",
+          "label": "region M",
+          "exhaustiveness": 8,
+          "cnn": "rescore",
+          "poses": "sdf/6u4j_A503_regionM_poses_deposited.sdf",
+          "topPoseRmsd": 0.26,
+          "bestRmsd": 0.26,
+          "firstRank": 1,
+          "allPoses": [
+            {
+              "rank": 1.0,
+              "rmsd_A": 0.25976047736328217,
+              "vina_kcal_per_mol": -11.45686,
+              "cnn_score": 0.9933363199,
+              "cnn_affinity": 7.678296566
+            },
+            {
+              "rank": 2.0,
+              "rmsd_A": 16.603232645999995,
+              "vina_kcal_per_mol": -11.0102,
+              "cnn_score": 0.9887985587,
+              "cnn_affinity": 7.7977256775
+            },
+            {
+              "rank": 3.0,
+              "rmsd_A": 1.651613613651813,
+              "vina_kcal_per_mol": -10.25119,
+              "cnn_score": 0.9166457057,
+              "cnn_affinity": 7.3941054344
+            },
+            {
+              "rank": 4.0,
+              "rmsd_A": 6.640081020228594,
+              "vina_kcal_per_mol": -10.97191,
+              "cnn_score": 0.7011244893,
+              "cnn_affinity": 7.2191443443
+            },
+            {
+              "rank": 5.0,
+              "rmsd_A": 2.0271471744301155,
+              "vina_kcal_per_mol": -9.30785,
+              "cnn_score": 0.687351346,
+              "cnn_affinity": 7.0129437447
+            },
+            {
+              "rank": 6.0,
+              "rmsd_A": 6.737346386671834,
+              "vina_kcal_per_mol": -10.61925,
+              "cnn_score": 0.5578033924,
+              "cnn_affinity": 7.0638642311
+            },
+            {
+              "rank": 7.0,
+              "rmsd_A": 6.540181472742175,
+              "vina_kcal_per_mol": -9.02141,
+              "cnn_score": 0.3725922406,
+              "cnn_affinity": 6.592212677
+            },
+            {
+              "rank": 8.0,
+              "rmsd_A": 9.698803123623039,
+              "vina_kcal_per_mol": -9.49911,
+              "cnn_score": 0.3453492522,
+              "cnn_affinity": 6.0768914223
+            },
+            {
+              "rank": 9.0,
+              "rmsd_A": 6.719998687083206,
+              "vina_kcal_per_mol": -8.79202,
+              "cnn_score": 0.3304924071,
+              "cnn_affinity": 6.7584228516
+            }
+          ],
+          "poseBusters": [
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": false,
+              "failed": [
+                "minimum_distance_to_protein"
+              ]
+            }
+          ],
+          "seconds": 21.5
+        }
+      ]
+    },
+    {
+      "entry": "6U4J",
+      "copy": "B504",
+      "region": "B",
+      "ligand": "PWV",
+      "drug": "olutasidenib",
+      "inputShapeRmsd": 0.582,
+      "topPoseRmsd": 0.286,
+      "bestRmsd": 0.286,
+      "firstRank": 1,
+      "vina": -10.99029,
+      "cnnScore": 0.9781018496,
+      "cnnAffinity": 7.7785620689,
+      "nPoses": 9,
+      "passed": true,
+      "files": {
+        "crystal": "sdf/6u4j_B504_crystal.sdf",
+        "input": "sdf/6u4j_B504_input.sdf",
+        "poses": "sdf/6u4j_B504_poses_deposited.sdf"
+      },
+      "allPoses": [
+        {
+          "rank": 1.0,
+          "rmsd_A": 0.2863273426167789,
+          "vina_kcal_per_mol": -10.99029,
+          "cnn_score": 0.9781018496,
+          "cnn_affinity": 7.7785620689
+        },
+        {
+          "rank": 2.0,
+          "rmsd_A": 1.9060780842963625,
+          "vina_kcal_per_mol": -9.79253,
+          "cnn_score": 0.8327975273,
+          "cnn_affinity": 7.6440787315
+        },
+        {
+          "rank": 3.0,
+          "rmsd_A": 6.532043508173892,
+          "vina_kcal_per_mol": -10.92157,
+          "cnn_score": 0.7491821051,
+          "cnn_affinity": 7.6190719604
+        },
+        {
+          "rank": 4.0,
+          "rmsd_A": 2.039652805393634,
+          "vina_kcal_per_mol": -8.42841,
+          "cnn_score": 0.6470856071,
+          "cnn_affinity": 7.1612586975
+        },
+        {
+          "rank": 5.0,
+          "rmsd_A": 6.815276762653427,
+          "vina_kcal_per_mol": -10.04153,
+          "cnn_score": 0.6310232878,
+          "cnn_affinity": 7.312608242
+        },
+        {
+          "rank": 6.0,
+          "rmsd_A": 7.756599319389534,
+          "vina_kcal_per_mol": 5.29335,
+          "cnn_score": 0.5966212749,
+          "cnn_affinity": 6.4619026184
+        },
+        {
+          "rank": 7.0,
+          "rmsd_A": 8.090051199477491,
+          "vina_kcal_per_mol": -6.05704,
+          "cnn_score": 0.5006809235,
+          "cnn_affinity": 6.8198108673
+        },
+        {
+          "rank": 8.0,
+          "rmsd_A": 6.543820775699144,
+          "vina_kcal_per_mol": -8.14257,
+          "cnn_score": 0.4652273059,
+          "cnn_affinity": 7.2518362999
+        },
+        {
+          "rank": 9.0,
+          "rmsd_A": 5.501178288394148,
+          "vina_kcal_per_mol": -6.8389,
+          "cnn_score": 0.4411157072,
+          "cnn_affinity": 6.6682963371
+        }
+      ],
+      "poseBusters": [
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": false,
+          "failed": [
+            "minimum_distance_to_protein"
+          ]
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": false,
+          "failed": [
+            "minimum_distance_to_protein"
+          ]
+        },
+        {
+          "valid": true,
+          "failed": []
+        }
+      ],
+      "seconds": 80.5,
+      "reruns": [
+        {
+          "tag": "cnnnone",
+          "label": "cnn none",
+          "exhaustiveness": 8,
+          "cnn": "none",
+          "poses": "sdf/6u4j_B504_cnnnone_poses_deposited.sdf",
+          "topPoseRmsd": 0.286,
+          "bestRmsd": 0.286,
+          "firstRank": 1,
+          "allPoses": [
+            {
+              "rank": 1.0,
+              "rmsd_A": 0.2863273426167789,
+              "vina_kcal_per_mol": -10.99029
+            },
+            {
+              "rank": 2.0,
+              "rmsd_A": 6.532043508173892,
+              "vina_kcal_per_mol": -10.92157
+            },
+            {
+              "rank": 3.0,
+              "rmsd_A": 6.815276762653427,
+              "vina_kcal_per_mol": -10.04153
+            },
+            {
+              "rank": 4.0,
+              "rmsd_A": 1.9060780842963625,
+              "vina_kcal_per_mol": -9.79253
+            },
+            {
+              "rank": 5.0,
+              "rmsd_A": 6.346494855703988,
+              "vina_kcal_per_mol": -8.74656
+            },
+            {
+              "rank": 6.0,
+              "rmsd_A": 8.57652510434787,
+              "vina_kcal_per_mol": -8.46586
+            },
+            {
+              "rank": 7.0,
+              "rmsd_A": 2.039652805393634,
+              "vina_kcal_per_mol": -8.42841
+            },
+            {
+              "rank": 8.0,
+              "rmsd_A": 6.543820775699144,
+              "vina_kcal_per_mol": -8.14257
+            },
+            {
+              "rank": 9.0,
+              "rmsd_A": 2.902775943336504,
+              "vina_kcal_per_mol": -8.10122
+            }
+          ],
+          "poseBusters": [
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": false,
+              "failed": [
+                "minimum_distance_to_protein"
+              ]
+            },
+            {
+              "valid": true,
+              "failed": []
+            }
+          ],
+          "seconds": null
+        },
+        {
+          "tag": "regionM",
+          "label": "region M",
+          "exhaustiveness": 8,
+          "cnn": "rescore",
+          "poses": "sdf/6u4j_B504_regionM_poses_deposited.sdf",
+          "topPoseRmsd": 16.616,
+          "bestRmsd": 6.521,
+          "firstRank": null,
+          "allPoses": [
+            {
+              "rank": 1.0,
+              "rmsd_A": 16.616145337604628,
+              "vina_kcal_per_mol": -11.47496,
+              "cnn_score": 0.9926760793,
+              "cnn_affinity": 7.6715278625
+            },
+            {
+              "rank": 2.0,
+              "rmsd_A": 17.22082368233297,
+              "vina_kcal_per_mol": -10.97435,
+              "cnn_score": 0.7004029751,
+              "cnn_affinity": 7.2172169685
+            },
+            {
+              "rank": 3.0,
+              "rmsd_A": 16.43052736239467,
+              "vina_kcal_per_mol": -9.38273,
+              "cnn_score": 0.6907655001,
+              "cnn_affinity": 7.0434365273
+            },
+            {
+              "rank": 4.0,
+              "rmsd_A": 12.893452526596592,
+              "vina_kcal_per_mol": -8.26832,
+              "cnn_score": 0.6695919633,
+              "cnn_affinity": 6.4898223877
+            },
+            {
+              "rank": 5.0,
+              "rmsd_A": 6.521187829743904,
+              "vina_kcal_per_mol": -10.90829,
+              "cnn_score": 0.6013120413,
+              "cnn_affinity": 7.1796164513
+            },
+            {
+              "rank": 6.0,
+              "rmsd_A": 6.536992094442214,
+              "vina_kcal_per_mol": -8.16039,
+              "cnn_score": 0.4059090018,
+              "cnn_affinity": 6.9685940742
+            },
+            {
+              "rank": 7.0,
+              "rmsd_A": 14.595142060466557,
+              "vina_kcal_per_mol": -9.68055,
+              "cnn_score": 0.4013463855,
+              "cnn_affinity": 6.1953930855
+            },
+            {
+              "rank": 8.0,
+              "rmsd_A": 17.25656550114188,
+              "vina_kcal_per_mol": -9.3688,
+              "cnn_score": 0.3221082389,
+              "cnn_affinity": 6.7194552422
+            },
+            {
+              "rank": 9.0,
+              "rmsd_A": 14.470321521611051,
+              "vina_kcal_per_mol": -8.181,
+              "cnn_score": 0.2537872493,
+              "cnn_affinity": 6.0952086449
+            }
+          ],
+          "poseBusters": [
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": false,
+              "failed": [
+                "minimum_distance_to_protein"
+              ]
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            }
+          ],
+          "seconds": 21.4
+        }
+      ]
+    },
+    {
+      "entry": "8T7O",
+      "copy": "A502",
+      "region": "X",
+      "ligand": "IV3",
+      "drug": "ivosidenib",
+      "inputShapeRmsd": 3.639,
+      "topPoseRmsd": 4.15,
+      "bestRmsd": 3.492,
+      "firstRank": null,
+      "vina": -9.58867,
+      "cnnScore": 0.9877554178,
+      "cnnAffinity": 7.6129622459,
+      "nPoses": 9,
+      "passed": false,
+      "files": {
+        "crystal": "sdf/8t7o_A502_crystal.sdf",
+        "input": "sdf/8t7o_A502_input.sdf",
+        "poses": "sdf/8t7o_A502_poses_deposited.sdf"
+      },
+      "allPoses": [
+        {
+          "rank": 1.0,
+          "rmsd_A": 4.150120456992849,
+          "vina_kcal_per_mol": -9.58867,
+          "cnn_score": 0.9877554178,
+          "cnn_affinity": 7.6129622459
+        },
+        {
+          "rank": 2.0,
+          "rmsd_A": 4.830739056691913,
+          "vina_kcal_per_mol": -9.968,
+          "cnn_score": 0.9714184999,
+          "cnn_affinity": 8.5628242493
+        },
+        {
+          "rank": 3.0,
+          "rmsd_A": 4.82188820098161,
+          "vina_kcal_per_mol": -9.84051,
+          "cnn_score": 0.951564908,
+          "cnn_affinity": 8.3262224197
+        },
+        {
+          "rank": 4.0,
+          "rmsd_A": 5.848961852660968,
+          "vina_kcal_per_mol": -9.26819,
+          "cnn_score": 0.9255203605,
+          "cnn_affinity": 8.3942079544
+        },
+        {
+          "rank": 5.0,
+          "rmsd_A": 3.492471056126028,
+          "vina_kcal_per_mol": -9.35199,
+          "cnn_score": 0.9023886323,
+          "cnn_affinity": 7.6404938698
+        },
+        {
+          "rank": 6.0,
+          "rmsd_A": 4.552327433536114,
+          "vina_kcal_per_mol": -9.07172,
+          "cnn_score": 0.9007147551,
+          "cnn_affinity": 7.9613890648
+        },
+        {
+          "rank": 7.0,
+          "rmsd_A": 6.142630920684673,
+          "vina_kcal_per_mol": -9.40381,
+          "cnn_score": 0.8944622874,
+          "cnn_affinity": 8.0712280273
+        },
+        {
+          "rank": 8.0,
+          "rmsd_A": 5.085054911394367,
+          "vina_kcal_per_mol": -9.16763,
+          "cnn_score": 0.8865857124,
+          "cnn_affinity": 7.9274482727
+        },
+        {
+          "rank": 9.0,
+          "rmsd_A": 6.994532929349256,
+          "vina_kcal_per_mol": -9.99702,
+          "cnn_score": 0.8818799853,
+          "cnn_affinity": 8.2727193832
+        }
+      ],
+      "poseBusters": [
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        },
+        {
+          "valid": true,
+          "failed": []
+        }
+      ],
+      "seconds": 220.7,
+      "reruns": [
+        {
+          "tag": "cnnnone",
+          "label": "cnn none",
+          "exhaustiveness": 8,
+          "cnn": "none",
+          "poses": "sdf/8t7o_A502_cnnnone_poses_deposited.sdf",
+          "topPoseRmsd": 6.995,
+          "bestRmsd": 3.492,
+          "firstRank": null,
+          "allPoses": [
+            {
+              "rank": 1.0,
+              "rmsd_A": 6.994532929349256,
+              "vina_kcal_per_mol": -9.99702
+            },
+            {
+              "rank": 2.0,
+              "rmsd_A": 4.830739056691913,
+              "vina_kcal_per_mol": -9.968
+            },
+            {
+              "rank": 3.0,
+              "rmsd_A": 4.82188820098161,
+              "vina_kcal_per_mol": -9.84051
+            },
+            {
+              "rank": 4.0,
+              "rmsd_A": 4.150120456992849,
+              "vina_kcal_per_mol": -9.58867
+            },
+            {
+              "rank": 5.0,
+              "rmsd_A": 6.6674895143183015,
+              "vina_kcal_per_mol": -9.54483
+            },
+            {
+              "rank": 6.0,
+              "rmsd_A": 4.842351444328924,
+              "vina_kcal_per_mol": -9.53607
+            },
+            {
+              "rank": 7.0,
+              "rmsd_A": 6.142630920684673,
+              "vina_kcal_per_mol": -9.40381
+            },
+            {
+              "rank": 8.0,
+              "rmsd_A": 3.492471056126028,
+              "vina_kcal_per_mol": -9.35199
+            },
+            {
+              "rank": 9.0,
+              "rmsd_A": 5.745943551367827,
+              "vina_kcal_per_mol": -9.33657
+            }
+          ],
+          "poseBusters": [
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            }
+          ],
+          "seconds": null
+        },
+        {
+          "tag": "exh64",
+          "label": "exh 64",
+          "exhaustiveness": 64,
+          "cnn": "rescore",
+          "poses": "sdf/8t7o_A502_exh64_poses_deposited.sdf",
+          "topPoseRmsd": 4.15,
+          "bestRmsd": 1.866,
+          "firstRank": 5,
+          "allPoses": [
+            {
+              "rank": 1.0,
+              "rmsd_A": 4.150120456992849,
+              "vina_kcal_per_mol": -9.58867,
+              "cnn_score": 0.9877554178,
+              "cnn_affinity": 7.6129622459
+            },
+            {
+              "rank": 2.0,
+              "rmsd_A": 5.16758397061856,
+              "vina_kcal_per_mol": -9.64207,
+              "cnn_score": 0.9687740207,
+              "cnn_affinity": 8.3441991806
+            },
+            {
+              "rank": 3.0,
+              "rmsd_A": 2.4320998249509453,
+              "vina_kcal_per_mol": -9.58996,
+              "cnn_score": 0.9678605199,
+              "cnn_affinity": 8.2976055145
+            },
+            {
+              "rank": 4.0,
+              "rmsd_A": 5.953829922876448,
+              "vina_kcal_per_mol": -9.76861,
+              "cnn_score": 0.9672390223,
+              "cnn_affinity": 8.4835367203
+            },
+            {
+              "rank": 5.0,
+              "rmsd_A": 1.866210209046037,
+              "vina_kcal_per_mol": -9.37966,
+              "cnn_score": 0.9630911946,
+              "cnn_affinity": 7.6676216125
+            },
+            {
+              "rank": 6.0,
+              "rmsd_A": 4.811184866697152,
+              "vina_kcal_per_mol": -9.81044,
+              "cnn_score": 0.944717288,
+              "cnn_affinity": 8.3085441589
+            },
+            {
+              "rank": 7.0,
+              "rmsd_A": 6.144076566874666,
+              "vina_kcal_per_mol": -9.02375,
+              "cnn_score": 0.9424548745,
+              "cnn_affinity": 7.6929984093
+            },
+            {
+              "rank": 8.0,
+              "rmsd_A": 5.068333425043697,
+              "vina_kcal_per_mol": -9.99681,
+              "cnn_score": 0.9391176105,
+              "cnn_affinity": 8.3079652786
+            },
+            {
+              "rank": 9.0,
+              "rmsd_A": 3.9672534230445256,
+              "vina_kcal_per_mol": -9.49918,
+              "cnn_score": 0.9199763536,
+              "cnn_affinity": 7.690782547
+            }
+          ],
+          "poseBusters": [
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            }
+          ],
+          "seconds": 1446.8
+        },
+        {
+          "tag": "regionM",
+          "label": "region M",
+          "exhaustiveness": 8,
+          "cnn": "rescore",
+          "poses": "sdf/8t7o_A502_regionM_poses_deposited.sdf",
+          "topPoseRmsd": 4.216,
+          "bestRmsd": 1.634,
+          "firstRank": 2,
+          "allPoses": [
+            {
+              "rank": 1.0,
+              "rmsd_A": 4.216389485295128,
+              "vina_kcal_per_mol": -9.59195,
+              "cnn_score": 0.9922639728,
+              "cnn_affinity": 7.7304821014
+            },
+            {
+              "rank": 2.0,
+              "rmsd_A": 1.6335855834747635,
+              "vina_kcal_per_mol": -9.32259,
+              "cnn_score": 0.9696940184,
+              "cnn_affinity": 7.8974304199
+            },
+            {
+              "rank": 3.0,
+              "rmsd_A": 4.846444553912316,
+              "vina_kcal_per_mol": -9.86919,
+              "cnn_score": 0.9642980695,
+              "cnn_affinity": 8.2039937973
+            },
+            {
+              "rank": 4.0,
+              "rmsd_A": 5.365846989786875,
+              "vina_kcal_per_mol": -9.51646,
+              "cnn_score": 0.9480707049,
+              "cnn_affinity": 7.6769752502
+            },
+            {
+              "rank": 5.0,
+              "rmsd_A": 3.0807058209712017,
+              "vina_kcal_per_mol": -8.95972,
+              "cnn_score": 0.9226737022,
+              "cnn_affinity": 7.8868699074
+            },
+            {
+              "rank": 6.0,
+              "rmsd_A": 4.46131643658204,
+              "vina_kcal_per_mol": -9.50552,
+              "cnn_score": 0.9019280672,
+              "cnn_affinity": 7.7283172607
+            },
+            {
+              "rank": 7.0,
+              "rmsd_A": 4.9897018207504145,
+              "vina_kcal_per_mol": -9.35145,
+              "cnn_score": 0.8889834285,
+              "cnn_affinity": 7.8282227516
+            },
+            {
+              "rank": 8.0,
+              "rmsd_A": 5.623464252120578,
+              "vina_kcal_per_mol": -8.58502,
+              "cnn_score": 0.8810830712,
+              "cnn_affinity": 7.7241859436
+            },
+            {
+              "rank": 9.0,
+              "rmsd_A": 6.189338216288537,
+              "vina_kcal_per_mol": -8.99248,
+              "cnn_score": 0.8731511235,
+              "cnn_affinity": 7.6317839622
+            }
+          ],
+          "poseBusters": [
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": true,
+              "failed": []
+            },
+            {
+              "valid": false,
+              "failed": [
+                "internal_energy"
+              ]
+            }
+          ],
+          "seconds": 52.6
+        }
+      ]
+    }
+  ],
+  "timingsByExhaustiveness": {
+    "8": {
+      "runs": 40,
+      "meanSeconds": 29.7,
+      "meanSecondsPlaceableA": 16.4,
+      "placeableARuns": 18,
+      "jobs": [
+        {
+          "job": "CHEMBL1201014_p0_s0_A_poses.sdf",
+          "seconds": 17.4,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL1201014_p0_s0_M_poses.sdf",
+          "seconds": 16.5,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL1404_p0_s0_A_poses.sdf",
+          "seconds": 26.4,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL1404_p0_s0_M_poses.sdf",
+          "seconds": 29.1,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL1445_p0_s0_A_poses.sdf",
+          "seconds": 8.1,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL1445_p0_s0_M_poses.sdf",
+          "seconds": 10.8,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL1650443_p0_s0_A_poses.sdf",
+          "seconds": 17.9,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL1650443_p0_s0_M_poses.sdf",
+          "seconds": 20.7,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL2216870_p0_s0_A_poses.sdf",
+          "seconds": 19.4,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL2216870_p0_s0_M_poses.sdf",
+          "seconds": 24.9,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL23_p0_s0_A_poses.sdf",
+          "seconds": 19.3,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL23_p0_s0_M_poses.sdf",
+          "seconds": 24.1,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL400599_p0_s0_A_poses.sdf",
+          "seconds": 18.1,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL400599_p0_s0_M_poses.sdf",
+          "seconds": 21.3,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL406393_p0_s0_A_poses.sdf",
+          "seconds": 13.7,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL406393_p0_s0_M_poses.sdf",
+          "seconds": 15.1,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL4113131_p0_s0_A_poses.sdf",
+          "seconds": 36.6,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL4113131_p0_s0_M_poses.sdf",
+          "seconds": 34.9,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL451930_p0_s0_A_poses.sdf",
+          "seconds": 235.9,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL451930_p0_s0_M_poses.sdf",
+          "seconds": 245.5,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL462605_p0_s0_A_poses.sdf",
+          "seconds": 13.9,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL462605_p0_s0_M_poses.sdf",
+          "seconds": 16.2,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL498_p0_s0_A_poses.sdf",
+          "seconds": 10.5,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL498_p0_s0_M_poses.sdf",
+          "seconds": 14.8,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL5314365_p0_s0_A_poses.sdf",
+          "seconds": 64.1,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL5314365_p0_s0_M_poses.sdf",
+          "seconds": 61.3,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL580_p0_s0_A_poses.sdf",
+          "seconds": 11.6,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL580_p0_s0_M_poses.sdf",
+          "seconds": 13.7,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL677_p0_s0_A_poses.sdf",
+          "seconds": 7.4,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL677_p0_s0_M_poses.sdf",
+          "seconds": 11.0,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL734_p0_s0_A_poses.sdf",
+          "seconds": 6.1,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL734_p0_s0_M_poses.sdf",
+          "seconds": 7.9,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL746_p0_s0_A_poses.sdf",
+          "seconds": 14.5,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL746_p0_s0_M_poses.sdf",
+          "seconds": 16.2,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL918_p0_s0_A_poses.sdf",
+          "seconds": 7.3,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL918_p0_s0_M_poses.sdf",
+          "seconds": 10.1,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL946_p0_s0_A_poses.sdf",
+          "seconds": 7.9,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL946_p0_s0_M_poses.sdf",
+          "seconds": 10.8,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL9967_p0_s0_A_poses.sdf",
+          "seconds": 11.0,
+          "ok": true,
+          "mode": "dock",
+          "region": "A",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        },
+        {
+          "job": "CHEMBL9967_p0_s0_M_poses.sdf",
+          "seconds": 14.9,
+          "ok": true,
+          "mode": "dock",
+          "region": "M",
+          "exhaustiveness": 8,
+          "cnn_scoring": "rescore",
+          "cpu": null
+        }
+      ]
+    }
+  },
+  "referenceTimings": [
+    {
+      "job": "6io0_A501_poses.sdf",
+      "seconds": 128.2,
+      "ok": true,
+      "mode": "dock",
+      "exhaustiveness": 8
+    },
+    {
+      "job": "6io0_B506_poses.sdf",
+      "seconds": 106.0,
+      "ok": true,
+      "mode": "dock",
+      "exhaustiveness": 8
+    },
+    {
+      "job": "6u4j_A503_poses.sdf",
+      "seconds": 68.0,
+      "ok": true,
+      "mode": "dock",
+      "exhaustiveness": 8
+    },
+    {
+      "job": "6u4j_B504_poses.sdf",
+      "seconds": 80.5,
+      "ok": true,
+      "mode": "dock",
+      "exhaustiveness": 8
+    },
+    {
+      "job": "8t7o_A502_poses.sdf",
+      "seconds": 220.7,
+      "ok": true,
+      "mode": "dock",
+      "exhaustiveness": 8
+    },
+    {
+      "job": "6io0_A501_regionM_poses.sdf",
+      "seconds": 28.6,
+      "ok": true,
+      "mode": "dock",
+      "region": "M",
+      "exhaustiveness": 8,
+      "cnn_scoring": "rescore",
+      "cpu": null
+    },
+    {
+      "job": "6io0_B506_regionM_poses.sdf",
+      "seconds": 31.5,
+      "ok": true,
+      "mode": "dock",
+      "region": "M",
+      "exhaustiveness": 8,
+      "cnn_scoring": "rescore",
+      "cpu": null
+    },
+    {
+      "job": "6u4j_A503_regionM_poses.sdf",
+      "seconds": 21.5,
+      "ok": true,
+      "mode": "dock",
+      "region": "M",
+      "exhaustiveness": 8,
+      "cnn_scoring": "rescore",
+      "cpu": null
+    },
+    {
+      "job": "6u4j_B504_regionM_poses.sdf",
+      "seconds": 21.4,
+      "ok": true,
+      "mode": "dock",
+      "region": "M",
+      "exhaustiveness": 8,
+      "cnn_scoring": "rescore",
+      "cpu": null
+    },
+    {
+      "job": "8t7o_A502_regionM_poses.sdf",
+      "seconds": 52.6,
+      "ok": true,
+      "mode": "dock",
+      "region": "M",
+      "exhaustiveness": 8,
+      "cnn_scoring": "rescore",
+      "cpu": null
+    },
+    {
+      "job": "8t7o_A502_exh64_poses.sdf",
+      "seconds": 1446.8,
+      "ok": true,
+      "mode": "dock",
+      "exhaustiveness": 64
+    }
+  ],
+  "poseBusters": {
+    "checked": 144,
+    "valid": 130,
+    "topRanked": 16,
+    "topRankedValid": 16,
+    "topWrongButValid": 6,
+    "topWrongButValidBase": 1,
+    "worstRankInvalid": 4
+  },
+  "libraryScores": [
+    -9.28652,
+    -8.24862,
+    -7.94332,
+    -7.86234,
+    -7.46697,
+    -7.16912,
+    -6.39639,
+    -6.15363,
+    -6.0995,
+    -5.74998,
+    -5.61145,
+    -5.31063,
+    -5.25611,
+    -4.62966,
+    -4.12198,
+    -2.37254,
+    -1.91356,
+    -1.30003,
+    0.91112,
+    58.41029
+  ],
+  "screenRegions": [
+    {
+      "entry": "6io0",
+      "region": "A",
+      "variant": "R132C",
+      "site": "arg119_subpocket"
+    },
+    {
+      "entry": "6u4j",
+      "region": "A",
+      "variant": "R132H",
+      "site": "arg119_subpocket"
+    },
+    {
+      "entry": "8t7o",
+      "region": "X",
+      "variant": "R132H",
+      "site": "two_fold_axis"
+    }
+  ],
+  "siteRegionRuns": 15190,
+  "crossDocking": [
+    {
+      "pair": "AOU_into_6u4j_A",
+      "drug": "Compound A",
+      "ligand": "AOU",
+      "sourceEntry": "6IO0",
+      "sourceCopy": "A501",
+      "targetEntry": "6U4J",
+      "targetRegion": "A",
+      "pocketCaRmsd": 3.185,
+      "topRmsdGlobal": 5.33,
+      "bestRmsdGlobal": 5.33,
+      "topRmsdLocal": 4.962,
+      "bestRmsdLocal": 4.819,
+      "firstGoodGlobal": null,
+      "firstGoodLocal": null,
+      "vina": 42.56057,
+      "cnnScore": 0.451590687,
+      "cnnAffinity": 6.8545680046,
+      "nPoses": 9,
+      "passed": false
+    },
+    {
+      "pair": "PWV_into_6io0_A",
+      "drug": "Olutasidenib",
+      "ligand": "PWV",
+      "sourceEntry": "6U4J",
+      "sourceCopy": "A503",
+      "targetEntry": "6IO0",
+      "targetRegion": "A",
+      "pocketCaRmsd": 3.185,
+      "topRmsdGlobal": 3.324,
+      "bestRmsdGlobal": 3.324,
+      "topRmsdLocal": 2.526,
+      "bestRmsdLocal": 2.526,
+      "firstGoodGlobal": null,
+      "firstGoodLocal": null,
+      "vina": -7.88648,
+      "cnnScore": 0.6455927491,
+      "cnnAffinity": 6.7692875862,
+      "nPoses": 9,
+      "passed": false
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "screen": {
+    "runs": 15190,
+    "gpuHours": 125,
+    "meanSeconds": 29.7
+  },
+  "mmgbsa": {
+    "status": "deferred",
+    "tested": true,
+    "cost": {
+      "meanSecondsPerPose": 186.3,
+      "posesScored": 45,
+      "posesPerRun": 9,
+      "secondsPerRun": 1676.9,
+      "dockSecondsPerRun": 29.7,
+      "shortlistSize": 100,
+      "shortlistHours": 46.6,
+      "timesDocking": 56.5,
+      "wholeScreenHours": 7075,
+      "screenGpuHours": 125
+    },
+    "summary": {
+      "vina": {
+        "withinThreshold": 1,
+        "copies": 3,
+        "firstTry": 1,
+        "meanChosenRmsd": 3.11
+      },
+      "cnn": {
+        "withinThreshold": 2,
+        "copies": 3,
+        "firstTry": 1,
+        "meanChosenRmsd": 1.81
+      },
+      "mmgbsa": {
+        "withinThreshold": 2,
+        "copies": 3,
+        "firstTry": 1,
+        "meanChosenRmsd": 2.47
+      }
+    },
+    "copies": 3
+  },
+  "boltz2": {
+    "status": "run",
+    "licence": "MIT",
+    "secondsPerComplex": 38.65,
+    "secondsPerComplexFast": 19.48,
+    "gpu": "H100",
+    "benchmarkResidues": 858,
+    "receptorResidues": [
+      799,
+      827
+    ],
+    "receptorsNearBenchmark": true,
+    "receptors": [
+      {
+        "entry": "6IO0",
+        "chains": {
+          "A": 400,
+          "B": 400
+        },
+        "residues": 800
+      },
+      {
+        "entry": "6U4J",
+        "chains": {
+          "A": 415,
+          "B": 412
+        },
+        "residues": 827
+      },
+      {
+        "entry": "8T7O",
+        "chains": {
+          "A": 407,
+          "B": 392
+        },
+        "residues": 799
+      }
+    ],
+    "library": 2111,
+    "libraryRecords": 5381,
+    "withinRecommended": 2057,
+    "overRecommended": 54,
+    "overHardLimit": 0,
+    "recommendedMaxAtoms": 56,
+    "maxAtoms": 128,
+    "runs": 2057,
+    "wholeLibraryHours": 22.1,
+    "wholeLibraryHoursFast": 11.1,
+    "shortlistSize": 100,
+    "shortlistHours": 1.1,
+    "minGpuMemoryGb": 48,
+    "measured": {
+      "date": "2026-11-28",
+      "hardware": "RTX A6000, 48 GB (rented)",
+      "hardware_note": "Rented on vast.ai and destroyed after the results were pulled back and verified. The per-structure .npz files (pae, pde, plddt, pre_affinity) were not pulled and are gone with it; the structures, affinity and confidence JSONs are in data/interim/boltz/predictions/.\n",
+      "dollars_per_hour": 0.42,
+      "inputs_submitted": 101,
+      "inputs_processed": 100,
+      "structures_returned": 100,
+      "affinity_returned": 100,
+      "wall_clock_hours": 8.3,
+      "approximate_cost_usd": 5,
+      "seconds_per_structure": 170,
+      "seconds_per_affinity": 54,
+      "peak_gpu_mib": 48508,
+      "note": "The 170 s figure is the steady rate measured over 33 consecutive completions after the affinity phase had finished. Boltz runs the affinity phase while the structure phase is still going, and during that 45-minute overlap only 8 structures completed, so a rate computed across the whole run (340 s per structure) is an average over two different regimes rather than a cost per structure. Quote 170 s with the condition attached. Compare the documented floor of 38.65 s on an H100: the real cost on this receptor was about 4x that, on a slower card, at default settings.\n",
+      "failures": [
+        {
+          "compound": "PALONOSETRON",
+          "stage": "input processing, before the GPU",
+          "error": "ValueError: Failed to compute 3D conformer",
+          "note": "Quinuclidine, a bridged bicyclic. The same compound class failed conformer generation in stage 02, so this is the known RDKit ETKDG weakness and not a Boltz limitation.\n"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "what": "runtime benchmark, ligand affinity prediction",
+      "url": "https://docs.nvidia.com/nim/bionemo/boltz2/latest/performance.html",
+      "read": "2026-11-26",
+      "note": "Boltz-2 v1.6.0 on H100. The page does not state the sampling settings used for the benchmark, and NVIDIA's own worked example runs reduced settings (100 affinity sampling steps rather than the default 200, 3 affinity diffusion samples rather than 5). The quoted seconds are therefore a FLOOR, not an expected cost at defaults.\n"
+    },
+    {
+      "what": "memory and supported hardware",
+      "url": "https://docs.nvidia.com/nim/bionemo/boltz2/latest/support-matrix.html",
+      "read": "2026-11-26"
+    },
+    {
+      "what": "input format, ligand limits, options and defaults",
+      "url": "https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md",
+      "read": "2026-11-26"
+    }
+  ]
+}

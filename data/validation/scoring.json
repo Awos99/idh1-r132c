@@ -1,0 +1,171 @@
+{
+  "threshold": 2.0,
+  "copies": [
+    {
+      "entry": "6IO0",
+      "copy": "A501",
+      "drug": "compound A (DS-1001B precursor chemotype)",
+      "nPoses": 9,
+      "region": "A",
+      "screened": true,
+      "bestAvailable": 0.94,
+      "by": {
+        "vina": {
+          "chosenRmsd": 2.11,
+          "rankOfBest": 3,
+          "ok": false
+        },
+        "cnn": {
+          "chosenRmsd": 1.05,
+          "rankOfBest": 2,
+          "ok": true
+        },
+        "mmgbsa": {
+          "chosenRmsd": 1.05,
+          "rankOfBest": 2,
+          "ok": true
+        }
+      }
+    },
+    {
+      "entry": "6IO0",
+      "copy": "B506",
+      "drug": "compound A (DS-1001B precursor chemotype)",
+      "nPoses": 9,
+      "region": "B",
+      "screened": false,
+      "bestAvailable": 0.62,
+      "by": {
+        "vina": {
+          "chosenRmsd": 2.11,
+          "rankOfBest": 3,
+          "ok": false
+        },
+        "cnn": {
+          "chosenRmsd": 0.67,
+          "rankOfBest": 2,
+          "ok": true
+        },
+        "mmgbsa": {
+          "chosenRmsd": 2.11,
+          "rankOfBest": 3,
+          "ok": false
+        }
+      }
+    },
+    {
+      "entry": "6U4J",
+      "copy": "A503",
+      "drug": "olutasidenib",
+      "nPoses": 9,
+      "region": "A",
+      "screened": true,
+      "bestAvailable": 0.23,
+      "by": {
+        "vina": {
+          "chosenRmsd": 0.23,
+          "rankOfBest": 1,
+          "ok": true
+        },
+        "cnn": {
+          "chosenRmsd": 0.23,
+          "rankOfBest": 1,
+          "ok": true
+        },
+        "mmgbsa": {
+          "chosenRmsd": 0.23,
+          "rankOfBest": 1,
+          "ok": true
+        }
+      }
+    },
+    {
+      "entry": "6U4J",
+      "copy": "B504",
+      "drug": "olutasidenib",
+      "nPoses": 9,
+      "region": "B",
+      "screened": false,
+      "bestAvailable": 0.29,
+      "by": {
+        "vina": {
+          "chosenRmsd": 0.29,
+          "rankOfBest": 1,
+          "ok": true
+        },
+        "cnn": {
+          "chosenRmsd": 0.29,
+          "rankOfBest": 1,
+          "ok": true
+        },
+        "mmgbsa": {
+          "chosenRmsd": 0.29,
+          "rankOfBest": 1,
+          "ok": true
+        }
+      }
+    },
+    {
+      "entry": "8T7O",
+      "copy": "A502",
+      "drug": "ivosidenib",
+      "nPoses": 9,
+      "region": "X",
+      "screened": true,
+      "bestAvailable": 3.49,
+      "by": {
+        "vina": {
+          "chosenRmsd": 6.99,
+          "rankOfBest": 6,
+          "ok": false
+        },
+        "cnn": {
+          "chosenRmsd": 4.15,
+          "rankOfBest": 5,
+          "ok": false
+        },
+        "mmgbsa": {
+          "chosenRmsd": 6.14,
+          "rankOfBest": 2,
+          "ok": false
+        }
+      }
+    }
+  ],
+  "summary": {
+    "vina": {
+      "withinThreshold": 1,
+      "copies": 3,
+      "firstTry": 1,
+      "meanChosenRmsd": 3.11
+    },
+    "cnn": {
+      "withinThreshold": 2,
+      "copies": 3,
+      "firstTry": 1,
+      "meanChosenRmsd": 1.81
+    },
+    "mmgbsa": {
+      "withinThreshold": 2,
+      "copies": 3,
+      "firstTry": 1,
+      "meanChosenRmsd": 2.47
+    }
+  },
+  "screenedCopies": 3,
+  "checkCopies": 2,
+  "posesScored": 27,
+  "totalPosesScored": 45,
+  "cost": {
+    "meanSecondsPerPose": 186.3,
+    "posesScored": 45,
+    "posesPerRun": 9,
+    "secondsPerRun": 1676.9,
+    "dockSecondsPerRun": 29.7,
+    "shortlistSize": 100,
+    "shortlistHours": 46.6,
+    "timesDocking": 56.5,
+    "wholeScreenHours": 7075,
+    "screenGpuHours": 125
+  }
+}

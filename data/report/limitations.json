@@ -1,0 +1,15 @@
+{
+  "CHEMBL1491": "Hypotension in normotensive children, +1 charge",
+  "CHEMBL1349": "Rapidly converted to acyclovir in vivo, 5 d label",
+  "CHEMBL288441": "Oncology TKI toxicity, pose flagged near res. 132",
+  "CHEMBL595": "Adult-only, fluid retention and bone-loss warnings",
+  "CHEMBL24828": "Oncology TKI, QT prolongation boxed warning",
+  "CHEMBL1422": "Adult-only DPP-4 inhibitor, pancreatitis warning",
+  "CHEMBL3301612": "Adult-only oncology BRAF inhibitor",
+  "CHEMBL1770248": "Tightest MD pose (1.14 \u00c5), adult-only SGLT2i",
+  "CHEMBL1502": "8-week paediatric limit, PPI bone-fracture warning",
+  "CHEMBL2165326": "Adult hypertension, embryo-fetal boxed warning",
+  "CHEMBL2146883": "Adult-only oncology MEK inhibitor",
+  "CHEMBL65375": "Adult-only oncology combination (with trifluridine)",
+  "CHEMBL26": "Non-US antipsychotic, dopamine/prolactin effects"
+}

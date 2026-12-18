@@ -1,0 +1,1935 @@
+{
+ "depth": 400,
+ "keep": 100,
+ "primary": "cnn_score",
+ "posesChecked": 438,
+ "secondsPerPose": 1.52,
+ "survivors": 399,
+ "removed": 1,
+ "lostBestPose": 9,
+ "margin": 299,
+ "rejectionsByCheck": {
+  "non-aromatic_ring_non-flatness": 27,
+  "minimum_distance_to_protein": 10,
+  "internal_steric_clash": 10,
+  "volume_overlap_with_protein": 4,
+  "internal_energy": 2
+ },
+ "removedCompounds": [
+  {
+   "rank": 145,
+   "name": "CEPHALORIDINE",
+   "heavy": 28.0,
+   "poses": 27,
+   "why": [
+    "internal_energy",
+    "internal_steric_clash",
+    "minimum_distance_to_protein",
+    "non-aromatic_ring_non-flatness",
+    "volume_overlap_with_protein"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "rank": 1,
+   "was": 1,
+   "id": "CHEMBL4297610",
+   "name": "OLUTASIDENIB",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL4297610_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 7.6828,
+    "cnn_score": 0.9938,
+    "cnn_affinity": 7.731,
+    "vina_kcal": -11.4441
+   },
+   "control": "positive"
+  },
+  {
+   "rank": 2,
+   "was": 2,
+   "id": "CHEMBL1262",
+   "name": "OXICONAZOLE",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL1262_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 7.3501,
+    "cnn_score": 0.987,
+    "cnn_affinity": 7.4466,
+    "vina_kcal": -6.8643
+   },
+   "control": null
+  },
+  {
+   "rank": 3,
+   "was": 3,
+   "id": "CHEMBL808",
+   "name": "ECONAZOLE",
+   "heavy": 24.0,
+   "libraryId": "CHEMBL808_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.2056,
+    "cnn_score": 0.9857,
+    "cnn_affinity": 6.2956,
+    "vina_kcal": -6.7092
+   },
+   "control": null
+  },
+  {
+   "rank": 4,
+   "was": 4,
+   "id": "CHEMBL1200438",
+   "name": "TIOCONAZOLE",
+   "heavy": 23.0,
+   "libraryId": "CHEMBL1200438_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.9005,
+    "cnn_score": 0.9851,
+    "cnn_affinity": 5.9894,
+    "vina_kcal": -5.7658
+   },
+   "control": null
+  },
+  {
+   "rank": 5,
+   "was": 5,
+   "id": "CHEMBL1200725",
+   "name": "SERTACONAZOLE",
+   "heavy": 27.0,
+   "libraryId": "CHEMBL1200725_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.9763,
+    "cnn_score": 0.9824,
+    "cnn_affinity": 7.1013,
+    "vina_kcal": -7.9042
+   },
+   "control": null
+  },
+  {
+   "rank": 6,
+   "was": 6,
+   "id": "CHEMBL24828",
+   "name": "VANDETANIB",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL24828_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 8.2885,
+    "cnn_score": 0.9819,
+    "cnn_affinity": 8.4409,
+    "vina_kcal": -11.6086
+   },
+   "control": null
+  },
+  {
+   "rank": 7,
+   "was": 7,
+   "id": "CHEMBL3989958",
+   "name": "IVOSIDENIB",
+   "heavy": 41.0,
+   "libraryId": "CHEMBL3989958_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 7.7791,
+    "cnn_score": 0.9813,
+    "cnn_affinity": 7.9276,
+    "vina_kcal": -9.8206
+   },
+   "control": "positive"
+  },
+  {
+   "rank": 8,
+   "was": 8,
+   "id": "CHEMBL4279047",
+   "name": "VORASIDENIB",
+   "heavy": 27.0,
+   "libraryId": "CHEMBL4279047_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.4363,
+    "cnn_score": 0.9764,
+    "cnn_affinity": 6.5916,
+    "vina_kcal": -7.4163
+   },
+   "control": "positive"
+  },
+  {
+   "rank": 9,
+   "was": 9,
+   "id": "CHEMBL277062",
+   "name": "BROMAZEPAM",
+   "heavy": 19.0,
+   "libraryId": "CHEMBL277062_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.5588,
+    "cnn_score": 0.9735,
+    "cnn_affinity": 6.7373,
+    "vina_kcal": -9.3024
+   },
+   "control": null
+  },
+  {
+   "rank": 10,
+   "was": 10,
+   "id": "CHEMBL1597",
+   "name": "DIMERCAPROL",
+   "heavy": 6.0,
+   "libraryId": "CHEMBL1597_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.3387,
+    "cnn_score": 0.9713,
+    "cnn_affinity": 3.4372,
+    "vina_kcal": -2.5126
+   },
+   "control": null
+  },
+  {
+   "rank": 11,
+   "was": 11,
+   "id": "CHEMBL44618",
+   "name": "CHLOROFORM",
+   "heavy": 4.0,
+   "libraryId": "CHEMBL44618_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.2703,
+    "cnn_score": 0.9712,
+    "cnn_affinity": 3.3674,
+    "vina_kcal": -2.4812
+   },
+   "control": null
+  },
+  {
+   "rank": 12,
+   "was": 12,
+   "id": "CHEMBL1107",
+   "name": "HALOFANTRINE",
+   "heavy": 33.0,
+   "libraryId": "CHEMBL1107_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.9918,
+    "cnn_score": 0.971,
+    "cnn_affinity": 7.2006,
+    "vina_kcal": -7.3754
+   },
+   "control": null
+  },
+  {
+   "rank": 13,
+   "was": 13,
+   "id": "CHEMBL1651990",
+   "name": "FENTICONAZOLE",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL1651990_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.6362,
+    "cnn_score": 0.9706,
+    "cnn_affinity": 6.8374,
+    "vina_kcal": -7.1685
+   },
+   "control": null
+  },
+  {
+   "rank": 14,
+   "was": 14,
+   "id": "CHEMBL1502",
+   "name": "PANTOPRAZOLE",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL1502_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 7.0479,
+    "cnn_score": 0.9702,
+    "cnn_affinity": 7.2641,
+    "vina_kcal": -8.9008
+   },
+   "control": null
+  },
+  {
+   "rank": 15,
+   "was": 15,
+   "id": "CHEMBL3940890",
+   "name": "ACORAMIDIS",
+   "heavy": 21.0,
+   "libraryId": "CHEMBL3940890_p0_s0",
+   "entry": "6io0",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.348,
+    "cnn_score": 0.9699,
+    "cnn_affinity": 6.5448,
+    "vina_kcal": -8.1705
+   },
+   "control": null
+  },
+  {
+   "rank": 16,
+   "was": 16,
+   "id": "CHEMBL91",
+   "name": "MICONAZOLE",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL91_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 7.0803,
+    "cnn_score": 0.9672,
+    "cnn_affinity": 7.3207,
+    "vina_kcal": -6.716
+   },
+   "control": null
+  },
+  {
+   "rank": 17,
+   "was": 17,
+   "id": "CHEMBL506",
+   "name": "PRIMAQUINE",
+   "heavy": 19.0,
+   "libraryId": "CHEMBL506_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.8056,
+    "cnn_score": 0.967,
+    "cnn_affinity": 7.0377,
+    "vina_kcal": -7.348
+   },
+   "control": null
+  },
+  {
+   "rank": 18,
+   "was": 18,
+   "id": "CHEMBL1079",
+   "name": "TIZANIDINE",
+   "heavy": 16.0,
+   "libraryId": "CHEMBL1079_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.2125,
+    "cnn_score": 0.9667,
+    "cnn_affinity": 6.4267,
+    "vina_kcal": -7.1105
+   },
+   "control": null
+  },
+  {
+   "rank": 19,
+   "was": 19,
+   "id": "CHEMBL2146883",
+   "name": "COBIMETINIB",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL2146883_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 7.1284,
+    "cnn_score": 0.9662,
+    "cnn_affinity": 7.378,
+    "vina_kcal": -7.3928
+   },
+   "control": null
+  },
+  {
+   "rank": 20,
+   "was": 20,
+   "id": "CHEMBL1308",
+   "name": "FOMEPIZOLE",
+   "heavy": 6.0,
+   "libraryId": "CHEMBL1308_p0_s0",
+   "entry": "6io0",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.1408,
+    "cnn_score": 0.9653,
+    "cnn_affinity": 3.2536,
+    "vina_kcal": -3.234
+   },
+   "control": null
+  },
+  {
+   "rank": 21,
+   "was": 21,
+   "id": "CHEMBL388590",
+   "name": "BENZBROMARONE",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL388590_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 7.3103,
+    "cnn_score": 0.9647,
+    "cnn_affinity": 7.5777,
+    "vina_kcal": -10.1231
+   },
+   "control": null
+  },
+  {
+   "rank": 22,
+   "was": 22,
+   "id": "CHEMBL931",
+   "name": "HALOTHANE",
+   "heavy": 7.0,
+   "libraryId": "CHEMBL931_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.3936,
+    "cnn_score": 0.9643,
+    "cnn_affinity": 3.5194,
+    "vina_kcal": -3.2781
+   },
+   "control": null
+  },
+  {
+   "rank": 23,
+   "was": 23,
+   "id": "CHEMBL187709",
+   "name": "TRIPARANOL",
+   "heavy": 31.0,
+   "libraryId": "CHEMBL187709_p1_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.5488,
+    "cnn_score": 0.9637,
+    "cnn_affinity": 6.7952,
+    "vina_kcal": -7.7012
+   },
+   "control": null
+  },
+  {
+   "rank": 24,
+   "was": 24,
+   "id": "CHEMBL232201",
+   "name": "BENZIODARONE",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL232201_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 7.3927,
+    "cnn_score": 0.9612,
+    "cnn_affinity": 7.691,
+    "vina_kcal": -9.068
+   },
+   "control": null
+  },
+  {
+   "rank": 25,
+   "was": 25,
+   "id": "CHEMBL26",
+   "name": "SULPIRIDE",
+   "heavy": 23.0,
+   "libraryId": "CHEMBL26_p3_s1",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 7.0827,
+    "cnn_score": 0.9596,
+    "cnn_affinity": 7.3806,
+    "vina_kcal": -8.0111
+   },
+   "control": null
+  },
+  {
+   "rank": 26,
+   "was": 26,
+   "id": "CHEMBL146095",
+   "name": "GLAFENINE",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL146095_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.7426,
+    "cnn_score": 0.9585,
+    "cnn_affinity": 5.9914,
+    "vina_kcal": -6.9851
+   },
+   "control": null
+  },
+  {
+   "rank": 27,
+   "was": 27,
+   "id": "CHEMBL864",
+   "name": "CARBINOXAMINE",
+   "heavy": 20.0,
+   "libraryId": "CHEMBL864_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.246,
+    "cnn_score": 0.9576,
+    "cnn_affinity": 5.4783,
+    "vina_kcal": -5.2295
+   },
+   "control": null
+  },
+  {
+   "rank": 28,
+   "was": 28,
+   "id": "CHEMBL1626",
+   "name": "CLEMASTINE",
+   "heavy": 24.0,
+   "libraryId": "CHEMBL1626_p1_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.5942,
+    "cnn_score": 0.9573,
+    "cnn_affinity": 5.8438,
+    "vina_kcal": -6.3323
+   },
+   "control": null
+  },
+  {
+   "rank": 29,
+   "was": 29,
+   "id": "CHEMBL1200733",
+   "name": "DESFLURANE",
+   "heavy": 10.0,
+   "libraryId": "CHEMBL1200733_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.1454,
+    "cnn_score": 0.9565,
+    "cnn_affinity": 3.2884,
+    "vina_kcal": -4.3427
+   },
+   "control": null
+  },
+  {
+   "rank": 30,
+   "was": 30,
+   "id": "CHEMBL1697686",
+   "name": "CLOFOREX",
+   "heavy": 17.0,
+   "libraryId": "CHEMBL1697686_p1_s0",
+   "entry": "6io0",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.1006,
+    "cnn_score": 0.9551,
+    "cnn_affinity": 5.3401,
+    "vina_kcal": -5.8545
+   },
+   "control": null
+  },
+  {
+   "rank": 31,
+   "was": 31,
+   "id": "CHEMBL1770248",
+   "name": "ERTUGLIFLOZIN",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL1770248_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.8254,
+    "cnn_score": 0.9549,
+    "cnn_affinity": 7.1475,
+    "vina_kcal": -10.7518
+   },
+   "control": null
+  },
+  {
+   "rank": 32,
+   "was": 32,
+   "id": "CHEMBL54",
+   "name": "HALOPERIDOL",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL54_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.5779,
+    "cnn_score": 0.9544,
+    "cnn_affinity": 5.8443,
+    "vina_kcal": -6.6544
+   },
+   "control": null
+  },
+  {
+   "rank": 33,
+   "was": 33,
+   "id": "CHEMBL894",
+   "name": "BUPROPION",
+   "heavy": 16.0,
+   "libraryId": "CHEMBL894_p1_s1",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 4.9624,
+    "cnn_score": 0.9536,
+    "cnn_affinity": 5.2037,
+    "vina_kcal": -6.5768
+   },
+   "control": null
+  },
+  {
+   "rank": 34,
+   "was": 34,
+   "id": "CHEMBL1200967",
+   "name": "BROMODIPHENHYDRAMINE",
+   "heavy": 20.0,
+   "libraryId": "CHEMBL1200967_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.4374,
+    "cnn_score": 0.9535,
+    "cnn_affinity": 5.7026,
+    "vina_kcal": -5.8035
+   },
+   "control": null
+  },
+  {
+   "rank": 35,
+   "was": 35,
+   "id": "CHEMBL1422",
+   "name": "SITAGLIPTIN",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL1422_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.6286,
+    "cnn_score": 0.953,
+    "cnn_affinity": 6.9558,
+    "vina_kcal": -8.4864
+   },
+   "control": null
+  },
+  {
+   "rank": 36,
+   "was": 36,
+   "id": "CHEMBL1021",
+   "name": "NEPAFENAC",
+   "heavy": 19.0,
+   "libraryId": "CHEMBL1021_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.882,
+    "cnn_score": 0.9527,
+    "cnn_affinity": 6.1741,
+    "vina_kcal": -8.8523
+   },
+   "control": null
+  },
+  {
+   "rank": 37,
+   "was": 37,
+   "id": "CHEMBL652",
+   "name": "FLECAINIDE",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL652_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.57,
+    "cnn_score": 0.9519,
+    "cnn_affinity": 5.8516,
+    "vina_kcal": -6.7532
+   },
+   "control": null
+  },
+  {
+   "rank": 38,
+   "was": 38,
+   "id": "CHEMBL1256",
+   "name": "ISOFLURANE",
+   "heavy": 10.0,
+   "libraryId": "CHEMBL1256_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.3706,
+    "cnn_score": 0.9516,
+    "cnn_affinity": 3.542,
+    "vina_kcal": -4.3024
+   },
+   "control": null
+  },
+  {
+   "rank": 39,
+   "was": 39,
+   "id": "CHEMBL1111",
+   "name": "AMBRISENTAN",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL1111_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.8271,
+    "cnn_score": 0.9512,
+    "cnn_affinity": 6.1261,
+    "vina_kcal": -8.1376
+   },
+   "control": null
+  },
+  {
+   "rank": 40,
+   "was": 40,
+   "id": "CHEMBL1491",
+   "name": "AMLODIPINE",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL1491_p1_s2",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.0075,
+    "cnn_score": 0.9508,
+    "cnn_affinity": 6.3184,
+    "vina_kcal": -5.7672
+   },
+   "control": null
+  },
+  {
+   "rank": 41,
+   "was": 41,
+   "id": "CHEMBL41",
+   "name": "FLUOXETINE",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL41_p1_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.2694,
+    "cnn_score": 0.9507,
+    "cnn_affinity": 5.5425,
+    "vina_kcal": -7.4985
+   },
+   "control": null
+  },
+  {
+   "rank": 42,
+   "was": 42,
+   "id": "CHEMBL820",
+   "name": "BUSULFAN",
+   "heavy": 14.0,
+   "libraryId": "CHEMBL820_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.8537,
+    "cnn_score": 0.9505,
+    "cnn_affinity": 4.0543,
+    "vina_kcal": -4.6264
+   },
+   "control": null
+  },
+  {
+   "rank": 43,
+   "was": 43,
+   "id": "CHEMBL1480",
+   "name": "FELODIPINE",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL1480_p0_s2",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.2774,
+    "cnn_score": 0.9501,
+    "cnn_affinity": 6.6069,
+    "vina_kcal": -6.8932
+   },
+   "control": null
+  },
+  {
+   "rank": 44,
+   "was": 44,
+   "id": "CHEMBL65375",
+   "name": "TIPIRACIL",
+   "heavy": 16.0,
+   "libraryId": "CHEMBL65375_p3_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 7.3161,
+    "cnn_score": 0.9495,
+    "cnn_affinity": 7.7053,
+    "vina_kcal": -6.9428
+   },
+   "control": null
+  },
+  {
+   "rank": 45,
+   "was": 45,
+   "id": "CHEMBL1295",
+   "name": "BUTOCONAZOLE",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL1295_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.8846,
+    "cnn_score": 0.9492,
+    "cnn_affinity": 7.2528,
+    "vina_kcal": -6.6593
+   },
+   "control": null
+  },
+  {
+   "rank": 46,
+   "was": 46,
+   "id": "CHEMBL1172",
+   "name": "DESLORATADINE",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL1172_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.1185,
+    "cnn_score": 0.9491,
+    "cnn_affinity": 6.4468,
+    "vina_kcal": -7.4567
+   },
+   "control": null
+  },
+  {
+   "rank": 47,
+   "was": 47,
+   "id": "CHEMBL404108",
+   "name": "LUMIRACOXIB",
+   "heavy": 20.0,
+   "libraryId": "CHEMBL404108_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.2499,
+    "cnn_score": 0.9488,
+    "cnn_affinity": 6.5869,
+    "vina_kcal": -9.7888
+   },
+   "control": null
+  },
+  {
+   "rank": 48,
+   "was": 48,
+   "id": "CHEMBL2107825",
+   "name": "TENOFOVIR ALAFENAMIDE",
+   "heavy": 33.0,
+   "libraryId": "CHEMBL2107825_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.5225,
+    "cnn_score": 0.9487,
+    "cnn_affinity": 5.8212,
+    "vina_kcal": -7.0619
+   },
+   "control": null
+  },
+  {
+   "rank": 49,
+   "was": 49,
+   "id": "CHEMBL1289",
+   "name": "HALOPROGIN",
+   "heavy": 14.0,
+   "libraryId": "CHEMBL1289_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 4.5661,
+    "cnn_score": 0.9486,
+    "cnn_affinity": 4.8134,
+    "vina_kcal": -5.432
+   },
+   "control": null
+  },
+  {
+   "rank": 50,
+   "was": 50,
+   "id": "CHEMBL1239",
+   "name": "BENZYL BENZOATE",
+   "heavy": 16.0,
+   "libraryId": "CHEMBL1239_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 4.4476,
+    "cnn_score": 0.9485,
+    "cnn_affinity": 4.6892,
+    "vina_kcal": -6.9369
+   },
+   "control": null
+  },
+  {
+   "rank": 51,
+   "was": 51,
+   "id": "CHEMBL1341",
+   "name": "METHOXYFLURANE",
+   "heavy": 8.0,
+   "libraryId": "CHEMBL1341_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.2848,
+    "cnn_score": 0.9484,
+    "cnn_affinity": 3.4636,
+    "vina_kcal": -3.8469
+   },
+   "control": null
+  },
+  {
+   "rank": 52,
+   "was": 52,
+   "id": "CHEMBL35",
+   "name": "FUROSEMIDE",
+   "heavy": 21.0,
+   "libraryId": "CHEMBL35_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.1307,
+    "cnn_score": 0.948,
+    "cnn_affinity": 6.467,
+    "vina_kcal": -8.7796
+   },
+   "control": null
+  },
+  {
+   "rank": 53,
+   "was": 53,
+   "id": "CHEMBL505",
+   "name": "CHLORPHENIRAMINE",
+   "heavy": 19.0,
+   "libraryId": "CHEMBL505_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.4596,
+    "cnn_score": 0.9478,
+    "cnn_affinity": 5.7604,
+    "vina_kcal": -5.3273
+   },
+   "control": null
+  },
+  {
+   "rank": 54,
+   "was": 54,
+   "id": "CHEMBL1257",
+   "name": "ENFLURANE",
+   "heavy": 10.0,
+   "libraryId": "CHEMBL1257_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.2656,
+    "cnn_score": 0.9477,
+    "cnn_affinity": 3.4458,
+    "vina_kcal": -4.1838
+   },
+   "control": null
+  },
+  {
+   "rank": 55,
+   "was": 55,
+   "id": "CHEMBL1801800",
+   "name": "METABROMSALAN",
+   "heavy": 18.0,
+   "libraryId": "CHEMBL1801800_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.3127,
+    "cnn_score": 0.9475,
+    "cnn_affinity": 5.607,
+    "vina_kcal": -7.2544
+   },
+   "control": null
+  },
+  {
+   "rank": 56,
+   "was": 56,
+   "id": "CHEMBL602",
+   "name": "CYSTEAMINE",
+   "heavy": 4.0,
+   "libraryId": "CHEMBL602_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.1305,
+    "cnn_score": 0.9472,
+    "cnn_affinity": 3.305,
+    "vina_kcal": -1.4543
+   },
+   "control": null
+  },
+  {
+   "rank": 57,
+   "was": 57,
+   "id": "CHEMBL1808388",
+   "name": "BEXAGLIFLOZIN",
+   "heavy": 32.0,
+   "libraryId": "CHEMBL1808388_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.7992,
+    "cnn_score": 0.9468,
+    "cnn_affinity": 7.1812,
+    "vina_kcal": -10.5217
+   },
+   "control": null
+  },
+  {
+   "rank": 58,
+   "was": 58,
+   "id": "CHEMBL2106441",
+   "name": "NOXYTIOLIN",
+   "heavy": 7.0,
+   "libraryId": "CHEMBL2106441_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.5985,
+    "cnn_score": 0.9466,
+    "cnn_affinity": 3.8014,
+    "vina_kcal": -2.4522
+   },
+   "control": null
+  },
+  {
+   "rank": 59,
+   "was": 59,
+   "id": "CHEMBL1201749",
+   "name": "DIFLUPREDNATE",
+   "heavy": 36.0,
+   "libraryId": "CHEMBL1201749_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.7474,
+    "cnn_score": 0.9463,
+    "cnn_affinity": 7.1302,
+    "vina_kcal": -7.0518
+   },
+   "control": null
+  },
+  {
+   "rank": 60,
+   "was": 60,
+   "id": "CHEMBL1004",
+   "name": "DOXYLAMINE",
+   "heavy": 20.0,
+   "libraryId": "CHEMBL1004_p1_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.179,
+    "cnn_score": 0.946,
+    "cnn_affinity": 5.4745,
+    "vina_kcal": -5.2514
+   },
+   "control": null
+  },
+  {
+   "rank": 61,
+   "was": 61,
+   "id": "CHEMBL580",
+   "name": "LORAZEPAM",
+   "heavy": 21.0,
+   "libraryId": "CHEMBL580_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.6153,
+    "cnn_score": 0.9457,
+    "cnn_affinity": 5.9377,
+    "vina_kcal": -7.2381
+   },
+   "control": null
+  },
+  {
+   "rank": 62,
+   "was": 62,
+   "id": "CHEMBL56337",
+   "name": "EPALRESTAT",
+   "heavy": 21.0,
+   "libraryId": "CHEMBL56337_p0_s0",
+   "entry": "6io0",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.2875,
+    "cnn_score": 0.9455,
+    "cnn_affinity": 5.5921,
+    "vina_kcal": -6.4973
+   },
+   "control": null
+  },
+  {
+   "rank": 63,
+   "was": 63,
+   "id": "CHEMBL970",
+   "name": "HALAZEPAM",
+   "heavy": 24.0,
+   "libraryId": "CHEMBL970_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.9538,
+    "cnn_score": 0.9454,
+    "cnn_affinity": 6.2977,
+    "vina_kcal": -6.8203
+   },
+   "control": null
+  },
+  {
+   "rank": 64,
+   "was": 64,
+   "id": "CHEMBL16080",
+   "name": "TRICHLOROETHANE",
+   "heavy": 5.0,
+   "libraryId": "CHEMBL16080_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.1379,
+    "cnn_score": 0.9453,
+    "cnn_affinity": 3.3197,
+    "vina_kcal": -2.9087
+   },
+   "control": null
+  },
+  {
+   "rank": 65,
+   "was": 65,
+   "id": "CHEMBL1201027",
+   "name": "GLYCOPYRRONIUM",
+   "heavy": 23.0,
+   "libraryId": "CHEMBL1201027_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.2193,
+    "cnn_score": 0.9441,
+    "cnn_affinity": 5.5285,
+    "vina_kcal": -6.1286
+   },
+   "control": null
+  },
+  {
+   "rank": 66,
+   "was": 66,
+   "id": "CHEMBL22097",
+   "name": "LORMETAZEPAM",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL22097_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.5655,
+    "cnn_score": 0.9436,
+    "cnn_affinity": 5.898,
+    "vina_kcal": -6.9398
+   },
+   "control": null
+  },
+  {
+   "rank": 67,
+   "was": 67,
+   "id": "CHEMBL2105711",
+   "name": "TOFOGLIFLOZIN",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL2105711_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.2436,
+    "cnn_score": 0.9433,
+    "cnn_affinity": 6.6189,
+    "vina_kcal": -10.2813
+   },
+   "control": null
+  },
+  {
+   "rank": 68,
+   "was": 68,
+   "id": "CHEMBL518924",
+   "name": "MAVORIXAFOR",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL518924_p1_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.5984,
+    "cnn_score": 0.9429,
+    "cnn_affinity": 6.9979,
+    "vina_kcal": -6.6623
+   },
+   "control": null
+  },
+  {
+   "rank": 69,
+   "was": 69,
+   "id": "CHEMBL646",
+   "name": "TRIAZOLAM",
+   "heavy": 23.0,
+   "libraryId": "CHEMBL646_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.0826,
+    "cnn_score": 0.9428,
+    "cnn_affinity": 6.4514,
+    "vina_kcal": -6.4697
+   },
+   "control": null
+  },
+  {
+   "rank": 70,
+   "was": 70,
+   "id": "CHEMBL2105980",
+   "name": "CHLORPHENOXAMINE",
+   "heavy": 21.0,
+   "libraryId": "CHEMBL2105980_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.4456,
+    "cnn_score": 0.9428,
+    "cnn_affinity": 5.7762,
+    "vina_kcal": -6.0187
+   },
+   "control": null
+  },
+  {
+   "rank": 71,
+   "was": 71,
+   "id": "CHEMBL504",
+   "name": "DIMETHYL SULFOXIDE",
+   "heavy": 4.0,
+   "libraryId": "CHEMBL504_p0_s0",
+   "entry": "6io0",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.1608,
+    "cnn_score": 0.9426,
+    "cnn_affinity": 3.3533,
+    "vina_kcal": -1.9614
+   },
+   "control": null
+  },
+  {
+   "rank": 72,
+   "was": 72,
+   "id": "CHEMBL288441",
+   "name": "BOSUTINIB",
+   "heavy": 36.0,
+   "libraryId": "CHEMBL288441_p3_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 8.3701,
+    "cnn_score": 0.9426,
+    "cnn_affinity": 8.8802,
+    "vina_kcal": -10.053
+   },
+   "control": null
+  },
+  {
+   "rank": 73,
+   "was": 73,
+   "id": "CHEMBL1469",
+   "name": "PHENYLBUTANOIC ACID",
+   "heavy": 12.0,
+   "libraryId": "CHEMBL1469_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 4.3426,
+    "cnn_score": 0.9424,
+    "cnn_affinity": 4.6079,
+    "vina_kcal": -4.8365
+   },
+   "control": null
+  },
+  {
+   "rank": 74,
+   "was": 74,
+   "id": "CHEMBL985",
+   "name": "UREA",
+   "heavy": 4.0,
+   "libraryId": "CHEMBL985_p2_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 4.357,
+    "cnn_score": 0.9424,
+    "cnn_affinity": 4.6232,
+    "vina_kcal": -1.6192
+   },
+   "control": null
+  },
+  {
+   "rank": 75,
+   "was": 75,
+   "id": "CHEMBL578767",
+   "name": "FLUMEXADOL",
+   "heavy": 16.0,
+   "libraryId": "CHEMBL578767_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 4.2283,
+    "cnn_score": 0.9421,
+    "cnn_affinity": 4.4882,
+    "vina_kcal": -6.0096
+   },
+   "control": null
+  },
+  {
+   "rank": 76,
+   "was": 76,
+   "id": "CHEMBL249856",
+   "name": "ENOXIMONE",
+   "heavy": 17.0,
+   "libraryId": "CHEMBL249856_p3_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.0877,
+    "cnn_score": 0.9416,
+    "cnn_affinity": 6.465,
+    "vina_kcal": -7.2351
+   },
+   "control": null
+  },
+  {
+   "rank": 77,
+   "was": 77,
+   "id": "CHEMBL46516",
+   "name": "FLUSPIRILENE",
+   "heavy": 35.0,
+   "libraryId": "CHEMBL46516_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.5105,
+    "cnn_score": 0.9416,
+    "cnn_affinity": 6.9143,
+    "vina_kcal": -8.4883
+   },
+   "control": null
+  },
+  {
+   "rank": 78,
+   "was": 78,
+   "id": "CHEMBL577",
+   "name": "ENALAPRILAT",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL577_p1_s0",
+   "entry": "6io0",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.3649,
+    "cnn_score": 0.9416,
+    "cnn_affinity": 5.6979,
+    "vina_kcal": -6.9746
+   },
+   "control": null
+  },
+  {
+   "rank": 79,
+   "was": 79,
+   "id": "CHEMBL1571863",
+   "name": "ISOCONAZOLE",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL1571863_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.3321,
+    "cnn_score": 0.941,
+    "cnn_affinity": 6.7288,
+    "vina_kcal": -6.5524
+   },
+   "control": null
+  },
+  {
+   "rank": 80,
+   "was": 80,
+   "id": "CHEMBL821",
+   "name": "GUANIDINE",
+   "heavy": 4.0,
+   "libraryId": "CHEMBL821_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 3.9932,
+    "cnn_score": 0.941,
+    "cnn_affinity": 4.2434,
+    "vina_kcal": -1.6849
+   },
+   "control": null
+  },
+  {
+   "rank": 81,
+   "was": 81,
+   "id": "CHEMBL170988",
+   "name": "PHENFORMIN",
+   "heavy": 15.0,
+   "libraryId": "CHEMBL170988_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 4.9778,
+    "cnn_score": 0.9409,
+    "cnn_affinity": 5.2906,
+    "vina_kcal": -6.0819
+   },
+   "control": null
+  },
+  {
+   "rank": 82,
+   "was": 82,
+   "id": "CHEMBL4297403",
+   "name": "MELPHALAN FLUFENAMIDE",
+   "heavy": 33.0,
+   "libraryId": "CHEMBL4297403_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.6755,
+    "cnn_score": 0.9405,
+    "cnn_affinity": 6.0344,
+    "vina_kcal": -6.0855
+   },
+   "control": null
+  },
+  {
+   "rank": 83,
+   "was": 83,
+   "id": "CHEMBL1221",
+   "name": "SULCONAZOLE",
+   "heavy": 24.0,
+   "libraryId": "CHEMBL1221_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.3206,
+    "cnn_score": 0.9405,
+    "cnn_affinity": 6.7207,
+    "vina_kcal": -6.7511
+   },
+   "control": null
+  },
+  {
+   "rank": 84,
+   "was": 84,
+   "id": "CHEMBL967",
+   "name": "TEMAZEPAM",
+   "heavy": 21.0,
+   "libraryId": "CHEMBL967_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.2416,
+    "cnn_score": 0.9405,
+    "cnn_affinity": 5.5735,
+    "vina_kcal": -6.3137
+   },
+   "control": null
+  },
+  {
+   "rank": 85,
+   "was": 85,
+   "id": "CHEMBL1200473",
+   "name": "CYCLOPENTOLATE",
+   "heavy": 21.0,
+   "libraryId": "CHEMBL1200473_p1_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.1943,
+    "cnn_score": 0.9404,
+    "cnn_affinity": 5.5236,
+    "vina_kcal": -5.5175
+   },
+   "control": null
+  },
+  {
+   "rank": 86,
+   "was": 86,
+   "id": "CHEMBL1519",
+   "name": "TRANDOLAPRIL",
+   "heavy": 31.0,
+   "libraryId": "CHEMBL1519_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.8651,
+    "cnn_score": 0.9397,
+    "cnn_affinity": 6.2416,
+    "vina_kcal": -6.649
+   },
+   "control": null
+  },
+  {
+   "rank": 87,
+   "was": 87,
+   "id": "CHEMBL1697760",
+   "name": "MUZOLIMINE",
+   "heavy": 17.0,
+   "libraryId": "CHEMBL1697760_p1_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 4.8712,
+    "cnn_score": 0.9397,
+    "cnn_affinity": 5.184,
+    "vina_kcal": -5.1053
+   },
+   "control": null
+  },
+  {
+   "rank": 88,
+   "was": 88,
+   "id": "CHEMBL607400",
+   "name": "BRIVARACETAM",
+   "heavy": 15.0,
+   "libraryId": "CHEMBL607400_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.3573,
+    "cnn_score": 0.9395,
+    "cnn_affinity": 5.7023,
+    "vina_kcal": -6.8621
+   },
+   "control": null
+  },
+  {
+   "rank": 89,
+   "was": 89,
+   "id": "CHEMBL3306803",
+   "name": "LUMATEPERONE",
+   "heavy": 29.0,
+   "libraryId": "CHEMBL3306803_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.8545,
+    "cnn_score": 0.9379,
+    "cnn_affinity": 6.2421,
+    "vina_kcal": -8.4623
+   },
+   "control": null
+  },
+  {
+   "rank": 90,
+   "was": 90,
+   "id": "CHEMBL1720",
+   "name": "PALONOSETRON",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL1720_p1_s1",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.1796,
+    "cnn_score": 0.9378,
+    "cnn_affinity": 6.5892,
+    "vina_kcal": -8.6074
+   },
+   "control": null
+  },
+  {
+   "rank": 91,
+   "was": 91,
+   "id": "CHEMBL1525",
+   "name": "PERMETHRIN",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL1525_p0_s3",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.5779,
+    "cnn_score": 0.9377,
+    "cnn_affinity": 5.9482,
+    "vina_kcal": -6.8763
+   },
+   "control": null
+  },
+  {
+   "rank": 92,
+   "was": 92,
+   "id": "CHEMBL25",
+   "name": "ASPIRIN",
+   "heavy": 13.0,
+   "libraryId": "CHEMBL25_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 4.1835,
+    "cnn_score": 0.9377,
+    "cnn_affinity": 4.4614,
+    "vina_kcal": -5.6473
+   },
+   "control": null
+  },
+  {
+   "rank": 93,
+   "was": 93,
+   "id": "CHEMBL118",
+   "name": "CELECOXIB",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL118_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.4498,
+    "cnn_score": 0.9374,
+    "cnn_affinity": 5.8136,
+    "vina_kcal": -7.5925
+   },
+   "control": null
+  },
+  {
+   "rank": 94,
+   "was": 94,
+   "id": "CHEMBL452",
+   "name": "CLONAZEPAM",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL452_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.6337,
+    "cnn_score": 0.9368,
+    "cnn_affinity": 7.0809,
+    "vina_kcal": -9.6801
+   },
+   "control": null
+  },
+  {
+   "rank": 95,
+   "was": 95,
+   "id": "CHEMBL1726",
+   "name": "NISOLDIPINE",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL1726_p0_s2",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.6238,
+    "cnn_score": 0.9366,
+    "cnn_affinity": 6.0045,
+    "vina_kcal": -7.3082
+   },
+   "control": null
+  },
+  {
+   "rank": 96,
+   "was": 96,
+   "id": "CHEMBL400599",
+   "name": "BENFLUOREX",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL400599_p1_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.0503,
+    "cnn_score": 0.9364,
+    "cnn_affinity": 5.3933,
+    "vina_kcal": -6.5558
+   },
+   "control": null
+  },
+  {
+   "rank": 97,
+   "was": 97,
+   "id": "CHEMBL17",
+   "name": "DICHLORPHENAMIDE",
+   "heavy": 16.0,
+   "libraryId": "CHEMBL17_p3_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 5.0429,
+    "cnn_score": 0.9364,
+    "cnn_affinity": 5.3855,
+    "vina_kcal": -7.1044
+   },
+   "control": null
+  },
+  {
+   "rank": 98,
+   "was": 98,
+   "id": "CHEMBL1200461",
+   "name": "MIDODRINE",
+   "heavy": 18.0,
+   "libraryId": "CHEMBL1200461_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 4.5399,
+    "cnn_score": 0.9358,
+    "cnn_affinity": 4.8513,
+    "vina_kcal": -6.7501
+   },
+   "control": null
+  },
+  {
+   "rank": 99,
+   "was": 99,
+   "id": "CHEMBL2106907",
+   "name": "METHIODAL",
+   "heavy": 6.0,
+   "libraryId": "CHEMBL2106907_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 2.9666,
+    "cnn_score": 0.9356,
+    "cnn_affinity": 3.1708,
+    "vina_kcal": -2.7241
+   },
+   "control": null
+  },
+  {
+   "rank": 100,
+   "was": 100,
+   "id": "CHEMBL1412",
+   "name": "PIPERAZINE",
+   "heavy": 6.0,
+   "libraryId": "CHEMBL1412_p2_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "posesRejected": 0,
+   "scores": {
+    "cnn_vs": 6.4766,
+    "cnn_score": 0.9351,
+    "cnn_affinity": 6.9258,
+    "vina_kcal": -2.7176
+   },
+   "control": null
+  }
+ ]
+}

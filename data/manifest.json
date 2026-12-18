@@ -1,0 +1,58 @@
+{
+  "stages": [
+    {
+      "slug": "receptors",
+      "order": 1,
+      "title": "Search regions",
+      "subtitle": "Receptor preparation and the search regions",
+      "stage": "01_receptors",
+      "chapter": "3.1, 3.3.2",
+      "ready": true
+    },
+    {
+      "slug": "library",
+      "order": 2,
+      "title": "Drug library",
+      "subtitle": "ChEMBL approved drugs, standardised and built in 3D",
+      "stage": "02_library",
+      "chapter": "3.2",
+      "ready": true
+    },
+    {
+      "slug": "validation",
+      "order": 3,
+      "title": "Validation",
+      "subtitle": "Redocking the deposited ligands",
+      "stage": "03_validation",
+      "chapter": "3.4",
+      "ready": true
+    },
+    {
+      "slug": "screening",
+      "order": 5,
+      "title": "Screening",
+      "subtitle": "15,190 docking runs, ranked",
+      "stage": "04_screening",
+      "chapter": "3.5",
+      "ready": true
+    },
+    {
+      "slug": "safety",
+      "order": 6,
+      "title": "Safety",
+      "subtitle": "Paediatric regulatory and exposure evidence",
+      "stage": "05_safety",
+      "chapter": "3.8",
+      "ready": true
+    },
+    {
+      "slug": "report",
+      "order": 7,
+      "title": "Report",
+      "subtitle": "The three axes, reported separately",
+      "stage": "06_report",
+      "chapter": "3.9",
+      "ready": true
+    }
+  ]
+}

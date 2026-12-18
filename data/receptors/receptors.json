@@ -1,0 +1,2198 @@
+{
+  "entries": [
+    {
+      "id": "6io0",
+      "variant": "R132C",
+      "resolution": 2.2,
+      "role": "primary",
+      "ligand": "AOU",
+      "drug": "compound A (DS-1001B precursor chemotype)",
+      "title": "Human IDH1 R132C mutant complexed with compound A.",
+      "revision": "2024-03-27",
+      "copies": [
+        {
+          "label": "A501",
+          "chain": "A",
+          "resseq": 501,
+          "heavy_atoms": 33,
+          "centroid": [
+            13.322,
+            -40.855,
+            -0.782
+          ],
+          "longest_dimension_A": 12.788
+        },
+        {
+          "label": "B506",
+          "chain": "B",
+          "resseq": 506,
+          "heavy_atoms": 33,
+          "centroid": [
+            15.612,
+            -29.582,
+            4.582
+          ],
+          "longest_dimension_A": 13.509
+        }
+      ]
+    },
+    {
+      "id": "8t7o",
+      "variant": "R132H",
+      "resolution": 2.05,
+      "role": "secondary",
+      "ligand": "IV3",
+      "drug": "ivosidenib",
+      "title": "Crystal structure of the R132H mutant of IDH1 bound to AG-120",
+      "revision": "2025-03-12",
+      "copies": [
+        {
+          "label": "A502",
+          "chain": "A",
+          "resseq": 502,
+          "heavy_atoms": 41,
+          "centroid": [
+            26.694,
+            -10.306,
+            4.392
+          ],
+          "longest_dimension_A": 13.243
+        }
+      ]
+    },
+    {
+      "id": "6u4j",
+      "variant": "R132H",
+      "resolution": 2.11,
+      "role": "secondary",
+      "ligand": "PWV",
+      "drug": "olutasidenib",
+      "title": "Crystal structure of IDH1 R132H mutant in complex with FT-2102",
+      "revision": "2023-10-11",
+      "copies": [
+        {
+          "label": "A503",
+          "chain": "A",
+          "resseq": 503,
+          "heavy_atoms": 25,
+          "centroid": [
+            11.888,
+            -3.707,
+            23.561
+          ],
+          "longest_dimension_A": 9.852
+        },
+        {
+          "label": "B504",
+          "chain": "B",
+          "resseq": 504,
+          "heavy_atoms": 25,
+          "centroid": [
+            9.304,
+            -17.951,
+            17.092
+          ],
+          "longest_dimension_A": 9.821
+        }
+      ]
+    }
+  ],
+  "superposition": {
+    "8t7o": {
+      "target": "6io0",
+      "chain_mapping": "A->A,B->B",
+      "aligned_pairs": 789,
+      "global_rmsd_A": 2.0876,
+      "pocket_pairs": 36,
+      "pocket_rmsd_A": 3.25,
+      "rotation": [
+        [
+          -0.999283156,
+          -0.021249063,
+          -0.031331329
+        ],
+        [
+          0.020247991,
+          -0.999285007,
+          0.031929526
+        ],
+        [
+          -0.0319874,
+          0.031272241,
+          0.998998926
+        ]
+      ],
+      "translation": [
+        39.114566781,
+        -44.184840019,
+        1.84458181
+      ],
+      "quaternion_wxyz": [
+        0.01037742,
+        -0.015834498,
+        0.015805249,
+        0.99969584
+      ],
+      "convention": "x' = x @ R.T + t, with x in the mobile frame",
+      "determinant": 1.0
+    },
+    "6u4j": {
+      "target": "6io0",
+      "chain_mapping": "A->A,B->B",
+      "aligned_pairs": 800,
+      "global_rmsd_A": 2.9285,
+      "pocket_pairs": 44,
+      "pocket_rmsd_A": 3.4745,
+      "rotation": [
+        [
+          -0.809104083,
+          -0.16945743,
+          0.562703085
+        ],
+        [
+          -0.530395737,
+          -0.201726642,
+          -0.823399493
+        ],
+        [
+          0.253043366,
+          -0.964671209,
+          0.073338351
+        ]
+      ],
+      "translation": [
+        11.946704837,
+        -15.627285684,
+        -13.131253641
+      ],
+      "quaternion_wxyz": [
+        0.125007626,
+        -0.282526197,
+        0.619281659,
+        -0.721832577
+      ],
+      "convention": "x' = x @ R.T + t, with x in the mobile frame",
+      "determinant": 1.0
+    }
+  },
+  "superpositionRows": [
+    {
+      "mobile": "8T7O",
+      "target": "6IO0",
+      "chain_mapping": "A->A,B->B",
+      "aligned_pairs": "789",
+      "global_rmsd_A": "2.088",
+      "pocket_pairs": "36",
+      "pocket_rmsd_A": "3.25",
+      "used": "1"
+    },
+    {
+      "mobile": "8T7O",
+      "target": "6IO0",
+      "chain_mapping": "A->B,B->A",
+      "aligned_pairs": "789",
+      "global_rmsd_A": "3.442",
+      "pocket_pairs": "36",
+      "pocket_rmsd_A": "3.65",
+      "used": "0"
+    },
+    {
+      "mobile": "6U4J",
+      "target": "6IO0",
+      "chain_mapping": "A->A,B->B",
+      "aligned_pairs": "800",
+      "global_rmsd_A": "2.928",
+      "pocket_pairs": "44",
+      "pocket_rmsd_A": "3.475",
+      "used": "1"
+    },
+    {
+      "mobile": "6U4J",
+      "target": "6IO0",
+      "chain_mapping": "A->B,B->A",
+      "aligned_pairs": "800",
+      "global_rmsd_A": "3.178",
+      "pocket_pairs": "44",
+      "pocket_rmsd_A": "3.435",
+      "used": "0"
+    }
+  ],
+  "regions": [
+    {
+      "entry": "6io0",
+      "region": "A",
+      "centre": [
+        13.3224,
+        -40.8551,
+        -0.7818
+      ],
+      "side": 19.1759,
+      "sides": [
+        19.1759,
+        19.1759,
+        19.1759
+      ],
+      "cubic": true,
+      "spin": 0.0,
+      "quaternion": [
+        0.213927,
+        -0.0,
+        -0.970502,
+        -0.111181
+      ],
+      "corners": [
+        [
+          18.5076,
+          -52.7312,
+          9.6037
+        ],
+        [
+          26.4701,
+          -48.593,
+          -7.343
+        ],
+        [
+          17.5954,
+          -34.0294,
+          13.7419
+        ],
+        [
+          25.5579,
+          -29.8912,
+          -3.2048
+        ],
+        [
+          1.0869,
+          -51.819,
+          1.6412
+        ],
+        [
+          9.0494,
+          -47.6808,
+          -15.3055
+        ],
+        [
+          0.1747,
+          -33.1172,
+          5.7794
+        ],
+        [
+          8.1372,
+          -28.979,
+          -11.1673
+        ]
+      ],
+      "provenance": "native",
+      "source": "6io0:A501",
+      "rmsdCarried": 0.0,
+      "limitingAtom": "Cys132 SG chain A",
+      "limitingDistance": 9.5879,
+      "contents": {
+        "ownLigand": 33,
+        "headroom": 3.516,
+        "otherCopy": 1,
+        "nadph": 0,
+        "waters": 5,
+        "residue132": 0,
+        "proteinAtoms": 279,
+        "proteinResidues": 55
+      }
+    },
+    {
+      "entry": "6io0",
+      "region": "B",
+      "centre": [
+        15.6119,
+        -29.5822,
+        4.5824
+      ],
+      "side": 21.083,
+      "sides": [
+        21.083,
+        21.083,
+        21.083
+      ],
+      "cubic": true,
+      "spin": 83.4,
+      "quaternion": [
+        0.197058,
+        0.175573,
+        0.591501,
+        0.761885
+      ],
+      "corners": [
+        [
+          18.9672,
+          -36.4906,
+          -11.9822
+        ],
+        [
+          19.6928,
+          -16.0294,
+          -6.9518
+        ],
+        [
+          29.6769,
+          -41.1834,
+          5.5613
+        ],
+        [
+          30.4024,
+          -20.7222,
+          10.5917
+        ],
+        [
+          0.8214,
+          -38.4422,
+          -1.4269
+        ],
+        [
+          1.5469,
+          -17.981,
+          3.6035
+        ],
+        [
+          11.531,
+          -43.135,
+          16.1166
+        ],
+        [
+          12.2566,
+          -22.6738,
+          21.147
+        ]
+      ],
+      "provenance": "native",
+      "source": "6io0:B506",
+      "rmsdCarried": 0.0,
+      "limitingAtom": "Cys132 SG chain B",
+      "limitingDistance": 10.5415,
+      "contents": {
+        "ownLigand": 33,
+        "headroom": 4.369,
+        "otherCopy": 3,
+        "nadph": 0,
+        "waters": 12,
+        "residue132": 0,
+        "proteinAtoms": 370,
+        "proteinResidues": 72
+      }
+    },
+    {
+      "entry": "6io0",
+      "region": "X",
+      "centre": [
+        12.5213,
+        -33.2054,
+        5.0562
+      ],
+      "side": 16.2325,
+      "sides": [
+        16.2325,
+        16.2325,
+        16.2325
+      ],
+      "cubic": true,
+      "spin": 82.3,
+      "quaternion": [
+        0.273013,
+        0.238585,
+        0.910595,
+        0.198387
+      ],
+      "corners": [
+        [
+          17.365,
+          -46.3959,
+          4.6448
+        ],
+        [
+          10.8307,
+          -38.4164,
+          -7.8901
+        ],
+        [
+          26.1766,
+          -33.2892,
+          8.395
+        ],
+        [
+          19.6423,
+          -25.3097,
+          -4.14
+        ],
+        [
+          5.4003,
+          -41.1011,
+          14.2524
+        ],
+        [
+          -1.134,
+          -33.1216,
+          1.7174
+        ],
+        [
+          14.2119,
+          -27.9944,
+          18.0025
+        ],
+        [
+          7.6776,
+          -20.0149,
+          5.4676
+        ]
+      ],
+      "provenance": "transplanted",
+      "source": "8t7o:A502",
+      "rmsdCarried": 2.088,
+      "limitingAtom": "Cys132 SG chain B",
+      "limitingDistance": 8.1162,
+      "contents": {
+        "ownLigand": 0,
+        "headroom": null,
+        "otherCopy": 45,
+        "nadph": 0,
+        "waters": 1,
+        "residue132": 0,
+        "proteinAtoms": 123,
+        "proteinResidues": 28
+      }
+    },
+    {
+      "entry": "6io0",
+      "region": "M",
+      "centre": [
+        14.6342,
+        -34.3803,
+        2.9208
+      ],
+      "side": 36.7019,
+      "sides": [
+        31.5363,
+        36.7019,
+        36.4524
+      ],
+      "cubic": false,
+      "spin": 0.0,
+      "quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "corners": [
+        [
+          -1.134,
+          -52.7313,
+          -15.3054
+        ],
+        [
+          -1.134,
+          -52.7313,
+          21.147
+        ],
+        [
+          -1.134,
+          -16.0293,
+          -15.3054
+        ],
+        [
+          -1.134,
+          -16.0293,
+          21.147
+        ],
+        [
+          30.4023,
+          -52.7313,
+          -15.3054
+        ],
+        [
+          30.4023,
+          -52.7313,
+          21.147
+        ],
+        [
+          30.4023,
+          -16.0293,
+          -15.3054
+        ],
+        [
+          30.4023,
+          -16.0293,
+          21.147
+        ]
+      ],
+      "provenance": "merged",
+      "source": "union of A, B, X",
+      "rmsdCarried": 0.0,
+      "limitingAtom": "fixed by the M size rule",
+      "limitingDistance": 0.0,
+      "contents": {
+        "ownLigand": 0,
+        "headroom": null,
+        "otherCopy": 66,
+        "nadph": 83,
+        "waters": 58,
+        "residue132": 12,
+        "proteinAtoms": 1410,
+        "proteinResidues": 244
+      }
+    },
+    {
+      "entry": "8t7o",
+      "region": "A",
+      "centre": [
+        25.9251,
+        -2.8614,
+        -1.7093
+      ],
+      "side": 19.9367,
+      "sides": [
+        19.9367,
+        19.9367,
+        19.9367
+      ],
+      "cubic": true,
+      "spin": 35.9,
+      "quaternion": [
+        0.914503,
+        0.296258,
+        -0.266179,
+        0.07116
+      ],
+      "corners": [
+        [
+          12.4717,
+          -13.1332,
+          1.6965
+        ],
+        [
+          23.0183,
+          -3.0856,
+          15.3085
+        ],
+        [
+          11.9222,
+          3.1019,
+          -9.8616
+        ],
+        [
+          22.4688,
+          13.1495,
+          3.7504
+        ],
+        [
+          29.3814,
+          -18.8723,
+          -7.169
+        ],
+        [
+          39.928,
+          -8.8247,
+          6.443
+        ],
+        [
+          28.8319,
+          -2.6372,
+          -18.7271
+        ],
+        [
+          39.3785,
+          7.4104,
+          -5.1151
+        ]
+      ],
+      "provenance": "transplanted",
+      "source": "6io0:A501",
+      "rmsdCarried": 2.088,
+      "limitingAtom": "His132 NE2 chain A",
+      "limitingDistance": 9.9683,
+      "contents": {
+        "ownLigand": 0,
+        "headroom": null,
+        "otherCopy": 19,
+        "nadph": 0,
+        "waters": 2,
+        "residue132": 0,
+        "proteinAtoms": 330,
+        "proteinResidues": 61
+      }
+    },
+    {
+      "entry": "8t7o",
+      "region": "B",
+      "centre": [
+        23.6939,
+        -14.0072,
+        3.9377
+      ],
+      "side": 26.1751,
+      "sides": [
+        26.1751,
+        26.1751,
+        26.1751
+      ],
+      "cubic": true,
+      "spin": 9.3,
+      "quaternion": [
+        0.918276,
+        0.074689,
+        0.382936,
+        -0.067464
+      ],
+      "corners": [
+        [
+          24.7728,
+          -30.3188,
+          -11.7664
+        ],
+        [
+          6.1006,
+          -28.0808,
+          6.44
+        ],
+        [
+          23.027,
+          -4.674,
+          -16.7093
+        ],
+        [
+          4.3547,
+          -2.436,
+          1.4971
+        ],
+        [
+          43.0331,
+          -25.5784,
+          6.3783
+        ],
+        [
+          24.3608,
+          -23.3404,
+          24.5847
+        ],
+        [
+          41.2872,
+          0.0664,
+          1.4354
+        ],
+        [
+          22.615,
+          2.3044,
+          19.6418
+        ]
+      ],
+      "provenance": "transplanted",
+      "source": "6io0:B506",
+      "rmsdCarried": 2.088,
+      "limitingAtom": "His132 CD2 chain B",
+      "limitingDistance": 13.0875,
+      "contents": {
+        "ownLigand": 0,
+        "headroom": null,
+        "otherCopy": 41,
+        "nadph": 1,
+        "waters": 5,
+        "residue132": 0,
+        "proteinAtoms": 611,
+        "proteinResidues": 109
+      }
+    },
+    {
+      "entry": "8t7o",
+      "region": "X",
+      "centre": [
+        26.6938,
+        -10.3061,
+        4.3922
+      ],
+      "side": 21.3183,
+      "sides": [
+        21.3183,
+        21.3183,
+        21.3183
+      ],
+      "cubic": true,
+      "spin": 0.0,
+      "quaternion": [
+        0.887444,
+        0.0,
+        0.455515,
+        0.070348
+      ],
+      "corners": [
+        [
+          27.8505,
+          -20.212,
+          -11.1445
+        ],
+        [
+          10.6149,
+          -18.8457,
+          1.327
+        ],
+        [
+          30.5123,
+          0.8953,
+          -9.7782
+        ],
+        [
+          13.2767,
+          2.2616,
+          2.6933
+        ],
+        [
+          40.1109,
+          -22.8738,
+          6.0911
+        ],
+        [
+          22.8753,
+          -21.5075,
+          18.5626
+        ],
+        [
+          42.7727,
+          -1.7665,
+          7.4574
+        ],
+        [
+          25.5371,
+          -0.4002,
+          19.9289
+        ]
+      ],
+      "provenance": "native",
+      "source": "8t7o:A502",
+      "rmsdCarried": 0.0,
+      "limitingAtom": "His132 CD2 chain B",
+      "limitingDistance": 10.6592,
+      "contents": {
+        "ownLigand": 41,
+        "headroom": 4.515,
+        "otherCopy": 0,
+        "nadph": 0,
+        "waters": 2,
+        "residue132": 0,
+        "proteinAtoms": 348,
+        "proteinResidues": 71
+      }
+    },
+    {
+      "entry": "8t7o",
+      "region": "M",
+      "centre": [
+        23.6939,
+        -8.5846,
+        2.9288
+      ],
+      "side": 43.4683,
+      "sides": [
+        38.6782,
+        43.4683,
+        43.3116
+      ],
+      "cubic": false,
+      "spin": 0.0,
+      "quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "corners": [
+        [
+          4.3548,
+          -30.3188,
+          -18.727
+        ],
+        [
+          4.3548,
+          -30.3188,
+          24.5846
+        ],
+        [
+          4.3548,
+          13.1495,
+          -18.727
+        ],
+        [
+          4.3548,
+          13.1495,
+          24.5846
+        ],
+        [
+          43.033,
+          -30.3188,
+          -18.727
+        ],
+        [
+          43.033,
+          -30.3188,
+          24.5846
+        ],
+        [
+          43.033,
+          13.1495,
+          -18.727
+        ],
+        [
+          43.033,
+          13.1495,
+          24.5846
+        ]
+      ],
+      "provenance": "merged",
+      "source": "union of A, B, X",
+      "rmsdCarried": 0.0,
+      "limitingAtom": "fixed by the M size rule",
+      "limitingDistance": 0.0,
+      "contents": {
+        "ownLigand": 0,
+        "headroom": null,
+        "otherCopy": 41,
+        "nadph": 88,
+        "waters": 40,
+        "residue132": 20,
+        "proteinAtoms": 2252,
+        "proteinResidues": 349
+      }
+    },
+    {
+      "entry": "6u4j",
+      "region": "A",
+      "centre": [
+        11.8884,
+        -3.707,
+        23.561
+      ],
+      "side": 18.3868,
+      "sides": [
+        18.3868,
+        18.3868,
+        18.3868
+      ],
+      "cubic": true,
+      "spin": 77.2,
+      "quaternion": [
+        0.727505,
+        0.580759,
+        -0.171967,
+        -0.322308
+      ],
+      "corners": [
+        [
+          12.4379,
+          -16.0515,
+          33.6043
+        ],
+        [
+          10.1551,
+          1.5238,
+          38.5006
+        ],
+        [
+          0.1425,
+          -13.8879,
+          20.1055
+        ],
+        [
+          -2.1402,
+          3.6874,
+          25.0017
+        ],
+        [
+          25.917,
+          -11.1014,
+          22.1203
+        ],
+        [
+          23.6343,
+          6.4739,
+          27.0165
+        ],
+        [
+          13.6217,
+          -8.9378,
+          8.6214
+        ],
+        [
+          11.3389,
+          8.6375,
+          13.5177
+        ]
+      ],
+      "provenance": "native",
+      "source": "6u4j:A503",
+      "rmsdCarried": 0.0,
+      "limitingAtom": "His132 NE2 chain A",
+      "limitingDistance": 9.1934,
+      "contents": {
+        "ownLigand": 25,
+        "headroom": 3.457,
+        "otherCopy": 0,
+        "nadph": 0,
+        "waters": 18,
+        "residue132": 0,
+        "proteinAtoms": 279,
+        "proteinResidues": 59
+      }
+    },
+    {
+      "entry": "6u4j",
+      "region": "B",
+      "centre": [
+        9.3037,
+        -17.9505,
+        17.092
+      ],
+      "side": 18.3171,
+      "sides": [
+        18.3171,
+        18.3171,
+        18.3171
+      ],
+      "cubic": true,
+      "spin": 0.0,
+      "quaternion": [
+        0.972004,
+        0.0,
+        -0.230001,
+        0.048049
+      ],
+      "corners": [
+        [
+          -3.7941,
+          -26.0089,
+          13.1999
+        ],
+        [
+          4.3959,
+          -26.4137,
+          29.579
+        ],
+        [
+          -2.0831,
+          -7.7763,
+          12.795
+        ],
+        [
+          6.1069,
+          -8.1812,
+          29.1741
+        ],
+        [
+          12.5005,
+          -27.7198,
+          5.0099
+        ],
+        [
+          20.6905,
+          -28.1247,
+          21.389
+        ],
+        [
+          14.2115,
+          -9.4873,
+          4.605
+        ],
+        [
+          22.4015,
+          -9.8921,
+          20.9841
+        ]
+      ],
+      "provenance": "native",
+      "source": "6u4j:B504",
+      "rmsdCarried": 0.0,
+      "limitingAtom": "His132 NE2 chain B",
+      "limitingDistance": 9.1586,
+      "contents": {
+        "ownLigand": 25,
+        "headroom": 3.443,
+        "otherCopy": 0,
+        "nadph": 0,
+        "waters": 14,
+        "residue132": 0,
+        "proteinAtoms": 270,
+        "proteinResidues": 56
+      }
+    },
+    {
+      "entry": "6u4j",
+      "region": "X",
+      "centre": [
+        13.4606,
+        -14.0963,
+        16.131
+      ],
+      "side": 13.5337,
+      "sides": [
+        13.5337,
+        13.5337,
+        13.5337
+      ],
+      "cubic": true,
+      "spin": 0.0,
+      "quaternion": [
+        0.906949,
+        0.0,
+        -0.303802,
+        0.291801
+      ],
+      "corners": [
+        [
+          1.7846,
+          -14.9294,
+          15.542
+        ],
+        [
+          9.2425,
+          -17.3289,
+          26.5775
+        ],
+        [
+          8.9479,
+          -3.7004,
+          13.1425
+        ],
+        [
+          16.4059,
+          -6.0999,
+          24.178
+        ],
+        [
+          10.5153,
+          -22.0927,
+          8.084
+        ],
+        [
+          17.9733,
+          -24.4922,
+          19.1195
+        ],
+        [
+          17.6787,
+          -10.8637,
+          5.6845
+        ],
+        [
+          25.1366,
+          -13.2632,
+          16.72
+        ]
+      ],
+      "provenance": "transplanted",
+      "source": "8t7o:A502",
+      "rmsdCarried": 2.993,
+      "limitingAtom": "His132 CE1 chain B",
+      "limitingDistance": 6.7668,
+      "contents": {
+        "ownLigand": 0,
+        "headroom": null,
+        "otherCopy": 15,
+        "nadph": 0,
+        "waters": 14,
+        "residue132": 0,
+        "proteinAtoms": 89,
+        "proteinResidues": 27
+      }
+    },
+    {
+      "entry": "6u4j",
+      "region": "M",
+      "centre": [
+        11.0616,
+        -9.7436,
+        21.5528
+      ],
+      "side": 36.7622,
+      "sides": [
+        29.7111,
+        36.7622,
+        33.8956
+      ],
+      "cubic": false,
+      "spin": 0.0,
+      "quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "corners": [
+        [
+          -3.7939,
+          -28.1247,
+          4.605
+        ],
+        [
+          -3.7939,
+          -28.1247,
+          38.5006
+        ],
+        [
+          -3.7939,
+          8.6375,
+          4.605
+        ],
+        [
+          -3.7939,
+          8.6375,
+          38.5006
+        ],
+        [
+          25.9171,
+          -28.1247,
+          4.605
+        ],
+        [
+          25.9171,
+          -28.1247,
+          38.5006
+        ],
+        [
+          25.9171,
+          8.6375,
+          4.605
+        ],
+        [
+          25.9171,
+          8.6375,
+          38.5006
+        ]
+      ],
+      "provenance": "merged",
+      "source": "union of A, B, X",
+      "rmsdCarried": 0.0,
+      "limitingAtom": "fixed by the M size rule",
+      "limitingDistance": 0.0,
+      "contents": {
+        "ownLigand": 0,
+        "headroom": null,
+        "otherCopy": 50,
+        "nadph": 87,
+        "waters": 204,
+        "residue132": 20,
+        "proteinAtoms": 1391,
+        "proteinResidues": 224
+      }
+    }
+  ],
+  "markers": {
+    "6io0": {
+      "residue132": [
+        {
+          "chain": "A",
+          "name": "N",
+          "xyz": [
+            4.284,
+            -43.165,
+            -7.067
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CA",
+          "xyz": [
+            3.344,
+            -42.308,
+            -6.353
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "C",
+          "xyz": [
+            1.981,
+            -42.371,
+            -7.025
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "O",
+          "xyz": [
+            1.88,
+            -42.354,
+            -8.247
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CB",
+          "xyz": [
+            3.813,
+            -40.858,
+            -6.325
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "SG",
+          "xyz": [
+            4.612,
+            -40.399,
+            -4.763
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "N",
+          "xyz": [
+            6.566,
+            -28.047,
+            12.358
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CA",
+          "xyz": [
+            5.51,
+            -28.809,
+            11.726
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "C",
+          "xyz": [
+            4.229,
+            -28.674,
+            12.539
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "O",
+          "xyz": [
+            4.246,
+            -28.411,
+            13.739
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CB",
+          "xyz": [
+            5.91,
+            -30.26,
+            11.532
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "SG",
+          "xyz": [
+            6.539,
+            -30.558,
+            9.86
+          ]
+        }
+      ],
+      "ligandCopies": [
+        {
+          "label": "A501",
+          "atoms": 33
+        },
+        {
+          "label": "B506",
+          "atoms": 33
+        }
+      ],
+      "hetGroups": [
+        {
+          "label": "AOU A501",
+          "name": "compound A (DS-1001B precursor chemotype)",
+          "resname": "AOU",
+          "chain": "A",
+          "resseq": 501,
+          "role": "drug",
+          "atoms": 33,
+          "centroid": [
+            13.322,
+            -40.855,
+            -0.782
+          ],
+          "inside": {
+            "A": 33,
+            "B": 3,
+            "X": 16,
+            "M": 33
+          }
+        },
+        {
+          "label": "NDP A502",
+          "name": "NADPH (reduced NADP+)",
+          "resname": "NDP",
+          "chain": "A",
+          "resseq": 502,
+          "role": "cofactor",
+          "atoms": 48,
+          "centroid": [
+            12.469,
+            -26.656,
+            -13.592
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 36
+          }
+        },
+        {
+          "label": "CIT A503",
+          "name": "citrate (citric acid)",
+          "resname": "CIT",
+          "chain": "A",
+          "resseq": 503,
+          "role": "buffer",
+          "atoms": 13,
+          "centroid": [
+            2.96,
+            -30.22,
+            -13.489
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 13
+          }
+        },
+        {
+          "label": "CIT A504",
+          "name": "citrate (citric acid)",
+          "resname": "CIT",
+          "chain": "A",
+          "resseq": 504,
+          "role": "buffer",
+          "atoms": 13,
+          "centroid": [
+            -16.019,
+            -35.517,
+            16.898
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 0
+          }
+        },
+        {
+          "label": "GOL A505",
+          "name": "glycerol",
+          "resname": "GOL",
+          "chain": "A",
+          "resseq": 505,
+          "role": "buffer",
+          "atoms": 6,
+          "centroid": [
+            10.932,
+            -47.463,
+            -39.662
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 0
+          }
+        },
+        {
+          "label": "GOL A506",
+          "name": "glycerol",
+          "resname": "GOL",
+          "chain": "A",
+          "resseq": 506,
+          "role": "buffer",
+          "atoms": 6,
+          "centroid": [
+            -6.808,
+            -38.093,
+            -5.058
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 0
+          }
+        },
+        {
+          "label": "GOL B501",
+          "name": "glycerol",
+          "resname": "GOL",
+          "chain": "B",
+          "resseq": 501,
+          "role": "buffer",
+          "atoms": 6,
+          "centroid": [
+            16.906,
+            -27.452,
+            44.145
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 0
+          }
+        },
+        {
+          "label": "GOL B502",
+          "name": "glycerol",
+          "resname": "GOL",
+          "chain": "B",
+          "resseq": 502,
+          "role": "buffer",
+          "atoms": 6,
+          "centroid": [
+            23.184,
+            -24.045,
+            16.668
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 6
+          }
+        },
+        {
+          "label": "GOL B503",
+          "name": "glycerol",
+          "resname": "GOL",
+          "chain": "B",
+          "resseq": 503,
+          "role": "buffer",
+          "atoms": 6,
+          "centroid": [
+            -15.97,
+            -35.322,
+            -9.293
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 0
+          }
+        },
+        {
+          "label": "GOL B504",
+          "name": "glycerol",
+          "resname": "GOL",
+          "chain": "B",
+          "resseq": 504,
+          "role": "buffer",
+          "atoms": 6,
+          "centroid": [
+            31.512,
+            -51.018,
+            24.931
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 0
+          }
+        },
+        {
+          "label": "GOL B505",
+          "name": "glycerol",
+          "resname": "GOL",
+          "chain": "B",
+          "resseq": 505,
+          "role": "buffer",
+          "atoms": 6,
+          "centroid": [
+            8.895,
+            -28.477,
+            44.343
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 0
+          }
+        },
+        {
+          "label": "AOU B506",
+          "name": "compound A (DS-1001B precursor chemotype)",
+          "resname": "AOU",
+          "chain": "B",
+          "resseq": 506,
+          "role": "drug",
+          "atoms": 33,
+          "centroid": [
+            15.612,
+            -29.582,
+            4.582
+          ],
+          "inside": {
+            "A": 1,
+            "B": 33,
+            "X": 29,
+            "M": 33
+          }
+        },
+        {
+          "label": "NDP B507",
+          "name": "NADPH (reduced NADP+)",
+          "resname": "NDP",
+          "chain": "B",
+          "resseq": 507,
+          "role": "cofactor",
+          "atoms": 48,
+          "centroid": [
+            18.102,
+            -44.294,
+            15.598
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 47
+          }
+        },
+        {
+          "label": "CIT B508",
+          "name": "citrate (citric acid)",
+          "resname": "CIT",
+          "chain": "B",
+          "resseq": 508,
+          "role": "buffer",
+          "atoms": 13,
+          "centroid": [
+            8.226,
+            -42.881,
+            16.508
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 13
+          }
+        }
+      ]
+    },
+    "8t7o": {
+      "residue132": [
+        {
+          "chain": "A",
+          "name": "N",
+          "xyz": [
+            36.129,
+            -2.396,
+            -8.653
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CA",
+          "xyz": [
+            37.383,
+            -2.956,
+            -8.141
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "C",
+          "xyz": [
+            38.437,
+            -2.694,
+            -9.216
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "O",
+          "xyz": [
+            38.226,
+            -3.052,
+            -10.385
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CB",
+          "xyz": [
+            37.29,
+            -4.485,
+            -7.988
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CG",
+          "xyz": [
+            36.224,
+            -4.988,
+            -7.067
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "ND1",
+          "xyz": [
+            36.509,
+            -5.327,
+            -5.754
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CD2",
+          "xyz": [
+            34.919,
+            -5.251,
+            -7.317
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CE1",
+          "xyz": [
+            35.366,
+            -5.757,
+            -5.239
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "NE2",
+          "xyz": [
+            34.38,
+            -5.731,
+            -6.142
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "N",
+          "xyz": [
+            33.877,
+            -14.699,
+            13.459
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CA",
+          "xyz": [
+            35.151,
+            -14.118,
+            13.049
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "C",
+          "xyz": [
+            35.957,
+            -13.805,
+            14.319
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "O",
+          "xyz": [
+            35.378,
+            -13.484,
+            15.36
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CB",
+          "xyz": [
+            34.941,
+            -12.864,
+            12.203
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CG",
+          "xyz": [
+            34.161,
+            -11.815,
+            12.927
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "ND1",
+          "xyz": [
+            34.786,
+            -10.857,
+            13.693
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CD2",
+          "xyz": [
+            32.824,
+            -11.637,
+            13.01
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CE1",
+          "xyz": [
+            33.818,
+            -10.122,
+            14.21
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "NE2",
+          "xyz": [
+            32.62,
+            -10.556,
+            13.822
+          ]
+        }
+      ],
+      "ligandCopies": [
+        {
+          "label": "A502",
+          "atoms": 41
+        }
+      ],
+      "hetGroups": [
+        {
+          "label": "NAP A501",
+          "name": "NADP+ (nicotinamide adenine dinucleotide phosphate)",
+          "resname": "NAP",
+          "chain": "A",
+          "resseq": 501,
+          "role": "cofactor",
+          "atoms": 48,
+          "centroid": [
+            27.123,
+            -19.281,
+            -16.727
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 40
+          }
+        },
+        {
+          "label": "IV3 A502",
+          "name": "ivosidenib",
+          "resname": "IV3",
+          "chain": "A",
+          "resseq": 502,
+          "role": "drug",
+          "atoms": 41,
+          "centroid": [
+            26.694,
+            -10.306,
+            4.392
+          ],
+          "inside": {
+            "A": 19,
+            "B": 41,
+            "X": 41,
+            "M": 41
+          }
+        },
+        {
+          "label": "NAP B500",
+          "name": "NADP+ (nicotinamide adenine dinucleotide phosphate)",
+          "resname": "NAP",
+          "chain": "B",
+          "resseq": 500,
+          "role": "cofactor",
+          "atoms": 48,
+          "centroid": [
+            20.572,
+            2.731,
+            15.623
+          ],
+          "inside": {
+            "A": 0,
+            "B": 1,
+            "X": 0,
+            "M": 48
+          }
+        }
+      ]
+    },
+    "6u4j": {
+      "residue132": [
+        {
+          "chain": "A",
+          "name": "N",
+          "xyz": [
+            21.656,
+            1.741,
+            18.729
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CA",
+          "xyz": [
+            22.462,
+            1.007,
+            17.755
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "C",
+          "xyz": [
+            23.573,
+            1.879,
+            17.268
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "O",
+          "xyz": [
+            23.486,
+            3.12,
+            17.338
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CB",
+          "xyz": [
+            21.631,
+            0.5,
+            16.588
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CG",
+          "xyz": [
+            20.495,
+            -0.379,
+            17.042
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "ND1",
+          "xyz": [
+            20.645,
+            -1.748,
+            17.154
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CD2",
+          "xyz": [
+            19.259,
+            -0.048,
+            17.488
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "CE1",
+          "xyz": [
+            19.488,
+            -2.211,
+            17.612
+          ]
+        },
+        {
+          "chain": "A",
+          "name": "NE2",
+          "xyz": [
+            18.628,
+            -1.232,
+            17.819
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "N",
+          "xyz": [
+            18.216,
+            -21.34,
+            9.54
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CA",
+          "xyz": [
+            19.293,
+            -20.396,
+            9.29
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "C",
+          "xyz": [
+            20.287,
+            -21.039,
+            8.392
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "O",
+          "xyz": [
+            20.375,
+            -22.275,
+            8.314
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CB",
+          "xyz": [
+            19.961,
+            -19.913,
+            10.585
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CG",
+          "xyz": [
+            19.002,
+            -19.265,
+            11.526
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "ND1",
+          "xyz": [
+            18.761,
+            -17.905,
+            11.495
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CD2",
+          "xyz": [
+            18.171,
+            -19.83,
+            12.428
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "CE1",
+          "xyz": [
+            17.826,
+            -17.678,
+            12.402
+          ]
+        },
+        {
+          "chain": "B",
+          "name": "NE2",
+          "xyz": [
+            17.451,
+            -18.806,
+            12.997
+          ]
+        }
+      ],
+      "ligandCopies": [
+        {
+          "label": "A503",
+          "atoms": 25
+        },
+        {
+          "label": "B504",
+          "atoms": 25
+        }
+      ],
+      "hetGroups": [
+        {
+          "label": "NAP A501",
+          "name": "NADP+ (nicotinamide adenine dinucleotide phosphate)",
+          "resname": "NAP",
+          "chain": "A",
+          "resseq": 501,
+          "role": "cofactor",
+          "atoms": 96,
+          "centroid": [
+            5.412,
+            2.945,
+            8.377
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 84
+          }
+        },
+        {
+          "label": "CL A502",
+          "name": "chloride ion",
+          "resname": "CL",
+          "chain": "A",
+          "resseq": 502,
+          "role": "buffer",
+          "atoms": 1,
+          "centroid": [
+            21.858,
+            -7.624,
+            13.372
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 1
+          }
+        },
+        {
+          "label": "PWV A503",
+          "name": "olutasidenib",
+          "resname": "PWV",
+          "chain": "A",
+          "resseq": 503,
+          "role": "drug",
+          "atoms": 25,
+          "centroid": [
+            11.888,
+            -3.707,
+            23.561
+          ],
+          "inside": {
+            "A": 25,
+            "B": 0,
+            "X": 2,
+            "M": 25
+          }
+        },
+        {
+          "label": "NAP B501",
+          "name": "NADP+ (nicotinamide adenine dinucleotide phosphate)",
+          "resname": "NAP",
+          "chain": "B",
+          "resseq": 501,
+          "role": "cofactor",
+          "atoms": 48,
+          "centroid": [
+            20.636,
+            -24.09,
+            29.169
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 44
+          }
+        },
+        {
+          "label": "CL B502",
+          "name": "chloride ion",
+          "resname": "CL",
+          "chain": "B",
+          "resseq": 502,
+          "role": "buffer",
+          "atoms": 1,
+          "centroid": [
+            21.767,
+            -11.551,
+            12.51
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 1
+          }
+        },
+        {
+          "label": "FLC B503",
+          "name": "citrate anion",
+          "resname": "FLC",
+          "chain": "B",
+          "resseq": 503,
+          "role": "buffer",
+          "atoms": 13,
+          "centroid": [
+            10.297,
+            -18.234,
+            43.88
+          ],
+          "inside": {
+            "A": 0,
+            "B": 0,
+            "X": 0,
+            "M": 0
+          }
+        },
+        {
+          "label": "PWV B504",
+          "name": "olutasidenib",
+          "resname": "PWV",
+          "chain": "B",
+          "resseq": 504,
+          "role": "drug",
+          "atoms": 25,
+          "centroid": [
+            9.304,
+            -17.951,
+            17.092
+          ],
+          "inside": {
+            "A": 0,
+            "B": 25,
+            "X": 13,
+            "M": 25
+          }
+        }
+      ]
+    }
+  },
+  "excludedResidue": 132,
+  "contactCutoff": 4.5,
+  "screenRegions": [
+    {
+      "entry": "6io0",
+      "region": "A",
+      "variant": "R132C",
+      "site": "arg119_subpocket"
+    },
+    {
+      "entry": "6u4j",
+      "region": "A",
+      "variant": "R132H",
+      "site": "arg119_subpocket"
+    },
+    {
+      "entry": "8t7o",
+      "region": "X",
+      "variant": "R132H",
+      "site": "two_fold_axis"
+    }
+  ]
+}

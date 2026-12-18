@@ -1,0 +1,819 @@
+{
+  "substances": 2114,
+  "excludedSubstances": [
+    {
+      "id": "CHEMBL511142",
+      "name": "BUPRENORPHINE",
+      "records": 4,
+      "built": 0,
+      "heavy": 34,
+      "mw": 467.6,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    },
+    {
+      "id": "CHEMBL2368924",
+      "name": "DOLASETRON",
+      "records": 4,
+      "built": 0,
+      "heavy": 24,
+      "mw": 324.4,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    },
+    {
+      "id": "CHEMBL3833382",
+      "name": "PRAJMALIUM",
+      "records": 2,
+      "built": 0,
+      "heavy": 27,
+      "mw": 369.5,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    }
+  ],
+  "partialSubstances": [
+    {
+      "id": "CHEMBL551466",
+      "name": "ACLIDINIUM",
+      "records": 2,
+      "built": 1,
+      "heavy": 33,
+      "mw": 484.7,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    },
+    {
+      "id": "CHEMBL21731",
+      "name": "MAPROTILINE",
+      "records": 2,
+      "built": 1,
+      "heavy": 21,
+      "mw": 278.4,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    },
+    {
+      "id": "CHEMBL1720",
+      "name": "PALONOSETRON",
+      "records": 4,
+      "built": 2,
+      "heavy": 22,
+      "mw": 296.4,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    },
+    {
+      "id": "CHEMBL3137308",
+      "name": "PEFICITINIB",
+      "records": 2,
+      "built": 1,
+      "heavy": 24,
+      "mw": 326.4,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    },
+    {
+      "id": "CHEMBL1294",
+      "name": "QUINIDINE",
+      "records": 2,
+      "built": 1,
+      "heavy": 24,
+      "mw": 325.4,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    },
+    {
+      "id": "CHEMBL170",
+      "name": "QUININE",
+      "records": 2,
+      "built": 1,
+      "heavy": 24,
+      "mw": 325.4,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    },
+    {
+      "id": "CHEMBL1200649",
+      "name": "QUINUPRISTIN",
+      "records": 8,
+      "built": 4,
+      "heavy": 73,
+      "mw": 1021.2,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    },
+    {
+      "id": "CHEMBL4559134",
+      "name": "SELPERCATINIB",
+      "records": 4,
+      "built": 2,
+      "heavy": 39,
+      "mw": 525.6,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    },
+    {
+      "id": "CHEMBL1734",
+      "name": "SOLIFENACIN",
+      "records": 4,
+      "built": 2,
+      "heavy": 27,
+      "mw": 362.5,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    },
+    {
+      "id": "CHEMBL523299",
+      "name": "UMECLIDINIUM",
+      "records": 2,
+      "built": 1,
+      "heavy": 32,
+      "mw": 428.6,
+      "reasons": [
+        "embedding exceeded 120s and was abandoned"
+      ]
+    }
+  ],
+  "stereoCapped": [
+    {
+      "id": "CHEMBL1265",
+      "name": "ADAPALENE",
+      "records": 1,
+      "built": 1,
+      "heavy": 31
+    },
+    {
+      "id": "CHEMBL675",
+      "name": "ALENDRONIC ACID",
+      "records": 1,
+      "built": 1,
+      "heavy": 14
+    },
+    {
+      "id": "CHEMBL660",
+      "name": "AMANTADINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 11
+    },
+    {
+      "id": "CHEMBL3187365",
+      "name": "ASENAPINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 20
+    },
+    {
+      "id": "CHEMBL1360",
+      "name": "ATRACURIUM",
+      "records": 1,
+      "built": 1,
+      "heavy": 67
+    },
+    {
+      "id": "CHEMBL1200707",
+      "name": "BENZQUINAMIDE",
+      "records": 2,
+      "built": 2,
+      "heavy": 29
+    },
+    {
+      "id": "CHEMBL1101",
+      "name": "BIPERIDEN",
+      "records": 2,
+      "built": 2,
+      "heavy": 23
+    },
+    {
+      "id": "CHEMBL1201271",
+      "name": "BUCLIZINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 31
+    },
+    {
+      "id": "CHEMBL334966",
+      "name": "CANGRELOR",
+      "records": 1,
+      "built": 1,
+      "heavy": 44
+    },
+    {
+      "id": "CHEMBL1000",
+      "name": "CETIRIZINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 27
+    },
+    {
+      "id": "CHEMBL168815",
+      "name": "CEVIMELINE",
+      "records": 2,
+      "built": 2,
+      "heavy": 13
+    },
+    {
+      "id": "CHEMBL1729",
+      "name": "CISAPRIDE",
+      "records": 1,
+      "built": 1,
+      "heavy": 32
+    },
+    {
+      "id": "CHEMBL620",
+      "name": "CLIDINIUM",
+      "records": 1,
+      "built": 1,
+      "heavy": 26
+    },
+    {
+      "id": "CHEMBL1480987",
+      "name": "CYCLANDELATE",
+      "records": 1,
+      "built": 1,
+      "heavy": 20
+    },
+    {
+      "id": "CHEMBL61593",
+      "name": "CYCLOTHIAZIDE",
+      "records": 4,
+      "built": 4,
+      "heavy": 24
+    },
+    {
+      "id": "CHEMBL221326",
+      "name": "DIQUAFOSOL",
+      "records": 1,
+      "built": 1,
+      "heavy": 49
+    },
+    {
+      "id": "CHEMBL1477036",
+      "name": "DOCUSATE",
+      "records": 1,
+      "built": 1,
+      "heavy": 28
+    },
+    {
+      "id": "CHEMBL502",
+      "name": "DONEPEZIL",
+      "records": 1,
+      "built": 1,
+      "heavy": 28
+    },
+    {
+      "id": "CHEMBL1237099",
+      "name": "DOXACURIUM",
+      "records": 1,
+      "built": 1,
+      "heavy": 74
+    },
+    {
+      "id": "CHEMBL3989850",
+      "name": "ECAMSULE",
+      "records": 1,
+      "built": 1,
+      "heavy": 38
+    },
+    {
+      "id": "CHEMBL871",
+      "name": "ETIDRONIC ACID",
+      "records": 1,
+      "built": 1,
+      "heavy": 11
+    },
+    {
+      "id": "CHEMBL914",
+      "name": "FEXOFENADINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 37
+    },
+    {
+      "id": "CHEMBL2105827",
+      "name": "GLYCEROL, IODINATED",
+      "records": 1,
+      "built": 1,
+      "heavy": 10
+    },
+    {
+      "id": "CHEMBL289469",
+      "name": "GRANISETRON",
+      "records": 2,
+      "built": 2,
+      "heavy": 23
+    },
+    {
+      "id": "CHEMBL144673",
+      "name": "HEXETIDINE",
+      "records": 6,
+      "built": 6,
+      "heavy": 24
+    },
+    {
+      "id": "CHEMBL896",
+      "name": "HYDROXYZINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 26
+    },
+    {
+      "id": "CHEMBL997",
+      "name": "IBANDRONIC ACID",
+      "records": 3,
+      "built": 3,
+      "heavy": 19
+    },
+    {
+      "id": "CHEMBL1200455",
+      "name": "IOHEXOL",
+      "records": 1,
+      "built": 1,
+      "heavy": 34
+    },
+    {
+      "id": "CHEMBL64391",
+      "name": "ITRACONAZOLE",
+      "records": 1,
+      "built": 1,
+      "heavy": 49
+    },
+    {
+      "id": "CHEMBL267936",
+      "name": "MECAMYLAMINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 12
+    },
+    {
+      "id": "CHEMBL1623",
+      "name": "MECLIZINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 28
+    },
+    {
+      "id": "CHEMBL807",
+      "name": "MEMANTINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 13
+    },
+    {
+      "id": "CHEMBL256087",
+      "name": "MENTHOL",
+      "records": 1,
+      "built": 1,
+      "heavy": 11
+    },
+    {
+      "id": "CHEMBL1088",
+      "name": "MESORIDAZINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 26
+    },
+    {
+      "id": "CHEMBL1201270",
+      "name": "METHENAMINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 10
+    },
+    {
+      "id": "CHEMBL319144",
+      "name": "MINODRONIC ACID",
+      "records": 1,
+      "built": 1,
+      "heavy": 20
+    },
+    {
+      "id": "CHEMBL521606",
+      "name": "NADOLOL",
+      "records": 1,
+      "built": 1,
+      "heavy": 22
+    },
+    {
+      "id": "CHEMBL434394",
+      "name": "NEBIVOLOL",
+      "records": 2,
+      "built": 2,
+      "heavy": 29
+    },
+    {
+      "id": "CHEMBL1484",
+      "name": "NICARDIPINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 35
+    },
+    {
+      "id": "CHEMBL1621",
+      "name": "PALIPERIDONE",
+      "records": 1,
+      "built": 1,
+      "heavy": 31
+    },
+    {
+      "id": "CHEMBL2107360",
+      "name": "PALIPERIDONE PALMITATE",
+      "records": 1,
+      "built": 1,
+      "heavy": 48
+    },
+    {
+      "id": "CHEMBL834",
+      "name": "PAMIDRONIC ACID",
+      "records": 2,
+      "built": 2,
+      "heavy": 13
+    },
+    {
+      "id": "CHEMBL1410743",
+      "name": "PARALDEHYDE",
+      "records": 1,
+      "built": 1,
+      "heavy": 9
+    },
+    {
+      "id": "CHEMBL100116",
+      "name": "PENTAZOCINE",
+      "records": 2,
+      "built": 2,
+      "heavy": 21
+    },
+    {
+      "id": "CHEMBL1909298",
+      "name": "PINAVERIUM",
+      "records": 1,
+      "built": 1,
+      "heavy": 32
+    },
+    {
+      "id": "CHEMBL2218861",
+      "name": "QUINAGOLIDE",
+      "records": 4,
+      "built": 4,
+      "heavy": 27
+    },
+    {
+      "id": "CHEMBL1404",
+      "name": "RANOLAZINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 31
+    },
+    {
+      "id": "CHEMBL3833319",
+      "name": "REVEFENACIN",
+      "records": 2,
+      "built": 2,
+      "heavy": 44
+    },
+    {
+      "id": "CHEMBL959",
+      "name": "RIMANTADINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 13
+    },
+    {
+      "id": "CHEMBL923",
+      "name": "RISEDRONIC ACID",
+      "records": 1,
+      "built": 1,
+      "heavy": 17
+    },
+    {
+      "id": "CHEMBL2364632",
+      "name": "SARECYCLINE",
+      "records": 4,
+      "built": 4,
+      "heavy": 35
+    },
+    {
+      "id": "CHEMBL385517",
+      "name": "SAXAGLIPTIN ANHYDROUS",
+      "records": 2,
+      "built": 2,
+      "heavy": 23
+    },
+    {
+      "id": "CHEMBL4559134",
+      "name": "SELPERCATINIB",
+      "records": 1,
+      "built": 1,
+      "heavy": 39
+    },
+    {
+      "id": "CHEMBL17157",
+      "name": "TERFENADINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 35
+    },
+    {
+      "id": "CHEMBL117785",
+      "name": "TETRABENAZINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 23
+    },
+    {
+      "id": "CHEMBL1350",
+      "name": "TILUDRONIC ACID",
+      "records": 1,
+      "built": 1,
+      "heavy": 17
+    },
+    {
+      "id": "CHEMBL1201329",
+      "name": "TRIMETHAPHAN",
+      "records": 1,
+      "built": 1,
+      "heavy": 26
+    },
+    {
+      "id": "CHEMBL2104445",
+      "name": "TRITOQUALINE",
+      "records": 1,
+      "built": 1,
+      "heavy": 36
+    },
+    {
+      "id": "CHEMBL142703",
+      "name": "VILDAGLIPTIN",
+      "records": 2,
+      "built": 2,
+      "heavy": 22
+    },
+    {
+      "id": "CHEMBL2105497",
+      "name": "ZIPEPROL",
+      "records": 4,
+      "built": 4,
+      "heavy": 28
+    },
+    {
+      "id": "CHEMBL924",
+      "name": "ZOLEDRONIC ACID",
+      "records": 1,
+      "built": 1,
+      "heavy": 16
+    }
+  ],
+  "records": 5407,
+  "with3d": 5381,
+  "embeddingFailures": 26,
+  "attrition": [
+    {
+      "step": "raw ChEMBL max_phase = 4",
+      "remaining": 4225
+    },
+    {
+      "step": "single discrete organic molecule",
+      "remaining": 3223
+    },
+    {
+      "step": "salts, counter-ions, mixtures removed",
+      "remaining": 2973
+    },
+    {
+      "step": "neutralised, canonical tautomer",
+      "remaining": 2972
+    },
+    {
+      "step": "distinct substances after InChIKey deduplication",
+      "remaining": 2114
+    },
+    {
+      "step": "protonation states at pH 7.1 +/- 0.5",
+      "remaining": 3852
+    },
+    {
+      "step": "stereoisomers enumerated",
+      "remaining": 5407
+    },
+    {
+      "step": "standardised library records",
+      "remaining": 5407
+    },
+    {
+      "step": "3D conformer built (the dockable library)",
+      "remaining": 5381,
+      "final": true
+    }
+  ],
+  "detail": [
+    {
+      "reason": "compounds yielding more than one protonation state",
+      "count": 976
+    },
+    {
+      "reason": "stripped to largest organic fragment",
+      "count": 875
+    },
+    {
+      "reason": "duplicate substance (InChIKey)",
+      "count": 858
+    },
+    {
+      "reason": "no structure deposited",
+      "count": 808
+    },
+    {
+      "reason": "compounds with unspecified stereocentres",
+      "count": 671
+    },
+    {
+      "reason": "tautomer form changed",
+      "count": 303
+    },
+    {
+      "reason": "multi-component mixture",
+      "count": 233
+    },
+    {
+      "reason": "flagged: more stereocentres than the cap allows",
+      "count": 61
+    },
+    {
+      "reason": "inorganic_flag",
+      "count": 58
+    },
+    {
+      "reason": "structure_type BOTH",
+      "count": 51
+    },
+    {
+      "reason": "molecule_type Protein",
+      "count": 45
+    },
+    {
+      "reason": "isotope-labelled",
+      "count": 29
+    },
+    {
+      "reason": "inorganic: no carbon",
+      "count": 17
+    },
+    {
+      "reason": "molecule_type Unknown",
+      "count": 6
+    },
+    {
+      "reason": "molecule_type Oligosaccharide",
+      "count": 5
+    },
+    {
+      "reason": "tautomer canonicalisation failed",
+      "count": 1
+    }
+  ],
+  "failures": [
+    {
+      "id": "CHEMBL21731_p0_s1",
+      "name": "MAPROTILINE",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL1294_p0_s1",
+      "name": "QUINIDINE",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL170_p0_s1",
+      "name": "QUININE",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL511142_p0_s0",
+      "name": "BUPRENORPHINE",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL511142_p0_s1",
+      "name": "BUPRENORPHINE",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL511142_p1_s0",
+      "name": "BUPRENORPHINE",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL511142_p1_s1",
+      "name": "BUPRENORPHINE",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL523299_p0_s1",
+      "name": "UMECLIDINIUM",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL1720_p0_s0",
+      "name": "PALONOSETRON",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL1720_p1_s0",
+      "name": "PALONOSETRON",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL1734_p0_s0",
+      "name": "SOLIFENACIN",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL1734_p1_s0",
+      "name": "SOLIFENACIN",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL551466_p0_s0",
+      "name": "ACLIDINIUM",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL1200649_p0_s0",
+      "name": "QUINUPRISTIN",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL1200649_p1_s0",
+      "name": "QUINUPRISTIN",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL1200649_p2_s0",
+      "name": "QUINUPRISTIN",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL1200649_p3_s0",
+      "name": "QUINUPRISTIN",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL2368924_p0_s0",
+      "name": "DOLASETRON",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL2368924_p0_s1",
+      "name": "DOLASETRON",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL2368924_p1_s0",
+      "name": "DOLASETRON",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL2368924_p1_s1",
+      "name": "DOLASETRON",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL3137308_p0_s1",
+      "name": "PEFICITINIB",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL3833382_p0_s0",
+      "name": "PRAJMALIUM",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL3833382_p0_s1",
+      "name": "PRAJMALIUM",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL4559134_p0_s0",
+      "name": "SELPERCATINIB",
+      "reason": "embedding exceeded 120s and was abandoned"
+    },
+    {
+      "id": "CHEMBL4559134_p0_s2",
+      "name": "SELPERCATINIB",
+      "reason": "embedding exceeded 120s and was abandoned"
+    }
+  ]
+}

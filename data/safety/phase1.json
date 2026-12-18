@@ -1,0 +1,234 @@
+{
+  "ema": {
+    "totalMatched": 44,
+    "paediatricTextHits": 16,
+    "noFdaRescued": [
+      {
+        "rank": "33",
+        "parent_chembl_id": "CHEMBL111",
+        "pref_name": "RIMONABANT",
+        "fda_regulatory_status": "no_label",
+        "withdrawn_flag": "1",
+        "ema_epar_matches": "2",
+        "ema_authorised_matches": "0",
+        "ema_paediatric_text_hits": "0",
+        "ema_statuses": "Withdrawn",
+        "ema_medicines": "Acomplia; Zimulti",
+        "ema_paed_snippet": ""
+      },
+      {
+        "rank": "36",
+        "parent_chembl_id": "CHEMBL116",
+        "pref_name": "AMPRENAVIR",
+        "fda_regulatory_status": "no_label",
+        "withdrawn_flag": "0",
+        "ema_epar_matches": "1",
+        "ema_authorised_matches": "0",
+        "ema_paediatric_text_hits": "0",
+        "ema_statuses": "Withdrawn",
+        "ema_medicines": "Agenerase",
+        "ema_paed_snippet": ""
+      },
+      {
+        "rank": "78",
+        "parent_chembl_id": "CHEMBL218394",
+        "pref_name": "BOCEPREVIR",
+        "fda_regulatory_status": "no_label",
+        "withdrawn_flag": "0",
+        "ema_epar_matches": "1",
+        "ema_authorised_matches": "0",
+        "ema_paediatric_text_hits": "0",
+        "ema_statuses": "Withdrawn",
+        "ema_medicines": "Victrelis",
+        "ema_paed_snippet": ""
+      }
+    ]
+  },
+  "g14": {
+    "nCompounds": 26,
+    "rescuedByCustomBand": 8,
+    "rescuedByContinuousAge": 19,
+    "rows": [
+      {
+        "parent_chembl_id": "CHEMBL1014",
+        "pref_name": "CANDESARTAN CILEXETIL",
+        "paediatric_results_studies": "5",
+        "custom_under18_count_upper": "93",
+        "min_continuous_age_years": "4.4",
+        "continuous_under18_studies": "1",
+        "custom_bands_detail": "NCT00244621:1 to <2 years=16 | NCT00244621:2 to <6 years=77"
+      },
+      {
+        "parent_chembl_id": "CHEMBL1079",
+        "pref_name": "TIZANIDINE",
+        "paediatric_results_studies": "1",
+        "custom_under18_count_upper": "10",
+        "min_continuous_age_years": "",
+        "continuous_under18_studies": "0",
+        "custom_bands_detail": "NCT01405950:2-3 years=3 | NCT01405950:4-5 years=1 | NCT01405950:6-12 years=5 | NCT01405950:13-16 years=1"
+      },
+      {
+        "parent_chembl_id": "CHEMBL1094636",
+        "pref_name": "NIRAPARIB",
+        "paediatric_results_studies": "1",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "6.0",
+        "continuous_under18_studies": "1",
+        "custom_bands_detail": ""
+      },
+      {
+        "parent_chembl_id": "CHEMBL1199324",
+        "pref_name": "FOSAPREPITANT",
+        "paediatric_results_studies": "5",
+        "custom_under18_count_upper": "69",
+        "min_continuous_age_years": "5.02",
+        "continuous_under18_studies": "4",
+        "custom_bands_detail": "NCT00818259:6 months to <2 years=19 | NCT00818259:2 years to <6 years=25 | NCT00818259:6 years to <12 years=25"
+      },
+      {
+        "parent_chembl_id": "CHEMBL1200470",
+        "pref_name": "ESOMEPRAZOLE",
+        "paediatric_results_studies": "5",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "0.13",
+        "continuous_under18_studies": "4",
+        "custom_bands_detail": ""
+      },
+      {
+        "parent_chembl_id": "CHEMBL1201772",
+        "pref_name": "PRASUGREL",
+        "paediatric_results_studies": "2",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "10.58",
+        "continuous_under18_studies": "1",
+        "custom_bands_detail": ""
+      },
+      {
+        "parent_chembl_id": "CHEMBL1491",
+        "pref_name": "AMLODIPINE",
+        "paediatric_results_studies": "9",
+        "custom_under18_count_upper": "381",
+        "min_continuous_age_years": "9.7",
+        "continuous_under18_studies": "9",
+        "custom_bands_detail": "NCT01365481:6 - 11 years=45 | NCT01365481:12 - 17 years=105 | NCT00568178:7-12 Years of Age=114 | NCT00568178:13-17 Years of Age=117"
+      },
+      {
+        "parent_chembl_id": "CHEMBL1664",
+        "pref_name": "FOSAMPRENAVIR",
+        "paediatric_results_studies": "3",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "10.2",
+        "continuous_under18_studies": "1",
+        "custom_bands_detail": ""
+      },
+      {
+        "parent_chembl_id": "CHEMBL1720",
+        "pref_name": "PALONOSETRON",
+        "paediatric_results_studies": "4",
+        "custom_under18_count_upper": "1370",
+        "min_continuous_age_years": "5.6",
+        "continuous_under18_studies": "1",
+        "custom_bands_detail": "NCT00828295:<2 years=7 | NCT00828295:2 to <6 years=34 | NCT00828295:6 to <12 years=62 | NCT00828295:12 to <17 years=47 | NCT01395901:<2 years=46 | NCT01395901:2 <6 years=247"
+      },
+      {
+        "parent_chembl_id": "CHEMBL1770248",
+        "pref_name": "ERTUGLIFLOZIN",
+        "paediatric_results_studies": "1",
+        "custom_under18_count_upper": "327",
+        "min_continuous_age_years": "14.4",
+        "continuous_under18_studies": "1",
+        "custom_bands_detail": "NCT04029480:Children (2-11 years)=9 | NCT04029480:Adolescents (12-17 years)=152 | NCT04029480:10 to 14 years of age=69 | NCT04029480:15 to 17 years of age=97"
+      },
+      {
+        "parent_chembl_id": "CHEMBL1773",
+        "pref_name": "CAPECITABINE",
+        "paediatric_results_studies": "11",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "7.5",
+        "continuous_under18_studies": "5",
+        "custom_bands_detail": ""
+      },
+      {
+        "parent_chembl_id": "CHEMBL2104993",
+        "pref_name": "VORTIOXETINE",
+        "paediatric_results_studies": "6",
+        "custom_under18_count_upper": "689",
+        "min_continuous_age_years": "9.3",
+        "continuous_under18_studies": "5",
+        "custom_bands_detail": "NCT05014919:Children (2-11 years)=27 | NCT05014919:Adolescents (12-17 years)=6 | NCT05014919:Children (2-11 years)=4 | NCT02871297:Children (7-11 years)=300 | NCT02871297:Adolescents (12-17 years)=352"
+      },
+      {
+        "parent_chembl_id": "CHEMBL2146883",
+        "pref_name": "COBIMETINIB",
+        "paediatric_results_studies": "3",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "8.5",
+        "continuous_under18_studies": "3",
+        "custom_bands_detail": ""
+      },
+      {
+        "parent_chembl_id": "CHEMBL218394",
+        "pref_name": "BOCEPREVIR",
+        "paediatric_results_studies": "1",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "14.9",
+        "continuous_under18_studies": "1",
+        "custom_bands_detail": ""
+      },
+      {
+        "parent_chembl_id": "CHEMBL2364608",
+        "pref_name": "DORAVIRINE",
+        "paediatric_results_studies": "2",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "0.02",
+        "continuous_under18_studies": "3",
+        "custom_bands_detail": ""
+      },
+      {
+        "parent_chembl_id": "CHEMBL237500",
+        "pref_name": "LINAGLIPTIN",
+        "paediatric_results_studies": "1",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "13.9",
+        "continuous_under18_studies": "1",
+        "custom_bands_detail": ""
+      },
+      {
+        "parent_chembl_id": "CHEMBL3306803",
+        "pref_name": "LUMATEPERONE",
+        "paediatric_results_studies": "1",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "15.2",
+        "continuous_under18_studies": "1",
+        "custom_bands_detail": ""
+      },
+      {
+        "parent_chembl_id": "CHEMBL429910",
+        "pref_name": "DAPAGLIFLOZIN",
+        "paediatric_results_studies": "4",
+        "custom_under18_count_upper": "24",
+        "min_continuous_age_years": "14.0",
+        "continuous_under18_studies": "4",
+        "custom_bands_detail": "NCT01525238:10 to <= 15 years=14 | NCT01525238:16 to <= 17 years=10"
+      },
+      {
+        "parent_chembl_id": "CHEMBL502835",
+        "pref_name": "NINTEDANIB",
+        "paediatric_results_studies": "5",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "12.5",
+        "continuous_under18_studies": "5",
+        "custom_bands_detail": ""
+      },
+      {
+        "parent_chembl_id": "CHEMBL595",
+        "pref_name": "PIOGLITAZONE",
+        "paediatric_results_studies": "10",
+        "custom_under18_count_upper": "0",
+        "min_continuous_age_years": "13.8",
+        "continuous_under18_studies": "5",
+        "custom_bands_detail": ""
+      }
+    ]
+  }
+}

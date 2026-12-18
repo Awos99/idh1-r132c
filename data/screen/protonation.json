@@ -1,0 +1,801 @@
+{
+ "rankedBy": "cnn_score",
+ "keep": 100,
+ "substances": 1988,
+ "spearman": 0.911,
+ "topOverlap": 76,
+ "neverDockedInReportedState": 78,
+ "noReferenceCharge": 0,
+ "controls": {
+  "ENASIDENIB": {
+   "allStates": 351,
+   "predominant": 259,
+   "move": -92,
+   "statesDocked": [
+    0
+   ],
+   "referenceCharge": 0
+  },
+  "IVOSIDENIB": {
+   "allStates": 7,
+   "predominant": 7,
+   "move": 0,
+   "statesDocked": [
+    0
+   ],
+   "referenceCharge": 0
+  },
+  "VORASIDENIB": {
+   "allStates": 9,
+   "predominant": 8,
+   "move": -1,
+   "statesDocked": [
+    0
+   ],
+   "referenceCharge": 0
+  },
+  "OLUTASIDENIB": {
+   "allStates": 1,
+   "predominant": 1,
+   "move": 0,
+   "statesDocked": [
+    -1,
+    0
+   ],
+   "referenceCharge": 0
+  }
+ },
+ "leaves": [
+  {
+   "name": "KETANSERIN",
+   "was": 23,
+   "now": 187,
+   "referenceCharge": 1,
+   "statesDocked": [
+    -1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "HYDROXYZINE",
+   "was": 32,
+   "now": 279,
+   "referenceCharge": 2,
+   "statesDocked": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "SULFASALAZINE",
+   "was": 34,
+   "now": 1309,
+   "referenceCharge": -1,
+   "statesDocked": [
+    -3,
+    -2,
+    -1
+   ]
+  },
+  {
+   "name": "ENCORAFENIB",
+   "was": 37,
+   "now": 842,
+   "referenceCharge": 0,
+   "statesDocked": [
+    -2,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "IMIDAPRIL",
+   "was": 39,
+   "now": 979,
+   "referenceCharge": 0,
+   "statesDocked": [
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "MEPHENYTOIN",
+   "was": 45,
+   "now": 163,
+   "referenceCharge": 0,
+   "statesDocked": [
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "NAFTAZONE",
+   "was": 46,
+   "now": 294,
+   "referenceCharge": 0,
+   "statesDocked": [
+    -2,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "FOSAMPRENAVIR",
+   "was": 52,
+   "now": 465,
+   "referenceCharge": -1,
+   "statesDocked": [
+    -3,
+    -2,
+    -1
+   ]
+  },
+  {
+   "name": "METHYLDOPATE",
+   "was": 55,
+   "now": 456,
+   "referenceCharge": 1,
+   "statesDocked": [
+    -2,
+    -1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "FLUVOXAMINE",
+   "was": 59,
+   "now": 349,
+   "referenceCharge": 1,
+   "statesDocked": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "CAPECITABINE",
+   "was": 60,
+   "now": 287,
+   "referenceCharge": 0,
+   "statesDocked": [
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "REMIFENTANIL",
+   "was": 62,
+   "now": 192,
+   "referenceCharge": 1,
+   "statesDocked": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "HALOPERIDOL DECANOATE",
+   "was": 63,
+   "now": 430,
+   "referenceCharge": 1,
+   "statesDocked": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "TEGAFUR",
+   "was": 64,
+   "now": 881,
+   "referenceCharge": 0,
+   "statesDocked": [
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "PYRILAMINE",
+   "was": 68,
+   "now": 1343,
+   "referenceCharge": 1,
+   "statesDocked": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "FOSAPREPITANT",
+   "was": 74,
+   "now": 1094,
+   "referenceCharge": 0,
+   "statesDocked": [
+    -3,
+    -2,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "MECLIZINE",
+   "was": 75,
+   "now": 190,
+   "referenceCharge": 2,
+   "statesDocked": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "NICARDIPINE",
+   "was": 80,
+   "now": 433,
+   "referenceCharge": 1,
+   "statesDocked": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "RITONAVIR",
+   "was": 83,
+   "now": 1362,
+   "referenceCharge": 0,
+   "statesDocked": [
+    -2,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "APROCITENTAN",
+   "was": 90,
+   "now": 371,
+   "referenceCharge": 0,
+   "statesDocked": [
+    -2,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "DIFLUNISAL",
+   "was": 92,
+   "now": 354,
+   "referenceCharge": -1,
+   "statesDocked": [
+    -2,
+    -1
+   ]
+  },
+  {
+   "name": "VERALIPRIDE",
+   "was": 93,
+   "now": 210,
+   "referenceCharge": 1,
+   "statesDocked": [
+    -1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "PIOGLITAZONE",
+   "was": 95,
+   "now": 960,
+   "referenceCharge": 0,
+   "statesDocked": [
+    -2,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "EZETIMIBE",
+   "was": 97,
+   "now": 208,
+   "referenceCharge": 0,
+   "statesDocked": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "arrives": [
+  {
+   "name": "DIMETHYL SULFOXIDE",
+   "was": 102,
+   "now": 71
+  },
+  {
+   "name": "PHENYLBUTANOIC ACID",
+   "was": 104,
+   "now": 73
+  },
+  {
+   "name": "UREA",
+   "was": 105,
+   "now": 74
+  },
+  {
+   "name": "FLUMEXADOL",
+   "was": 107,
+   "now": 75
+  },
+  {
+   "name": "ENALAPRILAT",
+   "was": 110,
+   "now": 78
+  },
+  {
+   "name": "ISOCONAZOLE",
+   "was": 111,
+   "now": 79
+  },
+  {
+   "name": "GUANIDINE",
+   "was": 112,
+   "now": 80
+  },
+  {
+   "name": "PHENFORMIN",
+   "was": 113,
+   "now": 81
+  },
+  {
+   "name": "MELPHALAN FLUFENAMIDE",
+   "was": 114,
+   "now": 82
+  },
+  {
+   "name": "SULCONAZOLE",
+   "was": 115,
+   "now": 83
+  },
+  {
+   "name": "TEMAZEPAM",
+   "was": 116,
+   "now": 84
+  },
+  {
+   "name": "CYCLOPENTOLATE",
+   "was": 117,
+   "now": 85
+  },
+  {
+   "name": "MUZOLIMINE",
+   "was": 118,
+   "now": 87
+  },
+  {
+   "name": "BRIVARACETAM",
+   "was": 119,
+   "now": 88
+  },
+  {
+   "name": "PALONOSETRON",
+   "was": 109,
+   "now": 90
+  },
+  {
+   "name": "PERMETHRIN",
+   "was": 125,
+   "now": 91
+  },
+  {
+   "name": "ASPIRIN",
+   "was": 126,
+   "now": 92
+  },
+  {
+   "name": "CLONAZEPAM",
+   "was": 128,
+   "now": 94
+  },
+  {
+   "name": "NISOLDIPINE",
+   "was": 129,
+   "now": 95
+  },
+  {
+   "name": "BENFLUOREX",
+   "was": 130,
+   "now": 96
+  },
+  {
+   "name": "DICHLORPHENAMIDE",
+   "was": 101,
+   "now": 97
+  },
+  {
+   "name": "MIDODRINE",
+   "was": 133,
+   "now": 98
+  },
+  {
+   "name": "METHIODAL",
+   "was": 136,
+   "now": 99
+  },
+  {
+   "name": "PIPERAZINE",
+   "was": 139,
+   "now": 100
+  }
+ ],
+ "shortlist": {
+  "liveSize": 100,
+  "variantSize": 100,
+  "inBoth": 67,
+  "flaggedLive": 7,
+  "flaggedVariant": 9,
+  "leaves": [
+   {
+    "name": "FLUSPIRILENE",
+    "rank": 16,
+    "heavy": 35.0
+   },
+   {
+    "name": "KETANSERIN",
+    "rank": 21,
+    "heavy": 29.0
+   },
+   {
+    "name": "HYDROXYZINE",
+    "rank": 28,
+    "heavy": 26.0
+   },
+   {
+    "name": "NIALAMIDE",
+    "rank": 29,
+    "heavy": 22.0
+   },
+   {
+    "name": "SULFASALAZINE",
+    "rank": 30,
+    "heavy": 28.0
+   },
+   {
+    "name": "ENCORAFENIB",
+    "rank": 33,
+    "heavy": 36.0
+   },
+   {
+    "name": "IMIDAPRIL",
+    "rank": 34,
+    "heavy": 29.0
+   },
+   {
+    "name": "NAFTAZONE",
+    "rank": 40,
+    "heavy": 16.0
+   },
+   {
+    "name": "ISOCARBOXAZID",
+    "rank": 42,
+    "heavy": 17.0
+   },
+   {
+    "name": "FOSAMPRENAVIR",
+    "rank": 47,
+    "heavy": 39.0
+   },
+   {
+    "name": "METHYLDOPATE",
+    "rank": 49,
+    "heavy": 17.0
+   },
+   {
+    "name": "FLUVOXAMINE",
+    "rank": 53,
+    "heavy": 22.0
+   },
+   {
+    "name": "CAPECITABINE",
+    "rank": 54,
+    "heavy": 25.0
+   },
+   {
+    "name": "REMIFENTANIL",
+    "rank": 56,
+    "heavy": 27.0
+   },
+   {
+    "name": "HALOPERIDOL DECANOATE",
+    "rank": 57,
+    "heavy": 37.0
+   },
+   {
+    "name": "PYRILAMINE",
+    "rank": 60,
+    "heavy": 21.0
+   },
+   {
+    "name": "GLICLAZIDE",
+    "rank": 63,
+    "heavy": 22.0
+   },
+   {
+    "name": "SULFABENZAMIDE",
+    "rank": 64,
+    "heavy": 19.0
+   },
+   {
+    "name": "FOSAPREPITANT",
+    "rank": 67,
+    "heavy": 41.0
+   },
+   {
+    "name": "MECLIZINE",
+    "rank": 68,
+    "heavy": 28.0
+   },
+   {
+    "name": "NICARDIPINE",
+    "rank": 71,
+    "heavy": 35.0
+   },
+   {
+    "name": "RITONAVIR",
+    "rank": 72,
+    "heavy": 50.0
+   },
+   {
+    "name": "APROCITENTAN",
+    "rank": 77,
+    "heavy": 29.0
+   },
+   {
+    "name": "VERALIPRIDE",
+    "rank": 79,
+    "heavy": 26.0
+   },
+   {
+    "name": "PIOGLITAZONE",
+    "rank": 81,
+    "heavy": 25.0
+   },
+   {
+    "name": "EZETIMIBE",
+    "rank": 83,
+    "heavy": 30.0
+   },
+   {
+    "name": "LEVAMLODIPINE",
+    "rank": 87,
+    "heavy": 28.0
+   },
+   {
+    "name": "AMPRENAVIR",
+    "rank": 88,
+    "heavy": 35.0
+   },
+   {
+    "name": "RIMONABANT",
+    "rank": 92,
+    "heavy": 30.0
+   },
+   {
+    "name": "DICUMAROL",
+    "rank": 97,
+    "heavy": 25.0
+   },
+   {
+    "name": "SULFAPHENAZOLE",
+    "rank": 98,
+    "heavy": 22.0
+   },
+   {
+    "name": "ARTICAINE",
+    "rank": 99,
+    "heavy": 19.0
+   },
+   {
+    "name": "VALDECOXIB",
+    "rank": 100,
+    "heavy": 22.0
+   }
+  ],
+  "arrives": [
+   {
+    "name": "PERMETHRIN",
+    "rank": 66,
+    "heavy": 26.0,
+    "contacts": 14
+   },
+   {
+    "name": "CLONAZEPAM",
+    "rank": 68,
+    "heavy": 22.0,
+    "contacts": 17
+   },
+   {
+    "name": "NISOLDIPINE",
+    "rank": 69,
+    "heavy": 28.0,
+    "contacts": 15
+   },
+   {
+    "name": "BENFLUOREX",
+    "rank": 70,
+    "heavy": 25.0,
+    "contacts": 12
+   },
+   {
+    "name": "MIDODRINE",
+    "rank": 72,
+    "heavy": 18.0,
+    "contacts": 13
+   },
+   {
+    "name": "CLOMETACIN",
+    "rank": 73,
+    "heavy": 25.0,
+    "contacts": 14
+   },
+   {
+    "name": "FLOXURIDINE",
+    "rank": 74,
+    "heavy": 17.0,
+    "contacts": 13
+   },
+   {
+    "name": "CLOBENZOREX",
+    "rank": 75,
+    "heavy": 18.0,
+    "contacts": 16
+   },
+   {
+    "name": "PROPANTHELINE",
+    "rank": 76,
+    "heavy": 27.0,
+    "contacts": 13
+   },
+   {
+    "name": "LINAGLIPTIN",
+    "rank": 77,
+    "heavy": 35.0,
+    "contacts": 15
+   },
+   {
+    "name": "CLOPIDOGREL",
+    "rank": 78,
+    "heavy": 21.0,
+    "contacts": 13
+   },
+   {
+    "name": "FENOPROFEN",
+    "rank": 79,
+    "heavy": 18.0,
+    "contacts": 16
+   },
+   {
+    "name": "ETORICOXIB",
+    "rank": 80,
+    "heavy": 24.0,
+    "contacts": 13
+   },
+   {
+    "name": "BENZOYL PEROXIDE",
+    "rank": 81,
+    "heavy": 18.0,
+    "contacts": 16
+   },
+   {
+    "name": "IPRAGLIFLOZIN",
+    "rank": 82,
+    "heavy": 28.0,
+    "contacts": 17
+   },
+   {
+    "name": "CLEVIDIPINE",
+    "rank": 83,
+    "heavy": 30.0,
+    "contacts": 15
+   },
+   {
+    "name": "METIPRANOLOL",
+    "rank": 84,
+    "heavy": 22.0,
+    "contacts": 14
+   },
+   {
+    "name": "LEVOCETIRIZINE",
+    "rank": 85,
+    "heavy": 27.0,
+    "contacts": 14
+   },
+   {
+    "name": "TERCONAZOLE",
+    "rank": 86,
+    "heavy": 36.0,
+    "contacts": 18
+   },
+   {
+    "name": "MEPENZOLATE",
+    "rank": 87,
+    "heavy": 25.0,
+    "contacts": 12
+   },
+   {
+    "name": "LANSOPRAZOLE",
+    "rank": 88,
+    "heavy": 25.0,
+    "contacts": 12
+   },
+   {
+    "name": "CICLESONIDE",
+    "rank": 89,
+    "heavy": 39.0,
+    "contacts": 18
+   },
+   {
+    "name": "CIPROFIBRATE",
+    "rank": 90,
+    "heavy": 18.0,
+    "contacts": 15
+   },
+   {
+    "name": "FENOFIBRIC ACID",
+    "rank": 91,
+    "heavy": 22.0,
+    "contacts": 13
+   },
+   {
+    "name": "CHLORTHALIDONE",
+    "rank": 92,
+    "heavy": 22.0,
+    "contacts": 14
+   },
+   {
+    "name": "FLUVASTATIN",
+    "rank": 93,
+    "heavy": 30.0,
+    "contacts": 15
+   },
+   {
+    "name": "TIROFIBAN",
+    "rank": 94,
+    "heavy": 30.0,
+    "contacts": 25
+   },
+   {
+    "name": "SOTAGLIFLOZIN",
+    "rank": 95,
+    "heavy": 28.0,
+    "contacts": 19
+   },
+   {
+    "name": "NIRAPARIB",
+    "rank": 96,
+    "heavy": 24.0,
+    "contacts": 15
+   },
+   {
+    "name": "TETRAMETHRIN",
+    "rank": 97,
+    "heavy": 24.0,
+    "contacts": 17
+   },
+   {
+    "name": "TRIFLUPERIDOL",
+    "rank": 98,
+    "heavy": 29.0,
+    "contacts": 18
+   },
+   {
+    "name": "ETODOLAC",
+    "rank": 99,
+    "heavy": 21.0,
+    "contacts": 15
+   },
+   {
+    "name": "BETAMETHASONE",
+    "rank": 100,
+    "heavy": 28.0,
+    "contacts": 12
+   }
+  ]
+ }
+}

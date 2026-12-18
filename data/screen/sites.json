@@ -1,0 +1,3753 @@
+{
+ "checked": 399,
+ "floor": 12,
+ "flaggedHandling": "flag_in_place",
+ "counts": {
+  "allosteric": 328,
+  "flagged": 47,
+  "catalytic": 2,
+  "other": 22
+ },
+ "removedByFloor": 6,
+ "pool": 369,
+ "dualAllostericInTop": 22,
+ "axisStraddlingInTop": 21,
+ "depositedDepth": [
+  {
+   "copy": "6IO0 A501",
+   "atomsNear132": 0,
+   "minDist132": 5.82,
+   "dualAllosteric": false,
+   "axisStraddling": false
+  },
+  {
+   "copy": "6IO0 B506",
+   "atomsNear132": 0,
+   "minDist132": 6.41,
+   "dualAllosteric": false,
+   "axisStraddling": false
+  },
+  {
+   "copy": "6U4J A503",
+   "atomsNear132": 0,
+   "minDist132": 5.86,
+   "dualAllosteric": false,
+   "axisStraddling": false
+  },
+  {
+   "copy": "6U4J B504",
+   "atomsNear132": 0,
+   "minDist132": 5.79,
+   "dualAllosteric": false,
+   "axisStraddling": false
+  },
+  {
+   "copy": "8T7O A502",
+   "atomsNear132": 0,
+   "minDist132": 6.09,
+   "dualAllosteric": true,
+   "axisStraddling": true
+  }
+ ],
+ "flagDepth": {
+  "n": 47,
+  "atomsNear132Median": 2,
+  "atomsNear132Max": 6,
+  "flaggedBySingleAtom": 22,
+  "minDist132Median": 3.79,
+  "minDist132Nearest": 3.13,
+  "withinHalfAngstromOfCutoff": 18,
+  "ligandShareNear132Median": 0.053,
+  "ligandShareNearAnchorsMedian": 0.4
+ },
+ "qualifyBy": {
+  "of": 375,
+  "arg119": 82,
+  "tryptophansOnly": 293
+ },
+ "controls": {
+  "OLUTASIDENIB": {
+   "site": "allosteric",
+   "contacts": 20,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "role": "positive",
+   "siteRank": 1,
+   "inShortlist": true
+  },
+  "IVOSIDENIB": {
+   "site": "flagged",
+   "contacts": 22,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B132",
+    "B267"
+   ],
+   "role": "positive",
+   "siteRank": 3,
+   "inShortlist": true
+  },
+  "VORASIDENIB": {
+   "site": "allosteric",
+   "contacts": 16,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124"
+   ],
+   "role": "positive",
+   "siteRank": 31,
+   "inShortlist": true
+  },
+  "ENASIDENIB": {
+   "site": "allosteric",
+   "contacts": 16,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "role": "near-negative",
+   "siteRank": 136,
+   "inShortlist": false
+  }
+ },
+ "rows": [
+  {
+   "rank": 1,
+   "was": 1,
+   "id": "CHEMBL4297610",
+   "name": "OLUTASIDENIB",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL4297610_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 20,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.87,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 1.0,
+    "cnn_score": 0.9956,
+    "cnn_vs": 7.8593,
+    "cnn_affinity": 7.8941,
+    "vina_kcal": -11.3645
+   },
+   "control": "positive"
+  },
+  {
+   "rank": 2,
+   "was": 2,
+   "id": "CHEMBL24828",
+   "name": "VANDETANIB",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL24828_p0_s1",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 23,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 4.59,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 1.0,
+    "cnn_score": 0.9813,
+    "cnn_vs": 8.3069,
+    "cnn_affinity": 8.4654,
+    "vina_kcal": -11.5918
+   },
+   "control": null
+  },
+  {
+   "rank": 3,
+   "was": 3,
+   "id": "CHEMBL3989958",
+   "name": "IVOSIDENIB",
+   "heavy": 41.0,
+   "libraryId": "CHEMBL3989958_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B",
+    "catalytic"
+   ],
+   "contacts": 22,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B132",
+    "B267"
+   ],
+   "atomsNear132": 2,
+   "minDist132": 3.47,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9999,
+    "cnn_score": 0.9813,
+    "cnn_vs": 7.7791,
+    "cnn_affinity": 7.9276,
+    "vina_kcal": -9.8206
+   },
+   "control": "positive"
+  },
+  {
+   "rank": 4,
+   "was": 4,
+   "id": "CHEMBL1262",
+   "name": "OXICONAZOLE",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL1262_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 10.14,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9999,
+    "cnn_score": 0.987,
+    "cnn_vs": 7.3501,
+    "cnn_affinity": 7.4466,
+    "vina_kcal": -6.8643
+   },
+   "control": null
+  },
+  {
+   "rank": 5,
+   "was": 5,
+   "id": "CHEMBL26",
+   "name": "SULPIRIDE",
+   "heavy": 23.0,
+   "libraryId": "CHEMBL26_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "catalytic"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A132",
+    "A267"
+   ],
+   "atomsNear132": 2,
+   "minDist132": 4.08,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9998,
+    "cnn_score": 0.9788,
+    "cnn_vs": 7.2768,
+    "cnn_affinity": 7.4346,
+    "vina_kcal": -8.1768
+   },
+   "control": null
+  },
+  {
+   "rank": 6,
+   "was": 6,
+   "id": "CHEMBL288441",
+   "name": "BOSUTINIB",
+   "heavy": 36.0,
+   "libraryId": "CHEMBL288441_p2_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "catalytic"
+   ],
+   "contacts": 25,
+   "anchors": [
+    "A119",
+    "A124",
+    "A132",
+    "A267"
+   ],
+   "atomsNear132": 2,
+   "minDist132": 4.07,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9998,
+    "cnn_score": 0.963,
+    "cnn_vs": 8.5688,
+    "cnn_affinity": 8.8979,
+    "vina_kcal": -10.5987
+   },
+   "control": null
+  },
+  {
+   "rank": 7,
+   "was": 7,
+   "id": "CHEMBL1107",
+   "name": "HALOFANTRINE",
+   "heavy": 33.0,
+   "libraryId": "CHEMBL1107_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.48,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9998,
+    "cnn_score": 0.9742,
+    "cnn_vs": 7.2026,
+    "cnn_affinity": 7.3936,
+    "vina_kcal": -7.2112
+   },
+   "control": null
+  },
+  {
+   "rank": 8,
+   "was": 8,
+   "id": "CHEMBL388590",
+   "name": "BENZBROMARONE",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL388590_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.09,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9997,
+    "cnn_score": 0.9647,
+    "cnn_vs": 7.3103,
+    "cnn_affinity": 7.5777,
+    "vina_kcal": -10.1231
+   },
+   "control": null
+  },
+  {
+   "rank": 9,
+   "was": 9,
+   "id": "CHEMBL232201",
+   "name": "BENZIODARONE",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL232201_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.08,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9997,
+    "cnn_score": 0.9612,
+    "cnn_vs": 7.3927,
+    "cnn_affinity": 7.691,
+    "vina_kcal": -9.068
+   },
+   "control": null
+  },
+  {
+   "rank": 10,
+   "was": 10,
+   "id": "CHEMBL1502",
+   "name": "PANTOPRAZOLE",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL1502_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 21,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.06,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9996,
+    "cnn_score": 0.9702,
+    "cnn_vs": 7.0479,
+    "cnn_affinity": 7.2641,
+    "vina_kcal": -8.9008
+   },
+   "control": null
+  },
+  {
+   "rank": 11,
+   "was": 11,
+   "id": "CHEMBL2146883",
+   "name": "COBIMETINIB",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL2146883_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "A124",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.54,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9996,
+    "cnn_score": 0.9662,
+    "cnn_vs": 7.1284,
+    "cnn_affinity": 7.378,
+    "vina_kcal": -7.3928
+   },
+   "control": null
+  },
+  {
+   "rank": 12,
+   "was": 12,
+   "id": "CHEMBL91",
+   "name": "MICONAZOLE",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL91_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 7.93,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9996,
+    "cnn_score": 0.9672,
+    "cnn_vs": 7.0803,
+    "cnn_affinity": 7.3207,
+    "vina_kcal": -6.716
+   },
+   "control": null
+  },
+  {
+   "rank": 13,
+   "was": 13,
+   "id": "CHEMBL1200725",
+   "name": "SERTACONAZOLE",
+   "heavy": 27.0,
+   "libraryId": "CHEMBL1200725_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 11.07,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9996,
+    "cnn_score": 0.9824,
+    "cnn_vs": 6.9763,
+    "cnn_affinity": 7.1013,
+    "vina_kcal": -7.9042
+   },
+   "control": null
+  },
+  {
+   "rank": 14,
+   "was": 14,
+   "id": "CHEMBL46516",
+   "name": "FLUSPIRILENE",
+   "heavy": 35.0,
+   "libraryId": "CHEMBL46516_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 17,
+   "anchors": [
+    "A124",
+    "A267",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.76,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9996,
+    "cnn_score": 0.9696,
+    "cnn_vs": 7.0182,
+    "cnn_affinity": 7.2379,
+    "vina_kcal": -8.795
+   },
+   "control": null
+  },
+  {
+   "rank": 15,
+   "was": 15,
+   "id": "CHEMBL3301612",
+   "name": "ENCORAFENIB",
+   "heavy": 36.0,
+   "libraryId": "CHEMBL3301612_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 8.46,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9995,
+    "cnn_score": 0.9566,
+    "cnn_vs": 7.1903,
+    "cnn_affinity": 7.5165,
+    "vina_kcal": -7.1234
+   },
+   "control": null
+  },
+  {
+   "rank": 16,
+   "was": 16,
+   "id": "CHEMBL65375",
+   "name": "TIPIRACIL",
+   "heavy": 16.0,
+   "libraryId": "CHEMBL65375_p3_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 13,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 4.93,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9994,
+    "cnn_score": 0.9495,
+    "cnn_vs": 7.3161,
+    "cnn_affinity": 7.7053,
+    "vina_kcal": -6.9428
+   },
+   "control": null
+  },
+  {
+   "rank": 17,
+   "was": 17,
+   "id": "CHEMBL163",
+   "name": "RITONAVIR",
+   "heavy": 50.0,
+   "libraryId": "CHEMBL163_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 24,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.64,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9993,
+    "cnn_score": 0.9462,
+    "cnn_vs": 7.5514,
+    "cnn_affinity": 7.9805,
+    "vina_kcal": -8.5761
+   },
+   "control": null
+  },
+  {
+   "rank": 18,
+   "was": 18,
+   "id": "CHEMBL506",
+   "name": "PRIMAQUINE",
+   "heavy": 19.0,
+   "libraryId": "CHEMBL506_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 13,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.25,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9993,
+    "cnn_score": 0.967,
+    "cnn_vs": 6.8056,
+    "cnn_affinity": 7.0377,
+    "vina_kcal": -7.348
+   },
+   "control": null
+  },
+  {
+   "rank": 19,
+   "was": 19,
+   "id": "CHEMBL1200986",
+   "name": "HALOPERIDOL DECANOATE",
+   "heavy": 37.0,
+   "libraryId": "CHEMBL1200986_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 20,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 10.02,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9992,
+    "cnn_score": 0.9501,
+    "cnn_vs": 6.9764,
+    "cnn_affinity": 7.3431,
+    "vina_kcal": -7.8127
+   },
+   "control": null
+  },
+  {
+   "rank": 20,
+   "was": 20,
+   "id": "CHEMBL1770248",
+   "name": "ERTUGLIFLOZIN",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL1770248_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 4.71,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9991,
+    "cnn_score": 0.9549,
+    "cnn_vs": 6.8254,
+    "cnn_affinity": 7.1475,
+    "vina_kcal": -10.7518
+   },
+   "control": null
+  },
+  {
+   "rank": 21,
+   "was": 21,
+   "id": "CHEMBL1651990",
+   "name": "FENTICONAZOLE",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL1651990_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "A124",
+    "A267",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.69,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9991,
+    "cnn_score": 0.9706,
+    "cnn_vs": 6.6362,
+    "cnn_affinity": 6.8374,
+    "vina_kcal": -7.1685
+   },
+   "control": null
+  },
+  {
+   "rank": 22,
+   "was": 22,
+   "id": "CHEMBL595",
+   "name": "PIOGLITAZONE",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL595_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 20,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.24,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9991,
+    "cnn_score": 0.9434,
+    "cnn_vs": 7.1586,
+    "cnn_affinity": 7.5879,
+    "vina_kcal": -9.4114
+   },
+   "control": null
+  },
+  {
+   "rank": 23,
+   "was": 23,
+   "id": "CHEMBL1295",
+   "name": "BUTOCONAZOLE",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL1295_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 17,
+   "anchors": [
+    "A124",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 7.77,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9991,
+    "cnn_score": 0.9492,
+    "cnn_vs": 6.8846,
+    "cnn_affinity": 7.2528,
+    "vina_kcal": -6.6593
+   },
+   "control": null
+  },
+  {
+   "rank": 24,
+   "was": 24,
+   "id": "CHEMBL2165326",
+   "name": "APROCITENTAN",
+   "heavy": 29.0,
+   "libraryId": "CHEMBL2165326_p2_s0",
+   "entry": "6io0",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 20,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 7.86,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.999,
+    "cnn_score": 0.9442,
+    "cnn_vs": 6.9708,
+    "cnn_affinity": 7.3829,
+    "vina_kcal": -7.9255
+   },
+   "control": null
+  },
+  {
+   "rank": 25,
+   "was": 25,
+   "id": "CHEMBL1422",
+   "name": "SITAGLIPTIN",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL1422_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 20,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.22,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9989,
+    "cnn_score": 0.9407,
+    "cnn_vs": 7.1852,
+    "cnn_affinity": 7.638,
+    "vina_kcal": -11.2125
+   },
+   "control": null
+  },
+  {
+   "rank": 26,
+   "was": 26,
+   "id": "CHEMBL277062",
+   "name": "BROMAZEPAM",
+   "heavy": 19.0,
+   "libraryId": "CHEMBL277062_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.32,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9989,
+    "cnn_score": 0.9735,
+    "cnn_vs": 6.5588,
+    "cnn_affinity": 6.7373,
+    "vina_kcal": -9.3024
+   },
+   "control": null
+  },
+  {
+   "rank": 27,
+   "was": 27,
+   "id": "CHEMBL1199324",
+   "name": "FOSAPREPITANT",
+   "heavy": 41.0,
+   "libraryId": "CHEMBL1199324_p5_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 21,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.45,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9989,
+    "cnn_score": 0.9479,
+    "cnn_vs": 6.8045,
+    "cnn_affinity": 7.1786,
+    "vina_kcal": -10.2318
+   },
+   "control": null
+  },
+  {
+   "rank": 28,
+   "was": 28,
+   "id": "CHEMBL1085",
+   "name": "ACETOPHENAZINE",
+   "heavy": 29.0,
+   "libraryId": "CHEMBL1085_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "catalytic"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A124",
+    "A132",
+    "A267"
+   ],
+   "atomsNear132": 2,
+   "minDist132": 3.56,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9989,
+    "cnn_score": 0.9363,
+    "cnn_vs": 7.4147,
+    "cnn_affinity": 7.919,
+    "vina_kcal": -7.6482
+   },
+   "control": null
+  },
+  {
+   "rank": 29,
+   "was": 29,
+   "id": "CHEMBL1808388",
+   "name": "BEXAGLIFLOZIN",
+   "heavy": 32.0,
+   "libraryId": "CHEMBL1808388_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.05,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9988,
+    "cnn_score": 0.9468,
+    "cnn_vs": 6.7992,
+    "cnn_affinity": 7.1812,
+    "vina_kcal": -10.5217
+   },
+   "control": null
+  },
+  {
+   "rank": 30,
+   "was": 30,
+   "id": "CHEMBL187709",
+   "name": "TRIPARANOL",
+   "heavy": 31.0,
+   "libraryId": "CHEMBL187709_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.41,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9988,
+    "cnn_score": 0.9652,
+    "cnn_vs": 6.5614,
+    "cnn_affinity": 6.798,
+    "vina_kcal": -7.7978
+   },
+   "control": null
+  },
+  {
+   "rank": 31,
+   "was": 31,
+   "id": "CHEMBL4279047",
+   "name": "VORASIDENIB",
+   "heavy": 27.0,
+   "libraryId": "CHEMBL4279047_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 3,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.19,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9988,
+    "cnn_score": 0.9663,
+    "cnn_vs": 6.5407,
+    "cnn_affinity": 6.7687,
+    "vina_kcal": -7.0532
+   },
+   "control": "positive"
+  },
+  {
+   "rank": 32,
+   "was": 33,
+   "id": "CHEMBL1336",
+   "name": "SORAFENIB",
+   "heavy": 32.0,
+   "libraryId": "CHEMBL1336_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 17,
+   "anchors": [
+    "B119",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 8.98,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9987,
+    "cnn_score": 0.9357,
+    "cnn_vs": 7.2299,
+    "cnn_affinity": 7.7266,
+    "vina_kcal": -8.1755
+   },
+   "control": null
+  },
+  {
+   "rank": 33,
+   "was": 34,
+   "id": "CHEMBL111",
+   "name": "RIMONABANT",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL111_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.3,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9987,
+    "cnn_score": 0.9409,
+    "cnn_vs": 6.9072,
+    "cnn_affinity": 7.3411,
+    "vina_kcal": -8.3494
+   },
+   "control": null
+  },
+  {
+   "rank": 34,
+   "was": 35,
+   "id": "CHEMBL1664",
+   "name": "FOSAMPRENAVIR",
+   "heavy": 39.0,
+   "libraryId": "CHEMBL1664_p2_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 21,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 7.36,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9987,
+    "cnn_score": 0.9517,
+    "cnn_vs": 6.6158,
+    "cnn_affinity": 6.9512,
+    "vina_kcal": -7.1895
+   },
+   "control": null
+  },
+  {
+   "rank": 35,
+   "was": 36,
+   "id": "CHEMBL518924",
+   "name": "MAVORIXAFOR",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL518924_p1_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 14,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 10.11,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9984,
+    "cnn_score": 0.9429,
+    "cnn_vs": 6.5984,
+    "cnn_affinity": 6.9979,
+    "vina_kcal": -6.6623
+   },
+   "control": null
+  },
+  {
+   "rank": 36,
+   "was": 37,
+   "id": "CHEMBL116",
+   "name": "AMPRENAVIR",
+   "heavy": 35.0,
+   "libraryId": "CHEMBL116_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 2,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 21,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.66,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9983,
+    "cnn_score": 0.9393,
+    "cnn_vs": 6.6845,
+    "cnn_affinity": 7.1168,
+    "vina_kcal": -7.8385
+   },
+   "control": null
+  },
+  {
+   "rank": 37,
+   "was": 38,
+   "id": "CHEMBL1200438",
+   "name": "TIOCONAZOLE",
+   "heavy": 23.0,
+   "libraryId": "CHEMBL1200438_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 2,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 11.03,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9983,
+    "cnn_score": 0.9782,
+    "cnn_vs": 6.3573,
+    "cnn_affinity": 6.4987,
+    "vina_kcal": -6.1457
+   },
+   "control": null
+  },
+  {
+   "rank": 38,
+   "was": 39,
+   "id": "CHEMBL1720",
+   "name": "PALONOSETRON",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL1720_p0_s1",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 14,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 4.91,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9983,
+    "cnn_score": 0.942,
+    "cnn_vs": 6.6025,
+    "cnn_affinity": 7.0089,
+    "vina_kcal": -8.3923
+   },
+   "control": null
+  },
+  {
+   "rank": 39,
+   "was": 40,
+   "id": "CHEMBL51",
+   "name": "KETANSERIN",
+   "heavy": 29.0,
+   "libraryId": "CHEMBL51_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 10.45,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9982,
+    "cnn_score": 0.9664,
+    "cnn_vs": 6.358,
+    "cnn_affinity": 6.5793,
+    "vina_kcal": -8.1296
+   },
+   "control": null
+  },
+  {
+   "rank": 40,
+   "was": 41,
+   "id": "CHEMBL3940890",
+   "name": "ACORAMIDIS",
+   "heavy": 21.0,
+   "libraryId": "CHEMBL3940890_p0_s0",
+   "entry": "6io0",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "A119",
+    "A124"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 7.67,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9982,
+    "cnn_score": 0.9699,
+    "cnn_vs": 6.348,
+    "cnn_affinity": 6.5448,
+    "vina_kcal": -8.1705
+   },
+   "control": null
+  },
+  {
+   "rank": 41,
+   "was": 42,
+   "id": "CHEMBL808",
+   "name": "ECONAZOLE",
+   "heavy": 24.0,
+   "libraryId": "CHEMBL808_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 3,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.07,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9982,
+    "cnn_score": 0.9649,
+    "cnn_vs": 6.358,
+    "cnn_affinity": 6.5893,
+    "vina_kcal": -6.4918
+   },
+   "control": null
+  },
+  {
+   "rank": 42,
+   "was": 43,
+   "id": "CHEMBL452",
+   "name": "CLONAZEPAM",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL452_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 17,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.29,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9981,
+    "cnn_score": 0.9368,
+    "cnn_vs": 6.6337,
+    "cnn_affinity": 7.0809,
+    "vina_kcal": -9.6801
+   },
+   "control": null
+  },
+  {
+   "rank": 43,
+   "was": 44,
+   "id": "CHEMBL1946170",
+   "name": "REGORAFENIB",
+   "heavy": 33.0,
+   "libraryId": "CHEMBL1946170_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 20,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.71,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9981,
+    "cnn_score": 0.9249,
+    "cnn_vs": 7.5238,
+    "cnn_affinity": 8.1346,
+    "vina_kcal": -8.0219
+   },
+   "control": null
+  },
+  {
+   "rank": 44,
+   "was": 45,
+   "id": "CHEMBL3039507",
+   "name": "SOTAGLIFLOZIN",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL3039507_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.1,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.998,
+    "cnn_score": 0.9276,
+    "cnn_vs": 6.9714,
+    "cnn_affinity": 7.5152,
+    "vina_kcal": -9.8714
+   },
+   "control": null
+  },
+  {
+   "rank": 45,
+   "was": 46,
+   "id": "CHEMBL92",
+   "name": "DOCETAXEL",
+   "heavy": 58.0,
+   "libraryId": "CHEMBL92_p1_s2",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 22,
+   "anchors": [
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.42,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.998,
+    "cnn_score": 0.9246,
+    "cnn_vs": 7.388,
+    "cnn_affinity": 7.9903,
+    "vina_kcal": -9.3583
+   },
+   "control": null
+  },
+  {
+   "rank": 46,
+   "was": 47,
+   "id": "CHEMBL1491",
+   "name": "AMLODIPINE",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL1491_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 7.46,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.998,
+    "cnn_score": 0.9422,
+    "cnn_vs": 6.4752,
+    "cnn_affinity": 6.8726,
+    "vina_kcal": -7.53
+   },
+   "control": null
+  },
+  {
+   "rank": 47,
+   "was": 48,
+   "id": "CHEMBL2111097",
+   "name": "LEVAMLODIPINE",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL2111097_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 7.46,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.998,
+    "cnn_score": 0.9422,
+    "cnn_vs": 6.4752,
+    "cnn_affinity": 6.8726,
+    "vina_kcal": -7.53
+   },
+   "control": null
+  },
+  {
+   "rank": 48,
+   "was": 49,
+   "id": "CHEMBL3306803",
+   "name": "LUMATEPERONE",
+   "heavy": 29.0,
+   "libraryId": "CHEMBL3306803_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 14,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 10.04,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.998,
+    "cnn_score": 0.9636,
+    "cnn_vs": 6.3151,
+    "cnn_affinity": 6.5537,
+    "vina_kcal": -8.4167
+   },
+   "control": null
+  },
+  {
+   "rank": 49,
+   "was": 50,
+   "id": "CHEMBL1256841",
+   "name": "NIALAMIDE",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL1256841_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.7,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.998,
+    "cnn_score": 0.9589,
+    "cnn_vs": 6.3291,
+    "cnn_affinity": 6.6006,
+    "vina_kcal": -9.1336
+   },
+   "control": null
+  },
+  {
+   "rank": 50,
+   "was": 51,
+   "id": "CHEMBL2018096",
+   "name": "IPRAGLIFLOZIN",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL2018096_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 17,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.9,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9979,
+    "cnn_score": 0.9305,
+    "cnn_vs": 6.7239,
+    "cnn_affinity": 7.2261,
+    "vina_kcal": -10.7091
+   },
+   "control": null
+  },
+  {
+   "rank": 51,
+   "was": 52,
+   "id": "CHEMBL2040682",
+   "name": "CICLESONIDE",
+   "heavy": 39.0,
+   "libraryId": "CHEMBL2040682_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A267",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.72,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9979,
+    "cnn_score": 0.9285,
+    "cnn_vs": 6.8017,
+    "cnn_affinity": 7.3253,
+    "vina_kcal": -8.9117
+   },
+   "control": null
+  },
+  {
+   "rank": 52,
+   "was": 53,
+   "id": "CHEMBL1423",
+   "name": "PIMOZIDE",
+   "heavy": 34.0,
+   "libraryId": "CHEMBL1423_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A267",
+    "B119",
+    "B124"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.63,
+   "dualAllosteric": true,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9977,
+    "cnn_score": 0.9225,
+    "cnn_vs": 7.1226,
+    "cnn_affinity": 7.7212,
+    "vina_kcal": -9.2621
+   },
+   "control": null
+  },
+  {
+   "rank": 53,
+   "was": 54,
+   "id": "CHEMBL916",
+   "name": "TIROFIBAN",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL916_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "catalytic"
+   ],
+   "contacts": 25,
+   "anchors": [
+    "A119",
+    "A124",
+    "A132",
+    "A267"
+   ],
+   "atomsNear132": 2,
+   "minDist132": 4.22,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9977,
+    "cnn_score": 0.9277,
+    "cnn_vs": 6.7147,
+    "cnn_affinity": 7.2381,
+    "vina_kcal": -8.8539
+   },
+   "control": null
+  },
+  {
+   "rank": 54,
+   "was": 56,
+   "id": "CHEMBL1079",
+   "name": "TIZANIDINE",
+   "heavy": 16.0,
+   "libraryId": "CHEMBL1079_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "catalytic"
+   ],
+   "contacts": 13,
+   "anchors": [
+    "A124",
+    "A132",
+    "A267"
+   ],
+   "atomsNear132": 1,
+   "minDist132": 4.27,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9976,
+    "cnn_score": 0.9667,
+    "cnn_vs": 6.2125,
+    "cnn_affinity": 6.4267,
+    "vina_kcal": -7.1105
+   },
+   "control": null
+  },
+  {
+   "rank": 55,
+   "was": 57,
+   "id": "CHEMBL1094636",
+   "name": "NIRAPARIB",
+   "heavy": 24.0,
+   "libraryId": "CHEMBL1094636_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.25,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9976,
+    "cnn_score": 0.9276,
+    "cnn_vs": 6.6475,
+    "cnn_affinity": 7.1666,
+    "vina_kcal": -9.8903
+   },
+   "control": null
+  },
+  {
+   "rank": 56,
+   "was": 58,
+   "id": "CHEMBL1480",
+   "name": "FELODIPINE",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL1480_p0_s2",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 8.19,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9976,
+    "cnn_score": 0.9501,
+    "cnn_vs": 6.2774,
+    "cnn_affinity": 6.6069,
+    "vina_kcal": -6.8932
+   },
+   "control": null
+  },
+  {
+   "rank": 57,
+   "was": 59,
+   "id": "CHEMBL249856",
+   "name": "ENOXIMONE",
+   "heavy": 17.0,
+   "libraryId": "CHEMBL249856_p2_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 4.87,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9975,
+    "cnn_score": 0.9566,
+    "cnn_vs": 6.2334,
+    "cnn_affinity": 6.5161,
+    "vina_kcal": -7.2383
+   },
+   "control": null
+  },
+  {
+   "rank": 58,
+   "was": 60,
+   "id": "CHEMBL1466",
+   "name": "DICUMAROL",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL1466_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 17,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.94,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9975,
+    "cnn_score": 0.939,
+    "cnn_vs": 6.381,
+    "cnn_affinity": 6.7955,
+    "vina_kcal": -12.6827
+   },
+   "control": null
+  },
+  {
+   "rank": 59,
+   "was": 61,
+   "id": "CHEMBL1014",
+   "name": "CANDESARTAN CILEXETIL",
+   "heavy": 45.0,
+   "libraryId": "CHEMBL1014_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "B119",
+    "B124"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 10.32,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9975,
+    "cnn_score": 0.924,
+    "cnn_vs": 6.7944,
+    "cnn_affinity": 7.3534,
+    "vina_kcal": -8.4422
+   },
+   "control": null
+  },
+  {
+   "rank": 60,
+   "was": 62,
+   "id": "CHEMBL12713",
+   "name": "SERTINDOLE",
+   "heavy": 31.0,
+   "libraryId": "CHEMBL12713_p1_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.82,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9974,
+    "cnn_score": 0.9356,
+    "cnn_vs": 6.4102,
+    "cnn_affinity": 6.8517,
+    "vina_kcal": -8.0594
+   },
+   "control": null
+  },
+  {
+   "rank": 61,
+   "was": 63,
+   "id": "CHEMBL633",
+   "name": "AMIODARONE",
+   "heavy": 31.0,
+   "libraryId": "CHEMBL633_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.57,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9974,
+    "cnn_score": 0.9169,
+    "cnn_vs": 7.7027,
+    "cnn_affinity": 8.4007,
+    "vina_kcal": -7.1312
+   },
+   "control": null
+  },
+  {
+   "rank": 62,
+   "was": 64,
+   "id": "CHEMBL404108",
+   "name": "LUMIRACOXIB",
+   "heavy": 20.0,
+   "libraryId": "CHEMBL404108_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.07,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9974,
+    "cnn_score": 0.9488,
+    "cnn_vs": 6.2499,
+    "cnn_affinity": 6.5869,
+    "vina_kcal": -9.7888
+   },
+   "control": null
+  },
+  {
+   "rank": 63,
+   "was": 65,
+   "id": "CHEMBL1571863",
+   "name": "ISOCONAZOLE",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL1571863_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 17,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.33,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9974,
+    "cnn_score": 0.941,
+    "cnn_vs": 6.3321,
+    "cnn_affinity": 6.7288,
+    "vina_kcal": -6.5524
+   },
+   "control": null
+  },
+  {
+   "rank": 64,
+   "was": 66,
+   "id": "CHEMBL237500",
+   "name": "LINAGLIPTIN",
+   "heavy": 35.0,
+   "libraryId": "CHEMBL237500_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 8.2,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9974,
+    "cnn_score": 0.9331,
+    "cnn_vs": 6.4363,
+    "cnn_affinity": 6.8978,
+    "vina_kcal": -8.3897
+   },
+   "control": null
+  },
+  {
+   "rank": 65,
+   "was": 67,
+   "id": "CHEMBL1221",
+   "name": "SULCONAZOLE",
+   "heavy": 24.0,
+   "libraryId": "CHEMBL1221_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 7.04,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9973,
+    "cnn_score": 0.9405,
+    "cnn_vs": 6.3206,
+    "cnn_affinity": 6.7207,
+    "vina_kcal": -6.7511
+   },
+   "control": null
+  },
+  {
+   "rank": 66,
+   "was": 68,
+   "id": "CHEMBL639",
+   "name": "AZELASTINE",
+   "heavy": 27.0,
+   "libraryId": "CHEMBL639_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "catalytic"
+   ],
+   "contacts": 21,
+   "anchors": [
+    "A124",
+    "A132",
+    "A267"
+   ],
+   "atomsNear132": 1,
+   "minDist132": 4.17,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9973,
+    "cnn_score": 0.922,
+    "cnn_vs": 6.7653,
+    "cnn_affinity": 7.3377,
+    "vina_kcal": -10.0402
+   },
+   "control": null
+  },
+  {
+   "rank": 67,
+   "was": 69,
+   "id": "CHEMBL1201772",
+   "name": "PRASUGREL",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL1201772_p0_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 7.76,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9972,
+    "cnn_score": 0.9269,
+    "cnn_vs": 6.5072,
+    "cnn_affinity": 7.0205,
+    "vina_kcal": -8.4737
+   },
+   "control": null
+  },
+  {
+   "rank": 68,
+   "was": 70,
+   "id": "CHEMBL502835",
+   "name": "NINTEDANIB",
+   "heavy": 40.0,
+   "libraryId": "CHEMBL502835_p7_s2",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 23,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.01,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9972,
+    "cnn_score": 0.9144,
+    "cnn_vs": 7.7873,
+    "cnn_affinity": 8.5167,
+    "vina_kcal": -11.1134
+   },
+   "control": null
+  },
+  {
+   "rank": 69,
+   "was": 71,
+   "id": "CHEMBL1800159",
+   "name": "RELUGOLIX",
+   "heavy": 44.0,
+   "libraryId": "CHEMBL1800159_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 20,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.13,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9972,
+    "cnn_score": 0.9183,
+    "cnn_vs": 6.9142,
+    "cnn_affinity": 7.5298,
+    "vina_kcal": -8.0091
+   },
+   "control": null
+  },
+  {
+   "rank": 70,
+   "was": 72,
+   "id": "CHEMBL2105711",
+   "name": "TOFOGLIFLOZIN",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL2105711_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 17,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.51,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9972,
+    "cnn_score": 0.9433,
+    "cnn_vs": 6.2436,
+    "cnn_affinity": 6.6189,
+    "vina_kcal": -10.2813
+   },
+   "control": null
+  },
+  {
+   "rank": 71,
+   "was": 73,
+   "id": "CHEMBL1484",
+   "name": "NICARDIPINE",
+   "heavy": 35.0,
+   "libraryId": "CHEMBL1484_p0_s2",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 21,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 8.12,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9972,
+    "cnn_score": 0.9468,
+    "cnn_vs": 6.2105,
+    "cnn_affinity": 6.5595,
+    "vina_kcal": -8.7286
+   },
+   "control": null
+  },
+  {
+   "rank": 72,
+   "was": 74,
+   "id": "CHEMBL429910",
+   "name": "DAPAGLIFLOZIN",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL429910_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.12,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9972,
+    "cnn_score": 0.923,
+    "cnn_vs": 6.626,
+    "cnn_affinity": 7.179,
+    "vina_kcal": -10.0535
+   },
+   "control": null
+  },
+  {
+   "rank": 73,
+   "was": 76,
+   "id": "CHEMBL1200470",
+   "name": "ESOMEPRAZOLE",
+   "heavy": 24.0,
+   "libraryId": "CHEMBL1200470_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.85,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.997,
+    "cnn_score": 0.9172,
+    "cnn_vs": 6.8299,
+    "cnn_affinity": 7.4466,
+    "vina_kcal": -9.1227
+   },
+   "control": null
+  },
+  {
+   "rank": 74,
+   "was": 77,
+   "id": "CHEMBL1503",
+   "name": "OMEPRAZOLE",
+   "heavy": 24.0,
+   "libraryId": "CHEMBL1503_p0_s1",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.85,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.997,
+    "cnn_score": 0.9172,
+    "cnn_vs": 6.8299,
+    "cnn_affinity": 7.4466,
+    "vina_kcal": -9.1227
+   },
+   "control": null
+  },
+  {
+   "rank": 75,
+   "was": 78,
+   "id": "CHEMBL1773",
+   "name": "CAPECITABINE",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL1773_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 4.55,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9969,
+    "cnn_score": 0.9502,
+    "cnn_vs": 6.1333,
+    "cnn_affinity": 6.455,
+    "vina_kcal": -7.925
+   },
+   "control": null
+  },
+  {
+   "rank": 76,
+   "was": 79,
+   "id": "CHEMBL1237132",
+   "name": "CLEVIDIPINE",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL1237132_p0_s1",
+   "entry": "6io0",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.33,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9969,
+    "cnn_score": 0.927,
+    "cnn_vs": 6.3883,
+    "cnn_affinity": 6.8916,
+    "vina_kcal": -7.4512
+   },
+   "control": null
+  },
+  {
+   "rank": 77,
+   "was": 80,
+   "id": "CHEMBL1138",
+   "name": "EZETIMIBE",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL1138_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.75,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9968,
+    "cnn_score": 0.9432,
+    "cnn_vs": 6.1701,
+    "cnn_affinity": 6.542,
+    "vina_kcal": -9.1836
+   },
+   "control": null
+  },
+  {
+   "rank": 78,
+   "was": 81,
+   "id": "CHEMBL218394",
+   "name": "BOCEPREVIR",
+   "heavy": 37.0,
+   "libraryId": "CHEMBL218394_p2_s1",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.76,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9968,
+    "cnn_score": 0.9156,
+    "cnn_vs": 6.805,
+    "cnn_affinity": 7.4324,
+    "vina_kcal": -7.4095
+   },
+   "control": null
+  },
+  {
+   "rank": 79,
+   "was": 82,
+   "id": "CHEMBL35",
+   "name": "FUROSEMIDE",
+   "heavy": 21.0,
+   "libraryId": "CHEMBL35_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 17,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.88,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9968,
+    "cnn_score": 0.948,
+    "cnn_vs": 6.1307,
+    "cnn_affinity": 6.467,
+    "vina_kcal": -8.7796
+   },
+   "control": null
+  },
+  {
+   "rank": 80,
+   "was": 84,
+   "id": "CHEMBL2105581",
+   "name": "VERALIPRIDE",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL2105581_p1_s1",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 4.55,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9968,
+    "cnn_score": 0.9154,
+    "cnn_vs": 6.7891,
+    "cnn_affinity": 7.4161,
+    "vina_kcal": -5.7659
+   },
+   "control": null
+  },
+  {
+   "rank": 81,
+   "was": 86,
+   "id": "CHEMBL1163",
+   "name": "ATAZANAVIR",
+   "heavy": 51.0,
+   "libraryId": "CHEMBL1163_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B",
+    "catalytic"
+   ],
+   "contacts": 26,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B132",
+    "B267"
+   ],
+   "atomsNear132": 1,
+   "minDist132": 4.16,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9967,
+    "cnn_score": 0.9108,
+    "cnn_vs": 7.1938,
+    "cnn_affinity": 7.8984,
+    "vina_kcal": -8.1196
+   },
+   "control": null
+  },
+  {
+   "rank": 82,
+   "was": 87,
+   "id": "CHEMBL2364608",
+   "name": "DORAVIRINE",
+   "heavy": 29.0,
+   "libraryId": "CHEMBL2364608_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.22,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9966,
+    "cnn_score": 0.9092,
+    "cnn_vs": 7.3158,
+    "cnn_affinity": 8.0461,
+    "vina_kcal": -8.7272
+   },
+   "control": null
+  },
+  {
+   "rank": 83,
+   "was": 88,
+   "id": "CHEMBL1323",
+   "name": "DARUNAVIR",
+   "heavy": 38.0,
+   "libraryId": "CHEMBL1323_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A",
+    "allosteric-B"
+   ],
+   "contacts": 21,
+   "anchors": [
+    "A124",
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.51,
+   "dualAllosteric": true,
+   "axisStraddling": true,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9966,
+    "cnn_score": 0.9138,
+    "cnn_vs": 6.7696,
+    "cnn_affinity": 7.4084,
+    "vina_kcal": -8.2435
+   },
+   "control": null
+  },
+  {
+   "rank": 84,
+   "was": 89,
+   "id": "CHEMBL374975",
+   "name": "FUSIDIC ACID",
+   "heavy": 37.0,
+   "libraryId": "CHEMBL374975_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.3,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9966,
+    "cnn_score": 0.9184,
+    "cnn_vs": 6.5379,
+    "cnn_affinity": 7.1191,
+    "vina_kcal": -8.2233
+   },
+   "control": null
+  },
+  {
+   "rank": 85,
+   "was": 90,
+   "id": "CHEMBL620",
+   "name": "CLIDINIUM",
+   "heavy": 26.0,
+   "libraryId": "CHEMBL620_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "catalytic"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A124",
+    "A132",
+    "A267"
+   ],
+   "atomsNear132": 1,
+   "minDist132": 4.5,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9965,
+    "cnn_score": 0.9225,
+    "cnn_vs": 6.3959,
+    "cnn_affinity": 6.9332,
+    "vina_kcal": -7.955
+   },
+   "control": null
+  },
+  {
+   "rank": 86,
+   "was": 91,
+   "id": "CHEMBL3137308",
+   "name": "PEFICITINIB",
+   "heavy": 24.0,
+   "libraryId": "CHEMBL3137308_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 4.69,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9965,
+    "cnn_score": 0.9123,
+    "cnn_vs": 6.7951,
+    "cnn_affinity": 7.4481,
+    "vina_kcal": -8.743
+   },
+   "control": null
+  },
+  {
+   "rank": 87,
+   "was": 92,
+   "id": "CHEMBL3889654",
+   "name": "LAROTRECTINIB",
+   "heavy": 31.0,
+   "libraryId": "CHEMBL3889654_p1_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 17,
+   "anchors": [
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 10.63,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9964,
+    "cnn_score": 0.9114,
+    "cnn_vs": 6.8429,
+    "cnn_affinity": 7.5084,
+    "vina_kcal": -8.5699
+   },
+   "control": null
+  },
+  {
+   "rank": 88,
+   "was": 93,
+   "id": "CHEMBL141305",
+   "name": "CYCLOFENIL",
+   "heavy": 27.0,
+   "libraryId": "CHEMBL141305_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-B",
+    "catalytic"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "B124",
+    "B132",
+    "B267"
+   ],
+   "atomsNear132": 1,
+   "minDist132": 4.03,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9964,
+    "cnn_score": 0.924,
+    "cnn_vs": 6.3454,
+    "cnn_affinity": 6.8676,
+    "vina_kcal": -9.289
+   },
+   "control": null
+  },
+  {
+   "rank": 89,
+   "was": 94,
+   "id": "CHEMBL1200454",
+   "name": "VALGANCICLOVIR",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL1200454_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 20,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.51,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9963,
+    "cnn_score": 0.9231,
+    "cnn_vs": 6.3482,
+    "cnn_affinity": 6.877,
+    "vina_kcal": -8.9079
+   },
+   "control": null
+  },
+  {
+   "rank": 90,
+   "was": 96,
+   "id": "CHEMBL1349",
+   "name": "VALACYCLOVIR",
+   "heavy": 23.0,
+   "libraryId": "CHEMBL1349_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "A119",
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.65,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9963,
+    "cnn_score": 0.9287,
+    "cnn_vs": 6.2255,
+    "cnn_affinity": 6.7033,
+    "vina_kcal": -8.4324
+   },
+   "control": null
+  },
+  {
+   "rank": 91,
+   "was": 97,
+   "id": "CHEMBL317094",
+   "name": "IMIDAPRIL",
+   "heavy": 29.0,
+   "libraryId": "CHEMBL317094_p0_s0",
+   "entry": "6io0",
+   "region": "A",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "catalytic"
+   ],
+   "contacts": 17,
+   "anchors": [
+    "A124",
+    "A132",
+    "A267"
+   ],
+   "atomsNear132": 6,
+   "minDist132": 3.54,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9963,
+    "cnn_score": 0.9557,
+    "cnn_vs": 5.9952,
+    "cnn_affinity": 6.2733,
+    "vina_kcal": -7.6677
+   },
+   "control": null
+  },
+  {
+   "rank": 92,
+   "was": 98,
+   "id": "CHEMBL3137320",
+   "name": "TALAZOPARIB",
+   "heavy": 28.0,
+   "libraryId": "CHEMBL3137320_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "A124",
+    "A267",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 7.24,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9962,
+    "cnn_score": 0.9358,
+    "cnn_vs": 6.1117,
+    "cnn_affinity": 6.5311,
+    "vina_kcal": -8.7396
+   },
+   "control": null
+  },
+  {
+   "rank": 93,
+   "was": 99,
+   "id": "CHEMBL3707246",
+   "name": "OZANIMOD",
+   "heavy": 30.0,
+   "libraryId": "CHEMBL3707246_p0_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "catalytic"
+   ],
+   "contacts": 20,
+   "anchors": [
+    "A124",
+    "A132",
+    "A267"
+   ],
+   "atomsNear132": 2,
+   "minDist132": 3.76,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9961,
+    "cnn_score": 0.9072,
+    "cnn_vs": 6.9006,
+    "cnn_affinity": 7.6063,
+    "vina_kcal": -10.1184
+   },
+   "control": null
+  },
+  {
+   "rank": 94,
+   "was": 100,
+   "id": "CHEMBL1093",
+   "name": "ARTICAINE",
+   "heavy": 19.0,
+   "libraryId": "CHEMBL1093_p0_s1",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 4.87,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.996,
+    "cnn_score": 0.9384,
+    "cnn_vs": 6.0724,
+    "cnn_affinity": 6.4709,
+    "vina_kcal": -6.0746
+   },
+   "control": null
+  },
+  {
+   "rank": 95,
+   "was": 101,
+   "id": "CHEMBL94454",
+   "name": "MIZOLASTINE",
+   "heavy": 32.0,
+   "libraryId": "CHEMBL94454_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "B119",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 6.56,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.996,
+    "cnn_score": 0.9068,
+    "cnn_vs": 6.8998,
+    "cnn_affinity": 7.6091,
+    "vina_kcal": -9.3266
+   },
+   "control": null
+  },
+  {
+   "rank": 96,
+   "was": 103,
+   "id": "CHEMBL902",
+   "name": "FAMOTIDINE",
+   "heavy": 20.0,
+   "libraryId": "CHEMBL902_p2_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 16,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.48,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.996,
+    "cnn_score": 0.9128,
+    "cnn_vs": 6.5273,
+    "cnn_affinity": 7.151,
+    "vina_kcal": -7.0373
+   },
+   "control": null
+  },
+  {
+   "rank": 97,
+   "was": 104,
+   "id": "CHEMBL13376",
+   "name": "CLOMETACIN",
+   "heavy": 25.0,
+   "libraryId": "CHEMBL13376_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 14,
+   "anchors": [
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 10.28,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9959,
+    "cnn_score": 0.9346,
+    "cnn_vs": 6.0863,
+    "cnn_affinity": 6.5121,
+    "vina_kcal": -6.9397
+   },
+   "control": null
+  },
+  {
+   "rank": 98,
+   "was": 105,
+   "id": "CHEMBL1471",
+   "name": "APREPITANT",
+   "heavy": 37.0,
+   "libraryId": "CHEMBL1471_p3_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 19,
+   "anchors": [
+    "A267",
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.03,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9959,
+    "cnn_score": 0.9089,
+    "cnn_vs": 6.6597,
+    "cnn_affinity": 7.3272,
+    "vina_kcal": -9.3699
+   },
+   "control": null
+  },
+  {
+   "rank": 99,
+   "was": 106,
+   "id": "CHEMBL1714574",
+   "name": "TERCONAZOLE",
+   "heavy": 36.0,
+   "libraryId": "CHEMBL1714574_p1_s2",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 18,
+   "anchors": [
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.56,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9959,
+    "cnn_score": 0.9297,
+    "cnn_vs": 6.1374,
+    "cnn_affinity": 6.6015,
+    "vina_kcal": -7.2272
+   },
+   "control": null
+  },
+  {
+   "rank": 100,
+   "was": 107,
+   "id": "CHEMBL2104993",
+   "name": "VORTIOXETINE",
+   "heavy": 21.0,
+   "libraryId": "CHEMBL2104993_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "flagged",
+   "labels": [
+    "allosteric-A",
+    "catalytic"
+   ],
+   "contacts": 15,
+   "anchors": [
+    "A124",
+    "A132",
+    "A267"
+   ],
+   "atomsNear132": 1,
+   "minDist132": 4.25,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9957,
+    "cnn_score": 0.9245,
+    "cnn_vs": 6.1807,
+    "cnn_affinity": 6.6858,
+    "vina_kcal": -9.1197
+   },
+   "control": null
+  }
+ ],
+ "flaggedTotal": 47,
+ "flaggedInTop": 13,
+ "thin": [
+  {
+   "rank": null,
+   "was": 344,
+   "id": "CHEMBL602",
+   "name": "CYSTEAMINE",
+   "heavy": 4.0,
+   "libraryId": "CHEMBL602_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 3,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 4,
+   "anchors": [
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.21,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9862,
+    "cnn_score": 0.9032,
+    "cnn_vs": 5.4266,
+    "cnn_affinity": 6.0082,
+    "vina_kcal": -1.3984
+   },
+   "control": null
+  },
+  {
+   "rank": null,
+   "was": 246,
+   "id": "CHEMBL497",
+   "name": "CLIOQUINOL",
+   "heavy": 13.0,
+   "libraryId": "CHEMBL497_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 10,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.47,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9905,
+    "cnn_score": 0.9307,
+    "cnn_vs": 5.5332,
+    "cnn_affinity": 5.9455,
+    "vina_kcal": -6.922
+   },
+   "control": null
+  },
+  {
+   "rank": null,
+   "was": 322,
+   "id": "CHEMBL1200596",
+   "name": "CHLOROXINE",
+   "heavy": 13.0,
+   "libraryId": "CHEMBL1200596_p1_s0",
+   "entry": "6u4j",
+   "region": "A",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 10,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 5.51,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.987,
+    "cnn_score": 0.9308,
+    "cnn_vs": 5.3289,
+    "cnn_affinity": 5.7249,
+    "vina_kcal": -6.7843
+   },
+   "control": null
+  },
+  {
+   "rank": null,
+   "was": 83,
+   "id": "CHEMBL1172",
+   "name": "DESLORATADINE",
+   "heavy": 22.0,
+   "libraryId": "CHEMBL1172_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 11,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 10.09,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9968,
+    "cnn_score": 0.9491,
+    "cnn_vs": 6.1185,
+    "cnn_affinity": 6.4468,
+    "vina_kcal": -7.4567
+   },
+   "control": null
+  },
+  {
+   "rank": null,
+   "was": 377,
+   "id": "CHEMBL87493",
+   "name": "FENFLURAMINE",
+   "heavy": 16.0,
+   "libraryId": "CHEMBL87493_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-B"
+   ],
+   "contacts": 11,
+   "anchors": [
+    "B124",
+    "B267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 7.88,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "B",
+   "scores": {
+    "consensus_cs_cv": 0.9848,
+    "cnn_score": 0.916,
+    "cnn_vs": 5.2835,
+    "cnn_affinity": 5.7678,
+    "vina_kcal": -6.0104
+   },
+   "control": null
+  },
+  {
+   "rank": null,
+   "was": 379,
+   "id": "CHEMBL75880",
+   "name": "PERHEXILINE",
+   "heavy": 20.0,
+   "libraryId": "CHEMBL75880_p0_s0",
+   "entry": "8t7o",
+   "region": "X",
+   "poseRank": 1,
+   "site": "allosteric",
+   "labels": [
+    "allosteric-A"
+   ],
+   "contacts": 11,
+   "anchors": [
+    "A124",
+    "A267"
+   ],
+   "atomsNear132": 0,
+   "minDist132": 9.95,
+   "dualAllosteric": false,
+   "axisStraddling": false,
+   "assignedSubunit": "A",
+   "scores": {
+    "consensus_cs_cv": 0.9848,
+    "cnn_score": 0.8803,
+    "cnn_vs": 5.5677,
+    "cnn_affinity": 6.3249,
+    "vina_kcal": -6.1202
+   },
+   "control": null
+  }
+ ]
+}

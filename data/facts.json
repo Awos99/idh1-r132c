@@ -1,0 +1,187 @@
+{
+  "regions": {
+    "built": 12,
+    "screened": 3,
+    "entries": 3,
+    "list": [
+      "6IO0 A",
+      "6U4J A",
+      "8T7O X"
+    ]
+  },
+  "library": {
+    "records": 5407,
+    "with3d": 5381,
+    "substances": 2114,
+    "raw": 4225,
+    "excludedSubstances": 3,
+    "stereoCapped": 61,
+    "stereoCap": 4
+  },
+  "protonation": {
+    "ph": 7.1,
+    "window": 0.5,
+    "tool": "pdb2pqr",
+    "method": "propka",
+    "reference": {
+      "authors": "Wilkins RJ, Hall AC",
+      "year": 1992,
+      "title": "Measurement of intracellular pH in isolated bovine articular chondrocytes\n",
+      "journal": "Experimental Physiology",
+      "locator": "77(3):521-524",
+      "doi": "10.1113/expphysiol.1992.sp003615",
+      "pmid": "1321643",
+      "url": "https://doi.org/10.1113/expphysiol.1992.sp003615",
+      "measured": "Mean intracellular pH of 7.10 +/- 0.04 (S.E.M., n = 22) in isolated bovine articular chondrocytes, by BCECF fluorescence.\n",
+      "caveats": [
+        "the cells were bovine, not human",
+        "they were isolated rather than in intact matrix",
+        "they were bathed at pH 7.4 while cartilage matrix sits at 6.9 to 7.2, and chondrocytes set internal pH against the outside through Na+/H+ exchange, so the in-situ value is more likely below 7.10 than above it\n"
+      ],
+      "rationale": "IDH1 is a cytosolic enzyme, so a drug binds it inside the chondrocyte. The relevant pH is the one inside that cell, not plasma pH and not the pH of the surrounding matrix.\n"
+    }
+  },
+  "pocket": {
+    "within": {
+      "min": 0.77,
+      "max": 1.07
+    },
+    "across": {
+      "min": 1.16,
+      "max": 2.66
+    },
+    "residues": 57
+  },
+  "redock": {
+    "copies": 5,
+    "copiesOk": 4,
+    "drugs": 3,
+    "drugsOk": 2,
+    "drugsOkNames": [
+      "compound A (DS-1001B precursor chemotype)",
+      "olutasidenib"
+    ],
+    "drugsBadNames": [
+      "ivosidenib"
+    ],
+    "accuracy": {
+      "min": 0.23,
+      "max": 1.05
+    },
+    "threshold": 2.0
+  },
+  "merged": {
+    "compounds": 20,
+    "agreed": 3,
+    "threshold": 0.8
+  },
+  "placement": {
+    "regions": [
+      {
+        "entry": "6IO0",
+        "region": "A",
+        "side": 19.18,
+        "placeable": 5036,
+        "excluded": 345,
+        "excludedPct": 6.4
+      },
+      {
+        "entry": "6U4J",
+        "region": "A",
+        "side": 18.39,
+        "placeable": 4970,
+        "excluded": 411,
+        "excludedPct": 7.6
+      },
+      {
+        "entry": "8T7O",
+        "region": "X",
+        "side": 21.32,
+        "placeable": 5184,
+        "excluded": 197,
+        "excludedPct": 3.7
+      }
+    ],
+    "records": 5381,
+    "runs": 15190,
+    "runsIfUnfiltered": 16143,
+    "inEveryRegion": 4970,
+    "inNoRegion": 197
+  },
+  "cost": {
+    "runs": 15190,
+    "runsIfAllRegions": 64572,
+    "meanSeconds": 29.7,
+    "meanSecondsPlaceableA": 16.4,
+    "gpuHours": 125,
+    "measuredGpuHours": 253.45
+  },
+  "screen": {
+    "substances": 2066,
+    "checked": 399,
+    "shortlist": 100,
+    "flaggedInTop": 13,
+    "flaggedTotal": 47
+  },
+  "wrongPose": {
+    "drug": "ivosidenib",
+    "rmsd": 4.15,
+    "centroidOffset": 1.68,
+    "crystalContacts": 21,
+    "sharedContacts": 18,
+    "anchors": [
+      "TRP124",
+      "TRP267"
+    ]
+  },
+  "axisRegions": [
+    {
+      "entry": "6IO0",
+      "side": 16.23,
+      "native": false,
+      "excludedPct": 15.0
+    },
+    {
+      "entry": "8T7O",
+      "side": 21.32,
+      "native": true,
+      "excludedPct": 3.7
+    },
+    {
+      "entry": "6U4J",
+      "side": 13.53,
+      "native": false,
+      "excludedPct": 31.7
+    }
+  ],
+  "safety": {
+    "compounds": 100,
+    "established": 12,
+    "mixedEstablishing": 16,
+    "noLabel": 28,
+    "enrolledChildren": 26,
+    "noRegistryRecord": 12,
+    "withAge": 24,
+    "withAgeUnder12": 20,
+    "youngestAge": 0.04,
+    "gateAge": 12.0,
+    "noEvidenceEither": 19,
+    "notDominated": 2,
+    "labelStatements": 374,
+    "paediatricStudies": 1122,
+    "regulatoryReaches": 72,
+    "registryReaches": 88
+  },
+  "report": {
+    "compounds": 100,
+    "sub12Total": 20,
+    "sub12WithStudies": 19,
+    "chronicPlausible": 4,
+    "chronicMajorCaveats": 10,
+    "acuteOrProceduralOnly": 5,
+    "neutralCount": 48,
+    "anionicCount": 7,
+    "anionArg119Conflict": 2,
+    "nearCys269": 39
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "pocketResidues": 57,
+  "sharedPocketResidues": 46,
+  "within": [
+    {
+      "label": "6IO0 A vs B",
+      "global": 1.704,
+      "pocket": 1.066,
+      "residues": 57,
+      "pocketShared": 0.961,
+      "sharedResidues": 46
+    },
+    {
+      "label": "8T7O A vs B",
+      "global": 1.471,
+      "pocket": 0.911,
+      "residues": 46,
+      "pocketShared": 0.911,
+      "sharedResidues": 46
+    },
+    {
+      "label": "6U4J A vs B",
+      "global": 0.805,
+      "pocket": 0.772,
+      "residues": 57,
+      "pocketShared": 0.632,
+      "sharedResidues": 46
+    }
+  ],
+  "across": [
+    {
+      "label": "6IO0 A vs 6U4J A",
+      "global": 1.177,
+      "pocket": 2.123,
+      "residues": 57,
+      "pocketShared": 0.769,
+      "sharedResidues": 46
+    },
+    {
+      "label": "6IO0 A vs 8T7O A",
+      "global": 1.65,
+      "pocket": 2.529,
+      "residues": 57,
+      "pocketShared": 1.482,
+      "sharedResidues": 46
+    },
+    {
+      "label": "8T7O A vs 6U4J A",
+      "global": 2.331,
+      "pocket": 2.656,
+      "residues": 57,
+      "pocketShared": 1.529,
+      "sharedResidues": 46
+    },
+    {
+      "label": "6IO0 B vs 6U4J B",
+      "global": 1.758,
+      "pocket": 2.103,
+      "residues": 57,
+      "pocketShared": 0.866,
+      "sharedResidues": 46
+    },
+    {
+      "label": "6IO0 B vs 8T7O B",
+      "global": 0.982,
+      "pocket": 1.161,
+      "residues": 46,
+      "pocketShared": 1.161,
+      "sharedResidues": 46
+    },
+    {
+      "label": "8T7O B vs 6U4J B",
+      "global": 1.955,
+      "pocket": 1.315,
+      "residues": 46,
+      "pocketShared": 1.315,
+      "sharedResidues": 46
+    }
+  ],
+  "comparison": [
+    {
+      "id": "CHEMBL1201014_p0_s0",
+      "name": "PREDNISOLONE PHOSPHORIC ACID",
+      "heavy": 30,
+      "longestA": 11.89,
+      "placeableInA": true,
+      "rmsd": 19.385,
+      "vinaA": -6.0995,
+      "vinaM": -6.1731,
+      "cnnA": 0.7803586721,
+      "cnnM": 0.796343863,
+      "same": false
+    },
+    {
+      "id": "CHEMBL1404_p0_s0",
+      "name": "RANOLAZINE",
+      "heavy": 31,
+      "longestA": 15.06,
+      "placeableInA": true,
+      "rmsd": 0.342,
+      "vinaA": -8.24862,
+      "vinaM": -8.18603,
+      "cnnA": 0.6805121303,
+      "cnnM": 0.6080852747,
+      "same": true
+    },
+    {
+      "id": "CHEMBL1445_p0_s0",
+      "name": "FLUOXYMESTERONE",
+      "heavy": 24,
+      "longestA": 10.97,
+      "placeableInA": true,
+      "rmsd": 11.644,
+      "vinaA": -4.12198,
+      "vinaM": -10.01164,
+      "cnnA": 0.6675525904,
+      "cnnM": 0.9005209804,
+      "same": false
+    },
+    {
+      "id": "CHEMBL1650443_p0_s0",
+      "name": "TRELAGLIPTIN",
+      "heavy": 26,
+      "longestA": 8.49,
+      "placeableInA": true,
+      "rmsd": 12.689,
+      "vinaA": -6.15363,
+      "vinaM": -8.68336,
+      "cnnA": 0.8112006783,
+      "cnnM": 0.7032314539,
+      "same": false
+    },
+    {
+      "id": "CHEMBL2216870_p0_s0",
+      "name": "IDELALISIB",
+      "heavy": 31,
+      "longestA": 10.12,
+      "placeableInA": true,
+      "rmsd": 12.916,
+      "vinaA": -7.86234,
+      "vinaM": -9.12323,
+      "cnnA": 0.6474246979,
+      "cnnM": 0.6477285028,
+      "same": false
+    },
+    {
+      "id": "CHEMBL23_p0_s0",
+      "name": "DILTIAZEM",
+      "heavy": 29,
+      "longestA": 13.47,
+      "placeableInA": true,
+      "rmsd": 11.794,
+      "vinaA": -1.91356,
+      "vinaM": -7.73312,
+      "cnnA": 0.7103886604,
+      "cnnM": 0.3828451633,
+      "same": false
+    },
+    {
+      "id": "CHEMBL400599_p0_s0",
+      "name": "BENFLUOREX",
+      "heavy": 25,
+      "longestA": 13.98,
+      "placeableInA": true,
+      "rmsd": 0.958,
+      "vinaA": -7.16912,
+      "vinaM": -7.09796,
+      "cnnA": 0.8003054857,
+      "cnnM": 0.7104542255,
+      "same": true
+    },
+    {
+      "id": "CHEMBL406393_p0_s0",
+      "name": "DEOXYCHOLIC ACID",
+      "heavy": 28,
+      "longestA": 12.51,
+      "placeableInA": true,
+      "rmsd": 14.964,
+      "vinaA": -4.62966,
+      "vinaM": -9.32074,
+      "cnnA": 0.5684041381,
+      "cnnM": 0.786604166,
+      "same": false
+    },
+    {
+      "id": "CHEMBL4113131_p0_s0",
+      "name": "ENSARTINIB",
+      "heavy": 38,
+      "longestA": 19.49,
+      "placeableInA": false,
+      "rmsd": 15.832,
+      "vinaA": -6.39639,
+      "vinaM": -8.12244,
+      "cnnA": 0.4156341851,
+      "cnnM": 0.2907907963,
+      "same": false
+    },
+    {
+      "id": "CHEMBL451930_p0_s0",
+      "name": "PLITIDEPSIN",
+      "heavy": 79,
+      "longestA": 19.44,
+      "placeableInA": false,
+      "rmsd": 21.89,
+      "vinaA": 58.41029,
+      "vinaM": -2.70684,
+      "cnnA": 0.4143378437,
+      "cnnM": 0.2307204008,
+      "same": false
+    },
+    {
+      "id": "CHEMBL462605_p0_s0",
+      "name": "PITOLISANT",
+      "heavy": 20,
+      "longestA": 15.53,
+      "placeableInA": true,
+      "rmsd": 10.62,
+      "vinaA": -5.31063,
+      "vinaM": -5.95351,
+      "cnnA": 0.6978840232,
+      "cnnM": 0.4356240332,
+      "same": false
+    },
+    {
+      "id": "CHEMBL498_p0_s0",
+      "name": "CHLORPROPAMIDE",
+      "heavy": 17,
+      "longestA": 9.27,
+      "placeableInA": true,
+      "rmsd": 10.957,
+      "vinaA": -5.74998,
+      "vinaM": -5.93475,
+      "cnnA": 0.8217175603,
+      "cnnM": 0.7029693723,
+      "same": false
+    },
+    {
+      "id": "CHEMBL5314365_p0_s0",
+      "name": "MONENSIN SODIUM",
+      "heavy": 47,
+      "longestA": 16.07,
+      "placeableInA": true,
+      "rmsd": 16.579,
+      "vinaA": -1.30003,
+      "vinaM": -9.16145,
+      "cnnA": 0.729742229,
+      "cnnM": 0.6769960523,
+      "same": false
+    },
+    {
+      "id": "CHEMBL580_p0_s0",
+      "name": "LORAZEPAM",
+      "heavy": 21,
+      "longestA": 8.32,
+      "placeableInA": true,
+      "rmsd": 13.447,
+      "vinaA": -9.28652,
+      "vinaM": -8.76467,
+      "cnnA": 0.8458306789,
+      "cnnM": 0.8629735112,
+      "same": false
+    },
+    {
+      "id": "CHEMBL677_p0_s0",
+      "name": "LEVONORDEFRIN",
+      "heavy": 13,
+      "longestA": 5.86,
+      "placeableInA": true,
+      "rmsd": 11.42,
+      "vinaA": -5.25611,
+      "vinaM": -5.7868,
+      "cnnA": 0.543671906,
+      "cnnM": 0.7695429921,
+      "same": false
+    },
+    {
+      "id": "CHEMBL734_p0_s0",
+      "name": "ACETOHYDROXAMIC ACID",
+      "heavy": 5,
+      "longestA": 3.47,
+      "placeableInA": true,
+      "rmsd": 25.384,
+      "vinaA": -2.37254,
+      "vinaM": -2.86829,
+      "cnnA": 0.8246360421,
+      "cnnM": 0.8989152312,
+      "same": false
+    },
+    {
+      "id": "CHEMBL746_p0_s0",
+      "name": "NEDOCROMIL",
+      "heavy": 27,
+      "longestA": 12.07,
+      "placeableInA": true,
+      "rmsd": 1.135,
+      "vinaA": -7.46697,
+      "vinaM": -6.99116,
+      "cnnA": 0.7046003342,
+      "cnnM": 0.6891797185,
+      "same": true
+    },
+    {
+      "id": "CHEMBL918_p0_s0",
+      "name": "PHENACEMIDE",
+      "heavy": 13,
+      "longestA": 7.08,
+      "placeableInA": true,
+      "rmsd": 8.56,
+      "vinaA": -5.61145,
+      "vinaM": -6.02935,
+      "cnnA": 0.7774815559,
+      "cnnM": 0.8529717326,
+      "same": false
+    },
+    {
+      "id": "CHEMBL946_p0_s0",
+      "name": "AZATADINE",
+      "heavy": 22,
+      "longestA": 8.55,
+      "placeableInA": true,
+      "rmsd": 4.205,
+      "vinaA": 0.91112,
+      "vinaM": -8.21972,
+      "cnnA": 0.6691455245,
+      "cnnM": 0.6289466619,
+      "same": false
+    },
+    {
+      "id": "CHEMBL9967_p0_s0",
+      "name": "PIRENZEPINE",
+      "heavy": 26,
+      "longestA": 10.54,
+      "placeableInA": true,
+      "rmsd": 14.659,
+      "vinaA": -7.94332,
+      "vinaM": -8.00852,
+      "cnnA": 0.7041178346,
+      "cnnM": 0.5276048183,
+      "same": false
+    }
+  ],
+  "accept": {
+    "pose_rmsd_A": 2.0,
+    "fraction_within_pose_rmsd": 0.8,
+    "median_abs_delta_vina_kcal": 0.5,
+    "min_rank_correlation": 0.8
+  },
+  "mReference": [
+    {
+      "entry": "6IO0",
+      "copy": "A501",
+      "drug": "compound A (DS-1001B precursor chemotype)",
+      "rmsd": 13.881,
+      "best": 12.87
+    },
+    {
+      "entry": "6IO0",
+      "copy": "B506",
+      "drug": "compound A (DS-1001B precursor chemotype)",
+      "rmsd": 0.596,
+      "best": 0.596
+    },
+    {
+      "entry": "6U4J",
+      "copy": "A503",
+      "drug": "olutasidenib",
+      "rmsd": 0.26,
+      "best": 0.26
+    },
+    {
+      "entry": "6U4J",
+      "copy": "B504",
+      "drug": "olutasidenib",
+      "rmsd": 16.616,
+      "best": 6.521
+    },
+    {
+      "entry": "8T7O",
+      "copy": "A502",
+      "drug": "ivosidenib",
+      "rmsd": 4.216,
+      "best": 1.634
+    }
+  ],
+  "timings": [
+    {
+      "id": "CHEMBL1201014_p0_s0",
+      "A": 17.4,
+      "M": 16.5
+    },
+    {
+      "id": "CHEMBL1404_p0_s0",
+      "A": 26.4,
+      "M": 29.1
+    },
+    {
+      "id": "CHEMBL1445_p0_s0",
+      "A": 8.1,
+      "M": 10.8
+    },
+    {
+      "id": "CHEMBL1650443_p0_s0",
+      "A": 17.9,
+      "M": 20.7
+    },
+    {
+      "id": "CHEMBL2216870_p0_s0",
+      "A": 19.4,
+      "M": 24.9
+    },
+    {
+      "id": "CHEMBL23_p0_s0",
+      "A": 19.3,
+      "M": 24.1
+    },
+    {
+      "id": "CHEMBL400599_p0_s0",
+      "A": 18.1,
+      "M": 21.3
+    },
+    {
+      "id": "CHEMBL406393_p0_s0",
+      "A": 13.7,
+      "M": 15.1
+    },
+    {
+      "id": "CHEMBL4113131_p0_s0",
+      "A": 36.6,
+      "M": 34.9
+    },
+    {
+      "id": "CHEMBL451930_p0_s0",
+      "A": 235.9,
+      "M": 245.5
+    },
+    {
+      "id": "CHEMBL462605_p0_s0",
+      "A": 13.9,
+      "M": 16.2
+    },
+    {
+      "id": "CHEMBL498_p0_s0",
+      "A": 10.5,
+      "M": 14.8
+    },
+    {
+      "id": "CHEMBL5314365_p0_s0",
+      "A": 64.1,
+      "M": 61.3
+    },
+    {
+      "id": "CHEMBL580_p0_s0",
+      "A": 11.6,
+      "M": 13.7
+    },
+    {
+      "id": "CHEMBL677_p0_s0",
+      "A": 7.4,
+      "M": 11.0
+    },
+    {
+      "id": "CHEMBL734_p0_s0",
+      "A": 6.1,
+      "M": 7.9
+    },
+    {
+      "id": "CHEMBL746_p0_s0",
+      "A": 14.5,
+      "M": 16.2
+    },
+    {
+      "id": "CHEMBL918_p0_s0",
+      "A": 7.3,
+      "M": 10.1
+    },
+    {
+      "id": "CHEMBL946_p0_s0",
+      "A": 7.9,
+      "M": 10.8
+    },
+    {
+      "id": "CHEMBL9967_p0_s0",
+      "A": 11.0,
+      "M": 14.9
+    }
+  ]
+}
