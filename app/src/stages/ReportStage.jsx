@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { fmt } from '../format.js'
 import { StepConclusion } from '../components/StepFrame.jsx'
 import Modal from '../components/Modal.jsx'
 
@@ -42,13 +43,6 @@ const MD_COLOUR = {
   unstable: WARN,
 }
 
-function fmt(v, d = 0) {
-  return v == null ? '—' : Number(v).toLocaleString('en-GB', {
-    minimumFractionDigits: d,
-    maximumFractionDigits: d,
-  })
-}
-
 function fmtAge(v) {
   if (v == null) return '—'
   if (v === 0) return 'birth'
@@ -72,7 +66,7 @@ function Sub12DossierModal({ drug, mdEntry, onClose, facts }) {
         </div>
         <div className="stat">
           <div className="n" style={{ fontSize: 14, color: mdEntry ? MD_COLOUR[mdEntry.stability_tier] : MUTED }}>
-            {mdEntry ? `${MD_LABEL[mdEntry.stability_tier]} (${mdEntry.lig_rmsd_10_25ns_mean.toFixed(2)} Å)` : 'Not simulated'}
+            {mdEntry ? `${MD_LABEL[mdEntry.stability_tier]} (${fmt(mdEntry.lig_rmsd_10_25ns_mean, 2)} Å)` : 'Not simulated'}
           </div>
           <div className="k">
             {mdEntry
@@ -109,7 +103,7 @@ function Sub12DossierModal({ drug, mdEntry, onClose, facts }) {
         </p>
         {mdEntry && (
           <p className="muted" style={{ margin: '0 0 10px', fontSize: 12 }}>
-            <b>{facts.md.protocol.production_ns} ns explicit-solvent MD:</b> {mdEntry.lig_rmsd_10_25ns_mean.toFixed(2)} &plusmn;{' '}
+            <b>{facts.md.protocol.production_ns} ns explicit-solvent MD:</b> {fmt(mdEntry.lig_rmsd_10_25ns_mean, 2)} &plusmn;{' '}
             {mdEntry.lig_rmsd_10_25ns_sd.toFixed(2)} Å (max {mdEntry.lig_rmsd_10_25ns_max.toFixed(2)} Å),{' '}
             MM-GBSA {mdEntry.mmgbsa_10_25ns_mean_kcal.toFixed(1)} &plusmn; {mdEntry.mmgbsa_10_25ns_sd_kcal.toFixed(1)} kcal/mol,{' '}
             closest to residue 132 = {mdEntry.min_dist_cys132_10_25ns_A.toFixed(2)} Å.
@@ -240,7 +234,7 @@ export default function ReportStage({ part, onOpen, facts }) {
                       </div>
                       {md && (
                         <div className="mono" style={{ fontSize: 11.5, marginBottom: 8, color: GOOD }}>
-                          {mdData.protocol.production_ns} ns MD · <b>{md.lig_rmsd_10_25ns_mean.toFixed(2)} ± {md.lig_rmsd_10_25ns_sd.toFixed(2)} Å</b> ·
+                          {mdData.protocol.production_ns} ns MD · <b>{fmt(md.lig_rmsd_10_25ns_mean, 2)} ± {md.lig_rmsd_10_25ns_sd.toFixed(2)} Å</b> ·
                           MM-GBSA <b>{md.mmgbsa_10_25ns_mean_kcal.toFixed(1)} kcal/mol</b> ·
                           {md.mean_hbonds_10_25ns.toFixed(2)} H-bonds
                         </div>
@@ -272,7 +266,7 @@ export default function ReportStage({ part, onOpen, facts }) {
             <tbody>{trackB.map(c => {
               const d = data.compounds.find(row => row.id === c.parent_chembl_id)
               return <tr key={d.id}><td>{d.name}</td><td>{d.rank}</td>
-                <td>{c.lig_rmsd_10_25ns_mean.toFixed(2)}</td><td>{c.mmgbsa_10_25ns_mean_kcal.toFixed(1)}</td>
+                <td>{fmt(c.lig_rmsd_10_25ns_mean, 2)}</td><td>{c.mmgbsa_10_25ns_mean_kcal.toFixed(1)}</td>
                 <td>{d.refCharge}</td><td>{fmt(d.clogp,2)}</td>
                 <td>{d.minAge == null ? d.regulatory.replaceAll('_',' ') : fmtAge(d.minAge)}</td>
                 <td>{d.paedStudies}</td><td>{facts.candidateContext[d.id].caution}</td></tr>

@@ -214,14 +214,10 @@ export default function RegionEvidence({ facts, part }) {
               k: 'what redocking can resolve' },
           ]}>
           <p>
-            <strong>Within-dimer differences are comparable to the redocking error. Differences across structures are larger.</strong>{' '}
-            Docking both copies therefore asks the same question twice, while
-            the three structures are genuinely different questions.
-          </p>
-          <p>
-            That is the measured basis for <strong>one sub-pocket per
-              structure, and all three structures kept</strong>: three search
-            regions where there were twelve.
+            <strong>The two side pockets differed by about as much as the error in
+            redocking.</strong> We could therefore skip the mirror copy B. Differences
+            between structures were larger, so we kept all three structures.
+            The central pocket X lies between the two halves of the protein.
           </p>
         </Verdict>
       </div>}

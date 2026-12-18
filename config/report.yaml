@@ -47,23 +47,23 @@ paediatric_sub12_review:
   # The clinical question for Ollier disease: lesions form in the first decade
   # of life, where no approved mutant-IDH1 inhibitor is authorised (below age
   # 12), and any disease-modifying therapy would need to be taken every day for
-  # 10+ years during childhood skeletal growth. Administration route (oral,
-  # parenteral, topical) is reported as an attribute, never applied as a filter.
+  # 10+ years during childhood skeletal growth. Review all routes, then
+  # require an oral option for Tier 1.
   age_cutoff_years: 12.0
   require_paediatric_studies_for_primary_cohort: true
 
   # Three transparent suitability tiers for 10+ year daily paediatric therapy.
-  # Reporting order only; never summed or multiplied by binding rank, and never
-  # filtered on oral route.
+  # Report these separately from binding rank.
   chronic_tiers:
     - id: chronic_plausible
-      label: Chronic daily paediatric precedent, no black-box warning
+      label: Tier 1 · Oral medicines with a plausible basis for longer-term use
       meaning: >
-        Approved for chronic daily paediatric use below age 12, with confirmed
-        paediatric studies and no FDA black-box warning. Route is reported
-        beside each compound rather than used to exclude it. Still carries real
-        pharmacological, PK, or age-floor caveats that require experimental and
-        clinical scrutiny.
+        The FDA has approved the medicine for at least one use below age 12.
+        We found paediatric trials and evidence of chronic or repeated oral
+        use in children or adults. We found no FDA boxed warning or warning
+        of severe systemic or bone toxicity. The approved use in children
+        may be a short course. This evidence does not establish long-term
+        safety in children with enchondromatosis.
     - id: chronic_major_caveats
       label: Chronic or repeated paediatric use, major safety or duration caveats
       meaning: >
@@ -83,8 +83,7 @@ paediatric_sub12_review:
       label: Approved below age 12, zero confirmed paediatric registry studies
       meaning: >
         FDA label establishes paediatric use below age 12, but ClinicalTrials.gov
-        holds zero confirmed paediatric studies under this molecule's own name
-        (shown transparently beside the primary 17-drug cohort).
+        holds zero confirmed paediatric studies under this molecule's own name.
 
   # Curated clinical summaries verified directly against data/raw/openfda/*.json
   # on 2026-11-28. Every entry cites the exact FDA label it was verified against

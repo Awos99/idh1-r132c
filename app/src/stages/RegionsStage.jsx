@@ -1,4 +1,5 @@
 import RegionEvidence from './RegionEvidence.jsx'
+import { selectedPockets } from '../guide.js'
 import Verdict from '../components/Verdict.jsx'
 import { Inputs, StepConclusion } from '../components/StepFrame.jsx'
 
@@ -128,8 +129,7 @@ export default function RegionsStage({ part, facts }) {
       </Verdict>}
 
       <StepConclusion
-        headline={`The screen searches ${num(f.regions?.screened)} regions, `
-          + `not ${num(f.regions?.built)}: one sub-pocket in each structure.`}
+        headline={`We kept ${num(f.regions?.screened)} of the ${num(f.regions?.built)} search regions.`}
         figures={[
           { n: `${num(f.regions?.built)} → ${num(f.regions?.screened)}`,
             k: 'regions built, regions screened' },
@@ -139,9 +139,8 @@ export default function RegionsStage({ part, facts }) {
             k: 'GPU time recorded across the screen' },
         ]}>
         <p>
-          <strong>{(f.regions?.list || []).join(' · ')}.</strong> Within each dimer, the difference between pocket copies was comparable
-          to the redocking error. Differences across structures were larger,
-          so the screen retained one region per structure.
+          <strong>{selectedPockets(f.placement.regions)}</strong> Each search covered
+          the position where a molecule was observed in that structure.
         </p>
         <p>
           One region covering the whole cleft was built as the alternative and

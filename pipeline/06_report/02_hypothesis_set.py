@@ -6,9 +6,9 @@ separate axes with NO combined weighted score.
 
 Also compiles the dedicated clinical review of every shortlisted compound
 approved by the FDA below age 12 (the age gate below which no approved
-mutant-IDH1 inhibitor is authorised), separating the 17 compounds that also
-have confirmed paediatric studies on ClinicalTrials.gov from the 2 that have
-zero registry studies, and pairing every clinical summary in
+mutant-IDH1 inhibitor is authorised), distinguishing compounds with confirmed
+paediatric studies on ClinicalTrials.gov from those without, and pairing
+every clinical summary in
 ``config/report.yaml`` with the verbatim FDA label sections read directly from
 ``data/raw/openfda/*.json`` (indications, contraindications, boxed warning,
 dosage, warnings, and paediatric use).
@@ -432,11 +432,11 @@ def main() -> None:
         run.count("shortlisted compounds on all three axes", summary["compounds"])
         run.count("FDA-established below age 12 (all)", summary["sub12Total"])
         run.count("FDA-established below age 12 AND >=1 paediatric study", summary["sub12WithStudies"])
-        run.count("  chronic daily plausible (no BBW, route unfiltered)", summary["chronicPlausible"])
+        run.count("  Tier 1, longer-term oral use plausible", summary["chronicPlausible"])
         run.count("  chronic/repeated use with major caveats", summary["chronicMajorCaveats"])
         run.count("  acute, procedural, or short-term local only", summary["acuteOrProceduralOnly"])
         run.count("  below age 12 with 0 registry studies", summary["sub12NoStudies"])
-        run.say("\nChronic daily plausible candidates (<12 y, >=1 study, no BBW):")
+        run.say("\nTier 1 candidates with evidence of repeated oral use in children or adults:")
         for x in app_sub12:
             if x["chronicTier"] == "chronic_plausible":
                 run.say(
@@ -445,11 +445,11 @@ def main() -> None:
                     f"q={x['refCharge']:+d} ({x['chargeClass']})  cLogP={x['clogp']}  "
                     f"MW={x['mw']}"
                 )
-        run.say(f"\nwritten  {OUT_THREE_AXES}")
-        run.say(f"written  {OUT_SUB12}")
-        run.say(f"written  {OUT_JSON}")
-        run.say(f"merged   {FACTS} key 'report'")
-        run.say(f"updated  {MANIFEST} slug 'report'")
+        run.say(f"\nwritten  {OUT_THREE_AXES.relative_to(paths.ROOT)}")
+        run.say(f"written  {OUT_SUB12.relative_to(paths.ROOT)}")
+        run.say(f"written  {OUT_JSON.relative_to(paths.ROOT)}")
+        run.say(f"merged   {FACTS.relative_to(paths.ROOT)} key 'report'")
+        run.say(f"updated  {MANIFEST.relative_to(paths.ROOT)} slug 'report'")
 
 
 if __name__ == "__main__":

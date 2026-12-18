@@ -4,6 +4,12 @@ export const count = n => n.toLocaleString('en-GB')
 export const names = rows => new Intl.ListFormat('en-GB').format(
   rows.map(({ pref_name: name }) => name[0] + name.slice(1).toLowerCase()))
 
+export function selectedPockets(regions) {
+  const entries = code => new Intl.ListFormat('en-GB').format(
+    regions.filter(r => r.region === code).map(r => r.entry))
+  return `We searched side pocket A in ${entries('A')} and the central pocket X in ${entries('X')}.`
+}
+
 function part(id, label, title, explanation, reading) {
   return { id, label, title, explanation, reading }
 }
@@ -60,7 +66,7 @@ export function studyGuide(f) {
       why: 'Docking means trying different positions and orientations of a drug inside a protein pocket. Each predicted arrangement is called a pose. We tested whether a simpler search would give the same poses.',
       parts: [
         part('symmetry', 'Matching sides', 'Compare the two sides',
-          'We measured the differences between the matching side pockets. They were small enough to search just one of the pair in each structure.',
+          `The two side pockets were so similar that we could skip the second copy. ${selectedPockets(placement.regions)}`,
           'Compare the two sets of bars. Shorter bars mean more similar pockets. The first set compares sides within a structure, the second compares different structures.'),
         part('merged', 'Larger box', 'Try one large box',
           `We repeated the search for ${f.merged.compounds} drugs of different sizes. The large box agreed with the focused search for only ${f.merged.agreed}. That fell below our ${Math.round(100*f.merged.threshold)}% target.`,

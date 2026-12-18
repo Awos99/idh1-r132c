@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { fmt } from '../format.js'
 import { Band } from './StepFrame.jsx'
 import Verdict from './Verdict.jsx'
 import Modal from './Modal.jsx'
@@ -738,7 +739,7 @@ export function ScreeningMDProduction({ facts }) {
                       </span>
                     </td>
                     <td className="num mono" style={{ fontSize: 12 }}>
-                      {c.lig_rmsd_10_25ns_mean.toFixed(2)} &plusmn; {c.lig_rmsd_10_25ns_sd.toFixed(2)} Å
+                      {fmt(c.lig_rmsd_10_25ns_mean, 2)} &plusmn; {c.lig_rmsd_10_25ns_sd.toFixed(2)} Å
                     </td>
                     <td className="num mono" style={{ fontSize: 12 }}>
                       {c.mmgbsa_10_25ns_mean_kcal.toFixed(1)} &plusmn; {c.mmgbsa_10_25ns_sd_kcal.toFixed(1)}
@@ -769,7 +770,7 @@ export function ScreeningMDProduction({ facts }) {
                   {TIER_META[selected.stability_tier]?.label}
                 </div>
                 <div className="k">
-                  {selected.lig_rmsd_10_25ns_mean.toFixed(2)} &plusmn; {selected.lig_rmsd_10_25ns_sd.toFixed(2)} Å (max {selected.lig_rmsd_10_25ns_max.toFixed(2)} Å)
+                  {fmt(selected.lig_rmsd_10_25ns_mean, 2)} &plusmn; {selected.lig_rmsd_10_25ns_sd.toFixed(2)} Å (max {selected.lig_rmsd_10_25ns_max.toFixed(2)} Å)
                 </div>
               </div>
               <div className="stat">
@@ -777,7 +778,7 @@ export function ScreeningMDProduction({ facts }) {
                   {selected.mmgbsa_10_25ns_mean_kcal.toFixed(1)} kcal/mol
                 </div>
                 <div className="k">
-                  equilibrated MM-GBSA (&plusmn;{selected.mmgbsa_10_25ns_sd_kcal.toFixed(1)} SD · LE {selected.mmgbsa_le_kcal_per_ha.toFixed(2)})
+                  equilibrated MM-GBSA (&plusmn;{selected.mmgbsa_10_25ns_sd_kcal.toFixed(1)} SD · LE {fmt(selected.mmgbsa_le_kcal_per_ha, 2)})
                 </div>
               </div>
               <div className="stat">
@@ -808,7 +809,7 @@ export function ScreeningMDProduction({ facts }) {
         )}
 
         <Verdict label="Approved controls">
-          <p>{controls.map(c => `${c.pref_name} · ${TIER_META[c.stability_tier].label} (${c.lig_rmsd_10_25ns_mean.toFixed(2)} Å)`).join(' / ')}</p>
+          <p>{controls.map(c => `${c.pref_name} · ${TIER_META[c.stability_tier].label} (${fmt(c.lig_rmsd_10_25ns_mean, 2)} Å)`).join(' / ')}</p>
         </Verdict>
       </div>
     </>

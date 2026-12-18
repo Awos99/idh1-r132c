@@ -72,3 +72,42 @@ refreshed phase2_md.json protocol metadata
 wrote app/public/data/safety/phase1.json
 
 finished in 0.0s
+
+========================================================================
+06_report / 02_hypothesis_set
+started  2026-12-18T17:40:49+00:00
+config   report.yaml  sha256 7fd03c637529c5e3
+========================================================================
+
+STAGE 06 / STEP 07 SUMMARY (THREE AXES, NO COMBINED SCORE)
+------------------------------------------------------------------------
+       100  shortlisted compounds on all three axes
+        20  FDA-established below age 12 (all)
+        19  FDA-established below age 12 AND >=1 paediatric study
+         4    Tier 1, longer-term oral use plausible
+        10    chronic/repeated use with major caveats
+         5    acute, procedural, or short-term local only
+         1    below age 12 with 0 registry studies
+
+Tier 1 candidates with evidence of repeated oral use in children or adults:
+  #46 AMLODIPINE         age 6.00 y  paed=20  floor=  0  q=+1 (cationic)  cLogP=2.48  MW=408.88
+  #77 EZETIMIBE          age 10.00 y  paed=22  floor=  0  q=+0 (neutral)  cLogP=4.89  MW=409.43
+  #90 VALACYCLOVIR       age 2.00 y  paed=21  floor=  0  q=+1 (cationic)  cLogP=-0.8  MW=324.34
+  #96 FAMOTIDINE         age 1.00 y  paed=10  floor=  0  q=+1 (cationic)  cLogP=-0.95  MW=337.46
+
+written  results/tables/report_three_axes.csv
+written  results/tables/report_paediatric_sub12_clinical.csv
+written  app/public/data/report/report.json
+merged   app/public/data/facts.json key 'report'
+updated  app/public/data/manifest.json slug 'report'
+
+summary
+       100  shortlisted compounds on all three axes
+        20  FDA-established below age 12 (all)
+        19  FDA-established below age 12 AND >=1 paediatric study
+         4    Tier 1, longer-term oral use plausible
+        10    chronic/repeated use with major caveats
+         5    acute, procedural, or short-term local only
+         1    below age 12 with 0 registry studies
+
+finished in 0.0s
