@@ -18,8 +18,8 @@ The first three routes use published files. The full computational route require
 Use a normal clone with history. A ZIP download of `main` omits the website branch and the earlier experimental cohorts.
 
 ```sh
-git clone https://github.com/Awos99/tfm-idh1-r132c.git
-cd tfm-idh1-r132c
+git clone https://github.com/Awos99/idh1-r132c.git
+cd idh1-r132c
 git rev-parse HEAD origin/gh-pages
 git log -1 --format=%s origin/gh-pages
 uv run --no-project --python 3.13.13 tools/check_results.py
@@ -84,8 +84,8 @@ The figures in `$figure_root` cover the enrichment benchmark, screening filters,
 Use another clone for analysis. Keep the published checkout for comparison. Scripts can reuse existing poses, overwrite tables and append logs. In the new clone, move the published tables aside before generating replacements. Keep the manually curated candidate limitations file in reserve until the final review.
 
 ```sh
-git clone https://github.com/Awos99/tfm-idh1-r132c.git tfm-rerun
-cd tfm-rerun
+git clone https://github.com/Awos99/idh1-r132c.git idh1-r132c-rerun
+cd idh1-r132c-rerun
 mv results/tables results/reference
 mkdir results/tables
 uv sync --frozen

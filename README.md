@@ -1,6 +1,6 @@
 # IDH1 R132C screening for enchondromatosis
 
-**[Launch the interactive viewer ↗](https://awos99.github.io/tfm-idh1-r132c/)** · [Explore the protein](https://awos99.github.io/tfm-idh1-r132c/#receptors) · [Compare final candidates](https://awos99.github.io/tfm-idh1-r132c/#report)
+**[Launch the interactive viewer ↗](https://awos99.github.io/idh1-r132c/)** · [Explore the protein](https://awos99.github.io/idh1-r132c/#receptors) · [Compare final candidates](https://awos99.github.io/idh1-r132c/#report)
 
 **Which approved drugs merit experimental testing against IDH1 R132C for enchondromatosis, and what evidence exists for their use in children?**
 
@@ -26,8 +26,8 @@ The study screened **2,066 approved drugs** in three regions of the IDH1 dimer. 
 The [62 CSV tables](results/tables/README.md) can be read directly on GitHub. To check how the cohorts fit together, run the following with [uv](https://docs.astral.sh/uv/). Only the pinned Python interpreter and its standard library are needed.
 
 ```sh
-git clone https://github.com/Awos99/tfm-idh1-r132c.git
-cd tfm-idh1-r132c
+git clone https://github.com/Awos99/idh1-r132c.git
+cd idh1-r132c
 uv run --no-project --python 3.13.13 tools/check_results.py
 ```
 
@@ -49,14 +49,14 @@ The [check](tools/check_results.py) compares parent IDs and ranks across the scr
 ## What a clone contains
 
 - [Source code](src/tfm), [pipeline scripts](pipeline), [configuration](config), [locked dependencies](uv.lock), [run logs](logs) and [input provenance](data/README.md).
-- The [React and 3Dmol viewer](app/README.md) requires generated JSON, PDB and SDF files under `app/public/data/`. The [website branch](https://github.com/Awos99/tfm-idh1-r132c/tree/gh-pages) contains the compiled site and its exports. The [viewer guide](app/README.md) explains how to restore them locally. Raw downloads, complete docking outputs, trajectories and model weights stay outside Git.
+- The [React and 3Dmol viewer](app/README.md) requires generated JSON, PDB and SDF files under `app/public/data/`. The [website branch](https://github.com/Awos99/idh1-r132c/tree/gh-pages) contains the compiled site and its exports. The [viewer guide](app/README.md) explains how to restore them locally. Raw downloads, complete docking outputs, trajectories and model weights stay outside Git.
 - For a computational rerun, read the [environment notes](env/README.md) and [execution order](docs/README.md) first. Some stages depend on archived inputs, external executables and GPU outputs. New database queries may return different records.
 
 [Earlier iterations](docs/old/README.md) are kept in separate `old/` folders. The table catalogue identifies historical comparisons still used by the viewer.
 
 ## Citation
 
-Wolf, Amos. *IDH1 R132C screening for enchondromatosis*. [Software and research data](https://github.com/Awos99/tfm-idh1-r132c). Include the commit ID you used so readers can recover the same version. [Citation metadata](CITATION.cff) is available in machine-readable form.
+Wolf, Amos. *IDH1 R132C screening for enchondromatosis*. [Software and research data](https://github.com/Awos99/idh1-r132c). Include the commit ID you used so readers can recover the same version. [Citation metadata](CITATION.cff) is available in machine-readable form.
 
 ## Licence
 

@@ -6,7 +6,7 @@ The React viewer presents eight steps from protein structures to a two-track res
 
 ## Start with a matching export
 
-[Open the live viewer](https://awos99.github.io/tfm-idh1-r132c/) in a browser without installing anything.
+[Open the live viewer](https://awos99.github.io/idh1-r132c/) in a browser without installing anything.
 
 A fresh checkout of `main` omits `app/public/data/`. To restore the published snapshot in a clean checkout, run these commands from the repository root. The directory check prevents overwriting locally generated results.
 

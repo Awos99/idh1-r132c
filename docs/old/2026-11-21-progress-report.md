@@ -35,7 +35,7 @@ entries are revised, so a re-download would silently change the library
 underneath results already reported. The memoria states what was true when the
 work ran.
 
-The new repository is on GitHub at `Awos99/tfm-idh1-r132c`, **private**. Licence
+The [repository](https://github.com/Awos99/idh1-r132c) was **private** at the time of this report. Licence
 is deliberately not chosen yet; that decision belongs before it goes public, not
 before it exists.
 

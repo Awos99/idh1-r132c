@@ -1,6 +1,6 @@
 # Website releases
 
-[Live website](https://awos99.github.io/tfm-idh1-r132c/) · [Viewer setup](../app/README.md) · [Data sources](../data/README.md)
+[Live website](https://awos99.github.io/idh1-r132c/) · [Viewer setup](../app/README.md) · [Data sources](../data/README.md)
 
 The source and result tables live on `main`. GitHub Pages serves the root of `gh-pages`. That branch has a separate history and contains only the compiled viewer, public notices, reviewed data snapshot and an empty `.nojekyll` file. Changes on `main` do not automatically update the website.
 
@@ -15,6 +15,6 @@ The source and result tables live on `main`. GitHub Pages serves the root of `gh
 
 Use a separate checkout of `gh-pages`. Replace the website contents with the contents of `app/dist/`, preserving the checkout’s Git metadata and `.nojekyll`. Check the staged changes, including removals and any unexpected files. Push the release commit to `gh-pages` and monitor the Pages deployment.
 
-Verify the [overview](https://awos99.github.io/tfm-idh1-r132c/), [receptor deep link](https://awos99.github.io/tfm-idh1-r132c/#receptors) and [final candidates](https://awos99.github.io/tfm-idh1-r132c/#report) on the public site. To roll back a faulty release, revert the release commit on `gh-pages` and verify the replacement deployment.
+Verify the [overview](https://awos99.github.io/idh1-r132c/), [receptor deep link](https://awos99.github.io/idh1-r132c/#receptors) and [final candidates](https://awos99.github.io/idh1-r132c/#report) on the public site. To roll back a faulty release, revert the release commit on `gh-pages` and verify the replacement deployment.
 
 Publication includes all reachable history on both branches. Review [archived material](old/README.md) as well as current files. Vite copies the [MIT licence](../LICENSE) to `LICENSE.txt` in the published site. Check that the two files match.

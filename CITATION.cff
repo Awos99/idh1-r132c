@@ -6,7 +6,7 @@ title: "IDH1 R132C screening for enchondromatosis"
 authors:
   - family-names: Wolf
     given-names: Amos
-repository-code: "https://github.com/Awos99/tfm-idh1-r132c"
+repository-code: "https://github.com/Awos99/idh1-r132c"
 abstract: >-
   This study prioritises approved drugs for experimental testing against mutant
   IDH1 R132C in enchondromatosis research. It evaluates predicted binding, pose
